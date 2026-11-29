@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import AdUnit from '../components/AdUnit.astro';
 import { dhakaToday } from '../lib/data.js';
 import homeData from '../data/home.json';
 import SocialLinks from '../components/SocialLinks.astro';
@@ -139,6 +140,8 @@ const nav = [
   </script>
 
   <main id="main"><slot /></main>
+
+  <AdUnit />
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
