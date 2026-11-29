@@ -70,3 +70,6 @@ Still waiting:
   - khulna-ngo-official-home-shot-at-after-tk-6-5-lakh-extortion-demand-cas-ava-centre ("Khulna city street", "Khulna Rupsha")
   - okup-study-91-percent-migrant-workers-no-written-contract-bmet-arbitration-recruitment-fees ("BMET Dhaka", "Bangladeshi passport"; PID airport photos show politicians)
   - government-bicycles-300000-schoolgirls-classes-six-to-ten-dropout-20000-schools ("bicycle rural road Bangladesh", "secondary school Bangladesh building"; no identifiable children)
+- Note (29 Nov 2026, morning run): photos queued for 6 of 8 new stories (food safety lead: Zinjira grocery shop, Marufish, CC BY-SA 2.0). Still "image": null:
+  - measles-deaths-reach-1385-eight-more-961-new-symptomatic-cases ("measles rubella vaccine" and "child vaccination Bangladesh" returned only PID photos with the health minister; Dukoral results are a cholera vaccine. Try "upazila health complex", "EPI centre Bangladesh", "cold chain vaccine carrier")
+  - pksf-rural-wash-loans-900000-twin-pit-toilets-150000-safe-water ("sanitary latrine" and "pit latrine rural" returned only African and historical photos. Try "Bangladesh village toilet", "hygienic latrine Bangladesh", "Bangladesh rural household")
