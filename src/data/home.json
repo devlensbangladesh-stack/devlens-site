@@ -1,16 +1,24 @@
 {
   "lead": {
-    "slug": "mics-2025-62-percent-children-lack-basic-maths-skills",
-    "label": "Education · Learning outcomes",
-    "headline": "62% of Bangladeshi children lack basic maths skills, MICS shows",
-    "summary": "The BBS-UNICEF survey finds 61.51% of children aged 7 to 14 cannot do the four basic maths operations, with Mymensingh furthest behind. Only 14.65% of secondary maths teachers hold a maths degree."
+    "slug": "safe-food-authority-27-percent-samples-fail-standards-37-products-withdrawn",
+    "label": "Health · Food safety",
+    "headline": "27% of food samples fail safety standards, 37 products pulled",
+    "summary": "Bangladesh Safe Food Authority tests found 6,928 of 25,521 samples outside set limits from February to October. Recalled items include baby food, powdered milk and edible oil."
   },
   "alsoToday": {
-    "slug": "battery-rickshaw-lead-pollution-80-percent-batteries-informal-recycling",
-    "label": "Health · Lead pollution",
-    "headline": "Battery rickshaw boom feeds lead pollution in Bangladesh",
-    "summary": "Worn-out e-rickshaw batteries are broken by hand and smelted near homes, a bdnews24 investigation found. Pure Earth estimates 80% of used lead-acid batteries are recycled at illegal, informal sites.",
+    "slug": "sub-agent-registration-stalls-migrant-workers-unregulated-brokers-bmet",
+    "label": "Migration · Recruitment",
+    "headline": "Migrant broker registration stalls, leaving workers exposed",
+    "summary": "Rules to register recruitment sub-agents came in July 2025 but are still not in use. Workers pay about $2,000 on average to intermediaries, a World Bank study found.",
     "plus": [
+      "women-sports-association-one-stop-centre-harassment-child-marriage-16-days",
+      "pksf-rural-wash-loans-900000-twin-pit-toilets-150000-safe-water",
+      "measles-deaths-reach-1385-eight-more-961-new-symptomatic-cases",
+      "school-mid-day-meals-11-million-primary-students-2027-all-upazilas",
+      "government-medical-colleges-270-more-mbbs-seats-5270-three-new-colleges",
+      "btma-groundwork-new-textile-workers-minimum-wage-february-2027",
+      "mics-2025-62-percent-children-lack-basic-maths-skills",
+      "battery-rickshaw-lead-pollution-80-percent-batteries-informal-recycling",
       "devlens-research-summary-adb-adaptive-social-protection-anticipatory-cash",
       "child-marriage-complaints-999-calls-halve-since-2023-prevention-falls",
       "devlens-research-summary-mixed-migration-review-2026-bangladesh-rohingya",
@@ -142,9 +150,15 @@
   "pills": {
     "fundingOpen": 11,
     "newReports": 32,
-    "keyNumbers": 47
+    "keyNumbers": 48
   },
   "numbers": [
+    {
+      "topic": "Health · Food safety",
+      "value": "27%",
+      "label": "Share of 25,521 food samples tested by the Bangladesh Safe Food Authority from February to October 2026 that were outside set limits.",
+      "source": "Bangladesh Safe Food Authority, Nov 2026"
+    },
     {
       "value": "61.51%",
       "label": "Share of children aged 7 to 14 who cannot do the four basic maths operations (addition, subtraction, multiplication and division)",
@@ -156,20 +170,6 @@
       "label": "Families receiving Tk 2,500 a month under the Family Card pilot by September; about 4.1 crore households are being surveyed for the full rollout",
       "source": "Ministry of Social Welfare, Nov 2026",
       "topic": "Social protection"
-    },
-    {
-      "value": "55%",
-      "label": "Share of bacterial samples in national surveillance resistant to several antibiotics, up from 46% a year earlier (93% in ICUs)",
-      "source": "IEDCR, Nov 2026",
-      "compare": {
-        "beforeLabel": "A year earlier",
-        "before": 46,
-        "beforeText": "46%",
-        "nowLabel": "Now",
-        "now": 55,
-        "nowText": "55%"
-      },
-      "topic": "Health"
     }
   ],
   "funding": [
@@ -249,22 +249,23 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "28 Nov",
-      "headline": "Child marriage reports to 999 halve since 2023, but NGOs say cases are hidden",
-      "text": "Calls to 999 about child marriage fell from 6,499 in 2023 to 3,045 in 2025, and marriages stopped by officials fell 48% in two years. MJF and UNFPA told Prothom Alo this reflects less reporting, not fewer marriages.",
+      "date": "29 Nov",
+      "headline": "Women's sports body seeks one-stop centre for harassment cases",
+      "text": "On Women Human Rights Defenders Day, BWSA president Sarwat Siraj Shukla said girls vanish from tournaments because they are married off. She wants a centre where athletes can report abuse without being named.",
       "sources": [
         {
-          "name": "Prothom Alo (Bangla)",
-          "url": "https://www.prothomalo.com/bangladesh/cp96n5468j"
+          "name": "The Daily Star",
+          "url": "https://www.thedailystar.net/sports/news/mindset-major-obstacle-towards-womens-participation-sports-4335501"
         },
         {
           "name": "Devlens",
-          "url": "/2026/11/28/child-marriage-complaints-999-calls-halve-since-2023-prevention-falls/"
+          "url": "/2026/11/29/women-sports-association-one-stop-centre-harassment-child-marriage-16-days/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "women-sports-association-one-stop-centre-harassment-child-marriage-16-days",
       "child-marriage-complaints-999-calls-halve-since-2023-prevention-falls",
       "unfpa-child-marriage-20-fold-faster-first-international-day-adolescent-births-92",
       "16-days-activism-2026-why-few-women-in-bangladesh-see-justice",
@@ -296,8 +297,8 @@
       }
     ],
     "strip": {
-      "text": "Child marriage reports to 999 have halved since 2023",
-      "url": "/2026/11/28/child-marriage-complaints-999-calls-halve-since-2023-prevention-falls/",
+      "text": "Women's sports body seeks a one-stop centre for harassment cases",
+      "url": "/2026/11/29/women-sports-association-one-stop-centre-harassment-child-marriage-16-days/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },

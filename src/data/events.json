@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "events": [
     {
       "id": "16-days-2026",
@@ -25,7 +25,8 @@
       "organiser": "Marked by UN Women and rights groups during the 16 Days campaign",
       "summary": "A day to recognise women who defend human rights, often at personal risk. It falls in the middle of the 16 Days campaign.",
       "url": "https://www.unwomen.org/en/news-stories/statement/2025/11/statement-women-human-rights-defenders-resisting-pushback-powering-progress",
-      "source": "UN Women"
+      "source": "UN Women",
+      "coverage": "women-sports-association-one-stop-centre-harassment-child-marriage-16-days"
     },
     {
       "id": "world-aids-day-2026",
@@ -335,6 +336,19 @@
       "summary": "A three-day conference on renewable energy and energy security, with more than 350 participants expected. It matters to NGOs working on clean energy access, climate and energy costs for poor households.",
       "url": "https://www.thedailystar.net/chattogram/news/energy-conference-november-28-30-4334196",
       "source": "The Daily Star"
+    },
+    {
+      "id": "mbbs-bds-admission-test-2026",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "kind": "Deadline",
+      "place": "Bangladesh (exam centres nationwide)",
+      "title": "MBBS and BDS admission test 2026-27",
+      "organiser": "Directorate General of Medical Education",
+      "summary": "Single admission test for government and private medical and dental colleges; applications close at 11:59pm on 3 December. Government colleges have 5,270 MBBS seats, 270 more than last year.",
+      "url": "https://www.prothomalo.com/education/admission/psnev71g4u",
+      "source": "Prothom Alo",
+      "coverage": "government-medical-colleges-270-more-mbbs-seats-5270-three-new-colleges"
     }
   ]
 }
