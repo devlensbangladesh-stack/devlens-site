@@ -1,16 +1,24 @@
 {
   "lead": {
-    "slug": "safe-food-authority-27-percent-samples-fail-standards-37-products-withdrawn",
-    "label": "Health · Food safety",
-    "headline": "27% of food samples fail safety standards, 37 products pulled",
-    "summary": "Bangladesh Safe Food Authority tests found 6,928 of 25,521 samples outside set limits from February to October. Recalled items include baby food, powdered milk and edible oil."
+    "slug": "teknaf-coast-guard-rescues-317-malaysia-boat-269-bangladeshis-47-rohingya",
+    "label": "Migration · Trafficking",
+    "headline": "Teknaf: 317 rescued from Malaysia-bound boat, most Bangladeshi",
+    "summary": "The Coast Guard stopped a trawler off Baharchhara on 29 November carrying 270 Bangladeshis and 47 Rohingya, and detained seven suspected traffickers. Departures by sea have more than doubled this year, UNHCR says."
   },
   "alsoToday": {
-    "slug": "sub-agent-registration-stalls-migrant-workers-unregulated-brokers-bmet",
-    "label": "Migration · Recruitment",
-    "headline": "Migrant broker registration stalls, leaving workers exposed",
-    "summary": "Rules to register recruitment sub-agents came in July 2025 but are still not in use. Workers pay about $2,000 on average to intermediaries, a World Bank study found.",
+    "slug": "whooping-cough-returns-five-cases-dhaka-iedcr-vaccine-gaps",
+    "label": "Health · Immunisation",
+    "headline": "Whooping cough returns: five cases found in Dhaka, IEDCR says",
+    "summary": "Bangladesh had reported no whooping cough from 2021 to 2023. Experts blame the same vaccination gaps behind the measles outbreak.",
     "plus": [
+      "safe-food-authority-27-percent-samples-fail-standards-37-products-withdrawn",
+      "devlens-analysis-why-the-boats-keep-leaving-teknaf-malaysia-sea-route",
+      "child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef",
+      "tobacco-18-percent-deaths-heu-tk-87544-crore-cost-tax-policy",
+      "sajida-foundation-first-orange-bond-tk-127-crore-women-finance",
+      "nctb-curriculum-dialogue-textbooks-before-january-reform-2028",
+      "safer-schools-workshop-disaster-preparedness-after-ngo-projects-end",
+      "sub-agent-registration-stalls-migrant-workers-unregulated-brokers-bmet",
       "women-sports-association-one-stop-centre-harassment-child-marriage-16-days",
       "pksf-rural-wash-loans-900000-twin-pit-toilets-150000-safe-water",
       "measles-deaths-reach-1385-eight-more-961-new-symptomatic-cases",
@@ -150,9 +158,15 @@
   "pills": {
     "fundingOpen": 11,
     "newReports": 32,
-    "keyNumbers": 48
+    "keyNumbers": 49
   },
   "numbers": [
+    {
+      "topic": "Health · Tobacco",
+      "value": "18.3%",
+      "label": "Share of all deaths in Bangladesh caused by tobacco use; its yearly health and environmental cost, about Tk 87,544 crore, is more than double tobacco tax revenue",
+      "source": "Health Economics Unit, Ministry of Health, Nov 2026"
+    },
     {
       "topic": "Health · Food safety",
       "value": "27%",
@@ -164,12 +178,6 @@
       "label": "Share of children aged 7 to 14 who cannot do the four basic maths operations (addition, subtraction, multiplication and division)",
       "source": "BBS and UNICEF, MICS 2025, Nov 2026",
       "topic": "Education"
-    },
-    {
-      "value": "74,259",
-      "label": "Families receiving Tk 2,500 a month under the Family Card pilot by September; about 4.1 crore households are being surveyed for the full rollout",
-      "source": "Ministry of Social Welfare, Nov 2026",
-      "topic": "Social protection"
     }
   ],
   "funding": [
@@ -249,22 +257,23 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "29 Nov",
-      "headline": "Women's sports body seeks one-stop centre for harassment cases",
-      "text": "On Women Human Rights Defenders Day, BWSA president Sarwat Siraj Shukla said girls vanish from tournaments because they are married off. She wants a centre where athletes can report abuse without being named.",
+      "date": "30 Nov",
+      "headline": "Child marriage must fall four times faster, 25 ministries told",
+      "text": "At a women's ministry review with UNFPA and UNICEF, officials heard that 47.2% of women aged 20 to 24 were married before 18, down only from 51.4% in 2019. They called for closing the Section 19 loophole in the 2017 law and birth-registration checks before every marriage.",
       "sources": [
         {
           "name": "The Daily Star",
-          "url": "https://www.thedailystar.net/sports/news/mindset-major-obstacle-towards-womens-participation-sports-4335501"
+          "url": "https://www.thedailystar.net/news/bangladesh/news/child-marriage-decline-must-be-four-times-faster-4336186"
         },
         {
           "name": "Devlens",
-          "url": "/2026/11/29/women-sports-association-one-stop-centre-harassment-child-marriage-16-days/"
+          "url": "/2026/11/30/child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef",
       "women-sports-association-one-stop-centre-harassment-child-marriage-16-days",
       "child-marriage-complaints-999-calls-halve-since-2023-prevention-falls",
       "unfpa-child-marriage-20-fold-faster-first-international-day-adolescent-births-92",
@@ -297,8 +306,8 @@
       }
     ],
     "strip": {
-      "text": "Women's sports body seeks a one-stop centre for harassment cases",
-      "url": "/2026/11/29/women-sports-association-one-stop-centre-harassment-child-marriage-16-days/",
+      "text": "Child marriage must fall four times faster, ministries told",
+      "url": "/2026/11/30/child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },

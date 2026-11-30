@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "events": [
     {
       "id": "16-days-2026",
@@ -349,6 +349,58 @@
       "url": "https://www.prothomalo.com/education/admission/psnev71g4u",
       "source": "Prothom Alo",
       "coverage": "government-medical-colleges-270-more-mbbs-seats-5270-three-new-colleges"
+    },
+    {
+      "id": "mowca-child-marriage-inter-ministerial-dialogue-2026",
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "kind": "Dialogue",
+      "place": "Bangladesh Shishu Academy, Dhaka",
+      "title": "Inter-ministerial review of the plan to end child marriage",
+      "organiser": "Ministry of Women and Children Affairs with UNFPA and UNICEF",
+      "summary": "25 ministries and agencies reviewed the National Plan of Action to End Child Marriage. They heard 47.2% of women aged 20 to 24 married before 18 and called for closing the Section 19 exemption and birth-registration checks.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/child-marriage-decline-must-be-four-times-faster-4336186",
+      "source": "The Daily Star",
+      "coverage": "child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef"
+    },
+    {
+      "id": "heu-tobacco-tax-policy-workshop-2026",
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "kind": "Workshop",
+      "place": "Ministry of Health and Family Welfare, Dhaka",
+      "title": "Workshop on the national tobacco tax policy",
+      "organiser": "Health Economics Unit, Ministry of Health and Family Welfare",
+      "summary": "Figures presented showed tobacco causes 18.3% of deaths and costs about Tk 87,544 crore a year, more than double tobacco revenue. Officials called for higher taxes and curbs on cultivation.",
+      "url": "https://www.tbsnews.net/bangladesh/health/experts-call-stronger-tobacco-tax-policy-curb-diseases-deaths-1618046",
+      "source": "The Business Standard",
+      "coverage": "tobacco-18-percent-deaths-heu-tk-87544-crore-cost-tax-policy"
+    },
+    {
+      "id": "nctb-curriculum-dialogue-2026",
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "kind": "Dialogue",
+      "place": "International Mother Language Institute, Dhaka",
+      "title": "NCTB dialogue: What kind of curriculum do we want?",
+      "organiser": "National Curriculum and Textbook Board (NCTB)",
+      "summary": "Education adviser Mahdi Amin said textbooks will reach pupils before January 2027, but full curriculum reform will wait for the 2028 school year. Proposals will go to the Prime Minister.",
+      "url": "https://thefinancialexpress.com.bd/education/students-to-get-textbooks-before-january-mahdi-amin",
+      "source": "The Financial Express (UNB)",
+      "coverage": "nctb-curriculum-dialogue-textbooks-before-january-reform-2028"
+    },
+    {
+      "id": "safer-schools-drr-workshop-2026",
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "kind": "Workshop",
+      "place": "The Daily Star Centre, Dhaka",
+      "title": "Safer Schools and Resilient Communities national workshop",
+      "organiser": "Muslim Aid UK Bangladesh Field Office and SKS Foundation",
+      "summary": "Officials and NGOs called for disaster drills and early warnings in at-risk schools to continue after project funding ends, and for teachers' emergency roles to be defined.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/make-disaster-safety-part-schooling-4336211",
+      "source": "The Daily Star",
+      "coverage": "safer-schools-workshop-disaster-preparedness-after-ngo-projects-end"
     }
   ]
 }
