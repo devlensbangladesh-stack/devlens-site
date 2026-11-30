@@ -1,403 +1,404 @@
 {
-  "lead": {
-    "slug": "teknaf-coast-guard-rescues-317-malaysia-boat-269-bangladeshis-47-rohingya",
-    "label": "Migration · Trafficking",
-    "headline": "Teknaf: 317 rescued from Malaysia-bound boat, most Bangladeshi",
-    "summary": "The Coast Guard stopped a trawler off Baharchhara on 29 November carrying 270 Bangladeshis and 47 Rohingya, and detained seven suspected traffickers. Departures by sea have more than doubled this year, UNHCR says."
+ "lead": {
+  "slug": "teknaf-coast-guard-rescues-317-malaysia-boat-269-bangladeshis-47-rohingya",
+  "label": "Migration · Trafficking",
+  "headline": "Teknaf: 317 rescued from Malaysia-bound boat, most Bangladeshi",
+  "summary": "The Coast Guard stopped a trawler off Baharchhara on 29 November carrying 270 Bangladeshis and 47 Rohingya, and detained seven suspected traffickers. Departures by sea have more than doubled this year, UNHCR says."
+ },
+ "alsoToday": {
+  "slug": "whooping-cough-returns-five-cases-dhaka-iedcr-vaccine-gaps",
+  "label": "Health · Immunisation",
+  "headline": "Whooping cough returns: five cases found in Dhaka, IEDCR says",
+  "summary": "Bangladesh had reported no whooping cough from 2021 to 2023. Experts blame the same vaccination gaps behind the measles outbreak.",
+  "plus": [
+   "safe-food-authority-27-percent-samples-fail-standards-37-products-withdrawn",
+   "devlens-analysis-why-the-boats-keep-leaving-teknaf-malaysia-sea-route",
+   "child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef",
+   "tobacco-18-percent-deaths-heu-tk-87544-crore-cost-tax-policy",
+   "sajida-foundation-first-orange-bond-tk-127-crore-women-finance",
+   "nctb-curriculum-dialogue-textbooks-before-january-reform-2028",
+   "safer-schools-workshop-disaster-preparedness-after-ngo-projects-end",
+   "sub-agent-registration-stalls-migrant-workers-unregulated-brokers-bmet",
+   "women-sports-association-one-stop-centre-harassment-child-marriage-16-days",
+   "pksf-rural-wash-loans-900000-twin-pit-toilets-150000-safe-water",
+   "measles-deaths-reach-1385-eight-more-961-new-symptomatic-cases",
+   "school-mid-day-meals-11-million-primary-students-2027-all-upazilas",
+   "government-medical-colleges-270-more-mbbs-seats-5270-three-new-colleges",
+   "btma-groundwork-new-textile-workers-minimum-wage-february-2027",
+   "mics-2025-62-percent-children-lack-basic-maths-skills",
+   "battery-rickshaw-lead-pollution-80-percent-batteries-informal-recycling",
+   "devlens-research-summary-adb-adaptive-social-protection-anticipatory-cash",
+   "child-marriage-complaints-999-calls-halve-since-2023-prevention-falls",
+   "devlens-research-summary-mixed-migration-review-2026-bangladesh-rohingya",
+   "ultra-poor-no-frills-accounts-savings-fall-tk-19-crore",
+   "who-measles-report-south-east-asia-47-percent-cases-bangladesh-outbreak",
+   "tea-workers-union-election-230-gardens-eight-years",
+   "bangladesh-denmark-cooperation-framework-beyond-2028-saidabad-water",
+   "biwtc-idle-vessels-floating-hospitals-haor-char-island",
+   "hilsa-production-falls-10-percent-three-years-bay-of-bengal-workshop",
+   "bad-cop-worse-cop-what-cop31-left-bangladesh",
+   "family-card-74259-families-allowance-4-crore-households-survey",
+   "unfpa-child-marriage-20-fold-faster-first-international-day-adolescent-births-92",
+   "who-coxs-bazar-october-measles-3034-cases-dengue-14-deaths-health-appeal-56-million",
+   "devlens-research-summary-wfp-country-brief-november-2026-210-million-gap-rohingya-pipeline",
+   "malaysia-zero-cost-migration-first-112-workers-boesl-labour-market-reopens",
+   "kurigram-16-rivers-navigability-crisis-550000-char-people-cut-off",
+   "hrcbm-report-1445-incidents-against-minorities-january-october-2026",
+   "cab-dialogue-energy-transition-import-dependence-corporate-interests-anu-muhammad",
+   "remittance-2-5-billion-first-24-days-november-up-6-percent-bangladesh-bank",
+   "iedcr-amr-surveillance-55-percent-samples-multidrug-resistant-93-percent-icu",
+   "garment-minimum-wage-set-tk-17000-wage-board",
+   "garment-workers-protest-tk-17000-wage-gazipur-300-factories-suspend-production",
+   "devlens-research-summary-unhcr-q3-2026-rohingya-protection-security-incidents-up-39-percent-registration-suspended",
+   "khulna-ngo-official-home-shot-at-after-tk-6-5-lakh-extortion-demand-cas-ava-centre",
+   "police-887-dowry-murder-cases-five-years-odhikar-21627-rape-victims-since-2001-half-girls",
+   "okup-study-91-percent-migrant-workers-no-written-contract-bmet-arbitration-recruitment-fees",
+   "five-specialised-childrens-hospitals-open-december-1440-posts-created-rajshahi-khulna-rangpur-barishal-cumilla",
+   "tax-justice-network-bangladesh-lost-2-26-billion-tax-abuse-2023-161-percent-health-spending",
+   "government-bicycles-300000-schoolgirls-classes-six-to-ten-dropout-20000-schools",
+   "measles-vaccine-questions-iedcr-antibody-study-24-percent-unprotected",
+   "devlens-research-summary-mics-2025-district-atlas-child-marriage-47-percent-fertility-gaps",
+   "mjf-dialogue-violence-against-women-only-7-percent-take-legal-action-16-days",
+   "heu-study-public-hospital-benefits-shift-to-richer-out-of-pocket-hardship-41-percent",
+   "brac-bigd-battery-rickshaw-drivers-78-percent-migrants-96-percent-unlicensed",
+   "antivenom-project-tk-44-crore-venom-research-centre-snakebite-7500-deaths",
+   "ukraine-trafficking-probe-bangladeshis-russian-military-fortify-rights-104-recruited",
+   "amnesty-cyber-security-amendment-draft-content-blocking-powers-free-expression",
+   "wage-board-owners-tk-15700-workers-tk-22000-481-factories-halted",
+   "grameen-bank-nearly-100-branches-attacked-november-yunus-statement",
+   "devlens-research-summary-bids-bci-industry-100-power-gas-cuts-stall-factory-output",
+   "measles-nine-deaths-with-symptoms-1351-new-cases-day-after-first-zero-death-day",
+   "ilo-blf-project-keraniganj-garment-hub-child-labour-4500-children",
+   "incepta-medogen-subq-first-self-injectable-contraceptive-bangladesh",
+   "bangladeshi-workers-stranded-laos-bmet-clearance-no-jobs-passports-held",
+   "rti-forum-information-commission-independence-commissioners-parity-judges",
+   "canada-preferential-market-access-until-2032-ldc-graduation-bilateral-consultations",
+   "wage-board-owners-tk-15800-workers-tk-22000-talks-resume-november-24",
+   "icj-finds-myanmar-committed-genocide-rohingya-orders-return-compensation",
+   "devlens-research-summary-maternal-newborn-deaths-bleeding-asphyxia-home-births",
+   "uk-400-million-climate-investment-funds-bangladesh-rohingya-icj-pressure",
+   "teknaf-trafficking-92-rescued-17-days-rohingya-locals-sea-route-malaysia",
+   "faridpur-medical-college-hospital-1425-patients-500-beds-staff-shortage",
+   "high-court-orders-policy-social-media-children-16-icddrb-screen-time",
+   "draft-national-sme-policy-2026-25-lakh-jobs-2031-women-entrepreneurs",
+   "walk-for-humanity-teknaf-dhaka-hill-children-education-bandarban",
+   "icj-rohingya-genocide-verdict-today-dhaka-seeks-accountability-repatriation",
+   "guterres-rohingya-still-await-accountability-icj-ruling-november-19",
+   "titumir-brac-dialogue-multi-year-funding-rohingya-youth-income-return-study",
+   "un-third-committee-rohingya-resolution-128-votes-jrp-funding-access",
+   "ipc-18-1-million-acute-food-insecurity-prices-squeeze-families",
+   "measles-deaths-1336-health-scorecard-leaves-out-measles",
+   "sylhet-measles-223-deaths-three-infants-die-osmani-hospital",
+   "cyclone-akvan-heavy-rain-five-divisions-saint-martins-tourists-stranded",
+   "grameen-bank-office-muksudpur-gopalganj-set-on-fire",
+   "garment-workers-council-demands-tk-32000-wage-buyers-hold-orders-factories-shut",
+   "pm-10000-workers-malaysia-cost-cap-recruitment-syndicates-parliament",
+   "pm-3500-hospital-beds-added-40-lakh-patients-on-floors-rangabali",
+   "financial-inclusion-survey-35-percent-excluded-women-agent-banking-half",
+   "haor-farmers-brri-dhan-118-early-rice-beat-flash-floods",
+   "devlens-analysis-icj-rohingya-ruling-what-it-can-and-cannot-change",
+   "garment-unrest-640-factories-shut-union-leaders-arrested-wage-board-23-november",
+   "ecnec-approves-16-projects-tk-33298-crore-canal-excavation-64-districts",
+   "adb-1000-mw-solar-battery-storage-ppp-monitor-country-strategy-2028-2032",
+   "mohakhali-sattola-slum-fire-100-families-homeless",
+   "coxs-bazar-jhau-trees-felled-tourism-carnival-forest-department-no-permission",
+   "tobacco-control-law-amendment-awareness-ngo-affairs-bureau-csr-curbs",
+   "secondary-education-project-revision-laptops-e-buses-library-grants-cut",
+   "special-solar-power-installation-bill-2026-passed-farmland-tender-concerns",
+   "high-court-halts-public-university-admission-tests-december-31-hsc",
+   "grameen-bank-22-branches-arson-attacks-un-calls-for-investigation",
+   "un-rapporteur-kelley-currie-dhaka-warns-violence-rohingya-icj-ruling",
+   "cyclone-akvan-severe-signal-3-chattogram-coxs-bazar-mongla-payra",
+   "adb-report-adaptive-social-protection-bangladesh-climate-shocks",
+   "global-shield-climate-risk-grants-bangladesh-30-million-euros",
+   "foreign-aid-disbursement-down-60-percent-default-loans-32-percent",
+   "hrss-111-people-faced-action-expressing-views-january-october-2026",
+   "dengue-1674-admissions-508-deaths-november-18",
+   "wewb-tk-564-crore-deposits-stuck-sammilito-islami-bank-migrant-welfare",
+   "alrd-angoc-land-food-sovereignty-conference-farmer-input-card",
+   "brick-kilns-phase-out-7-8-years-environment-minister-parliament",
+   "cpd-garment-minimum-wage-range-tk-18578-24204",
+   "grameen-bank-natore-office-firebomb-attack-baghatipara",
+   "national-health-hotline-16263-shut-funding-gap-to-return",
+   "measles-november-cases-above-october-catch-up-campaign-sylhet-infants",
+   "procurement-law-amended-deprived-bidders-tib-warns-partisan-abuse",
+   "devlens-analysis-government-borrowing-crowds-out-private-credit-wages-lag-prices",
+   "mongla-coastal-women-fishers-demand-climate-grants-not-loans-cop31",
+   "malaysia-bound-workers-medical-tests-begin-approved-centres",
+   "ldc-graduation-2029-roadmap-sovereign-bond-imf-deal-february",
+   "public-toilet-policy-2026-safe-water-2030-target-rangpur",
+   "parliament-undp-mps-orientation-sdg-oversight-public-procurement",
+   "unhcr-oxford-study-aid-cuts-drive-28-percent-surge-rohingya-trafficking-coxs-bazar",
+   "adp-implementation-record-low-6-53-percent-july-october-health-disaster",
+   "upazila-health-complexes-48-percent-doctor-posts-vacant-parliament",
+   "cyclone-akvan-bay-of-bengal-signal-2-seaports",
+   "bangladesh-health-watch-report-corruption-health-sector-governance",
+   "bangladeshi-workers-stranded-sri-lanka-false-job-promises-survivor-group",
+   "hrw-rohingya-education-crisis-donors-fund-312000-of-500000-children",
+   "measles-deaths-1323-dengue-deaths-pass-500-november-17",
+   "prothom-alo-narrow-bridges-culverts-killing-80-rivers-lged",
+   "cop31-d8-bangladesh-urges-grant-concessional-climate-finance",
+   "world-bank-additional-95-million-resilient-urban-territorial-development-project",
+   "us-dfc-declares-bangladesh-eligible-private-capital-infrastructure-energy",
+   "cyber-law-revised-draft-rumour-penalty-cut-five-years-comments-november-25",
+   "rohingya-food-aid-funded-until-april-2027-rations-malnutrition",
+   "icj-rohingya-genocide-judgment-november-19-gambia-myanmar",
+   "eu-16-million-humanitarian-aid-myanmar-rohingya-refugees-bangladesh",
+   "fertiliser-dealerships-party-ties-bribery-allegations-boro-season",
+   "debt-conference-cox-bazar-interest-costs-tk-1-27-lakh-crore-social-spending"
+  ]
+ },
+ "special": {
+  "slug": "bad-cop-worse-cop-what-cop31-left-bangladesh",
+  "label": "Devlens Explainer · Climate finance",
+  "headline": "Bad COP, worse COP: what COP31 left Bangladesh",
+  "summary": "The adaptation finance target Bangladesh backed was dropped. It came home with Tk 784 crore in grants, while it needs $8.5bn a year and gets under $0.5bn from abroad.",
+  "published": "2026-11-27"
+ },
+ "pills": {
+  "fundingOpen": 11,
+  "newReports": 32,
+  "keyNumbers": 49
+ },
+ "numbers": [
+  {
+   "topic": "Health · Tobacco",
+   "value": "18.3%",
+   "label": "Share of all deaths in Bangladesh caused by tobacco use; its yearly health and environmental cost, about Tk 87,544 crore, is more than double tobacco tax revenue",
+   "source": "Health Economics Unit, Ministry of Health, Nov 2026"
   },
-  "alsoToday": {
-    "slug": "whooping-cough-returns-five-cases-dhaka-iedcr-vaccine-gaps",
-    "label": "Health · Immunisation",
-    "headline": "Whooping cough returns: five cases found in Dhaka, IEDCR says",
-    "summary": "Bangladesh had reported no whooping cough from 2021 to 2023. Experts blame the same vaccination gaps behind the measles outbreak.",
-    "plus": [
-      "safe-food-authority-27-percent-samples-fail-standards-37-products-withdrawn",
-      "devlens-analysis-why-the-boats-keep-leaving-teknaf-malaysia-sea-route",
-      "child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef",
-      "tobacco-18-percent-deaths-heu-tk-87544-crore-cost-tax-policy",
-      "sajida-foundation-first-orange-bond-tk-127-crore-women-finance",
-      "nctb-curriculum-dialogue-textbooks-before-january-reform-2028",
-      "safer-schools-workshop-disaster-preparedness-after-ngo-projects-end",
-      "sub-agent-registration-stalls-migrant-workers-unregulated-brokers-bmet",
-      "women-sports-association-one-stop-centre-harassment-child-marriage-16-days",
-      "pksf-rural-wash-loans-900000-twin-pit-toilets-150000-safe-water",
-      "measles-deaths-reach-1385-eight-more-961-new-symptomatic-cases",
-      "school-mid-day-meals-11-million-primary-students-2027-all-upazilas",
-      "government-medical-colleges-270-more-mbbs-seats-5270-three-new-colleges",
-      "btma-groundwork-new-textile-workers-minimum-wage-february-2027",
-      "mics-2025-62-percent-children-lack-basic-maths-skills",
-      "battery-rickshaw-lead-pollution-80-percent-batteries-informal-recycling",
-      "devlens-research-summary-adb-adaptive-social-protection-anticipatory-cash",
-      "child-marriage-complaints-999-calls-halve-since-2023-prevention-falls",
-      "devlens-research-summary-mixed-migration-review-2026-bangladesh-rohingya",
-      "ultra-poor-no-frills-accounts-savings-fall-tk-19-crore",
-      "who-measles-report-south-east-asia-47-percent-cases-bangladesh-outbreak",
-      "tea-workers-union-election-230-gardens-eight-years",
-      "bangladesh-denmark-cooperation-framework-beyond-2028-saidabad-water",
-      "biwtc-idle-vessels-floating-hospitals-haor-char-island",
-      "hilsa-production-falls-10-percent-three-years-bay-of-bengal-workshop",
-      "bad-cop-worse-cop-what-cop31-left-bangladesh",
-      "family-card-74259-families-allowance-4-crore-households-survey",
-      "unfpa-child-marriage-20-fold-faster-first-international-day-adolescent-births-92",
-      "who-coxs-bazar-october-measles-3034-cases-dengue-14-deaths-health-appeal-56-million",
-      "devlens-research-summary-wfp-country-brief-november-2026-210-million-gap-rohingya-pipeline",
-      "malaysia-zero-cost-migration-first-112-workers-boesl-labour-market-reopens",
-      "kurigram-16-rivers-navigability-crisis-550000-char-people-cut-off",
-      "hrcbm-report-1445-incidents-against-minorities-january-october-2026",
-      "cab-dialogue-energy-transition-import-dependence-corporate-interests-anu-muhammad",
-      "remittance-2-5-billion-first-24-days-november-up-6-percent-bangladesh-bank",
-      "iedcr-amr-surveillance-55-percent-samples-multidrug-resistant-93-percent-icu",
-      "garment-minimum-wage-set-tk-17000-wage-board",
-      "garment-workers-protest-tk-17000-wage-gazipur-300-factories-suspend-production",
-      "devlens-research-summary-unhcr-q3-2026-rohingya-protection-security-incidents-up-39-percent-registration-suspended",
-      "khulna-ngo-official-home-shot-at-after-tk-6-5-lakh-extortion-demand-cas-ava-centre",
-      "police-887-dowry-murder-cases-five-years-odhikar-21627-rape-victims-since-2001-half-girls",
-      "okup-study-91-percent-migrant-workers-no-written-contract-bmet-arbitration-recruitment-fees",
-      "five-specialised-childrens-hospitals-open-december-1440-posts-created-rajshahi-khulna-rangpur-barishal-cumilla",
-      "tax-justice-network-bangladesh-lost-2-26-billion-tax-abuse-2023-161-percent-health-spending",
-      "government-bicycles-300000-schoolgirls-classes-six-to-ten-dropout-20000-schools",
-      "measles-vaccine-questions-iedcr-antibody-study-24-percent-unprotected",
-      "devlens-research-summary-mics-2025-district-atlas-child-marriage-47-percent-fertility-gaps",
-      "mjf-dialogue-violence-against-women-only-7-percent-take-legal-action-16-days",
-      "heu-study-public-hospital-benefits-shift-to-richer-out-of-pocket-hardship-41-percent",
-      "brac-bigd-battery-rickshaw-drivers-78-percent-migrants-96-percent-unlicensed",
-      "antivenom-project-tk-44-crore-venom-research-centre-snakebite-7500-deaths",
-      "ukraine-trafficking-probe-bangladeshis-russian-military-fortify-rights-104-recruited",
-      "amnesty-cyber-security-amendment-draft-content-blocking-powers-free-expression",
-      "wage-board-owners-tk-15700-workers-tk-22000-481-factories-halted",
-      "grameen-bank-nearly-100-branches-attacked-november-yunus-statement",
-      "devlens-research-summary-bids-bci-industry-100-power-gas-cuts-stall-factory-output",
-      "measles-nine-deaths-with-symptoms-1351-new-cases-day-after-first-zero-death-day",
-      "ilo-blf-project-keraniganj-garment-hub-child-labour-4500-children",
-      "incepta-medogen-subq-first-self-injectable-contraceptive-bangladesh",
-      "bangladeshi-workers-stranded-laos-bmet-clearance-no-jobs-passports-held",
-      "rti-forum-information-commission-independence-commissioners-parity-judges",
-      "canada-preferential-market-access-until-2032-ldc-graduation-bilateral-consultations",
-      "wage-board-owners-tk-15800-workers-tk-22000-talks-resume-november-24",
-      "icj-finds-myanmar-committed-genocide-rohingya-orders-return-compensation",
-      "devlens-research-summary-maternal-newborn-deaths-bleeding-asphyxia-home-births",
-      "uk-400-million-climate-investment-funds-bangladesh-rohingya-icj-pressure",
-      "teknaf-trafficking-92-rescued-17-days-rohingya-locals-sea-route-malaysia",
-      "faridpur-medical-college-hospital-1425-patients-500-beds-staff-shortage",
-      "high-court-orders-policy-social-media-children-16-icddrb-screen-time",
-      "draft-national-sme-policy-2026-25-lakh-jobs-2031-women-entrepreneurs",
-      "walk-for-humanity-teknaf-dhaka-hill-children-education-bandarban",
-      "icj-rohingya-genocide-verdict-today-dhaka-seeks-accountability-repatriation",
-      "guterres-rohingya-still-await-accountability-icj-ruling-november-19",
-      "titumir-brac-dialogue-multi-year-funding-rohingya-youth-income-return-study",
-      "un-third-committee-rohingya-resolution-128-votes-jrp-funding-access",
-      "ipc-18-1-million-acute-food-insecurity-prices-squeeze-families",
-      "measles-deaths-1336-health-scorecard-leaves-out-measles",
-      "sylhet-measles-223-deaths-three-infants-die-osmani-hospital",
-      "cyclone-akvan-heavy-rain-five-divisions-saint-martins-tourists-stranded",
-      "grameen-bank-office-muksudpur-gopalganj-set-on-fire",
-      "garment-workers-council-demands-tk-32000-wage-buyers-hold-orders-factories-shut",
-      "pm-10000-workers-malaysia-cost-cap-recruitment-syndicates-parliament",
-      "pm-3500-hospital-beds-added-40-lakh-patients-on-floors-rangabali",
-      "financial-inclusion-survey-35-percent-excluded-women-agent-banking-half",
-      "haor-farmers-brri-dhan-118-early-rice-beat-flash-floods",
-      "devlens-analysis-icj-rohingya-ruling-what-it-can-and-cannot-change",
-      "garment-unrest-640-factories-shut-union-leaders-arrested-wage-board-23-november",
-      "ecnec-approves-16-projects-tk-33298-crore-canal-excavation-64-districts",
-      "adb-1000-mw-solar-battery-storage-ppp-monitor-country-strategy-2028-2032",
-      "mohakhali-sattola-slum-fire-100-families-homeless",
-      "coxs-bazar-jhau-trees-felled-tourism-carnival-forest-department-no-permission",
-      "tobacco-control-law-amendment-awareness-ngo-affairs-bureau-csr-curbs",
-      "secondary-education-project-revision-laptops-e-buses-library-grants-cut",
-      "special-solar-power-installation-bill-2026-passed-farmland-tender-concerns",
-      "high-court-halts-public-university-admission-tests-december-31-hsc",
-      "grameen-bank-22-branches-arson-attacks-un-calls-for-investigation",
-      "un-rapporteur-kelley-currie-dhaka-warns-violence-rohingya-icj-ruling",
-      "cyclone-akvan-severe-signal-3-chattogram-coxs-bazar-mongla-payra",
-      "adb-report-adaptive-social-protection-bangladesh-climate-shocks",
-      "global-shield-climate-risk-grants-bangladesh-30-million-euros",
-      "foreign-aid-disbursement-down-60-percent-default-loans-32-percent",
-      "hrss-111-people-faced-action-expressing-views-january-october-2026",
-      "dengue-1674-admissions-508-deaths-november-18",
-      "wewb-tk-564-crore-deposits-stuck-sammilito-islami-bank-migrant-welfare",
-      "alrd-angoc-land-food-sovereignty-conference-farmer-input-card",
-      "brick-kilns-phase-out-7-8-years-environment-minister-parliament",
-      "cpd-garment-minimum-wage-range-tk-18578-24204",
-      "grameen-bank-natore-office-firebomb-attack-baghatipara",
-      "national-health-hotline-16263-shut-funding-gap-to-return",
-      "measles-november-cases-above-october-catch-up-campaign-sylhet-infants",
-      "procurement-law-amended-deprived-bidders-tib-warns-partisan-abuse",
-      "devlens-analysis-government-borrowing-crowds-out-private-credit-wages-lag-prices",
-      "mongla-coastal-women-fishers-demand-climate-grants-not-loans-cop31",
-      "malaysia-bound-workers-medical-tests-begin-approved-centres",
-      "ldc-graduation-2029-roadmap-sovereign-bond-imf-deal-february",
-      "public-toilet-policy-2026-safe-water-2030-target-rangpur",
-      "parliament-undp-mps-orientation-sdg-oversight-public-procurement",
-      "unhcr-oxford-study-aid-cuts-drive-28-percent-surge-rohingya-trafficking-coxs-bazar",
-      "adp-implementation-record-low-6-53-percent-july-october-health-disaster",
-      "upazila-health-complexes-48-percent-doctor-posts-vacant-parliament",
-      "cyclone-akvan-bay-of-bengal-signal-2-seaports",
-      "bangladesh-health-watch-report-corruption-health-sector-governance",
-      "bangladeshi-workers-stranded-sri-lanka-false-job-promises-survivor-group",
-      "hrw-rohingya-education-crisis-donors-fund-312000-of-500000-children",
-      "measles-deaths-1323-dengue-deaths-pass-500-november-17",
-      "prothom-alo-narrow-bridges-culverts-killing-80-rivers-lged",
-      "cop31-d8-bangladesh-urges-grant-concessional-climate-finance",
-      "world-bank-additional-95-million-resilient-urban-territorial-development-project",
-      "us-dfc-declares-bangladesh-eligible-private-capital-infrastructure-energy",
-      "cyber-law-revised-draft-rumour-penalty-cut-five-years-comments-november-25",
-      "rohingya-food-aid-funded-until-april-2027-rations-malnutrition",
-      "icj-rohingya-genocide-judgment-november-19-gambia-myanmar",
-      "eu-16-million-humanitarian-aid-myanmar-rohingya-refugees-bangladesh",
-      "fertiliser-dealerships-party-ties-bribery-allegations-boro-season",
-      "debt-conference-cox-bazar-interest-costs-tk-1-27-lakh-crore-social-spending"
-    ]
+  {
+   "topic": "Health · Food safety",
+   "value": "27%",
+   "label": "Share of 25,521 food samples tested by the Bangladesh Safe Food Authority from February to October 2026 that were outside set limits.",
+   "source": "Bangladesh Safe Food Authority, Nov 2026"
   },
-  "special": {
-    "slug": "bad-cop-worse-cop-what-cop31-left-bangladesh",
-    "label": "Devlens Explainer · Climate finance",
-    "headline": "Bad COP, worse COP: what COP31 left Bangladesh",
-    "summary": "The adaptation finance target Bangladesh backed was dropped. It came home with Tk 784 crore in grants, while it needs $8.5bn a year and gets under $0.5bn from abroad.",
-    "published": "2026-11-27"
-  },
-  "pills": {
-    "fundingOpen": 11,
-    "newReports": 32,
-    "keyNumbers": 49
-  },
-  "numbers": [
-    {
-      "topic": "Health · Tobacco",
-      "value": "18.3%",
-      "label": "Share of all deaths in Bangladesh caused by tobacco use; its yearly health and environmental cost, about Tk 87,544 crore, is more than double tobacco tax revenue",
-      "source": "Health Economics Unit, Ministry of Health, Nov 2026"
-    },
-    {
-      "topic": "Health · Food safety",
-      "value": "27%",
-      "label": "Share of 25,521 food samples tested by the Bangladesh Safe Food Authority from February to October 2026 that were outside set limits.",
-      "source": "Bangladesh Safe Food Authority, Nov 2026"
-    },
-    {
-      "value": "61.51%",
-      "label": "Share of children aged 7 to 14 who cannot do the four basic maths operations (addition, subtraction, multiplication and division)",
-      "source": "BBS and UNICEF, MICS 2025, Nov 2026",
-      "topic": "Education"
-    }
-  ],
-  "funding": [
-    {
-      "title": "APN regional research and capacity grants",
-      "funder": "Asia-Pacific Network for Global Change Research",
-      "deadline": "2026-11-30",
-      "url": "https://www.apn-gcr.org/news/2026-call-for-proposals-under-the-crrp-and-capable-programmes/"
-    },
-    {
-      "title": "Terre de Femmes Award, €10k",
-      "funder": "Yves Rocher Foundation",
-      "deadline": "2026-11-30",
-      "url": "https://www.yves-rocher-fondation.org/en/how-to-apply-for-the-international-award/"
-    },
-    {
-      "title": "UNICEF school WASH and energy works",
-      "funder": "UNICEF Bangladesh",
-      "deadline": "2026-11-30",
-      "url": "https://www.ungm.org/Public/Notice/320246"
-    },
-    {
-      "title": "Asia Foundation Development Fellows 2027",
-      "funder": "The Asia Foundation",
-      "deadline": "2026-12-01",
-      "url": "https://asiafoundation.org/the-asia-foundation-opens-applications-for-2027-development-fellows/"
-    },
-    {
-      "title": "UNDP solar for Cox's Bazar plastic recovery sites",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-06",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52001"
-    },
-    {
-      "title": "D-Prize poverty solutions funding",
-      "funder": "D-Prize",
-      "deadline": "2026-12-06",
-      "url": "https://d-prize.org/"
-    },
-    {
-      "title": "UNDP national consultant, steel decarbonisation",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-08",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52073"
-    },
-    {
-      "title": "ADB Community Resilience Partnership call for solutions",
-      "funder": "Asian Development Bank",
-      "deadline": "2026-12-15",
-      "url": "https://www.adb.org/news/events/community-resilience-partnership-program-partnership-forum-2027-call-solutions"
-    }
-  ],
-  "pinnedSpecials": [
-    {
-      "slug": "aid-cuts-push-bangladesh-ngos-from-services-to-lending",
-      "label": "Special report · NGO financing",
-      "headline": "Aid cuts are pushing Bangladesh's NGOs from services to lending",
-      "summary": "A BIDS study finds 2,170 NGOs have no lending income, and many are cutting services first and turning into lenders.",
-      "published": "2026-11-13"
-    }
-  ],
-  "spotlight": {
-    "id": "16days-2026",
-    "start": "2026-11-25",
-    "until": "2026-12-10",
-    "days": 16,
-    "theme": "orange",
-    "label": "Spotlight",
-    "title": "16 Days of Activism",
-    "dates": "25 November to 10 December 2026 · Ensure justice, protect survivors, end impunity",
-    "intro": "Three in four women in Bangladesh have faced violence from a partner, yet few cases reach a court and fewer end in a conviction. Devlens follows the campaign against gender-based violence every day until Human Rights Day.",
-    "image": {
-      "src": "/media/2026/11/photo-16-days-activism-2026-national-dialogue-dhaka.jpg",
-      "alt": "Women and Children Affairs Minister A Z M Zahid Hossain speaks at the 16 Days of Activism national dialogue in Dhaka on 25 November 2026, in front of an orange campaign backdrop",
-      "credit": "Photo: Press Information Department, via Wikimedia Commons (public domain)",
-      "creditUrl": "https://commons.wikimedia.org/wiki/File:Abu_Zafar_Md._Zahid_Hussain_at_16_Days_of_Activism_Against_Gender-Based_Violence_program_in_Tejgaon_Dhaka_2026-11-25.jpg"
-    },
-    "todayLabel": "Today in the campaign",
-    "today": {
-      "date": "30 Nov",
-      "headline": "Child marriage must fall four times faster, 25 ministries told",
-      "text": "At a women's ministry review with UNFPA and UNICEF, officials heard that 47.2% of women aged 20 to 24 were married before 18, down only from 51.4% in 2019. They called for closing the Section 19 loophole in the 2017 law and birth-registration checks before every marriage.",
-      "sources": [
-        {
-          "name": "The Daily Star",
-          "url": "https://www.thedailystar.net/news/bangladesh/news/child-marriage-decline-must-be-four-times-faster-4336186"
-        },
-        {
-          "name": "Devlens",
-          "url": "/2026/11/30/child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef/"
-        }
-      ]
-    },
-    "watch": [],
-    "stories": [
-      "child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef",
-      "women-sports-association-one-stop-centre-harassment-child-marriage-16-days",
-      "child-marriage-complaints-999-calls-halve-since-2023-prevention-falls",
-      "unfpa-child-marriage-20-fold-faster-first-international-day-adolescent-births-92",
-      "16-days-activism-2026-why-few-women-in-bangladesh-see-justice",
-      "mjf-dialogue-violence-against-women-only-7-percent-take-legal-action-16-days",
-      "police-887-dowry-murder-cases-five-years-odhikar-21627-rape-victims-since-2001-half-girls",
-      "unfpa-rohingya-monsoon-gender-violence-july-september-2026"
-    ],
-    "linksLabel": "Get help and follow the campaign",
-    "links": [
-      {
-        "label": "Helpline 109 (free, 24 hours)",
-        "url": "tel:109"
-      },
-      {
-        "label": "Emergency 999",
-        "url": "tel:999"
-      },
-      {
-        "label": "UN Women: 16 Days of Activism 2026",
-        "url": "https://asiapacific.unwomen.org/en/stories/announcement/2026/08/16-days-of-activism-2026"
-      },
-      {
-        "label": "UNFPA: 16 Days",
-        "url": "https://www.unfpa.org/16days"
-      },
-      {
-        "label": "ASK: violence against women data",
-        "url": "https://www.askbd.org/ask/statistics-on-human-rights-violations/"
-      }
-    ],
-    "strip": {
-      "text": "Child marriage must fall four times faster, ministries told",
-      "url": "/2026/11/30/child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef/",
-      "help": "Helpline 109",
-      "helpUrl": "tel:109"
-    },
-    "data": {
-      "title": "The justice gap in numbers",
-      "items": [
-        {
-          "value": 76,
-          "label": "of women have faced violence from a husband or partner in their lifetime",
-          "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
-          "source": "BBS and UNFPA, VAW Survey 2024",
-          "highlight": true,
-          "short": "faced partner violence in their lifetime"
-        },
-        {
-          "value": 49,
-          "label": "faced it in the past 12 months, down from 66% in 2015",
-          "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
-          "source": "BBS and UNFPA, VAW Survey 2024"
-        },
-        {
-          "value": 62,
-          "label": "of survivors never told anyone",
-          "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
-          "source": "BBS and UNFPA, VAW Survey 2024",
-          "highlight": true,
-          "short": "of survivors never told anyone"
-        },
-        {
-          "value": 48.5,
-          "display": "48.5%",
-          "label": "of women know where to report violence",
-          "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
-          "source": "BBS and UNFPA, VAW Survey 2024"
-        },
-        {
-          "value": 12.3,
-          "display": "12.3%",
-          "label": "of women know the 109 helpline",
-          "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
-          "source": "BBS and UNFPA, VAW Survey 2024"
-        },
-        {
-          "value": 7.4,
-          "display": "7.4%",
-          "label": "of partner-violence survivors took legal action",
-          "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
-          "source": "BBS and UNFPA, VAW Survey 2024",
-          "highlight": true,
-          "short": "of survivors took legal action"
-        },
-        {
-          "value": 3,
-          "label": "conviction rate in 4,040 tribunal cases settled from January to June 2025",
-          "url": "https://www.prothomalo.com/bangladesh/a0tpxyy26q",
-          "source": "Supreme Court and BRAC research, via Prothom Alo",
-          "highlight": true,
-          "short": "conviction rate in tribunal cases"
-        },
-        {
-          "value": 53,
-          "label": "fall in calls to 999 reporting child marriage, from 6,499 in 2023 to 3,045 in 2025",
-          "url": "https://www.prothomalo.com/bangladesh/cp96n5468j",
-          "source": "National Emergency Service 999, via Prothom Alo",
-          "short": "fall in child marriage calls to 999",
-          "display": "53%"
-        },
-        {
-          "value": 48,
-          "label": "fall in child marriages prevented by officials, from 1,846 in 2023 to 968 in 2025",
-          "url": "https://www.prothomalo.com/bangladesh/cp96n5468j",
-          "source": "Department of Women Affairs, via Prothom Alo",
-          "short": "fall in child marriages prevented",
-          "display": "48%"
-        }
-      ],
-      "sources": [
-        {
-          "name": "BBS and UNFPA, Violence Against Women Survey 2024 (full report)",
-          "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf"
-        },
-        {
-          "name": "Prothom Alo, 24 November 2026",
-          "url": "https://www.prothomalo.com/bangladesh/a0tpxyy26q"
-        }
-      ],
-      "intro": "Each figure has its own base, shown in the label. Each label links to its source."
-    },
-    "tagline": "25 Nov to 10 Dec · Ensure justice, protect survivors, end impunity",
-    "helpLabel": "Need help now?",
-    "followLabel": "Follow the campaign"
+  {
+   "value": "61.51%",
+   "label": "Share of children aged 7 to 14 who cannot do the four basic maths operations (addition, subtraction, multiplication and division)",
+   "source": "BBS and UNICEF, MICS 2025, Nov 2026",
+   "topic": "Education"
   }
+ ],
+ "funding": [
+  {
+   "title": "APN regional research and capacity grants",
+   "funder": "Asia-Pacific Network for Global Change Research",
+   "deadline": "2026-11-30",
+   "url": "https://www.apn-gcr.org/news/2026-call-for-proposals-under-the-crrp-and-capable-programmes/"
+  },
+  {
+   "title": "Terre de Femmes Award, €10k",
+   "funder": "Yves Rocher Foundation",
+   "deadline": "2026-11-30",
+   "url": "https://www.yves-rocher-fondation.org/en/how-to-apply-for-the-international-award/"
+  },
+  {
+   "title": "UNICEF school WASH and energy works",
+   "funder": "UNICEF Bangladesh",
+   "deadline": "2026-11-30",
+   "url": "https://www.ungm.org/Public/Notice/320246"
+  },
+  {
+   "title": "Asia Foundation Development Fellows 2027",
+   "funder": "The Asia Foundation",
+   "deadline": "2026-12-01",
+   "url": "https://asiafoundation.org/the-asia-foundation-opens-applications-for-2027-development-fellows/"
+  },
+  {
+   "title": "UNDP solar for Cox's Bazar plastic recovery sites",
+   "funder": "UNDP Bangladesh",
+   "deadline": "2026-12-06",
+   "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52001"
+  },
+  {
+   "title": "D-Prize poverty solutions funding",
+   "funder": "D-Prize",
+   "deadline": "2026-12-06",
+   "url": "https://d-prize.org/"
+  },
+  {
+   "title": "UNDP national consultant, steel decarbonisation",
+   "funder": "UNDP Bangladesh",
+   "deadline": "2026-12-08",
+   "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52073"
+  },
+  {
+   "title": "ADB Community Resilience Partnership call for solutions",
+   "funder": "Asian Development Bank",
+   "deadline": "2026-12-15",
+   "url": "https://www.adb.org/news/events/community-resilience-partnership-program-partnership-forum-2027-call-solutions"
+  }
+ ],
+ "pinnedSpecials": [
+  {
+   "slug": "aid-cuts-push-bangladesh-ngos-from-services-to-lending",
+   "label": "Special report · NGO financing",
+   "headline": "Aid cuts are pushing Bangladesh's NGOs from services to lending",
+   "summary": "A BIDS study finds 2,170 NGOs have no lending income, and many are cutting services first and turning into lenders.",
+   "published": "2026-11-13"
+  }
+ ],
+ "spotlight": {
+  "id": "16days-2026",
+  "start": "2026-11-25",
+  "until": "2026-12-10",
+  "days": 16,
+  "theme": "orange",
+  "label": "Spotlight",
+  "title": "16 Days of Activism",
+  "dates": "25 November to 10 December 2026 · Ensure justice, protect survivors, end impunity",
+  "intro": "Three in four women in Bangladesh have faced violence from a partner, yet few cases reach a court and fewer end in a conviction. Devlens follows the campaign against gender-based violence every day until Human Rights Day.",
+  "image": {
+   "src": "/media/2026/11/photo-16-days-activism-2026-national-dialogue-dhaka.jpg",
+   "alt": "Women and Children Affairs Minister A Z M Zahid Hossain speaks at the 16 Days of Activism national dialogue in Dhaka on 25 November 2026, in front of an orange campaign backdrop",
+   "credit": "Photo: Press Information Department, via Wikimedia Commons (public domain)",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Abu_Zafar_Md._Zahid_Hussain_at_16_Days_of_Activism_Against_Gender-Based_Violence_program_in_Tejgaon_Dhaka_2026-11-25.jpg"
+  },
+  "todayLabel": "Today in the campaign",
+  "today": {
+   "date": "30 Nov",
+   "headline": "Child marriage must fall four times faster, 25 ministries told",
+   "text": "At a women's ministry review with UNFPA and UNICEF, officials heard that 47.2% of women aged 20 to 24 were married before 18, down only from 51.4% in 2019. They called for closing the Section 19 loophole in the 2017 law and birth-registration checks before every marriage.",
+   "sources": [
+    {
+     "name": "The Daily Star",
+     "url": "https://www.thedailystar.net/news/bangladesh/news/child-marriage-decline-must-be-four-times-faster-4336186"
+    },
+    {
+     "name": "Devlens",
+     "url": "/2026/11/30/child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef/"
+    }
+   ]
+  },
+  "watch": [],
+  "stories": [
+   "islamic-relief-gbv-awareness-session-200-students-dmp-wsid-dhaka",
+   "child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef",
+   "women-sports-association-one-stop-centre-harassment-child-marriage-16-days",
+   "child-marriage-complaints-999-calls-halve-since-2023-prevention-falls",
+   "unfpa-child-marriage-20-fold-faster-first-international-day-adolescent-births-92",
+   "16-days-activism-2026-why-few-women-in-bangladesh-see-justice",
+   "mjf-dialogue-violence-against-women-only-7-percent-take-legal-action-16-days",
+   "police-887-dowry-murder-cases-five-years-odhikar-21627-rape-victims-since-2001-half-girls",
+   "unfpa-rohingya-monsoon-gender-violence-july-september-2026"
+  ],
+  "linksLabel": "Get help and follow the campaign",
+  "links": [
+   {
+    "label": "Helpline 109 (free, 24 hours)",
+    "url": "tel:109"
+   },
+   {
+    "label": "Emergency 999",
+    "url": "tel:999"
+   },
+   {
+    "label": "UN Women: 16 Days of Activism 2026",
+    "url": "https://asiapacific.unwomen.org/en/stories/announcement/2026/08/16-days-of-activism-2026"
+   },
+   {
+    "label": "UNFPA: 16 Days",
+    "url": "https://www.unfpa.org/16days"
+   },
+   {
+    "label": "ASK: violence against women data",
+    "url": "https://www.askbd.org/ask/statistics-on-human-rights-violations/"
+   }
+  ],
+  "strip": {
+   "text": "Child marriage must fall four times faster, ministries told",
+   "url": "/2026/11/30/child-marriage-47-percent-ministries-review-action-plan-2030-unfpa-unicef/",
+   "help": "Helpline 109",
+   "helpUrl": "tel:109"
+  },
+  "data": {
+   "title": "The justice gap in numbers",
+   "items": [
+    {
+     "value": 76,
+     "label": "of women have faced violence from a husband or partner in their lifetime",
+     "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
+     "source": "BBS and UNFPA, VAW Survey 2024",
+     "highlight": true,
+     "short": "faced partner violence in their lifetime"
+    },
+    {
+     "value": 49,
+     "label": "faced it in the past 12 months, down from 66% in 2015",
+     "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
+     "source": "BBS and UNFPA, VAW Survey 2024"
+    },
+    {
+     "value": 62,
+     "label": "of survivors never told anyone",
+     "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
+     "source": "BBS and UNFPA, VAW Survey 2024",
+     "highlight": true,
+     "short": "of survivors never told anyone"
+    },
+    {
+     "value": 48.5,
+     "display": "48.5%",
+     "label": "of women know where to report violence",
+     "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
+     "source": "BBS and UNFPA, VAW Survey 2024"
+    },
+    {
+     "value": 12.3,
+     "display": "12.3%",
+     "label": "of women know the 109 helpline",
+     "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
+     "source": "BBS and UNFPA, VAW Survey 2024"
+    },
+    {
+     "value": 7.4,
+     "display": "7.4%",
+     "label": "of partner-violence survivors took legal action",
+     "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf",
+     "source": "BBS and UNFPA, VAW Survey 2024",
+     "highlight": true,
+     "short": "of survivors took legal action"
+    },
+    {
+     "value": 3,
+     "label": "conviction rate in 4,040 tribunal cases settled from January to June 2025",
+     "url": "https://www.prothomalo.com/bangladesh/a0tpxyy26q",
+     "source": "Supreme Court and BRAC research, via Prothom Alo",
+     "highlight": true,
+     "short": "conviction rate in tribunal cases"
+    },
+    {
+     "value": 53,
+     "label": "fall in calls to 999 reporting child marriage, from 6,499 in 2023 to 3,045 in 2025",
+     "url": "https://www.prothomalo.com/bangladesh/cp96n5468j",
+     "source": "National Emergency Service 999, via Prothom Alo",
+     "short": "fall in child marriage calls to 999",
+     "display": "53%"
+    },
+    {
+     "value": 48,
+     "label": "fall in child marriages prevented by officials, from 1,846 in 2023 to 968 in 2025",
+     "url": "https://www.prothomalo.com/bangladesh/cp96n5468j",
+     "source": "Department of Women Affairs, via Prothom Alo",
+     "short": "fall in child marriages prevented",
+     "display": "48%"
+    }
+   ],
+   "sources": [
+    {
+     "name": "BBS and UNFPA, Violence Against Women Survey 2024 (full report)",
+     "url": "https://asro.unfpa.org/sites/default/files/pub-pdf/2025-10/Bangladesh%20Violence%20against%20Women%20Survey%202024%20Report.pdf"
+    },
+    {
+     "name": "Prothom Alo, 24 November 2026",
+     "url": "https://www.prothomalo.com/bangladesh/a0tpxyy26q"
+    }
+   ],
+   "intro": "Each figure has its own base, shown in the label. Each label links to its source."
+  },
+  "tagline": "25 Nov to 10 Dec · Ensure justice, protect survivors, end impunity",
+  "helpLabel": "Need help now?",
+  "followLabel": "Follow the campaign"
+ }
 }
