@@ -55,6 +55,11 @@
   "description": ""
  },
  {
+  "slug": "press-release",
+  "name": "Press Release",
+  "description": "Press releases from NGOs, UN agencies and other development organisations in Bangladesh, edited for style by Devlens. Press releases are not paid for; sponsored content is always labelled separately."
+ },
+ {
   "slug": "uncategorized",
   "name": "Uncategorized",
   "description": ""
