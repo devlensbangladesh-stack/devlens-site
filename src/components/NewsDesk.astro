@@ -1,212 +1,274 @@
 ---
-import { home, postUrl, fmtDate, postSectors, sectorInfo, sectorList, whyItMatters, dhakaToday, daysBetween } from '../lib/data.js';
+import { home, postUrl, fmtDate, postSectors, sectorInfo, sectorList } from '../lib/data.js';
 const { list } = Astro.props;
 const rename = { 'public-order-and-safety': 'Rights, justice & safety' };
-const sec = (slug) => { const s = sectorInfo(slug); return s ? { ...s, name: rename[slug] || s.name } : s; };
+const secName = (slug) => rename[slug] || sectorInfo(slug)?.name || '';
 
-// Label groups, in page order. Each story sits in one group: the first label it carries in PRIORITY.
+// Label sections, in page order. Each story sits in one section: the first label it carries in PRIORITY.
+// Press releases have their own section further up, so they are not repeated here.
 const LABELS = [
-  ['news', 'News', '📰'],
-  ['press-release', 'Press release', '📣'],
-  ['policy', 'Policy', '⚖️'],
-  ['analysis', 'Analysis', '🧭'],
-  ['research', 'Research', '🔬'],
-  ['data', 'Data', '📊'],
-  ['funding', 'Funding', '💰'],
-  ['events-learning', 'Events', '📅'],
-  ['organisations', 'Organisations', '🏢'],
+  ['news', 'News'],
+  ['policy', 'Policy'],
+  ['analysis', 'Analysis'],
+  ['research', 'Research'],
+  ['data', 'Data'],
+  ['funding', 'Funding'],
+  ['events-learning', 'Events'],
+  ['organisations', 'Organisations'],
 ];
 const PRIORITY = ['press-release', 'analysis', 'research', 'policy', 'data', 'funding', 'events-learning', 'organisations', 'news'];
-const labelName = Object.fromEntries(LABELS.map(([s, n]) => [s, n]));
-const SHOW = 6;
+const SHOW = 5;
+
+const card = (p) => {
+  const sectors = postSectors(p);
+  return { p, sectors, kicker: sectors[0] ? secName(sectors[0]) : '', group: PRIORITY.find((l) => p.categories.includes(l)) || 'news' };
+};
 
 // Lead story: the homepage lead, else the newest story.
 const leadPost = (home.lead && list.find((p) => p.slug === home.lead.slug)) || list[0];
+const isHomeLead = leadPost && leadPost.slug === home.lead?.slug;
 const lead = leadPost && {
-  p: leadPost,
-  label: leadPost.slug === home.lead?.slug && home.lead.label ? home.lead.label : null,
-  headline: leadPost.slug === home.lead?.slug && home.lead.headline ? home.lead.headline : leadPost.title,
-  summary: leadPost.slug === home.lead?.slug && home.lead.summary ? home.lead.summary : leadPost.excerpt,
+  ...card(leadPost),
+  label: isHomeLead && home.lead.label ? home.lead.label : '',
+  headline: isHomeLead && home.lead.headline ? home.lead.headline : leadPost.title,
+  summary: isHomeLead && home.lead.summary ? home.lead.summary : leadPost.excerpt,
 };
 
-const items = list.filter((p) => p !== leadPost).map((p) => {
-  const sectors = postSectors(p);
-  const group = PRIORITY.find((l) => p.categories.includes(l)) || 'news';
-  return { p, sectors, group, type: labelName[group], why: whyItMatters(p) };
-});
-const groups = LABELS.map(([slug, name, icon]) => ({ slug, name, icon, items: items.filter((it) => it.group === slug) })).filter((g) => g.items.length);
-const allItems = lead ? [{ p: leadPost, sectors: postSectors(leadPost) }, ...items] : items;
-// Sector counts: all stories, and the last 7 days for the "this week" strip.
-const today = dhakaToday();
-const count = {}, week = {};
-for (const it of allItems) {
-  const recent = daysBetween(it.p.date.slice(0, 10), today) <= 7;
-  for (const s of it.sectors) { count[s] = (count[s] || 0) + 1; if (recent) week[s] = (week[s] || 0) + 1; }
-}
-const chips = sectorList.filter((s) => count[s.slug]).map((s) => sec(s.slug)).sort((a, b) => count[b.slug] - count[a.slug]);
-const busiest = Object.entries(week).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([slug, n]) => ({ ...sec(slug), n }));
-const weekTotal = allItems.filter((it) => daysBetween(it.p.date.slice(0, 10), today) <= 7).length;
+const rest = list.filter((p) => p !== leadPost).map(card);
+const latest = rest.filter((c) => c.group !== 'press-release').slice(0, 6);
+const press = rest.filter((c) => c.group === 'press-release');
+// Stories already in the Latest rail are not repeated further down.
+const inLatest = new Set(latest.map((c) => c.p.slug));
+const sections = LABELS.map(([slug, name]) => ({ slug, name, items: rest.filter((c) => c.group === slug && !inLatest.has(c.p.slug)) })).filter((s) => s.items.length);
+
+// Sectors that have stories, for the filter.
+const count = {};
+for (const c of [...(lead ? [lead] : []), ...rest]) for (const s of c.sectors) count[s] = (count[s] || 0) + 1;
+const sectorOptions = sectorList.filter((s) => count[s.slug]).sort((a, b) => count[b.slug] - count[a.slug]);
 ---
-<header class="page-head news-desk-head">
-  <div class="wrap">
-    <p class="eyebrow">Development news desk</p>
-    <h1>News for Bangladesh's development sector</h1>
-    <p class="nd-intro">What changed for NGOs, donors, UN agencies and the communities they serve. Every story is tagged by sector and says why it matters for the people doing the work.</p>
+<header class="nw-head">
+  <div class="wrap nw-head-row">
+    <div>
+      <p class="eyebrow">Development news desk</p>
+      <h1>News</h1>
+    </div>
+    <p class="nw-head-intro">What changed for NGOs, donors, UN agencies and the communities they serve, updated every morning and afternoon.</p>
   </div>
+  <div class="wrap"><nav class="nw-sections" aria-label="News sections">
+    <a href="#top-stories">Top stories</a>
+    {press.length > 0 && <a href="#press-releases">Press releases</a>}
+    {sections.map((s) => <a href={`#${s.slug}`}>{s.name}</a>)}
+    <label class="nw-filter">
+      <span>Sector</span>
+      <select id="nw-sector">
+        <option value="all">All sectors</option>
+        {sectorOptions.map((s) => <option value={s.slug}>{secName(s.slug)} ({count[s.slug]})</option>)}
+      </select>
+    </label>
+  </nav></div>
 </header>
 
-{lead && (
-  <section class="also nd-lead" aria-label="Lead story">
-    <div class="wrap">
-      <div class="also-main">
-        {lead.p.image && <a class="also-img" href={postUrl(lead.p)}><img src={lead.p.image.src} alt={lead.p.image.alt} width="640" height="360" fetchpriority="high" /></a>}
-        <div class="also-text">
-          <p class="label">Lead story{lead.label && <> · {lead.label}</>}</p>
-          <h2><a href={postUrl(lead.p)}>{lead.headline}</a></h2>
-          <p>{lead.summary}</p>
-          <a class="btn btn-green" href={postUrl(lead.p)}>Read the story</a>
-        </div>
+<div class="wrap nw-page">
+  <p class="nw-status" aria-live="polite"></p>
+
+  {lead && (
+    <section class="nw-top" id="top-stories" aria-label="Top stories">
+      <article class="nw-lead nw-item" data-sectors={lead.sectors.join(' ')}>
+        {lead.p.image && <a class="nw-img" href={postUrl(lead.p)}><img src={lead.p.image.src} alt={lead.p.image.alt} width="1280" height="720" fetchpriority="high" /></a>}
+        <p class="nw-kicker">Lead story{lead.label && <> · {lead.label}</>}</p>
+        <h2><a href={postUrl(lead.p)}>{lead.headline}</a></h2>
+        <p class="nw-dek">{lead.summary}</p>
+        <span class="nw-date">{fmtDate(lead.p.date)}</span>
+      </article>
+      <aside class="nw-latest" aria-labelledby="nw-latest-h">
+        <h2 id="nw-latest-h" class="nw-rail-h">Latest</h2>
+        <ol>
+          {latest.map((c) => (
+            <li class="nw-item" data-sectors={c.sectors.join(' ')}>
+              {c.kicker && <span class="nw-kicker">{c.kicker}</span>}
+              <a href={postUrl(c.p)}>{c.p.title}</a>
+              <span class="nw-date">{fmtDate(c.p.date)}</span>
+            </li>
+          ))}
+        </ol>
+      </aside>
+    </section>
+  )}
+
+  {press.length > 0 && (
+    <section class="nw-press" id="press-releases" aria-labelledby="press-h">
+      <div class="nw-sec-head">
+        <h2 id="press-h">Press releases</h2>
+        <p>From NGOs, UN agencies and development organisations, edited for style by Devlens. Never paid for.</p>
       </div>
-    </div>
-  </section>
-)}
-
-<div class="wrap page-body">
-  <nav class="nd-jump" aria-label="Story groups">
-    {groups.map((g) => <a href={`#group-${g.slug}`} data-jump={g.slug}>{g.icon} {g.name} <span>{g.items.length}</span></a>)}
-  </nav>
-
-  {busiest.length > 0 && (
-    <section class="nd-pulse" aria-label="Sector pulse this week">
-      <div class="nd-pulse-head"><strong>This week</strong><span>{weekTotal} stories in the last 7 days. Busiest sectors:</span></div>
-      <div class="nd-pulse-row">
-        {busiest.map((s) => (
-          <button type="button" class="nd-pulse-item" data-filter={s.slug}><span class="nd-ic">{s.icon}</span><span class="nd-pn">{s.n}</span><span class="nd-pl">{s.name}</span></button>
+      <div class="nw-press-grid">
+        {press.map((c) => (
+          <article class="nw-press-card nw-item" data-sectors={c.sectors.join(' ')}>
+            {c.p.image && <a class="nw-img" href={postUrl(c.p)}><img src={c.p.image.src} alt={c.p.image.alt} loading="lazy" /></a>}
+            <div>
+              {c.p.releasedBy && <span class="nw-from">{c.p.releasedBy}</span>}
+              <h3><a href={postUrl(c.p)}>{c.p.title}</a></h3>
+              <p class="nw-dek">{c.p.excerpt}</p>
+              <span class="nw-date">{fmtDate(c.p.date)}</span>
+            </div>
+          </article>
         ))}
       </div>
     </section>
   )}
 
-  <div class="nd-filters" role="toolbar" aria-label="Filter by sector">
-    <button type="button" class="nd-chip is-on" data-filter="all">All sectors <span>{allItems.length}</span></button>
-    {chips.map((s) => (
-      <button type="button" class="nd-chip" data-filter={s.slug}>{s.icon} {s.name} <span>{count[s.slug]}</span></button>
-    ))}
-  </div>
-  <p class="nd-status" aria-live="polite"></p>
-
-  {groups.map((g) => (
-    <section class={`nd-group nd-group-${g.slug}`} id={`group-${g.slug}`} data-group={g.slug} aria-labelledby={`gh-${g.slug}`}>
-      <h2 class="nd-group-h" id={`gh-${g.slug}`}><span>{g.icon}</span> {g.name} <small>{g.items.length}</small></h2>
-      <div class="nd-list">
-        {g.items.map(({ p, sectors, type, why }, i) => (
-          <article class="nd-item" data-sectors={sectors.join(' ')} data-extra={i >= SHOW ? '1' : null} hidden={i >= SHOW}>
-            {p.image ? <a href={postUrl(p)} class="nd-img"><img src={p.image.src} alt={p.image.alt} loading="lazy" /></a> : <a href={postUrl(p)} class="nd-img nd-noimg" aria-hidden="true" tabindex="-1">{sectors[0] ? sectorInfo(sectors[0])?.icon : '📰'}</a>}
-            <div class="nd-body">
-              <div class="nd-tags">
-                <span class={`nd-type nd-type-${g.slug}`}>{type}</span>
-                {sectors.slice(0, 3).map((s) => <a class="nd-sector" href={`/tag/${s}/`}>{sec(s)?.icon} {sec(s)?.name}</a>)}
-              </div>
-              <h3><a href={postUrl(p)}>{p.title}</a></h3>
-              {g.slug === 'press-release' && p.releasedBy && <p class="nd-from">From {p.releasedBy}</p>}
-              <p class="nd-excerpt">{p.excerpt}</p>
-              {why && <p class="nd-why"><strong>Why it matters for the sector:</strong> {why}</p>}
-              <span class="nd-date">{fmtDate(p.date)}</span>
-            </div>
+  {sections.map((s) => (
+    <section class="nw-sec" id={s.slug} data-section={s.slug} aria-labelledby={`h-${s.slug}`}>
+      <div class="nw-sec-head"><h2 id={`h-${s.slug}`}>{s.name}</h2></div>
+      <div class="nw-grid">
+        {s.items.map((c, i) => (
+          <article class="nw-card nw-item" data-sectors={c.sectors.join(' ')} data-extra={i >= SHOW ? '1' : null} hidden={i >= SHOW}>
+            {c.p.image ? <a class="nw-img" href={postUrl(c.p)} tabindex="-1"><img src={c.p.image.src} alt={c.p.image.alt} loading="lazy" /></a> : <a class="nw-img nw-noimg" href={postUrl(c.p)} tabindex="-1" aria-hidden="true">{(c.sectors[0] && sectorInfo(c.sectors[0])?.icon) || '📰'}</a>}
+            {c.kicker && <span class="nw-kicker">{c.kicker}</span>}
+            <h3><a href={postUrl(c.p)}>{c.p.title}</a></h3>
+            <p class="nw-dek">{c.p.excerpt}</p>
+            <span class="nw-date">{fmtDate(c.p.date)}</span>
           </article>
         ))}
       </div>
-      {g.items.length > SHOW && <button type="button" class="nd-more" data-more={g.slug}>Show all {g.items.length} {g.name.toLowerCase()} stories</button>}
+      {s.items.length > SHOW && <button type="button" class="nw-more" data-more={s.slug}>More {s.name.toLowerCase()} <span>({s.items.length - SHOW})</span></button>}
     </section>
   ))}
 </div>
 
 <style>
-  .nd-lead { margin-bottom: 8px; }
-  .nd-jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 24px; }
-  .nd-jump a { font-size: 14px; font-weight: 800; text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px; }
-  .nd-jump a span { color: var(--faint); font-weight: 600; margin-left: 3px; }
-  .nd-jump a:hover { border-color: var(--ink); }
-  .nd-jump a[hidden] { display: none; }
-  .nd-group { margin-top: 38px; scroll-margin-top: 20px; }
-  .nd-group[hidden] { display: none; }
-  .nd-group-h { font-size: 28px; display: flex; align-items: baseline; gap: 10px; border-bottom: 3px solid var(--ink); padding-bottom: 10px; margin-bottom: 22px; }
-  .nd-group-h small { font-size: 15px; color: var(--faint); font-weight: 700; }
-  .nd-group-press-release .nd-group-h { color: var(--orange); border-bottom-color: var(--orange); }
-  .nd-type-press-release { color: var(--orange); }
-  .nd-from { margin: -2px 0 8px; font-size: 14px; font-weight: 800; color: var(--orange); }
-  .nd-more { font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 18px; background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 10px 20px; }
-  .nd-more:hover { background: var(--ink); color: #fff; }
-  .news-desk-head h1 { max-width: 860px; }
-  .nd-intro { font-size: 19px; color: var(--ink-2); max-width: 780px; margin: 0; }
-  .nd-pulse { background: var(--sand); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 22px; }
-  .nd-pulse-head { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; font-size: 15px; color: var(--ink-2); margin-bottom: 12px; }
-  .nd-pulse-head strong { color: var(--ink); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-  .nd-pulse-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .nd-pulse-item { font: inherit; text-align: left; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
-  .nd-pulse-item:hover { border-color: var(--green-dark); }
-  .nd-ic { font-size: 20px; grid-row: span 2; }
-  .nd-pn { font-size: 22px; font-weight: 800; line-height: 1; }
-  .nd-pl { font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.25; }
-  @media (max-width: 900px) { .nd-pulse-row { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 520px) { .nd-pulse-row { grid-template-columns: repeat(2, 1fr); } }
-  .nd-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-  .nd-chip { font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 14px; }
-  .nd-chip span { color: var(--faint); font-weight: 600; margin-left: 4px; }
-  .nd-chip.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .nd-chip.is-on span { color: #c9ced4; }
-  .nd-status { font-size: 14px; color: var(--muted); min-height: 1.4em; margin: 0 0 18px; }
-  .nd-list { display: grid; gap: 26px; }
-  .nd-item { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; border-bottom: 1px solid var(--line); padding-bottom: 26px; }
-  .nd-item[hidden] { display: none; }
-  .nd-img img { border-radius: 14px; aspect-ratio: 16/9; object-fit: cover; width: 100%; background: var(--sand); display: block; }
-  .nd-noimg { display: grid; place-items: center; aspect-ratio: 16/9; border-radius: 14px; background: var(--sand); font-size: 42px; text-decoration: none; }
-  .nd-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
-  .nd-sector { font-size: 12px; font-weight: 800; text-decoration: none; color: var(--green-dark); background: #e8f7f1; border-radius: 999px; padding: 4px 10px; }
-  .nd-type { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-right: 2px; }
-  .nd-body h3 { font-size: 23px; margin-bottom: 8px; }
-  .nd-body h3 a { text-decoration: none; }
-  .nd-body h3 a:hover { text-decoration: underline; }
-  .nd-excerpt { margin: 0 0 10px; color: var(--ink-2); }
-  .nd-why { margin: 0 0 10px; font-size: 15.5px; background: #fbfaf5; border-left: 3px solid var(--green); padding: 8px 12px; border-radius: 0 10px 10px 0; }
-  .nd-why strong { color: var(--green-dark); }
-  .nd-date { font-size: 13px; color: var(--faint); }
-  @media (max-width: 700px) { .nd-item { grid-template-columns: 1fr; } }
+  .nw-head { border-bottom: 1px solid var(--line); padding-top: 28px; }
+  .nw-head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .nw-head .eyebrow { margin-bottom: 4px; }
+  .nw-head h1 { font-size: 56px; margin: 0; }
+  .nw-head-intro { margin: 0 0 8px; max-width: 460px; color: var(--ink-2); font-size: 16px; }
+  .nw-sections[hidden], .nw-sections a[hidden] { display: none; }
+  .nw-sections { display: flex; align-items: center; gap: 4px 22px; flex-wrap: wrap; margin-top: 18px; border-top: 3px solid var(--ink); padding-top: 10px; padding-bottom: 10px; }
+  .nw-sections a { font-size: 15px; font-weight: 800; text-decoration: none; color: var(--ink-2); padding: 4px 0; }
+  .nw-sections a:hover { color: var(--green-dark); }
+  .nw-filter { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .nw-filter select { font: inherit; font-size: 14px; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; background: #fff; max-width: 240px; }
+
+  .nw-page { padding-top: 26px; padding-bottom: 60px; }
+  .nw-status { margin: 0; font-size: 14px; color: var(--muted); }
+  .nw-status:not(:empty) { margin-bottom: 18px; }
+  .nw-item[hidden], .nw-sec[hidden], .nw-press[hidden], .nw-top[hidden] { display: none; }
+
+  .nw-img { display: block; }
+  .nw-img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--sand); }
+  .nw-noimg { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 10px; background: var(--sand); font-size: 44px; text-decoration: none; }
+  .nw-kicker { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); margin: 12px 0 6px; }
+  .nw-date { display: block; font-size: 13px; color: var(--faint); margin-top: 8px; }
+  .nw-dek { color: var(--ink-2); margin: 0; }
+  h2 a, h3 a { text-decoration: none; }
+  h2 a:hover, h3 a:hover { text-decoration: underline; }
+
+  /* Top stories: lead plus Latest rail */
+  .nw-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 36px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+  .nw-lead h2 { font-size: 38px; line-height: 1.12; margin: 0 0 12px; }
+  .nw-lead .nw-dek { font-size: 18.5px; }
+  .nw-latest { border-left: 1px solid var(--line); padding-left: 32px; }
+  .nw-rail-h { font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 3px solid var(--green); }
+  .nw-latest ol { list-style: none; margin: 0; padding: 0; }
+  .nw-latest li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nw-latest li:last-child { border-bottom: 0; }
+  .nw-latest .nw-kicker { margin-top: 0; }
+  .nw-latest li > a { font-weight: 800; font-size: 17px; line-height: 1.3; text-decoration: none; }
+  .nw-latest li > a:hover { text-decoration: underline; }
+  .nw-latest .nw-date { margin-top: 4px; }
+
+  /* Section headings */
+  .nw-sec, .nw-press { margin-top: 44px; scroll-margin-top: 16px; }
+  .nw-sec-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; border-top: 3px solid var(--ink); padding-top: 10px; margin-bottom: 20px; }
+  .nw-sec-head h2 { font-size: 28px; margin: 0; }
+  .nw-sec-head p { margin: 0; font-size: 15px; color: var(--muted); }
+
+  /* Press releases: one section, its own colour */
+  .nw-press { background: #fff6ef; border-radius: var(--radius); padding: 22px 24px 26px; }
+  .nw-press .nw-sec-head { border-top-color: var(--orange); }
+  .nw-press .nw-sec-head h2 { color: var(--orange); }
+  .nw-press-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .nw-press-card { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; align-items: start; background: #fff; border-radius: 14px; padding: 14px; }
+  .nw-press-card:only-child { grid-column: 1 / -1; grid-template-columns: 320px minmax(0, 1fr); }
+  .nw-from { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+  .nw-press-card h3 { font-size: 21px; margin: 0 0 8px; }
+  .nw-press-card .nw-dek { font-size: 15.5px; }
+
+  /* Label sections: one big story, four smaller ones */
+  .nw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 24px; }
+  .nw-card h3 { font-size: 18px; line-height: 1.3; margin: 0; }
+  .nw-card .nw-dek { display: none; }
+  .nw-card.is-feature { grid-column: span 2; grid-row: span 2; }
+  .nw-card.is-feature h3 { font-size: 28px; line-height: 1.18; margin-bottom: 10px; }
+  .nw-card.is-feature .nw-dek { display: block; font-size: 16.5px; }
+  .nw-more { font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 24px; background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 20px; }
+  .nw-more span { color: var(--muted); font-weight: 600; }
+  .nw-more:hover { background: var(--ink); color: #fff; }
+  .nw-more:hover span { color: #c9ced4; }
+
+  @media (max-width: 1000px) {
+    .nw-top { grid-template-columns: minmax(0, 1fr); }
+    .nw-latest { border-left: 0; padding-left: 0; }
+    .nw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nw-press-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .nw-head h1 { font-size: 42px; }
+    .nw-filter { margin-left: 0; width: 100%; }
+    .nw-filter select { flex: 1 1 0; min-width: 0; width: auto; max-width: none; }
+    .nw-card:not(.is-feature) .nw-noimg { font-size: 30px; }
+    .nw-lead h2 { font-size: 28px; }
+    .nw-grid { grid-template-columns: minmax(0, 1fr); }
+    .nw-card.is-feature { grid-column: auto; grid-row: auto; }
+    .nw-card.is-feature h3 { font-size: 24px; }
+    .nw-card:not(.is-feature) { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 14px; }
+    .nw-card:not(.is-feature) .nw-img { grid-row: span 3; }
+    .nw-card:not(.is-feature) .nw-kicker { margin-top: 0; }
+    .nw-card:not(.is-feature)[hidden] { display: none; }
+    .nw-press { padding: 18px 16px 20px; }
+    .nw-press-card, .nw-press-card:only-child { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
 
 <script is:inline>
   (function () {
-    var groups = Array.prototype.slice.call(document.querySelectorAll('.nd-group'));
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.nd-chip'));
-    var status = document.querySelector('.nd-status');
-    var open = {}, sector = 'all';
+    var select = document.getElementById('nw-sector');
+    var status = document.querySelector('.nw-status');
+    var open = {};
     function has(list, v) { return (' ' + list + ' ').indexOf(' ' + v + ' ') > -1; }
     function apply(push) {
-      var total = 0;
-      groups.forEach(function (g) {
-        var slug = g.dataset.group, n = 0, shown = 0;
-        g.querySelectorAll('.nd-item').forEach(function (el) {
+      var sector = select.value, total = 0;
+      // Top stories and press releases
+      ['.nw-top', '.nw-press'].forEach(function (sel) {
+        var box = document.querySelector(sel); if (!box) return;
+        var n = 0;
+        box.querySelectorAll('.nw-item').forEach(function (el) { var show = sector === 'all' || has(el.dataset.sectors, sector); el.hidden = !show; if (show) n++; });
+        box.hidden = n === 0; total += n;
+      });
+      // Label sections
+      document.querySelectorAll('.nw-sec').forEach(function (sec) {
+        var slug = sec.dataset.section, n = 0, first = true;
+        sec.querySelectorAll('.nw-card').forEach(function (el) {
           var match = sector === 'all' || has(el.dataset.sectors, sector);
           if (match) n++;
           var show = match && (sector !== 'all' || open[slug] || !el.dataset.extra);
-          el.hidden = !show; if (show) shown++;
+          el.hidden = !show;
+          el.classList.toggle('is-feature', show && first);
+          if (show) first = false;
         });
-        g.hidden = n === 0; total += n;
-        var more = g.querySelector('.nd-more'); if (more) more.hidden = sector !== 'all' || !!open[slug];
-        var j = document.querySelector('[data-jump="' + slug + '"]');
-        if (j) { j.hidden = n === 0; j.querySelector('span').textContent = n; }
-        var h = g.querySelector('.nd-group-h small'); if (h) h.textContent = n;
+        sec.hidden = n === 0; total += n;
+        var more = sec.querySelector('.nw-more'); if (more) more.hidden = sector !== 'all' || !!open[slug];
+        var link = document.querySelector('.nw-sections a[href="#' + slug + '"]'); if (link) link.hidden = n === 0;
       });
-      var label = 'All sectors';
-      chips.forEach(function (c) { var on = c.dataset.filter === sector; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); if (on) label = c.childNodes[0].textContent.trim(); });
-      status.textContent = sector === 'all' ? '' : total + ' stories in ' + label + ', grouped by label.';
-      if (push) { try { history.replaceState(null, '', sector === 'all' ? location.pathname : '#' + sector); } catch (e) {} }
+      var pr = document.querySelector('.nw-sections a[href="#press-releases"]'), pbox = document.querySelector('.nw-press');
+      if (pr && pbox) pr.hidden = pbox.hidden;
+      status.textContent = sector === 'all' ? '' : total + ' stories in ' + select.options[select.selectedIndex].text.replace(/\s*\(\d+\)$/, '') + '.';
+      if (push) { try { history.replaceState(null, '', sector === 'all' ? location.pathname : '#sector=' + sector); } catch (e) {} }
     }
-    document.querySelectorAll('.nd-more').forEach(function (b) { b.addEventListener('click', function () { open[b.dataset.more] = true; apply(false); }); });
-    document.querySelectorAll('[data-filter]').forEach(function (b) {
-      b.addEventListener('click', function () { sector = b.dataset.filter; apply(true); if (b.classList.contains('nd-pulse-item')) document.querySelector('.nd-filters').scrollIntoView({ behavior: 'smooth' }); });
-    });
-    var h = location.hash.slice(1);
-    if (h && document.querySelector('.nd-chip[data-filter="' + h + '"]')) { sector = h; apply(false); }
+    select.addEventListener('change', function () { apply(true); });
+    document.querySelectorAll('.nw-more').forEach(function (b) { b.addEventListener('click', function () { open[b.dataset.more] = true; apply(false); }); });
+    var m = location.hash.match(/^#sector=([a-z0-9-]+)$/);
+    if (m && select.querySelector('option[value="' + m[1] + '"]')) select.value = m[1];
+    apply(false);
   })();
 </script>
