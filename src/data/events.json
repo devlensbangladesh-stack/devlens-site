@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "events": [
     {
       "id": "16-days-2026",
@@ -12,7 +12,7 @@
       "summary": "This year's global theme is \"Ensure justice, protect survivors, end impunity\". In Bangladesh the campaign runs alongside new figures showing that only 7.4% of women who face partner violence take legal action. Devlens is covering it every day until 10 December.",
       "url": "https://asiapacific.unwomen.org/en/stories/announcement/2026/08/16-days-of-activism-2026",
       "source": "UN Women",
-      "coverage": "16-days-activism-2026-why-few-women-in-bangladesh-see-justice",
+      "coverage": "tarango-16-days-dialogue-economic-empowerment-justice-women-ngoab",
       "coverageLabel": "Read the Devlens explainer"
     },
     {
@@ -36,9 +36,10 @@
       "place": "Global",
       "title": "World AIDS Day",
       "organiser": "UNAIDS and WHO; marked in Bangladesh by the health ministry and NGOs",
-      "summary": "A day to review progress on HIV testing, treatment and prevention.",
+      "summary": "A day to review progress on HIV testing, treatment and prevention. Ahead of the day, the health ministry reported 2,305 new HIV diagnoses in the year to October 2026, up 22%.",
       "url": "https://www.who.int/campaigns/world-aids-day/2026",
-      "source": "WHO"
+      "source": "WHO",
+      "coverage": "hiv-diagnoses-up-22-percent-2305-new-cases-285-deaths-world-aids-day"
     },
     {
       "id": "idpd-2026",
@@ -401,6 +402,84 @@
       "url": "https://www.thedailystar.net/news/bangladesh/news/make-disaster-safety-part-schooling-4336211",
       "source": "The Daily Star",
       "coverage": "safer-schools-workshop-disaster-preparedness-after-ngo-projects-end"
+    },
+    {
+      "id": "unfpa-swop-2026-launch-dhaka",
+      "start": "2026-11-30",
+      "end": "2026-11-30",
+      "kind": "Launch",
+      "place": "UN House, Gulshan, Dhaka",
+      "title": "UNFPA launches State of World Population 2026 in Bangladesh",
+      "organiser": "UNFPA Bangladesh",
+      "summary": "UNFPA said Bangladesh's teen birth rate of 92 per 1,000 is five times the regional rate and 47% of young women were married as children; it set out six priorities for investing in young people.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/health-gaps-holding-bangladesh-back-4337336",
+      "source": "The Daily Star",
+      "coverage": "devlens-research-summary-unfpa-state-of-world-population-2026-bangladesh"
+    },
+    {
+      "id": "mjf-youth-connect-2026",
+      "start": "2026-11-30",
+      "end": "2026-11-30",
+      "kind": "Conference",
+      "place": "Liberation War Museum, Dhaka",
+      "title": "Bangladesh Youth Connect 2026",
+      "organiser": "Manusher Jonno Foundation (MJF)",
+      "summary": "Young people from eight divisions issued a 12-point Dhaka Declaration calling for a say in policymaking, National Youth Policy reform, online safety and decent jobs; 14 were honoured.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/youths-want-greater-say-policymaking-4337236",
+      "source": "The Daily Star",
+      "coverage": "mjf-youth-connect-2026-dhaka-declaration-youth-policy-digital-safety"
+    },
+    {
+      "id": "wave-climate-gender-discussion-2026",
+      "start": "2026-11-30",
+      "end": "2026-11-30",
+      "kind": "Dialogue",
+      "place": "The Daily Star Centre, Dhaka",
+      "title": "Climate Change and Reality in the Light of Gender Perspectives",
+      "organiser": "WAVE Foundation (GETCA project)",
+      "summary": "A WAVE survey of 311 people in five districts found women's views are often sought but ignored in local climate decisions; women hold about 2.5% of local committee seats.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/women-remain-sidelined-local-climate-decisions-4337216",
+      "source": "The Daily Star",
+      "coverage": "wave-foundation-study-women-ignored-climate-decisions-drought-coastal"
+    },
+    {
+      "id": "tarango-16-days-dialogue-2026",
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "kind": "Dialogue",
+      "place": "Paryatan Bhaban, Agargaon, Dhaka",
+      "title": "Tarango 16 Days dialogue on economic empowerment and justice for women",
+      "organiser": "Tarango",
+      "summary": "Speakers from UNESCO, UN Women, Save the Children, Naripokkho and the NGO Affairs Bureau discussed social protection, income and the rule of law for women facing violence.",
+      "url": "https://www.prothomalo.com/bangladesh/ay45gt6yhj",
+      "source": "Prothom Alo",
+      "coverage": "tarango-16-days-dialogue-economic-empowerment-justice-women-ngoab"
+    },
+    {
+      "id": "family-farmer-card-distribution-kushtia-2026",
+      "start": "2026-12-02",
+      "end": "2026-12-02",
+      "kind": "Launch",
+      "place": "Shaheed Abrar Fahad Stadium, Kushtia",
+      "title": "Family Card, Farmer Card and religious staff payments handed out",
+      "organiser": "Ministries of Agriculture, Social Welfare and Religious Affairs",
+      "summary": "The prime minister distributes payments under three schemes as they expand beyond the pilots; a second event follows in Gobindaganj, Gaibandha, on 5 December.",
+      "url": "https://www.tbsnews.net/bangladesh/pm-distribute-benefits-under-three-welfare-schemes-2-dec-1619261",
+      "source": "The Business Standard",
+      "coverage": "family-card-farmer-card-payments-kushtia-2-december-407931-farmers"
+    },
+    {
+      "id": "family-card-household-survey-deadline-2026",
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "kind": "Deadline",
+      "place": "Nationwide",
+      "title": "Deadline to finish the Family Card household survey",
+      "organiser": "Department of Social Services",
+      "summary": "The survey of about 4.45 crore households for the Family Card is due to finish; beneficiary lists then go through social audits and public hearings, and excluded families can apply.",
+      "url": "https://www.tbsnews.net/bangladesh/pm-distribute-benefits-under-three-welfare-schemes-2-dec-1619261",
+      "source": "The Business Standard",
+      "coverage": "family-card-farmer-card-payments-kushtia-2-december-407931-farmers"
     }
   ]
 }
