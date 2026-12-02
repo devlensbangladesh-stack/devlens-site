@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
-import { jobsData, dhakaToday, jobLabel, fmtShort, fmtDate, daysBetween, DIVISIONS, divisionsOf, jobPath, hasJobPage } from '../lib/data.js';
+import { jobsData, dhakaToday, jobLabel, fmtShort, fmtDate, daysBetween, DIVISIONS, divisionsOf, jobPath, hasJobPage, employerGroups } from '../lib/data.js';
 
 const today = dhakaToday();
 const jobs = jobsData.jobs.filter((j) => !j.deadline || j.deadline >= today);
@@ -13,12 +13,14 @@ const orgs = new Set(jobs.map((j) => j.badge)).size;
 const weekOut = new Date(Date.parse(today) + 7 * 86400000).toISOString().slice(0, 10);
 const divisionList = [...DIVISIONS.map(([id, name]) => ({ id, name })), { id: 'nationwide', name: 'Anywhere in Bangladesh' }]
   .map((d) => ({ ...d, n: jobs.filter((j) => divisionsOf(j.location).includes(d.id)).length }));
+const year = today.slice(0, 4);
+const employers = employerGroups(today);
 const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 ---
-<Base title="NGO jobs in Bangladesh: UN, INGO and NGO vacancies" description={`${jobs.length} open NGO, INGO, UN and research jobs in Bangladesh, checked every day against the employer's own advert. Browse by division and sector. No fees.`}>
+<Base title={`NGO Job Circular ${year}: BRAC, UN and INGO jobs in Bangladesh`} description={`NGO job circular ${year}: ${jobs.length} open NGO, INGO, UN and research jobs in Bangladesh, checked every day against the employer's own advert. Browse by employer, division and sector. No fees.`}>
   <div class="wrap">
     <section class="jobs-hero">
-      <h1>Find your next role in Bangladesh's development sector</h1>
+      <h1>NGO job circular {year}: find your next role in Bangladesh's development sector</h1>
       <p class="lede">NGO, INGO, UN and research jobs in one place, checked every night against the employer's own advert. No fees, no middlemen, no expired listings.</p>
       <div class="stats">
         <div><strong data-stat="open">{jobs.length}</strong><span>open roles</span></div>
@@ -32,6 +34,14 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
       </div>
       <p class="checked">Last checked: <span data-today-long>{fmtDate(today)}</span>. Bookmark this page and come back tomorrow for new roles.</p>
     </section>
+
+    {employers.length > 0 && (
+      <section id="by-employer" style="margin-bottom:36px">
+        <h2 style="font-size:22px;font-weight:800">Job circulars by employer</h2>
+        <p style="color:#6b6f76;margin:0 0 12px">Organisations with {employers[employers.length - 1].jobs.length} or more open roles have their own page.</p>
+        <p class="chips">{employers.map((g) => <a href={`/jobs/employer/${g.slug}/`} style="border-color:var(--line)">{g.name} job circular <span class="n">{g.jobs.length}</span></a>)}</p>
+      </section>
+    )}
 
     <section id="top-of-jobs" style="margin-bottom:36px">
       <h2 style="font-size:22px;font-weight:800">Browse by location</h2>

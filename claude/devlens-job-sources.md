@@ -2,12 +2,19 @@
 
 Up to 10 new jobs per run. Check a rotating subset of the sources below (not all every run) and note which ones in the run log.
 
+## Priority employers (Google Trends, December 2026)
+People in Bangladesh search "<employer> job circular" far more than job titles, and mostly for large national NGOs. Search interest: BRAC far ahead of everyone (about 59), then UN jobs (7), ASA (6), icddr,b (6), BURO Bangladesh (5); UNICEF, Save the Children and Grameen Bank about 1. Rising: ASA, MSF, World Vision, Jagorani Chakra Foundation, job fairs.
+- Check BRAC's own careers page every run, and ASA, BURO Bangladesh and icddr,b in most runs. Also rotate in Jagorani Chakra Foundation, TMSS, Shakti Foundation, Uddipan, SAJIDA Foundation and Grameen Trust when other sources are thin.
+- Use the employer's own careers page or official circular (PDF or notice). Record the URL you used in the run log the first time, so later runs can go straight to it.
+- Use the employer's usual short name in `badge` (for example `BRAC`, `ASA`, `BURO Bangladesh`). The badge decides the employer page: any employer with 3 or more open jobs gets its own page at `/jobs/employer/<slug>/` ("BRAC Job Circular 2026"), built automatically. Keep badges consistent so jobs from the same employer group together.
+- Many ASA and BURO circulars are for branch-level microfinance posts with Bangla adverts. They count as development-sector jobs: translate the title into English and keep the original advert link.
+
 ## Aggregators (check most runs)
 - ReliefWeb Bangladesh jobs: RSS `https://reliefweb.int/jobs/rss.xml?advanced-search=%28C31%29` (the API returns 403 without an approved appname)
 - Impactpool (IRC, NRC, DRC, UNHCR, IOM, UNOPS, CIMMYT, GiveDirectly, EU Delegation)
 - UNjobs.org Bangladesh (FHI 360, Winrock, Ipas, Heifer, IOM, Fred Hollows)
 - unvacancies.org (UNHCR, UN Women, World Bank)
-- Bangladesh NGO job boards: nextjobz.com.bd, dohaj.com, alokitojobs.com, bdrecruit.net, students.bd
+- Bangladesh NGO job boards: nextjobz.com.bd, dohaj.com, alokitojobs.com, bdrecruit.net, students.bd, bdjobs.com (NGO/Development category)
 
 ## Careers pages (rotate)
 - UN: UNICEF (jobs.unicef.org), UNDP, UNFPA, WFP, WHO, UNHCR, IOM, ILO, UN Women, UNOPS

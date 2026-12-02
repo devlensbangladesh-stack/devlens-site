@@ -143,6 +143,23 @@ const fingerprint = (s) => { let h = 2166136261; for (const c of s) { h ^= c.cha
 export const jobSlug = (j) => j.id || `${slugify(`${j.title} ${j.badge || j.org}`).slice(0, 70).replace(/-+$/, '')}-${fingerprint(j.url)}`;
 export const jobPath = (j) => `/jobs/${jobSlug(j)}/`;
 // A job gets its own page only when we hold the advert's full description (Google for Jobs needs it).
+// Employer pages (/jobs/employer/<slug>/): one per hiring organisation with at least this many open jobs.
+// People search "BRAC job circular", "ASA job circular", so the biggest employers get their own page.
+export const EMPLOYER_PAGE_MIN = 3;
+export const employerName = (j) => j.badge || j.org;
+export const employerSlug = (name) => slugify(name);
+export function employerGroups(today = dhakaToday()) {
+  const map = new Map();
+  for (const j of openJobs(today)) {
+    const name = employerName(j); if (!name) continue;
+    const slug = employerSlug(name);
+    if (!map.has(slug)) map.set(slug, { slug, name, jobs: [] });
+    map.get(slug).jobs.push(j);
+  }
+  return [...map.values()].filter((g) => g.jobs.length >= EMPLOYER_PAGE_MIN)
+    .map((g) => ({ ...g, jobs: g.jobs.sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999')) }))
+    .sort((a, b) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name));
+}
 export const hasJobPage = (j) => typeof j.description === 'string' && j.description.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length >= 60;
 
 // Keep advert HTML to plain structure: no scripts, styles, images, forms or inline handlers.

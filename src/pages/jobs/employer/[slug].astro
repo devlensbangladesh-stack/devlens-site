@@ -1,0 +1,61 @@
+---
+// One page per big employer ("BRAC job circular 2026"), built for every organisation with EMPLOYER_PAGE_MIN or more open jobs.
+// When an employer drops below the minimum, its page is simply not built at the next run.
+import Base from '../../../layouts/Base.astro';
+import { jobsData, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, hasJobPage, employerGroups } from '../../../lib/data.js';
+
+export function getStaticPaths() {
+  return employerGroups().map((g) => ({ params: { slug: g.slug }, props: { group: g } }));
+}
+const { group } = Astro.props;
+const today = dhakaToday();
+const year = today.slice(0, 4);
+const sectorOf = Object.fromEntries(jobsData.sectors.map((s) => [s.id, s]));
+const others = employerGroups(today).filter((g) => g.slug !== group.slug);
+const n = group.jobs.length;
+const crumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Jobs', item: new URL('/jobs/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: `${group.name} jobs`, item: new URL(`/jobs/employer/${group.slug}/`, Astro.site).href },
+  ],
+};
+---
+<Base title={`${group.name} Job Circular ${year}: open jobs in Bangladesh`} description={`${n} open ${group.name} jobs in Bangladesh, with deadlines and links to the official advert. Checked every day by Devlens Bangladesh. Never pay to apply.`}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
+  <div class="wrap job-page employer-page">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/jobs/">Jobs</a> › {group.name}</p>
+    <header class="job-head">
+      <p class="org">Job circular {year}</p>
+      <h1>{group.name} jobs in Bangladesh</h1>
+      <p class="lede">{n} open {n === 1 ? 'role' : 'roles'} at {group.name}, listed from the organisation's own adverts and checked on <span data-today-long>{fmtDate(today)}</span>. Apply on the employer's site. Devlens does not take applications.</p>
+    </header>
+
+    <section class="job-similar">
+      <h2>Open {group.name} jobs</h2>
+      {group.jobs.map((j) => {
+        const l = jobLabel(j.deadline, today);
+        const s = sectorOf[j.sector];
+        return (
+          <a class="mini" href={hasJobPage(j) ? jobPath(j) : j.url} rel={hasJobPage(j) ? undefined : 'noopener'} style={s ? `border-left:4px solid ${s.color}` : ''}>
+            <span class="t">{j.title}</span>
+            <span class="o">{j.location}{s && <> · {s.name}</>}{j.deadline ? <> · <strong style={`color:${l.color}`}>closes {fmtShort(j.deadline)}</strong></> : <> · see advert for deadline</>}</span>
+          </a>
+        );
+      })}
+      <p><a href="/jobs/">See all open NGO, INGO and UN jobs →</a></p>
+    </section>
+
+    <aside class="job-safety">
+      <strong>🚫 Never pay to apply.</strong> {group.name} and other real employers never ask for a fee or deposit. If anyone does, walk away and <a href="/submit/">tell us</a>.
+    </aside>
+
+    {others.length > 0 && (
+      <section class="job-similar">
+        <h2>Other employers hiring now</h2>
+        <p class="chips">{others.map((g) => <a class="chip" href={`/jobs/employer/${g.slug}/`}>{g.name} <span class="n">{g.jobs.length}</span></a>)}</p>
+      </section>
+    )}
+  </div>
+</Base>
