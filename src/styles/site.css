@@ -1075,3 +1075,12 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .ad-unit:not(:has(ins.adsbygoogle[data-ad-status="filled"])) .ad-label { display: none; }
 .ad-unit ins.adsbygoogle:not([data-ad-status="filled"]) { height: 0 !important; min-height: 0 !important; overflow: hidden; }
 .sec-subs .empty { color: #8a8f96; }
+
+/* Research page: cards beyond the first row of each sector stay folded until the reader asks for them */
+.rcard.more { display: none; }
+.fg-more { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: #fff; border: 1.5px solid #d9d9d2; border-radius: 999px; padding: 9px 18px; margin: 14px 0 0; cursor: pointer; }
+.fg-more:hover { border-color: var(--gc, var(--green)); }
+.fg-more:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.fg-more[hidden], .view-deadline .fg-more:not(.fg-more-all) { display: none; }
+.fg-more-all { display: block; margin: 22px auto 0; }
+@media (max-width: 700px) { .fg-more { width: 100%; } }

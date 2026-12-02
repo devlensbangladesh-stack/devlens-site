@@ -266,9 +266,11 @@ const summaryOf = (o) => text(o.post?.excerpt || '').replace(/\s*\[(…|\.\.\.)\
                 </article>
               ))}
             </div>
+            <button type="button" class="fg-more" data-more aria-expanded="false" hidden></button>
           </section>
         ))}
       </div>
+      <button type="button" class="fg-more fg-more-all" data-more-all hidden></button>
     </section>
 
     <section class="fund-info">
@@ -295,6 +297,16 @@ const summaryOf = (o) => text(o.post?.excerpt || '').replace(/\s*\[(…|\.\.\.)\
     (function () {
       var cards = [].slice.call(document.querySelectorAll('.rcard'));
       var type = 'all', sector = 'all', week = null;
+      // Keep the page short: each sector shows one row of cards (two on phones) until the reader opens it;
+      // "Newest first" shows a few rows at a time.
+      var open = {}, newestLimit = 0;
+      var ord = function (c) { return parseInt(c.style.order, 10) || 0; };
+      var byOrder = function (a, b) { return ord(a) - ord(b); };
+      function perRow() {
+        var g = document.querySelector('.view-sector .fund-grid') || document.querySelector('.view-deadline');
+        var n = g ? getComputedStyle(g).gridTemplateColumns.split(' ').length : 3;
+        return n < 2 ? 2 : n;
+      }
       var note = document.querySelector('[data-filter-note]');
       var groups = document.querySelector('[data-groups]');
       var sectorName = function (id) { var b = document.querySelector('.fs[data-sector="' + id + '"]'); return b ? b.childNodes[1].textContent.trim() : ''; };
@@ -311,6 +323,7 @@ const summaryOf = (o) => text(o.post?.excerpt || '').replace(/\s*\[(…|\.\.\.)\
           var n = g.querySelectorAll('.fcard:not([hidden])').length;
           g.hidden = !n; g.querySelector('[data-group-count]').textContent = n;
         });
+        trim();
         document.querySelectorAll('[data-rstat="shown"]').forEach(function (e) { e.textContent = shown; });
         press('.ff', 'data-type', type); press('.fs', 'data-sector', sector); press('.cal-day', 'data-week', week);
         if (week || type !== 'all' || sector !== 'all') {
@@ -321,10 +334,41 @@ const summaryOf = (o) => text(o.post?.excerpt || '').replace(/\s*\[(…|\.\.\.)\
           note.hidden = false;
         } else note.hidden = true;
       }
+      function trim() {
+        var row = perRow(), sectorView = !groups || groups.classList.contains('view-sector');
+        cards.forEach(function (c) { c.classList.remove('more'); });
+        document.querySelectorAll('.fgroup').forEach(function (g) {
+          var btn = g.querySelector('[data-more]'); var vis = [].slice.call(g.querySelectorAll('.fcard:not([hidden])')).sort(byOrder);
+          var name = g.querySelector('.fgroup-h').childNodes[1].textContent.trim();
+          var full = sector !== 'all' || open[g.id] || vis.length <= row + 1;
+          if (sectorView && !full) vis.slice(row).forEach(function (c) { c.classList.add('more'); });
+          btn.hidden = !sectorView || sector !== 'all' || vis.length <= row + 1;
+          btn.textContent = open[g.id] ? 'Show fewer' : 'Show all ' + vis.length + ' in ' + name;
+          btn.setAttribute('aria-expanded', !!open[g.id]);
+        });
+        var all = document.querySelector('[data-more-all]');
+        if (sectorView) { all.hidden = true; return; }
+        var vis = cards.filter(function (c) { return !c.hidden; }).sort(byOrder);
+        var lim = newestLimit || row * 4;
+        vis.slice(lim).forEach(function (c) { c.classList.add('more'); });
+        var left = vis.length - lim;
+        all.hidden = left <= 0;
+        all.textContent = 'Show ' + Math.min(left, row * 4) + ' more (' + left + ' left)';
+      }
+      document.querySelectorAll('[data-more]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var g = b.closest('.fgroup'); open[g.id] = !open[g.id]; trim();
+          if (!open[g.id] && g.getBoundingClientRect().top < 0) g.scrollIntoView({ block: 'start' });
+        });
+      });
+      var moreAll = document.querySelector('[data-more-all]');
+      if (moreAll) moreAll.addEventListener('click', function () { newestLimit = (newestLimit || perRow() * 4) + perRow() * 4; trim(); });
+      var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(trim, 150); });
       function setView(v) {
         if (!groups) return;
         groups.className = 'fund-groups view-' + v; press('.fv', 'data-view', v);
         try { localStorage.setItem('resView', v); } catch (e) {}
+        newestLimit = 0; trim();
       }
       try { if (localStorage.getItem('resView') === 'deadline') setView('deadline'); } catch (e) {}
       document.querySelectorAll('.fv').forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
@@ -340,7 +384,7 @@ const summaryOf = (o) => text(o.post?.excerpt || '').replace(/\s*\[(…|\.\.\.)\
       if (clear) clear.addEventListener('click', function () { type = 'all'; sector = 'all'; week = null; apply(); });
       // A link to a sector (/research-evidence/#health-nutrition) filters to that sector.
       var h = location.hash.slice(1);
-      if (h && document.querySelector('.fs[data-sector="' + h + '"]')) { sector = h; apply(); }
+      if (h && document.querySelector('.fs[data-sector="' + h + '"]')) { sector = h; apply(); } else trim();
       // "New" badges follow the reader's date, not the build date.
       var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
       if (today !== buildToday) {
