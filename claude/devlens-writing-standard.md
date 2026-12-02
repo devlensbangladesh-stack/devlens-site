@@ -7,7 +7,7 @@ Devlens covers Bangladesh's development and NGO sector for people who work in it
 - Rank by relevance to development and NGOs: aid and funding, NGO operations and safety, health, education, labour, migration, gender, social protection, climate and disaster, Rohingya response, governance and rights, official data and research.
 - Party politics, crime and business news only when there is a clear development angle.
 - Skip anything already on the site (search `src/data/posts/` by topic and key figures).
-- Coverage gaps readers search for (Google Trends, December 2026): mental health, disability, digital rights and AI, indigenous peoples (CHT and plains), and tourism tied to conservation (Sundarbans, haors, CHT, Cox's Bazar). When a qualifying story on one of these appears, prefer it over another story on a topic we already cover heavily.
+- Coverage gaps readers search for (Google Trends, December 2026): education first (the most-searched sector in Bangladesh, but only 8 Devlens stories: primary and secondary schooling, dropouts, learning results, TVET, stipends, school meals), then mental health, disability, digital rights and AI, indigenous peoples (CHT and plains), and tourism tied to conservation (Sundarbans, haors, CHT, Cox's Bazar). When a qualifying story on one of these appears, prefer it over another story on a topic we already cover heavily.
 - Each run needs at least one story from Bangla media and at least two from sources other than The Daily Star and The Business Standard.
 
 ## Fact checking
