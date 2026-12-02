@@ -1058,3 +1058,8 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 /* AdSense unit */
 .ad-unit { margin: 40px auto; text-align: center; }
 .ad-unit .ad-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #888; margin: 0 0 6px; }
+/* Until Google fills the slot (before AdSense approval, or when no ad is available), show nothing: no label, no gap.
+   The box keeps its width so AdSense can still size and load an ad into it. */
+.ad-unit:not(:has(ins.adsbygoogle[data-ad-status="filled"])) { margin: 0 auto; }
+.ad-unit:not(:has(ins.adsbygoogle[data-ad-status="filled"])) .ad-label { display: none; }
+.ad-unit ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
