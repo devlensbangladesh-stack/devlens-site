@@ -105,6 +105,8 @@ document.querySelectorAll('form[data-ml-signup]').forEach(function (f) {
         if (res.ok && res.j.success !== false) {
           msg.className = 'signup-msg'; msg.textContent = 'Almost done. Check your inbox and click the link to confirm.';
           f.querySelector('input[type=email]').value = '';
+          // Count the sign-up in Google Analytics (via Cloudflare Zaraz) as the "sign_up" key event. No email is sent.
+          try { if (window.zaraz && zaraz.track) zaraz.track('sign_up', { method: 'Devlens Brief' }); } catch (err) {}
         } else {
           msg.className = 'signup-msg err'; msg.textContent = 'That did not work. Please check the email address and try again.';
         }
