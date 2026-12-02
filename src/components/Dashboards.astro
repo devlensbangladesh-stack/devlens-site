@@ -1,0 +1,146 @@
+---
+// Data page dashboards: one tab per topic, headline figures, a labelled bar chart (with view switch),
+// a table view of the same numbers and the sources. Data lives in src/data/dashboards.json.
+import data from '../data/dashboards.json';
+const fmt = (v, view) => {
+  const n = Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  return `${view.prefix || ''}${n}${view.suffix || ''}`;
+};
+const COLORS = ['#b45309', '#0b8f68'];
+const colorOf = (view, si) => (view.series.length > 1 ? COLORS[si] : '#0b8f68');
+const maxOf = (view) => Math.max(...view.series.flatMap((s) => s.values)) || 1;
+const pct = (v, max) => Math.max(v > 0 ? 1.5 : 0, Math.round((v / max) * 1000) / 10);
+---
+<section class="wrap dash" id="dashboards" aria-labelledby="dash-h">
+  <div class="lf-head">
+    <h2 id="dash-h">Dashboards</h2>
+    <p>Eleven topics, each with the latest figures, a chart and the sources. Hover over or tap a bar for its value. Figures checked {data.updated}.</p>
+  </div>
+  <div class="dash-tabs" role="tablist" aria-label="Dashboard topics">
+    {data.topics.map((t, i) => (
+      <button type="button" role="tab" id={`dt-${t.id}`} aria-controls={`dp-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-dash={t.id}>{t.name}</button>
+    ))}
+  </div>
+  {data.topics.map((t, i) => (
+    <div class="dash-panel" role="tabpanel" id={`dp-${t.id}`} aria-labelledby={`dt-${t.id}`} hidden={i !== 0} tabindex="0">
+      <p class="dash-lede">{t.lede}</p>
+      <div class="dash-kpis">
+        {t.kpis.map((k) => (
+          <div class="dash-kpi"><strong>{k.value}</strong><span>{k.label}</span><small>{k.when}</small></div>
+        ))}
+      </div>
+      <div class="dash-chart">
+        {t.views.length > 1 && (
+          <div class="dash-views" role="group" aria-label={`${t.name} charts`}>
+            {t.views.map((v, vi) => <button type="button" class={vi === 0 ? 'on' : ''} aria-pressed={vi === 0 ? 'true' : 'false'} data-view={vi}>{v.label}</button>)}
+          </div>
+        )}
+        {t.views.map((v, vi) => {
+          const max = maxOf(v);
+          return (
+            <figure class="dash-fig" data-fig={vi} hidden={vi !== 0}>
+              <figcaption>{v.title}</figcaption>
+              {v.series.length > 1 && (
+                <p class="dash-legend">{v.series.map((s, si) => <span><i style={`background:${colorOf(v, si)}`}></i>{s.name}</span>)}</p>
+              )}
+              {v.kind === 'hbar' ? (
+                <div class="dash-hbars">
+                  {v.labels.map((l, li) => (
+                    <div class="dash-hrow" tabindex="0" data-tip={`${l}: ${fmt(v.series[0].values[li], v)}`}>
+                      <span class="dash-hl">{l}</span>
+                      <span class="dash-htrack"><i style={`width:${pct(v.series[0].values[li], max)}%;background:${colorOf(v, 0)}`}></i></span>
+                      <b>{fmt(v.series[0].values[li], v)}</b>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div class={`dash-bars${v.series.length > 1 ? ' grouped' : ''}${v.labels.length * v.series.length * Math.max(...v.series.flatMap((x) => x.values.map((y) => fmt(y, v).length))) > 42 ? ' many' : ''}`} style={`--n:${v.labels.length}`}>
+                  {v.labels.map((l, li) => (
+                    <div class={`dash-col${v.highlight === li ? ' hl' : ''}`}>
+                      <div class="dash-stack">
+                        {v.series.map((s, si) => (
+                          <div class="dash-bar" tabindex="0" data-tip={`${l}${v.series.length > 1 ? ` (${s.name})` : ''}: ${fmt(s.values[li], v)}`}>
+                            <b>{fmt(s.values[li], v)}</b>
+                            <i style={`height:${pct(s.values[li], max)}%;background:${colorOf(v, si)}`}></i>
+                          </div>
+                        ))}
+                      </div>
+                      <span class="dash-x">{l}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {v.note && <p class="dash-note">{v.note}</p>}
+              <details class="dash-table">
+                <summary>Show the numbers as a table</summary>
+                <table>
+                  <thead><tr><th scope="col"></th>{v.series.map((s) => <th scope="col">{s.name}</th>)}</tr></thead>
+                  <tbody>{v.labels.map((l, li) => <tr><th scope="row">{l}</th>{v.series.map((s) => <td>{fmt(s.values[li], v)}</td>)}</tr>)}</tbody>
+                </table>
+              </details>
+            </figure>
+          );
+        })}
+      </div>
+      <div class="dash-sources">
+        <h3>Sources</h3>
+        <ul>{t.sources.map((s) => <li>{s.url ? <a href={s.url} rel={s.url.startsWith('http') ? 'noopener' : undefined}>{s.name}</a> : s.name}</li>)}</ul>
+      </div>
+    </div>
+  ))}
+  <div class="dash-tip" role="status" aria-live="polite" hidden></div>
+</section>
+
+<script is:inline>
+  (function () {
+    var root = document.getElementById('dashboards'); if (!root) return;
+    var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+    function show(id, focus) {
+      var t = root.querySelector('.dash-tip'); if (t) t.hidden = true;
+      tabs.forEach(function (b) {
+        var on = b.getAttribute('data-dash') === id;
+        b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+        document.getElementById('dp-' + b.getAttribute('data-dash')).hidden = !on;
+        if (on && focus) b.focus();
+        if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        show(b.getAttribute('data-dash'));
+        try { history.replaceState(null, '', '#' + b.getAttribute('data-dash')); } catch (e) {}
+      });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; show(n.getAttribute('data-dash'), true);
+      });
+    });
+    var h = location.hash.slice(1);
+    if (h && document.getElementById('dp-' + h)) { show(h); setTimeout(function () { root.scrollIntoView(); }, 0); }
+    root.querySelectorAll('.dash-views').forEach(function (g) {
+      var panel = g.closest('.dash-chart');
+      g.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-view');
+          g.querySelectorAll('button').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+          panel.querySelectorAll('.dash-fig').forEach(function (f) { f.hidden = f.getAttribute('data-fig') !== v; });
+        });
+      });
+    });
+    var tip = root.querySelector('.dash-tip');
+    function place(el) {
+      var r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
+      tip.textContent = el.getAttribute('data-tip'); tip.hidden = false;
+      var x = r.left + r.width / 2 - rr.left, y = r.top - rr.top;
+      tip.style.left = Math.max(8, Math.min(rr.width - tip.offsetWidth - 8, x - tip.offsetWidth / 2)) + 'px';
+      tip.style.top = (y - tip.offsetHeight - 8) + 'px';
+    }
+    root.querySelectorAll('[data-tip]').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { place(el); });
+      el.addEventListener('focus', function () { place(el); });
+      el.addEventListener('click', function () { place(el); });
+      el.addEventListener('mouseleave', function () { tip.hidden = true; });
+      el.addEventListener('blur', function () { tip.hidden = true; });
+    });
+  })();
+</script>

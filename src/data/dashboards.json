@@ -1,0 +1,239 @@
+{
+  "updated": "3 December 2026",
+  "topics": [
+    {
+      "id": "poverty",
+      "name": "Poverty",
+      "lede": "Poverty fell between the last two household surveys, but the World Bank estimates it rose again in FY26.",
+      "kpis": [
+        { "value": "18.7%", "label": "poverty rate, national upper line (24.3% in 2016)", "when": "HIES 2022" },
+        { "value": "5.6%", "label": "extreme poverty (12.9% in 2016)", "when": "HIES 2022" },
+        { "value": "22.5%", "label": "poverty rate, national line, World Bank estimate", "when": "FY26" },
+        { "value": "About half", "label": "of the poorest households are outside any safety net", "when": "2022 survey data" }
+      ],
+      "views": [
+        { "label": "Poverty", "title": "Poverty rate by area, % of people", "kind": "group", "labels": ["National", "Rural", "Urban"], "series": [{ "name": "2016", "values": [24.3, 26.4, 18.9] }, { "name": "2022", "values": [18.7, 20.5, 14.7] }], "suffix": "%" },
+        { "label": "Extreme poverty", "title": "Extreme poverty rate by area, % of people", "kind": "group", "labels": ["National", "Rural", "Urban"], "series": [{ "name": "2016", "values": [12.9, 14.9, 7.6] }, { "name": "2022", "values": [5.6, 6.5, 3.8] }], "suffix": "%" }
+      ],
+      "sources": [
+        { "name": "BBS, Household Income and Expenditure Survey 2022, final report", "url": "https://file-khulna.portal.gov.bd/uploads/3eaa290c-fbed-454c-8f7d-3512306d5e45//659/23d/0c1/65923d0c15851326838909.pdf" },
+        { "name": "World Bank, Bangladesh Development Update, October 2026", "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099124110052619383" }
+      ]
+    },
+    {
+      "id": "climate",
+      "name": "Climate and disaster risk",
+      "lede": "Three disasters in 2024 hit millions of people, while money for adaptation covers about half of what is needed.",
+      "kpis": [
+        { "value": "18.4m", "label": "people affected by Cyclone Remal and the monsoon floods", "when": "May to August 2024" },
+        { "value": "US$8.5bn", "label": "adaptation finance needed each year", "when": "stated Nov 2026" },
+        { "value": "Under US$0.5bn", "label": "of yearly adaptation money comes from international sources", "when": "stated Nov 2026" },
+        { "value": "92%", "label": "of energy-sector climate finance came as loans", "when": "2002 to 2023" }
+      ],
+      "views": [
+        { "label": "2024 disasters", "title": "People affected by the three biggest 2024 disasters, millions", "kind": "hbar", "labels": ["Cyclone Remal (May)", "North-eastern floods (June)", "Eastern flash floods (August)"], "series": [{ "name": "People affected", "values": [4.6, 3.7, 5.82] }], "suffix": "m" },
+        { "label": "Adaptation money", "title": "Adaptation finance, US$ billion a year (approximate)", "kind": "hbar", "labels": ["Needed", "Available", "From international sources"], "series": [{ "name": "US$ billion", "values": [8.5, 4, 0.5] }], "prefix": "$", "suffix": "bn", "note": "The available and international figures were given as about $4 billion and under $0.5 billion." }
+      ],
+      "sources": [
+        { "name": "UN, Cyclone and Monsoon Floods Humanitarian Response Plan, June 2024 to March 2025", "url": "https://bangladesh.un.org/bn/download/169632/279755" },
+        { "name": "IFRC, Cyclone Remal operation update 3 (eastern floods, 5.82 million affected)", "url": "https://reliefweb.int/report/bangladesh/bangladesh-cyclone-remal-operation-update-3-emergency-appeal-no-mdrbd035" },
+        { "name": "Devlens: adaptation need of $8.5 billion a year, under half a billion international", "url": "/2026/11/13/cop31-bangladesh-adaptation-need-8-5-billion-under-half-billion-international/" },
+        { "name": "Devlens: 92% of energy climate finance came as loans (Change Initiative)", "url": "/2026/11/10/energy-climate-finance-92-percent-loans-change-initiative-study/" }
+      ]
+    },
+    {
+      "id": "humanitarian-funding",
+      "name": "Humanitarian funding",
+      "lede": "The 2026 Rohingya appeal is the smallest since the response began in 2017, and in 2025 donors met less than half of it.",
+      "kpis": [
+        { "value": "US$710.5m", "label": "2026 Joint Response Plan appeal, 26% lower than 2025", "when": "2026" },
+        { "value": "60%", "label": "of the 2026 appeal funded by mid-year", "when": "mid-2026" },
+        { "value": "46%", "label": "of the US$934.5m 2025 appeal was met", "when": "2025" },
+        { "value": "US$5.42bn", "label": "given to the Rohingya response since the 2017 influx", "when": "2017 to 2025" }
+      ],
+      "views": [
+        { "label": "Appeal", "title": "Rohingya Joint Response Plan appeal, US$ million", "kind": "bar", "labels": ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "series": [{ "name": "Appeal", "values": [950, 920.5, 1060, 943, 881, 876, 852.4, 934.5, 710.5] }], "prefix": "$", "suffix": "m", "highlight": 8 },
+        { "label": "Share funded", "title": "Share of the appeal funded, %", "kind": "bar", "labels": ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "series": [{ "name": "Funded", "values": [69, 75.2, 59.5, 72, 69, 65.8, 68.2, 46, 60] }], "suffix": "%", "highlight": 8, "note": "2026 is the share funded by mid-year. Year-end shares come from the UN's online tracker as reported by UNHCR, OCHA and Oxfam, and can differ slightly by date." }
+      ],
+      "sources": [
+        { "name": "UNHCR, 2018 JRP funded at 69% ($655m of $950m)", "url": "https://www.unhcr.org/en-my/news/press/2019/2/5c667ecf4/" },
+        { "name": "OCHA, Rohingya JRP plan history (2019, 2020)", "url": "https://humanitarianaction.info/plan/1212" },
+        { "name": "The Financial Express, 2021 funding", "url": "https://thefinancialexpress.com.bd/national/sharp-fall-in-rohingya-funding-rings-alarm-1675052787" },
+        { "name": "UNHCR operational updates, January and May 2024 (2022, 2023)", "url": "https://www.unhcr.org/sites/default/files/2024-07/UNHCR%20May%202024%20ops%20update_final.pdf" },
+        { "name": "UNHCR operational update, October 2025 (2024)", "url": "https://reliefweb.int/report/bangladesh/unhcr-bangladesh-operational-update-october-2025" },
+        { "name": "Oxfam, 2025 appeal 46% funded", "url": "https://www.oxfam.org/en/node/25405" },
+        { "name": "UNB, UNHCR: 2026 appeal 60% funded mid-year", "url": "https://unb.com.bd/category/Bangladesh/rohingya-response-enters-a-fragile-phase-amid-declining-funding-worsening-camp-conditions-unhcr/187068" },
+        { "name": "bdnews24.com, $5.42 billion since 2017", "url": "https://bdnews24.com/bangladesh/deafa45b58e6" }
+      ]
+    },
+    {
+      "id": "food-security",
+      "name": "Food security",
+      "lede": "The IPC expects 18.1 million people in Crisis or worse by the end of 2026, more than a year earlier.",
+      "kpis": [
+        { "value": "18.1m", "label": "people projected in IPC Phase 3 (Crisis) or worse", "when": "Sep to Dec 2026" },
+        { "value": "787,000", "label": "projected in Phase 4 (Emergency)", "when": "Sep to Dec 2026" },
+        { "value": "35%", "label": "of people in Bandarban in Phase 3 or worse, the highest district", "when": "May to Aug 2026" },
+        { "value": "1.6m", "label": "children aged 6 to 59 months with acute malnutrition", "when": "2025" }
+      ],
+      "views": [
+        { "label": "Crisis or worse", "title": "People in IPC Phase 3 (Crisis) or worse, millions", "kind": "bar", "labels": ["Apr 2025", "May to Dec 2025", "May to Aug 2026", "Sep to Dec 2026 (projected)"], "series": [{ "name": "Phase 3 or worse", "values": [15.5, 16, 15.3, 18.1] }], "suffix": "m", "highlight": 3 },
+        { "label": "Emergency", "title": "People in IPC Phase 4 (Emergency), thousands", "kind": "bar", "labels": ["Apr 2025", "May to Dec 2025", "May to Aug 2026", "Sep to Dec 2026 (projected)"], "series": [{ "name": "Phase 4", "values": [0, 361, 483, 787] }], "suffix": "k", "highlight": 3 }
+      ],
+      "sources": [
+        { "name": "IPC, Acute Food Insecurity and Acute Malnutrition Analysis, January to December 2025", "url": "https://reliefweb.int/report/bangladesh/bangladesh-ipc-acute-food-insecurity-and-acute-malnutrition-analysis-january-december-2025-published-4-july-2025" },
+        { "name": "IPC, Acute Food Insecurity Analysis, May to December 2026", "url": "https://reliefweb.int/attachments/5b73d7ec-765b-4f24-af41-ac7bb9af1731/IPC_Bangladesh_Acute_Food_Insecurity_May_Dec2026_Report_Final.pdf" }
+      ]
+    },
+    {
+      "id": "wash",
+      "name": "WASH",
+      "lede": "Almost everyone has a drinking water source, but only about three in five people drink safely managed water.",
+      "kpis": [
+        { "value": "59%", "label": "use safely managed drinking water (56% in 2015)", "when": "JMP 2024" },
+        { "value": "37%", "label": "use safely managed sanitation", "when": "JMP 2024" },
+        { "value": "About 99%", "label": "have at least a basic drinking water source", "when": "JMP 2024" },
+        { "value": "About 60", "label": "districts affected by arsenic in groundwater", "when": "2025" }
+      ],
+      "views": [
+        { "label": "Water and sanitation", "title": "Share of people by service level, %", "kind": "hbar", "labels": ["Drinking water: at least basic", "Drinking water: safely managed", "Sanitation: at least basic", "Sanitation: safely managed"], "series": [{ "name": "Share of people", "values": [99, 59, 68, 37] }], "suffix": "%" }
+      ],
+      "sources": [
+        { "name": "UNICEF data, Bangladesh country profile (WHO/UNICEF JMP)", "url": "https://data.unicef.org/country/bgd/" },
+        { "name": "Prothom Alo, JMP report on safe water", "url": "https://en.prothomalo.com/bangladesh/ghwz5ozibf" }
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "lede": "Primary dropout rose in 2024 for the first time in 13 years, and fewer than half of children finish upper secondary.",
+      "kpis": [
+        { "value": "16.25%", "label": "primary cycle dropout rate (13.15% in 2023)", "when": "2024" },
+        { "value": "43.9%", "label": "of children complete upper secondary", "when": "MICS 2025" },
+        { "value": "62%", "label": "of children aged 7 to 14 lack basic maths skills", "when": "MICS 2025" },
+        { "value": "94.55%", "label": "primary net enrolment (97.76% in 2023)", "when": "2024" }
+      ],
+      "views": [
+        { "label": "Primary dropout", "title": "Primary cycle dropout rate, %", "kind": "bar", "labels": ["2010", "2020", "2023", "2024"], "series": [{ "name": "Dropout", "values": [39.8, 17.02, 13.15, 16.25] }], "suffix": "%", "highlight": 3 },
+        { "label": "Completion", "title": "Children who complete each level, %", "kind": "bar", "labels": ["Primary", "Lower secondary", "Upper secondary"], "series": [{ "name": "Completion", "values": [83.7, 69.3, 43.9] }], "suffix": "%" }
+      ],
+      "sources": [
+        { "name": "Dhaka Tribune, BANBEIS primary dropout figures", "url": "https://www.dhakatribune.com/opinion/op-ed/390747/too-many-kids-out-of-school" },
+        { "name": "Daily Sun, BANBEIS Education Statistics 2025", "url": "https://www.daily-sun.com/bangladesh/904738" },
+        { "name": "The Daily Star, MICS 2025 completion rates", "url": "https://online-d11.thedailystar.net/news/bangladesh/education/news/only-44-make-it-class-10-after-primary-4038281" },
+        { "name": "Devlens: 62% of children lack basic maths skills (MICS 2025)", "url": "/2026/11/28/mics-2025-62-percent-children-lack-basic-maths-skills/" }
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "lede": "Dengue deaths in 2026 have already passed the whole of 2025, while a measles outbreak has killed more than 1,300 people.",
+      "kpis": [
+        { "value": "508", "label": "dengue deaths this year", "when": "to 18 Nov 2026" },
+        { "value": "1,336", "label": "measles deaths (1,231 suspected, 105 confirmed)", "when": "15 Mar to 19 Nov 2026" },
+        { "value": "2,305", "label": "people newly diagnosed with HIV, up 22%", "when": "12 months to Oct 2026" },
+        { "value": "29", "label": "infant deaths per 1,000 live births (34 in 2019)", "when": "MICS 2025" }
+      ],
+      "views": [
+        { "label": "Dengue deaths", "title": "Dengue deaths a year", "kind": "bar", "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026*"], "series": [{ "name": "Deaths", "values": [179, 7, 105, 281, 1705, 575, 413, 508] }], "highlight": 7, "note": "* 2026 to 18 November." }
+      ],
+      "sources": [
+        { "name": "The Business Standard, dengue deaths 2019 to 2023 (DGHS)", "url": "https://www.tbsnews.net/node/767546" },
+        { "name": "bdnews24.com, 2024 dengue toll (DGHS)", "url": "https://bdnews24.com/bangladesh/132abdd18e3d" },
+        { "name": "The Daily Star, 2025 dengue toll", "url": "https://online92.thedailystar.net/news/bangladesh/news/year-deadly-dengue-outbreak-4070236" },
+        { "name": "bdnews24.com, 2026 dengue deaths to 18 November (DGHS)", "url": "https://bangla.bdnews24.com/bangladesh/55x4s6kje5" },
+        { "name": "The Business Standard, measles deaths (DGHS)", "url": "https://www.tbsnews.net/bangladesh/health/measles-death-toll-reaches-1336-7-more-children-die-1607756" },
+        { "name": "DGHS HIV bulletin, November 2026", "url": "" },
+        { "name": "Dhaka Tribune, UNFPA on MICS 2025 (infant mortality)", "url": "https://www.dhakatribune.com/bangladesh/396843/unfpa-urges-faster-action-as-new-mics-data-shows" }
+      ]
+    },
+    {
+      "id": "gender",
+      "name": "Gender",
+      "lede": "Child marriage is falling slowly, but more teenage girls are married now than in 2019, and fewer women are in work.",
+      "kpis": [
+        { "value": "47.2%", "label": "of women aged 20 to 24 were married before 18", "when": "MICS 2025" },
+        { "value": "38.9%", "label": "of girls aged 15 to 19 are currently married (32.9% in 2019)", "when": "MICS 2025" },
+        { "value": "23.7m", "label": "women in the labour force, down from 25.3m in 2023", "when": "2024" },
+        { "value": "55.7%", "label": "of women have no personal mobile phone", "when": "survey released Nov 2026" }
+      ],
+      "views": [
+        { "label": "Child marriage", "title": "Women aged 20 to 24 married before 18, %", "kind": "bar", "labels": ["2012-13", "2019", "2025"], "series": [{ "name": "Married before 18", "values": [52.3, 51.4, 47.2] }], "suffix": "%", "highlight": 2 },
+        { "label": "Women in work", "title": "Women in the labour force, millions", "kind": "bar", "labels": ["2010", "2023", "2024"], "series": [{ "name": "Women in labour force", "values": [17.2, 25.3, 23.7] }], "suffix": "m", "highlight": 2 }
+      ],
+      "sources": [
+        { "name": "Devlens Research Summary: MICS 2025 district atlas", "url": "/2026/11/25/devlens-research-summary-mics-2025-district-atlas-child-marriage-47-percent-fertility-gaps/" },
+        { "name": "Dhaka Tribune, UNFPA on MICS 2025", "url": "https://www.dhakatribune.com/bangladesh/396843/unfpa-urges-faster-action-as-new-mics-data-shows" },
+        { "name": "The Business Standard, BBS Labour Force Survey 2024", "url": "https://www.tbsnews.net/node/1327191" },
+        { "name": "Apparel Resources, BBS Labour Force Survey 2024 (2010 figure)", "url": "https://apparelresources.com/?p=301896" },
+        { "name": "The Business Standard, National Financial Inclusion Survey 2025", "url": "https://www.tbsnews.net/economy/70-women-unaware-investment-diversification-survey-1607251" }
+      ]
+    },
+    {
+      "id": "migration",
+      "name": "Migration",
+      "lede": "Remittances set a new record in FY26, even though fewer workers went abroad in 2025 than in 2023.",
+      "kpis": [
+        { "value": "US$35.56bn", "label": "remittances, a record", "when": "FY26" },
+        { "value": "1.13m", "label": "workers went abroad for jobs, up 12% on 2024", "when": "2025" },
+        { "value": "62,317", "label": "women migrant workers, 5.5% of the total", "when": "2025" },
+        { "value": "1.31m", "label": "workers went abroad in 2023, the highest on record", "when": "2023" }
+      ],
+      "views": [
+        { "label": "Remittances", "title": "Remittance inflow, US$ billion, by fiscal year", "kind": "bar", "labels": ["FY20", "FY21", "FY22", "FY23", "FY24", "FY25", "FY26"], "series": [{ "name": "Remittances", "values": [18.2, 24.77, 21.03, 21.61, 23.91, 30.33, 35.56] }], "prefix": "$", "suffix": "bn", "highlight": 6 },
+        { "label": "Workers abroad", "title": "Workers who went abroad for jobs, thousands", "kind": "bar", "labels": ["2020", "2021", "2022", "2023", "2024", "2025"], "series": [{ "name": "Workers", "values": [218, 617, 1136, 1305, 1012, 1131] }], "suffix": "k", "highlight": 5 }
+      ],
+      "sources": [
+        { "name": "The Business Standard, FY20 and FY21 remittances", "url": "https://www.tbsnews.net/node/1230141" },
+        { "name": "The Financial Express, FY22 to FY24 remittances", "url": "https://thefinancialexpress.com.bd/economy/record-annual-remittance-fetches-3131b" },
+        { "name": "BSS, FY25 remittances (Bangladesh Bank)", "url": "https://www.bssnews.net/news-flash/299209" },
+        { "name": "bdnews24.com, FY26 remittances (Bangladesh Bank)", "url": "https://bdnews24.com/economy/6cbc5c0e27d1" },
+        { "name": "The Daily Star, BMET overseas employment 2020 to 2024", "url": "https://www.thedailystar.net/node/3790436" },
+        { "name": "UNB, RMMRU on 2025 overseas employment (BMET data)", "url": "https://unb.com.bd/news/tag/148047" }
+      ]
+    },
+    {
+      "id": "social-protection",
+      "name": "Social protection",
+      "lede": "The FY27 safety net budget is the largest yet, but at 2.1% of GDP it is still short of the 3% target.",
+      "kpis": [
+        { "value": "Tk 144,338 cr", "label": "social safety net allocation, 2.11% of GDP", "when": "FY27 budget" },
+        { "value": "3%", "label": "of GDP: the National Social Security Strategy target", "when": "2015 to 2026" },
+        { "value": "43.2%", "label": "of the FY27 allocation goes to civil service pensions and farm subsidies", "when": "FY27" },
+        { "value": "71%", "label": "of eligible families left out of social protection", "when": "ADB, Nov 2026" }
+      ],
+      "views": [
+        { "label": "Allocation", "title": "Social safety net allocation, Tk crore", "kind": "bar", "labels": ["FY16", "FY25", "FY26", "FY27"], "series": [{ "name": "Allocation", "values": [35975, 136026, 116731, 144338] }], "prefix": "Tk ", "highlight": 3, "note": "FY26 cut the list from 140 programmes to 97, so FY25 and FY26 are not like for like." },
+        { "label": "Share of GDP", "title": "Social safety net allocation, % of GDP", "kind": "bar", "labels": ["FY26", "FY27", "Target"], "series": [{ "name": "% of GDP", "values": [1.87, 2.11, 3] }], "suffix": "%", "highlight": 1 }
+      ],
+      "sources": [
+        { "name": "UNB, FY26 allocation and FY16 comparison", "url": "https://unb.com.bd/news/tag/140997" },
+        { "name": "Prothom Alo, FY25 allocation", "url": "https://en.prothomalo.com/bangladesh/m856l7ntb4" },
+        { "name": "Dhaka Tribune, FY27 allocation", "url": "https://www.dhakatribune.com/bangladesh/412395/social-safety-net-budget-rises-14.4%25-to-tk-144-338" },
+        { "name": "The Financial Express, NSSS 3% of GDP target", "url": "https://thefinancialexpress.com.bd/views/can-social-protection-budget-deliver" },
+        { "name": "The Daily Star, pensions and subsidies share", "url": "https://www.thedailystar.net/business/bangladesh-budget-2026-27/news/social-safety-net-budget-pro-poor-schemes-get-less-40-4198111" },
+        { "name": "ADB, Strengthening Adaptive Social Protection in Bangladesh", "url": "https://www.adb.org/publications/adaptive-social-protection-bangladesh-report" }
+      ]
+    },
+    {
+      "id": "localisation",
+      "name": "Localisation",
+      "lede": "UN agencies hold nearly nine in ten dollars of the 2026 Rohingya plan, and local NGOs get 2.5% of camp funding.",
+      "kpis": [
+        { "value": "87.96%", "label": "of 2026 Joint Response Plan funding held by UN agencies", "when": "2026" },
+        { "value": "4.26%", "label": "held by national NGOs; local NGOs hold none as appealing partners", "when": "2026" },
+        { "value": "2.5%", "label": "of camp funding goes to local NGOs", "when": "2026" },
+        { "value": "722", "label": "NGO registrations cancelled", "when": "2009 to 2024" }
+      ],
+      "views": [
+        { "label": "Whole plan", "title": "Who holds 2026 Joint Response Plan funding, %", "kind": "hbar", "labels": ["UN agencies", "International NGOs", "National NGOs", "Local NGOs"], "series": [{ "name": "Share", "values": [87.96, 7.78, 4.26, 0] }], "suffix": "%" },
+        { "label": "Camp funding", "title": "Who receives funding allocated for the camps, %", "kind": "hbar", "labels": ["International NGOs", "National NGOs", "Local NGOs"], "series": [{ "name": "Share", "values": [63.6, 33.9, 2.5] }], "suffix": "%" }
+      ],
+      "sources": [
+        { "name": "UNB, research on 2026 JRP funding by type of organisation", "url": "https://unb.com.bd/category/Bangladesh/rohingya-crisis-local-ngos-get-only-25-of-funds-under-jrp/193877" },
+        { "name": "The Financial Express, local NGOs get 2.5%", "url": "https://thefinancialexpress.com.bd/national/un-agencies-hold-88pc-of-rohingya-response-funds-local-ngos-get-just-25pc" },
+        { "name": "Devlens: 722 NGO registrations cancelled", "url": "/2026/11/11/722-ngo-registrations-cancelled-15-years-home-minister-parliament/" }
+      ]
+    }
+  ]
+}

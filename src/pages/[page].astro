@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { pages } from '../lib/data.js';
 import home from '../data/home.json';
+import Dashboards from '../components/Dashboards.astro';
 export function getStaticPaths() {
   return pages.filter((p) => p.slug !== 'subscribe' && p.slug !== 'submit' && p.slug !== 'events' && p.slug !== 'sectors' && p.slug !== 'funding' && p.slug !== 'research-evidence').map((p) => ({ params: { page: p.slug }, props: { p } }));
 }
@@ -43,6 +44,7 @@ const seoTitles = {
       </div>
     </section>
   )}
+  {p.slug === 'data' && <Dashboards />}
   <div class={`wrap page-body page-${p.slug}`}><div class="prose wp-content" set:html={p.content} /></div>
   {p.slug === 'data' && (
     <script is:inline>
