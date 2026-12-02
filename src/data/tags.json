@@ -35,13 +35,13 @@
   "description": ""
  },
  {
-  "slug": "climate-disaster-resilience",
-  "name": "Climate & Disaster Resilience",
+  "slug": "climate-change",
+  "name": "Climate Change",
   "description": ""
  },
  {
-  "slug": "climate-change",
-  "name": "Climate Change",
+  "slug": "climate-disaster-resilience",
+  "name": "Climate & Disaster Resilience",
   "description": ""
  },
  {
@@ -77,6 +77,16 @@
  {
   "slug": "disaster-risk-reduction",
   "name": "Disaster Risk Reduction",
+  "description": ""
+ },
+ {
+  "slug": "disease-outbreaks",
+  "name": "Disease Outbreaks (Dengue, Measles, HIV)",
+  "description": ""
+ },
+ {
+  "slug": "eco-tourism",
+  "name": "Tourism (Eco and Community-based)",
   "description": ""
  },
  {
@@ -145,6 +155,11 @@
   "description": ""
  },
  {
+  "slug": "gender-based-violence-gbv-prevention-and-response",
+  "name": "Gender-Based Violence (GBV) Prevention and Response",
+  "description": ""
+ },
+ {
   "slug": "gender-diversified-individuals",
   "name": "Gender Diversified Individuals",
   "description": ""
@@ -152,11 +167,6 @@
  {
   "slug": "gender-equality",
   "name": "Gender Equality",
-  "description": ""
- },
- {
-  "slug": "gender-based-violence-gbv-prevention-and-response",
-  "name": "Gender-Based Violence (GBV) Prevention and Response",
   "description": ""
  },
  {
@@ -205,13 +215,13 @@
   "description": ""
  },
  {
-  "slug": "humanitarian-rohingya-response",
-  "name": "Humanitarian & Rohingya Response",
+  "slug": "humanitarian-response",
+  "name": "Humanitarian Response",
   "description": ""
  },
  {
-  "slug": "humanitarian-response",
-  "name": "Humanitarian Response",
+  "slug": "humanitarian-rohingya-response",
+  "name": "Humanitarian & Rohingya Response",
   "description": ""
  },
  {
@@ -222,6 +232,11 @@
  {
   "slug": "income-generation-activity-iga",
   "name": "Income Generation Activity (IGA)",
+  "description": ""
+ },
+ {
+  "slug": "indigenous-peoples",
+  "name": "Indigenous Peoples (CHT and Plains)",
   "description": ""
  },
  {
@@ -282,6 +297,11 @@
  {
   "slug": "man-made-disaster",
   "name": "Man-made Disaster",
+  "description": ""
+ },
+ {
+  "slug": "mental-health",
+  "name": "Mental Health",
   "description": ""
  },
  {

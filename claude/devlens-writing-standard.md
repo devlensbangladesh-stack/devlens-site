@@ -7,6 +7,7 @@ Devlens covers Bangladesh's development and NGO sector for people who work in it
 - Rank by relevance to development and NGOs: aid and funding, NGO operations and safety, health, education, labour, migration, gender, social protection, climate and disaster, Rohingya response, governance and rights, official data and research.
 - Party politics, crime and business news only when there is a clear development angle.
 - Skip anything already on the site (search `src/data/posts/` by topic and key figures).
+- Coverage gaps readers search for (Google Trends, December 2026): mental health, disability, digital rights and AI, indigenous peoples (CHT and plains), and tourism tied to conservation (Sundarbans, haors, CHT, Cox's Bazar). When a qualifying story on one of these appears, prefer it over another story on a topic we already cover heavily.
 - Each run needs at least one story from Bangla media and at least two from sources other than The Daily Star and The Business Standard.
 
 ## Fact checking
@@ -52,6 +53,8 @@ Fields, in this order: `slug`, `date`, `modified`, `title`, `excerpt`, `categori
 - `excerpt`: one or two sentences, under about 200 characters.
 - `categories`: from `src/data/categories.json` (usually `news`; `analysis`; add `data` for data stories).
 - `tags`: NGOAB sectors and sub-sectors from `src/data/tags.json`, plus `national` or a place tag. Never invent a tag.
+  - Always add the parent sector tag with a sub-sector tag. Devlens sub-sectors added in December 2026: `governance` (Public Order and Safety; corruption, TIB, rights to information), `disease-outbreaks` (Health; dengue, measles, HIV, cholera), `mental-health` (Health), `eco-tourism` (Environmental Conservation), `digital-development` (Innovation; cyber law, AI, digital safety), `indigenous-peoples` (Social Protection; CHT and plains Adivasi), `humanitarian-rohingya-response` (Disaster Management). Disability stories use `persons-with-special-needs-pwsn-persons-with-disabilities-pwd` with `social-protection`.
+  - Sector story counts on /sectors/ are now worked out from the tags at build time. The "(n)" numbers in `sectors.json` no longer need updating.
 - `content`: HTML using `<p class="wp-block-paragraph">`, `<h3 class="wp-block-heading">`, `<ul class="wp-block-list">`. Links to outside sources use `target="_blank" rel="noopener"`. Internal links use `/YYYY/MM/DD/slug/`.
 - `image`: see `devlens-needs-images.md`; `null` if no image yet.
 

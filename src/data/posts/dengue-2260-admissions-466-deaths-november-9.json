@@ -12,7 +12,8 @@
     "health",
     "health-nutrition",
     "health-support",
-    "national"
+    "national",
+    "disease-outbreaks"
   ],
   "image": {
     "src": "/media/2026/11/gemini-dengue-ward-mosquito-nets.jpg",

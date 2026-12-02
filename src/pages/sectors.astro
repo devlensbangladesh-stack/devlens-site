@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { pages } from '../lib/data.js';
+import { pages, posts } from '../lib/data.js';
 
 // The daily update keeps src/data/pages/sectors.json current (cards with an h3 and a list of sub-sectors).
 // This page turns each card into a collapsible bar, like the jobs page.
@@ -9,13 +9,17 @@ const html = p.content;
 const firstCard = html.indexOf('<div class="wp-block-group alignwide');
 const intro = (firstCard > -1 ? html.slice(0, firstCard) : '').replace(/(\d{4})\s*<strong>Reference/, '$1<br /><strong>Reference');
 const strip = (s) => s.replace(/<[^>]+>/g, '').trim();
+// Story counts come from the posts themselves at build time, so they never go stale.
+const tagCount = {};
+posts.forEach((x) => (x.tags || []).forEach((t) => { tagCount[t] = (tagCount[t] || 0) + 1; }));
+const live = (href, fallback) => { const m = (href || '').match(/^\/tag\/([^/]+)\/?$/); return m ? (tagCount[m[1]] || 0) : fallback; };
 const sectors = [...html.matchAll(/background-color:(#[0-9a-fA-F]{3,8})[^>]*>\s*<h3[^>]*>([\s\S]*?)<\/h3>\s*(<ul[\s\S]*?<\/ul>)?/g)].map((m) => {
   const [, bg, h, ul = ''] = m;
   const link = h.match(/<a href="([^"]+)">([\s\S]*?)<\/a>/);
   const icon = h.split('<a')[0].trim();
   const count = (h.match(/\((\d+)\)\s*$/) || [])[1] || '0';
-  const subs = [...ul.matchAll(/<li>\s*<a href="([^"]+)">([\s\S]*?)<\/a>\s*\((\d+)\)\s*<\/li>/g)].map((s) => ({ href: s[1], name: s[2], n: +s[3] }));
-  return { bg, icon, href: link?.[1], name: link?.[2] || strip(h), count: +count, subs };
+  const subs = [...ul.matchAll(/<li>\s*<a href="([^"]+)">([\s\S]*?)<\/a>\s*\((\d+)\)\s*<\/li>/g)].map((s) => ({ href: s[1], name: s[2], n: live(s[1], +s[3]) }));
+  return { bg, icon, href: link?.[1], name: link?.[2] || strip(h), count: live(link?.[1], +count), subs };
 });
 if (sectors.length < 10) throw new Error(`sectors page: only ${sectors.length} sector cards found in sectors.json`);
 ---
@@ -32,9 +36,9 @@ if (sectors.length < 10) throw new Error(`sectors page: only ${sectors.length} s
             <span class="toggle" aria-hidden="true"><span class="show">{s.subs.length} {s.subs.length === 1 ? 'sub-sector' : 'sub-sectors'}</span><span class="hide">Hide</span></span>
           </summary>
           <div class="sec-body">
-            {s.href && <p class="sec-main"><a href={s.href}>See all {s.count} {s.count === 1 ? 'story' : 'stories'} on <span set:html={s.name} /> →</a></p>}
+            {s.href && s.count > 0 && <p class="sec-main"><a href={s.href}>See all {s.count} {s.count === 1 ? 'story' : 'stories'} on <span set:html={s.name} /> →</a></p>}
             {s.subs.length > 0 && <ul class="sec-subs">
-              {s.subs.map((x) => <li><a href={x.href} set:html={x.name} /> <span class="n">{x.n}</span></li>)}
+              {s.subs.map((x) => <li>{x.n > 0 ? <a href={x.href} set:html={x.name} /> : <span class="empty" title="No stories yet" set:html={x.name} />} <span class="n">{x.n}</span></li>)}
             </ul>}
           </div>
         </details>
