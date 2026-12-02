@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "events": [
     {
       "id": "16-days-2026",
@@ -480,6 +480,58 @@
       "url": "https://www.tbsnews.net/bangladesh/pm-distribute-benefits-under-three-welfare-schemes-2-dec-1619261",
       "source": "The Business Standard",
       "coverage": "family-card-farmer-card-payments-kushtia-2-december-407931-farmers"
+    },
+    {
+      "id": "cht-peace-accord-anniversary-2026",
+      "start": "2026-12-02",
+      "end": "2026-12-02",
+      "kind": "Observance",
+      "place": "Chittagong Hill Tracts",
+      "title": "29th anniversary of the CHT Peace Accord",
+      "organiser": "Government of Bangladesh and PCJSS",
+      "summary": "The accord turns 29. The PCJSS says about two-thirds of its provisions are not implemented and the land commission has not settled a single dispute; the government says 65 of 72 clauses are done.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/cht-peace-accord-two-thirds-provisions-not-fully-implemented-4338116",
+      "source": "The Daily Star",
+      "coverage": "cht-peace-accord-29-years-pcjss-two-thirds-provisions-unimplemented-land-commission"
+    },
+    {
+      "id": "hdr-2026-launch-bonn",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "kind": "Launch",
+      "place": "Bonn, Germany (livestream)",
+      "title": "UNDP Human Development Report 2026 launch event",
+      "organiser": "UNDP",
+      "summary": "Livestreamed launch of the 2026 Human Development Report, Thriving Together, in which Bangladesh dropped to 134th of 193 on the Human Development Index.",
+      "url": "https://hdr.undp.org/content/human-development-report-2026",
+      "source": "UNDP",
+      "coverage": "bangladesh-drops-to-134th-human-development-index-undp-hdr-2026"
+    },
+    {
+      "id": "mra-microcredit-job-fair-chattogram-2026",
+      "start": "2026-12-11",
+      "end": "2026-12-11",
+      "kind": "Workshop",
+      "place": "Nasirabad Government High School, Chattogram",
+      "title": "Microcredit job fair, Chattogram",
+      "organiser": "Microcredit Regulatory Authority (MRA)",
+      "summary": "Jobseekers can meet microfinance institutions, sit interviews and in some cases be hired on the spot. Online registration closes on 5 December.",
+      "url": "https://www.prothomalo.com/chakri/chakri-news/3ovro1plo1",
+      "source": "Prothom Alo",
+      "coverage": "mra-microcredit-job-fair-chattogram-11-december-on-spot-hiring"
+    },
+    {
+      "id": "wrn-cht-women-charter-2026",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "kind": "Campaign",
+      "place": "Chakma Raj office, Rangamati",
+      "title": "Women Resource Network hands 13-point charter to Chakma Raja",
+      "organiser": "Women Resource Network (WRN)",
+      "summary": "On its 25th anniversary, WRN asked for women headmen and karbaris, gender-balanced traditional justice panels and women's share in inheritance; the Chakma Raja backed the demands.",
+      "url": "https://www.thedailystar.net/news/bangladesh/rights/news/cht-women-seek-equal-say-traditional-governance-system-property-rights-4337741",
+      "source": "The Daily Star",
+      "coverage": "cht-women-resource-network-13-point-charter-headman-karbari-inheritance-16-days"
     }
   ]
 }
