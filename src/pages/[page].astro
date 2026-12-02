@@ -43,5 +43,39 @@ const seoTitles = {
       </div>
     </section>
   )}
-  <div class="wrap page-body"><div class="prose wp-content" set:html={p.content} /></div>
+  <div class={`wrap page-body page-${p.slug}`}><div class="prose wp-content" set:html={p.content} /></div>
+  {p.slug === 'data' && (
+    <script is:inline>
+      (function () {
+        // Data page: a search box over the indicator table, and only the first rows until the reader asks for all.
+        var fig = document.querySelector('.page-data .wp-block-table'); if (!fig) return;
+        var rows = [].slice.call(fig.querySelectorAll('tbody tr')), LIMIT = 10, all = false;
+        if (rows.length <= LIMIT + 2) return;
+        var bar = document.createElement('div'); bar.className = 'dt-bar';
+        bar.innerHTML = '<label class="dt-search"><span>Find an indicator</span><input type="search" placeholder="Try remittance, dengue, poverty" autocomplete="off"></label><p class="dt-count" aria-live="polite"></p>';
+        fig.parentNode.insertBefore(bar, fig);
+        var more = document.createElement('button'); more.type = 'button'; more.className = 'dt-more';
+        fig.parentNode.insertBefore(more, fig.nextSibling);
+        var input = bar.querySelector('input'), count = bar.querySelector('.dt-count');
+        function apply() {
+          var q = input.value.trim().toLowerCase(), hits = 0;
+          rows.forEach(function (r) {
+            var ok = !q || r.textContent.toLowerCase().indexOf(q) > -1;
+            if (ok) hits++;
+            r.hidden = !ok || (!q && !all && hits > LIMIT);
+          });
+          count.textContent = q ? hits + (hits === 1 ? ' indicator matches' : ' indicators match') : rows.length + ' indicators';
+          more.hidden = !!q;
+          more.textContent = all ? 'Show fewer' : 'Show all ' + rows.length + ' indicators';
+          more.setAttribute('aria-expanded', all);
+        }
+        input.addEventListener('input', apply);
+        more.addEventListener('click', function () {
+          all = !all; apply();
+          if (!all && fig.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
+        });
+        apply();
+      })();
+    </script>
+  )}
 </Base>

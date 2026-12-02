@@ -1084,3 +1084,34 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .fg-more[hidden], .view-deadline .fg-more:not(.fg-more-all) { display: none; }
 .fg-more-all { display: block; margin: 22px auto 0; }
 @media (max-width: 700px) { .fg-more { width: 100%; } }
+
+/* Data page: equal-height figure cards, a search box and fold for the indicator table,
+   and table rows stacked as small cards on phones so no column is cut off */
+.latest-figures .grid-3 { align-items: stretch; }
+.page-data .dt-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px; margin: 8px 0 14px; }
+.page-data .dt-search { display: grid; gap: 6px; flex: 1 1 320px; max-width: 440px; }
+.page-data .dt-search span { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.page-data .dt-search input { font: inherit; font-size: 16px; padding: 11px 16px; border: 1.5px solid #d9d9d2; border-radius: 999px; background: #fff; width: 100%; }
+.page-data .dt-search input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
+.page-data .dt-count { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.page-data .wp-block-table tbody tr[hidden] { display: none; }
+.page-data .dt-more { display: block; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: #fff; border: 1.5px solid #d9d9d2; border-radius: 999px; padding: 10px 20px; margin: -8px auto 40px; cursor: pointer; }
+.page-data .dt-more:hover { border-color: var(--green); }
+.page-data .dt-more[hidden] { display: none; }
+.page-data .dt-more:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .page-data .wp-block-table { overflow: visible; }
+  .page-data .wp-block-table thead { display: none; }
+  .page-data .wp-block-table table, .page-data .wp-block-table tbody { display: block; width: 100%; }
+  .page-data .wp-block-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 0 0 10px; }
+  .page-data .wp-block-table td { display: block; border: 0; padding: 0; font-size: 15px; }
+  .page-data .wp-block-table td:first-child { grid-column: 1 / -1; font-weight: 800; font-size: 16px; }
+  .page-data .wp-block-table td:nth-child(2) { grid-column: 1 / -1; }
+  .page-data .wp-block-table td:nth-child(n+2)::before { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 2px; }
+  .page-data .wp-block-table td:nth-child(2)::before { content: 'Value'; }
+  .page-data .wp-block-table td:nth-child(3)::before { content: 'Period'; }
+  .page-data .wp-block-table td:nth-child(4)::before { content: 'Source'; }
+  .page-data .wp-block-table td:nth-child(n+3) { font-size: 14px; color: var(--ink-2); }
+  .page-data .wp-block-table td a { overflow-wrap: anywhere; }
+  .page-data .dt-more { width: 100%; margin-top: 4px; }
+}
