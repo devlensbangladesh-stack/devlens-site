@@ -32,6 +32,7 @@ const similar = jobsData.jobs
 const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\./, ''); } catch { return 'the original advert'; } })();
 ---
 <Base title={`${j.title}, ${j.badge || j.org}`} description={`${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Full job description and how to apply.`}>
+  {j.deadline && <meta name="googlebot" slot="head" content={`unavailable_after: ${j.deadline}T23:59:00+06:00`} />}
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <div class="wrap job-page">

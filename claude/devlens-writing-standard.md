@@ -32,6 +32,14 @@ Devlens covers Bangladesh's development and NGO sector for people who work in it
 3. `What to watch`: next decisions, dates or data.
 4. `Sources`: list of links, "Outlet: Headline, D Month YYYY".
 
+### Make every story Devlens's own (search indexing)
+Google is not indexing stories that read as a rewrite of one newspaper report (December 2026: 113 of 240 stories had a single source). Every news story must have:
+- At least two sources. Where a primary source exists (ministry or agency notice, press release, report, donor project page, official data), find it, link it, and use it for the key figures. A second newspaper alone is not enough when the primary source is online.
+- A `Why it matters` section with something the source story does not say: a figure from an earlier Devlens story or official data, a comparison with last year, or who in the sector is affected and how.
+- One or two links in the body to related earlier Devlens stories (`/YYYY/MM/DD/slug/`), where they exist.
+- Wording, structure and headline of our own. Do not follow the source story paragraph by paragraph.
+If a story cannot meet this, fold it into a related story or the morning brief instead of publishing it alone.
+
 ## Analysis and Research Summary (800 to 1,200 words, morning run)
 - Title starts "Devlens Analysis:" or "Devlens Research Summary:", category `analysis`.
 - Research Summary sections: intro, The source, Where things stand (if useful), Finding 1..n, What it means for the development sector, Limits of the evidence, The bottom line, Sources.
