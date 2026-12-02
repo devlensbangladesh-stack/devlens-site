@@ -1055,6 +1055,17 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .rcard .fc-facts dd { overflow-wrap: anywhere; }
 @media (max-width: 700px) { .res-strip .cal-day .dn { font-size: 9px; } .res-strip .cal-day:nth-child(odd):not(:last-child) .dn { visibility: hidden; } }
 
+/* Research page polish: hero stat labels on one line on desktop and tighter when they wrap,
+   no unexplained freshness meter on cards (the "Added" line already says it),
+   sector headings keep the count next to the name when the name wraps */
+.res .fund-hero-in { max-width: 1000px; }
+.res .fund-hero h1 { max-width: 740px; }
+.res .fund-hero .stats span { display: block; margin-top: 6px; line-height: 1.35; }
+.res .fc-meter { display: none; }
+.fgroup-h { display: block; }
+.fgroup-h i { display: inline-block; margin-right: 10px; vertical-align: 1px; }
+.fgroup-h .n { display: inline-block; margin-left: 6px; vertical-align: 2px; }
+
 /* AdSense unit */
 .ad-unit { margin: 40px auto; text-align: center; }
 .ad-unit .ad-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #888; margin: 0 0 6px; }
