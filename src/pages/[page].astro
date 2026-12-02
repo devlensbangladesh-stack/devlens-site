@@ -52,24 +52,36 @@ const seoTitles = {
         var rows = [].slice.call(fig.querySelectorAll('tbody tr')), LIMIT = 10, all = false;
         if (rows.length <= LIMIT + 2) return;
         var bar = document.createElement('div'); bar.className = 'dt-bar';
-        bar.innerHTML = '<label class="dt-search"><span>Find an indicator</span><input type="search" placeholder="Try remittance, dengue, poverty" autocomplete="off"></label><p class="dt-count" aria-live="polite"></p>';
+        bar.innerHTML = '<label class="dt-search"><span>Find an indicator</span><input type="search" placeholder="Try remittance, dengue, poverty" autocomplete="off"></label><label class="dt-org"><span>Organisation</span><select></select></label><p class="dt-count" aria-live="polite"></p>';
         fig.parentNode.insertBefore(bar, fig);
         var more = document.createElement('button'); more.type = 'button'; more.className = 'dt-more';
         fig.parentNode.insertBefore(more, fig.nextSibling);
-        var input = bar.querySelector('input'), count = bar.querySelector('.dt-count');
+        var input = bar.querySelector('input'), count = bar.querySelector('.dt-count'), sel = bar.querySelector('select');
+        // The organisation behind each figure: the first part of the Source cell, before "via" or a report title.
+        var tidy = { 'Finance Minister in Parliament': 'Ministry of Finance', 'Home Minister in Parliament': 'Ministry of Home Affairs', 'BDHS 2022 (NIPORT)': 'NIPORT', 'BRAC University C3ER study': 'BRAC University C3ER', 'DSHE school health study': 'DSHE', 'Nutrition SMART Survey 2026': 'Nutrition SMART Survey', 'Joint Response Plan 2026 update': 'Joint Response Plan (Rohingya)', 'The Business Standard; The Daily Star': 'The Business Standard' };
+        var orgOf = function (r) {
+          var c = r.cells[r.cells.length - 1]; var t = (c ? c.textContent : '').split(/,|\bvia\b|\bciting\b|;/)[0].trim();
+          return tidy[t] || t || 'Other';
+        };
+        var tally = {};
+        rows.forEach(function (r) { var o = orgOf(r); r.setAttribute('data-org', o); tally[o] = (tally[o] || 0) + 1; });
+        var orgs = Object.keys(tally).sort(function (a, b) { return tally[b] - tally[a] || a.localeCompare(b); });
+        sel.innerHTML = '<option value="">All organisations (' + rows.length + ')</option>' + orgs.map(function (o) { return '<option>' + o.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' (' + tally[o] + ')</option>'; }).join('');
+        orgs.forEach(function (o, i) { sel.options[i + 1].value = o; });
         function apply() {
-          var q = input.value.trim().toLowerCase(), hits = 0;
+          var q = input.value.trim().toLowerCase(), org = sel.value, narrowed = !!(q || org), hits = 0;
           rows.forEach(function (r) {
-            var ok = !q || r.textContent.toLowerCase().indexOf(q) > -1;
+            var ok = (!q || r.textContent.toLowerCase().indexOf(q) > -1) && (!org || r.getAttribute('data-org') === org);
             if (ok) hits++;
-            r.hidden = !ok || (!q && !all && hits > LIMIT);
+            r.hidden = !ok || (!narrowed && !all && hits > LIMIT);
           });
-          count.textContent = q ? hits + (hits === 1 ? ' indicator matches' : ' indicators match') : rows.length + ' indicators';
-          more.hidden = !!q;
+          count.textContent = narrowed ? hits + (hits === 1 ? ' indicator' : ' indicators') + (org ? ' from ' + org : '') + (q ? ' matching "' + input.value.trim() + '"' : '') : rows.length + ' indicators';
+          more.hidden = narrowed;
           more.textContent = all ? 'Show fewer' : 'Show all ' + rows.length + ' indicators';
           more.setAttribute('aria-expanded', all);
         }
         input.addEventListener('input', apply);
+        sel.addEventListener('change', apply);
         more.addEventListener('click', function () {
           all = !all; apply();
           if (!all && fig.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });

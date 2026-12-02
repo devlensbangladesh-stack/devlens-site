@@ -1090,10 +1090,15 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .latest-figures .grid-3 { align-items: stretch; }
 .page-data .dt-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px; margin: 8px 0 14px; }
 .page-data .dt-search { display: grid; gap: 6px; flex: 1 1 320px; max-width: 440px; }
+.page-data .dt-bar { justify-content: flex-start; }
 .page-data .dt-search span { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
 .page-data .dt-search input { font: inherit; font-size: 16px; padding: 11px 16px; border: 1.5px solid #d9d9d2; border-radius: 999px; background: #fff; width: 100%; }
 .page-data .dt-search input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
-.page-data .dt-count { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.page-data .dt-org { display: grid; gap: 6px; flex: 0 1 280px; }
+.page-data .dt-org span { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.page-data .dt-org select { font: inherit; font-size: 16px; padding: 11px 40px 11px 16px; border: 1.5px solid #d9d9d2; border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center; appearance: none; -webkit-appearance: none; width: 100%; color: var(--ink); cursor: pointer; }
+.page-data .dt-org select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
+.page-data .dt-count { flex: 1 0 100%; margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); }
 .page-data .wp-block-table tbody tr[hidden] { display: none; }
 .page-data .dt-more { display: block; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: #fff; border: 1.5px solid #d9d9d2; border-radius: 999px; padding: 10px 20px; margin: -8px auto 40px; cursor: pointer; }
 .page-data .dt-more:hover { border-color: var(--green); }
@@ -1114,4 +1119,6 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
   .page-data .wp-block-table td:nth-child(n+3) { font-size: 14px; color: var(--ink-2); }
   .page-data .wp-block-table td a { overflow-wrap: anywhere; }
   .page-data .dt-more { width: 100%; margin-top: 4px; }
+  .page-data .dt-org { flex: 1 1 100%; }
+  .page-data .wp-block-table, .page-data .wp-block-table table { border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
 }
