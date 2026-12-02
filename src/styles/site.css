@@ -1062,4 +1062,4 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
    The box keeps its width so AdSense can still size and load an ad into it. */
 .ad-unit:not(:has(ins.adsbygoogle[data-ad-status="filled"])) { margin: 0 auto; }
 .ad-unit:not(:has(ins.adsbygoogle[data-ad-status="filled"])) .ad-label { display: none; }
-.ad-unit ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+.ad-unit ins.adsbygoogle:not([data-ad-status="filled"]) { height: 0 !important; min-height: 0 !important; overflow: hidden; }
