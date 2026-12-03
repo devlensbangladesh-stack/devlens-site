@@ -1,16 +1,17 @@
 {
   "lead": {
+    "slug": "adb-350-million-nextgen-education-programme-21-million-students",
+    "label": "Education · Aid",
+    "headline": "ADB approves $350m for schools reaching 21 million students",
+    "summary": "A $300m results-based loan and a $50m GPE grant back the NextGen Education Programme for 2027-2031, which aims to raise secondary completion by 10 points."
+  },
+  "alsoToday": {
     "slug": "bangladesh-drops-to-134th-human-development-index-undp-hdr-2026",
     "label": "Development · Human development",
     "headline": "Bangladesh drops to 134th in UNDP Human Development Index",
-    "summary": "Bangladesh's HDI score rose to 0.681, but it fell four places as others moved faster. Expected years of schooling dropped to 11.1 from 12.3, UNDP's 2026 report shows."
-  },
-  "alsoToday": {
-    "slug": "devlens-research-summary-erd-foreign-aid-july-october-fy27-commitments-double-disbursements-fall-47-percent",
-    "label": "Aid · Finance",
-    "headline": "Aid pledges double, but money paid out falls 47%",
-    "summary": "ERD data for July to October show $2.67bn in new commitments but only $894m disbursed, while Bangladesh paid $1.66bn on foreign debt.",
+    "summary": "Bangladesh's HDI score rose to 0.681, but it fell four places as others moved faster. Expected years of schooling dropped to 11.1 from 12.3, UNDP's 2026 report shows.",
     "plus": [
+      "devlens-research-summary-erd-foreign-aid-july-october-fy27-commitments-double-disbursements-fall-47-percent",
       "hiv-diagnoses-up-22-percent-2305-new-cases-285-deaths-world-aids-day",
       "cht-peace-accord-29-years-pcjss-two-thirds-provisions-unimplemented-land-commission",
       "saudi-arabia-executes-four-bangladeshi-workers-riyadh-kidnapping-case",
