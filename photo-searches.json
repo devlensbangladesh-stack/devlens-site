@@ -1,12 +1,6 @@
 {
- "hc1": "Supreme Court of Bangladesh",
- "hc2": "Dhaka court building",
- "gar1": "garment workers Bangladesh",
- "gar2": "Ashulia",
- "mat1": "maternal health Bangladesh",
- "mat2": "community clinic Bangladesh",
- "den1": "mosquito net Bangladesh",
- "den2": "Mugda hospital",
- "saf1": "women Dhaka street",
- "saf2": "relief distribution Bangladesh"
+ "hlt1": "Upazila Health Complex Bangladesh",
+ "hlt2": "hospital ward Bangladesh patients",
+ "hlt3": "vaccination Bangladesh children",
+ "hlt4": "community clinic Bangladesh"
 }
