@@ -23,4 +23,4 @@ A Devlens Special is a longer original report on one issue that matters to the N
 - A Special needs an image before it goes live (see `devlens-needs-images.md`).
 
 ## Log
-- 4 Dec 2026, 07:55 Dhaka (scheduled, owner's pick): "Who pays for health care in Bangladesh as aid falls?" (slug `who-pays-for-health-care-bangladesh-aid-falls-dengue-measles`). Homepage lead via `scheduledLead`. Four interactive charts. Photo: Haimchar Upazila Health Complex (DelwarHossain, Wikimedia Commons, CC BY-SA 4.0), queued in `photo-queue.json`.
+- 4 Dec 2026, 07:55 Dhaka (scheduled, owner's pick): "Who pays for health care in Bangladesh as aid falls?" (slug `who-pays-for-health-care-bangladesh-aid-falls-dengue-measles`). Homepage lead via `scheduledLead`. Four interactive charts. Photo: Jadabpur Berbari Community Clinic (Tms masum, Wikimedia Commons, CC BY-SA 4.0), queued in `photo-queue.json`.
