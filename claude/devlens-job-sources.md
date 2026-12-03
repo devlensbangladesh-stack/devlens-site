@@ -58,5 +58,6 @@ A job with a `description` gets its own page at `/jobs/<slug>/` with schema.org 
 - Optional, only when the advert states it: `employmentType` (`FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `TEMPORARY`, `INTERN`, `VOLUNTEER`; consultancies default to `CONTRACTOR`), `city` (the duty-station town, if `location` is vague), `remote: true` (fully home-based in Bangladesh), `salary` (`{"min": 80000, "max": 120000, "currency": "BDT", "unit": "MONTH"}`), `orgUrl` (employer's homepage), `summary` (one or two plain sentences for the top of the page).
 - Never invent a description, salary or date. Google penalises job data that does not match the advert.
 - Do not change a job's `title`, `badge` or `url` after it is added: the page address is built from them. If one must change, set `"id"` to the old slug (shown in the page URL) to keep the address.
-- `featured`: optional, `"UN AGENCY"` or `"NATIONAL NGO"`.
+- `featured`: optional, `"UN AGENCY"` or `"NATIONAL NGO"` The owner can also pin a job as `"DONOR"`.
+- Pinned top featured job (owner request, 3 Dec 2026): FCDO "Head of Communication (HEO)", British High Commission Dhaka, must stay the FIRST entry in `jobs.json` (top of the homepage Featured jobs) until its deadline, 14 December 2026. Do not move it, remove its `featured` value or put new jobs above it. After the deadline, remove it as usual.
 - Copy the field set of an existing job of the same kind; omit optional fields rather than inventing values.
