@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "events": [
     {
       "id": "16-days-2026",
@@ -51,7 +51,8 @@
       "organiser": "United Nations; marked by disability rights organisations in Bangladesh",
       "summary": "Falls during the 16 Days campaign. Women and girls with disabilities face a higher risk of violence and more barriers to reporting it and getting help.",
       "url": "https://social.desa.un.org/issues/disability/international-day-of-persons-with-disabilities-3-december",
-      "source": "UN DESA"
+      "source": "UN DESA",
+      "coverage": "disability-day-38-lakh-registered-few-know-therapy-services"
     },
     {
       "id": "volunteer-day-2026",
@@ -532,6 +533,80 @@
       "url": "https://www.thedailystar.net/news/bangladesh/rights/news/cht-women-seek-equal-say-traditional-governance-system-property-rights-4337741",
       "source": "The Daily Star",
       "coverage": "cht-women-resource-network-13-point-charter-headman-karbari-inheritance-16-days"
+    },
+    {
+      "id": "human-solidarity-day-2026",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "kind": "Observance",
+      "place": "Global",
+      "title": "International Human Solidarity Day",
+      "organiser": "United Nations",
+      "summary": "A UN day to reaffirm solidarity and cooperation in tackling poverty and inequality, relevant to aid, social protection and NGO work in Bangladesh.",
+      "url": "https://www.un.org/en/observances/human-solidarity-day",
+      "source": "United Nations"
+    },
+    {
+      "id": "sanem-winter-conference-2027",
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "kind": "Conference",
+      "place": "Dhaka (SANEM office)",
+      "title": "1st SANEM Winter Conference 2027",
+      "organiser": "South Asian Network on Economic Modeling (SANEM)",
+      "summary": "A one-day conference for PhD scholars and academics, including those home for the winter break, to present economics research. Part of SANEM's 20th anniversary. Extended abstracts are due on 7 December 2026.",
+      "url": "https://sanemnet.org/call-for-papers-1st-sanem-winter-conference-swc-2027/",
+      "source": "SANEM"
+    },
+    {
+      "id": "dhaka-climate-week-2027",
+      "start": "2027-01-17",
+      "end": "2027-01-21",
+      "kind": "Conference",
+      "place": "Dhaka",
+      "title": "Dhaka Climate Week 2027: \"From Frontline to Frontrunner\"",
+      "organiser": "Mycellium, with Climate Week Network",
+      "summary": "Five days of conferences, labs and events across the city on climate adaptation, finance, energy, water, agriculture and urban planning. Partners include IWMI, GAIN and Shakti Foundation.",
+      "url": "https://www.dhkclimateweek.org/",
+      "source": "Dhaka Climate Week"
+    },
+    {
+      "id": "clean-energy-day-2027",
+      "start": "2027-01-26",
+      "end": "2027-01-26",
+      "kind": "Observance",
+      "place": "Global",
+      "title": "International Day of Clean Energy",
+      "organiser": "United Nations",
+      "summary": "A UN day for a just and inclusive move to clean energy. In Bangladesh it comes as rooftop solar programmes grow and the country still relies on imported fuel.",
+      "url": "https://www.un.org/en/observances/clean-energy-day",
+      "source": "United Nations"
+    },
+    {
+      "id": "pseah-national-dialogue-2026",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "kind": "Dialogue",
+      "place": "British Council, Dhaka",
+      "title": "National dialogue on protection from sexual exploitation, abuse and harassment",
+      "organiser": "Safeguarding Resource and Support Hub (RSH) Bangladesh and British Council",
+      "summary": "Launched a legal mapping study finding no unified PSEAH framework and no law against exploiting aid recipients for sex outside trafficking cases; it called for PSEAH standards in NGO regulation.",
+      "url": "https://unb.com.bd/category/Bangladesh/stakeholders-call-for-survivor-centred-safeguarding-framework-in-bangladesh/201765",
+      "source": "UNB",
+      "coverage": "pseah-legal-mapping-study-ngos-no-law-sexual-exploitation-aid"
+    },
+    {
+      "id": "beyond-aid-roundtable-2026",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "kind": "Dialogue",
+      "place": "Pan Pacific Sonargaon, Dhaka",
+      "title": "Beyond Aid: Securing Rights, Sustaining Services",
+      "organiser": "Bonik Barta, IPPF and PSTC",
+      "summary": "Speakers warned that the near-shutdown of USAID and falling Global Fund and European money threaten maternal and reproductive health services, and urged more domestic funding.",
+      "url": "https://www.prothomalo.com/bangladesh/24yvclrdjf",
+      "source": "Prothom Alo",
+      "coverage": "beyond-aid-roundtable-ippf-pstc-keep-reproductive-health-services-aid-cuts"
     }
   ]
 }

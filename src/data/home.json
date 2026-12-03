@@ -6,11 +6,20 @@
     "summary": "A $300m results-based loan and a $50m GPE grant back the NextGen Education Programme for 2027-2031, which aims to raise secondary completion by 10 points."
   },
   "alsoToday": {
-    "slug": "bangladesh-drops-to-134th-human-development-index-undp-hdr-2026",
-    "label": "Development · Human development",
-    "headline": "Bangladesh drops to 134th in UNDP Human Development Index",
-    "summary": "Bangladesh's HDI score rose to 0.681, but it fell four places as others moved faster. Expected years of schooling dropped to 11.1 from 12.3, UNDP's 2026 report shows.",
+    "slug": "disability-day-38-lakh-registered-few-know-therapy-services",
+    "label": "Social protection · Disability",
+    "headline": "Disability day: 38 lakh registered, few know services exist",
+    "summary": "A BRAC University study found only 10% of people with disabilities knew of mobile therapy vans and 6% had used them, as 745 centre staff wait to be made permanent.",
     "plus": [
+      "devlens-analysis-school-money-rises-head-teachers-missing",
+      "high-court-upholds-section-9kha-false-promise-marriage-10-directives",
+      "pseah-legal-mapping-study-ngos-no-law-sexual-exploitation-aid",
+      "measles-deaths-pass-1400-vaccination-older-children-women-before-pregnancy",
+      "high-court-stays-executive-magistrates-arrest-powers-notification",
+      "bgmea-warns-factories-against-layoffs-after-garment-wage-unrest",
+      "dengue-november-2026-record-44691-cases-post-monsoon",
+      "beyond-aid-roundtable-ippf-pstc-keep-reproductive-health-services-aid-cuts",
+      "bangladesh-drops-to-134th-human-development-index-undp-hdr-2026",
       "devlens-research-summary-erd-foreign-aid-july-october-fy27-commitments-double-disbursements-fall-47-percent",
       "hiv-diagnoses-up-22-percent-2305-new-cases-285-deaths-world-aids-day",
       "cht-peace-accord-29-years-pcjss-two-thirds-provisions-unimplemented-land-commission",
@@ -175,11 +184,25 @@
     "published": "2026-11-27"
   },
   "pills": {
-    "fundingOpen": 6,
-    "newReports": 34,
-    "keyNumbers": 51
+    "fundingOpen": 8,
+    "newReports": 35,
+    "keyNumbers": 52
   },
   "numbers": [
+    {
+      "topic": "Health · Dengue",
+      "value": "44,691",
+      "label": "Dengue cases recorded in November 2026, the most for any November, ahead of 40,716 in November 2023",
+      "source": "DGHS via Prothom Alo, Dec 2026",
+      "compare": {
+        "beforeLabel": "November 2025",
+        "before": 24535,
+        "beforeText": "24,535",
+        "nowLabel": "November 2026",
+        "now": 44691,
+        "nowText": "44,691"
+      }
+    },
     {
       "topic": "Aid · Finance",
       "value": "$894m",
@@ -207,12 +230,6 @@
         "now": 2305,
         "nowText": "2,305"
       }
-    },
-    {
-      "topic": "Health · Tobacco",
-      "value": "18.3%",
-      "label": "Share of all deaths in Bangladesh caused by tobacco use; its yearly health and environmental cost, about Tk 87,544 crore, is more than double tobacco tax revenue",
-      "source": "Health Economics Unit, Ministry of Health, Nov 2026"
     }
   ],
   "funding": [
@@ -229,10 +246,22 @@
       "url": "https://d-prize.org/"
     },
     {
+      "title": "UNDP RFP: AIPL Lab practitioner platform and advisory",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-07",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=51793"
+    },
+    {
       "title": "UNDP national consultant, steel decarbonisation",
       "funder": "UNDP Bangladesh",
       "deadline": "2026-12-08",
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52073"
+    },
+    {
+      "title": "World Bank EARN project: online training provider for 25,000 youth",
+      "funder": "Department of Youth Development (World Bank)",
+      "deadline": "2026-12-21",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479310"
     },
     {
       "title": "ADB Community Resilience Partnership call for solutions",
@@ -268,22 +297,25 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "2 Dec",
-      "headline": "CHT women demand equal say in traditional justice and inheritance",
-      "text": "Women Resource Network gave the Chakma Raja a 13-point charter on 1 December, seeking women headmen and karbaris and accountability for leaders accused of violence against women. Only 7% of women facing violence take legal action, MJF found.",
+      "date": "3 Dec",
+      "headline": "High Court keeps false-promise-of-marriage offence, sets 10 tests",
+      "text": "The High Court upheld Section 9Kha on 2 December but ruled that a failed marriage after consensual sex is not in itself a crime; 1,701 cases were filed under it in 15 months. A new study finds no Bangladeshi law bans exploiting aid recipients for sex.",
       "sources": [
         {
           "name": "The Daily Star",
-          "url": "https://www.thedailystar.net/news/bangladesh/rights/news/cht-women-seek-equal-say-traditional-governance-system-property-rights-4337741"
+          "url": "https://www.thedailystar.net/news/bangladesh/news/failure-marry-after-consensual-sex-not-itself-crime-high-court-4339091"
         },
         {
           "name": "Devlens",
-          "url": "/2026/12/02/cht-women-resource-network-13-point-charter-headman-karbari-inheritance-16-days/"
+          "url": "/2026/12/03/high-court-upholds-section-9kha-false-promise-marriage-10-directives/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "high-court-upholds-section-9kha-false-promise-marriage-10-directives",
+      "pseah-legal-mapping-study-ngos-no-law-sexual-exploitation-aid",
+      "disability-day-38-lakh-registered-few-know-therapy-services",
       "cht-women-resource-network-13-point-charter-headman-karbari-inheritance-16-days",
       "tarango-16-days-dialogue-economic-empowerment-justice-women-ngoab",
       "mjf-youth-connect-2026-dhaka-declaration-youth-policy-digital-safety",
@@ -321,8 +353,8 @@
       }
     ],
     "strip": {
-      "text": "CHT women seek equal say in traditional justice and inheritance",
-      "url": "/2026/12/02/cht-women-resource-network-13-point-charter-headman-karbari-inheritance-16-days/",
+      "text": "High Court keeps false-promise-of-marriage offence, sets 10 tests",
+      "url": "/2026/12/03/high-court-upholds-section-9kha-false-promise-marriage-10-directives/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },
