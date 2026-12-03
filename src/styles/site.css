@@ -1197,7 +1197,8 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
   .dash-bars.many .dash-col:not(.hl) .dash-bar b { visibility: hidden; }
 }
 
-/* Intro tagline band at the top of the header */
-.intro-band { background: var(--ink); color: #e9eaec; }
-.intro-band p { margin: 0 auto; padding-top: 7px; padding-bottom: 7px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em; }
-@media (max-width: 600px) { .intro-band p { font-size: 12px; padding-top: 6px; padding-bottom: 6px; } }
+/* Slogan under the header logo */
+.logo-wrap { display: flex; flex-direction: column; gap: 3px; }
+.header-slogan { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.2; white-space: nowrap; }
+@media (max-width: 600px) { .header-slogan { font-size: 10.5px; letter-spacing: 0; } .logo-wrap { min-width: 0; } }
+@media (max-width: 380px) { .header-slogan { white-space: normal; max-width: 150px; } }
