@@ -196,10 +196,10 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
       </div>
       <div class="jobs-featured" data-tabs>
         <div class="jobs-tabs" role="tablist" aria-label="Jobs">
-          <button type="button" role="tab" id="tab-soon" aria-controls="panel-soon" aria-selected="true">Closing soon</button>
-          {featured.length > 0 && <button type="button" role="tab" id="tab-feat" aria-controls="panel-feat" aria-selected="false">Featured</button>}
+          {featured.length > 0 && <button type="button" role="tab" id="tab-feat" aria-controls="panel-feat" aria-selected="true">Featured</button>}
+          <button type="button" role="tab" id="tab-soon" aria-controls="panel-soon" aria-selected={featured.length > 0 ? 'false' : 'true'}>Closing soon</button>
         </div>
-        <ul id="panel-soon" role="tabpanel" aria-labelledby="tab-soon" class="soon-list">
+        <ul id="panel-soon" role="tabpanel" aria-labelledby="tab-soon" class="soon-list" hidden={featured.length > 0}>
           {soonList.map((j, i) => {
             const [d, m] = dayMonth(j.deadline);
             return (
@@ -275,7 +275,8 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
       tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); }); });
       // Keep four live rows in Closing soon after expired ones are removed
       document.addEventListener('DOMContentLoaded', function () { box.querySelectorAll('.soon-list li').forEach(function (r, i) { r.classList.toggle('extra', i >= 4); }); });
-      show('panel-soon');
+      // Featured opens by default when there are featured jobs (owner request, 3 Dec 2026).
+      show(document.getElementById('panel-feat') ? 'panel-feat' : 'panel-soon');
     })();
   </script>
   <script is:inline>
