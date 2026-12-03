@@ -21,3 +21,6 @@ A Devlens Special is a longer original report on one issue that matters to the N
 - Set `home.json` `special` to `slug`, `label` ("Special report · Topic"), `headline`, `summary`, `published` (YYYY-MM-DD).
 - Move the previous Special into `pinnedSpecials` (same fields) so it shows under "Previous special reports".
 - A Special needs an image before it goes live (see `devlens-needs-images.md`).
+
+## Log
+- 4 Dec 2026, 07:55 Dhaka (scheduled, owner's pick): "Who pays for health care in Bangladesh as aid falls?" (slug `who-pays-for-health-care-bangladesh-aid-falls-dengue-measles`). Homepage lead via `scheduledLead`. Four interactive charts. Photo: Haimchar Upazila Health Complex (DelwarHossain, Wikimedia Commons, CC BY-SA 4.0), queued in `photo-queue.json`.

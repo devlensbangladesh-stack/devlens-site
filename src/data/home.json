@@ -446,5 +446,13 @@
     "tagline": "25 Nov to 10 Dec · Ensure justice, protect survivors, end impunity",
     "helpLabel": "Need help now?",
     "followLabel": "Follow the campaign"
+  },
+  "scheduledLead": {
+    "from": "2026-12-04T07:55:00",
+    "slug": "who-pays-for-health-care-bangladesh-aid-falls-dengue-measles",
+    "label": "Health · Aid",
+    "headline": "Who pays for health care in Bangladesh as aid falls?",
+    "summary": "Record dengue and more than 1,400 measles deaths have hit as donor money for health shrinks. The health budget doubled, but under 4% of its development money was spent by October.",
+    "special": true
   }
 }
