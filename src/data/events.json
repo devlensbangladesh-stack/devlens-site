@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "events": [
     {
       "id": "16-days-2026",
@@ -607,6 +607,44 @@
       "url": "https://www.prothomalo.com/bangladesh/24yvclrdjf",
       "source": "Prothom Alo",
       "coverage": "beyond-aid-roundtable-ippf-pstc-keep-reproductive-health-services-aid-cuts"
+    },
+    {
+      "id": "un-sr-education-bangladesh-visit-2026",
+      "start": "2026-11-23",
+      "end": "2026-12-04",
+      "kind": "Meeting",
+      "place": "Dhaka, Bandarban and Sylhet",
+      "title": "UN Special Rapporteur on the right to education visits Bangladesh",
+      "organiser": "UN Special Rapporteur on the right to education (OHCHR)",
+      "summary": "Farida Shaheed ended her visit with concern over violence against teachers and students since August 2024 and called for quick reviews of expulsions and dismissals; a full report goes to the Human Rights Council.",
+      "url": "https://www.prothomalo.com/bangladesh/4jno7vo9nk",
+      "source": "Prothom Alo",
+      "coverage": "un-rapporteur-farida-shaheed-education-teachers-students-violence-expulsions"
+    },
+    {
+      "id": "rimes-weather-climate-services-dialogue-2026",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "kind": "Dialogue",
+      "place": "InterContinental Dhaka",
+      "title": "Investing in Weather, Water and Climate Services for a Resilient Bangladesh",
+      "organiser": "British High Commission, UK Met Office and RIMES",
+      "summary": "A RIMES assessment shown at the dialogue put household disaster losses at about $21bn in 2015-2020, nearly ten times 2009-2014, and backed impact-based flood forecasting.",
+      "url": "https://www.prothomalo.com/bangladesh/environment/qh9yzkj8l0",
+      "source": "Prothom Alo",
+      "coverage": "rimes-disaster-losses-21-billion-tenfold-early-warning-impact-forecasting"
+    },
+    {
+      "id": "hearth-summit-bangladesh-2026",
+      "start": "2026-12-03",
+      "end": "2026-12-05",
+      "kind": "Conference",
+      "place": "British Council, Dhaka",
+      "title": "Hearth Summit Bangladesh 2026: Nature, Soil and Heritage",
+      "organiser": "Innovation for Wellbeing Foundation, British Council Bangladesh and The Wellbeing Project",
+      "summary": "About 150 mental health experts, researchers and development practitioners discuss trauma-informed approaches and burnout among people working for social change.",
+      "url": "https://www.tbsnews.net/bangladesh/health/dhaka-summit-calls-linking-mental-health-environmental-recovery-1622771",
+      "source": "The Business Standard"
     }
   ]
 }

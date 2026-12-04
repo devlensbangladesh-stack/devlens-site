@@ -1,16 +1,25 @@
 {
   "lead": {
-    "slug": "adb-350-million-nextgen-education-programme-21-million-students",
-    "label": "Education · Aid",
-    "headline": "ADB approves $350m for schools reaching 21 million students",
-    "summary": "A $300m results-based loan and a $50m GPE grant back the NextGen Education Programme for 2027-2031, which aims to raise secondary completion by 10 points."
+    "slug": "who-pays-for-health-care-bangladesh-aid-falls-dengue-measles",
+    "label": "Health · Aid",
+    "headline": "Who pays for health care in Bangladesh as aid falls?",
+    "summary": "Record dengue and more than 1,400 measles deaths have hit as donor money for health shrinks. The health budget doubled, but under 4% of its development money was spent by October."
   },
   "alsoToday": {
-    "slug": "disability-day-38-lakh-registered-few-know-therapy-services",
-    "label": "Social protection · Disability",
-    "headline": "Disability day: 38 lakh registered, few know services exist",
-    "summary": "A BRAC University study found only 10% of people with disabilities knew of mobile therapy vans and 6% had used them, as 745 centre staff wait to be made permanent.",
+    "slug": "un-security-advisory-staff-travel-11-19-december-gopalganj-field-work",
+    "label": "Safety · Aid operations",
+    "headline": "UN limits staff travel and field work, 11 to 19 December",
+    "summary": "A UNDSS advisory asks agencies to halt non-essential work in Gopalganj, Madaripur, Narail, Shariatpur and nearby areas and to avoid missions from abroad.",
     "plus": [
+      "devlens-analysis-migrant-workers-doors-narrowing-libya-saudi-malaysia",
+      "first-suspected-mpox-case-bangladesh-middle-east-returnee-isolated",
+      "libya-eastern-government-bans-entry-bangladeshi-nationals",
+      "un-rapporteur-farida-shaheed-education-teachers-students-violence-expulsions",
+      "16-days-satkhira-teacher-held-child-harassment-dhamrai-rape-verdict-22-years",
+      "adb-100-million-high-value-crops-190000-farmers-agribusiness-credit",
+      "rimes-disaster-losses-21-billion-tenfold-early-warning-impact-forecasting",
+      "adb-350-million-nextgen-education-programme-21-million-students",
+      "disability-day-38-lakh-registered-few-know-therapy-services",
       "devlens-analysis-school-money-rises-head-teachers-missing",
       "high-court-upholds-section-9kha-false-promise-marriage-10-directives",
       "pseah-legal-mapping-study-ngos-no-law-sexual-exploitation-aid",
@@ -177,18 +186,24 @@
     ]
   },
   "special": {
-    "slug": "bad-cop-worse-cop-what-cop31-left-bangladesh",
-    "label": "Devlens Explainer · Climate finance",
-    "headline": "Bad COP, worse COP: what COP31 left Bangladesh",
-    "summary": "The adaptation finance target Bangladesh backed was dropped. It came home with Tk 784 crore in grants, while it needs $8.5bn a year and gets under $0.5bn from abroad.",
-    "published": "2026-11-27"
+    "slug": "who-pays-for-health-care-bangladesh-aid-falls-dengue-measles",
+    "label": "Special report · Health financing",
+    "headline": "Who pays for health care in Bangladesh as aid falls?",
+    "summary": "Record dengue and more than 1,400 measles deaths have hit as donor money for health shrinks. The health budget doubled, but under 4% of its development money was spent by October.",
+    "published": "2026-12-04"
   },
   "pills": {
     "fundingOpen": 8,
     "newReports": 35,
-    "keyNumbers": 52
+    "keyNumbers": 53
   },
   "numbers": [
+    {
+      "topic": "Disaster · Losses",
+      "value": "$21bn",
+      "label": "Direct disaster losses to households in Bangladesh in 2015-2020, nearly ten times the 2009-2014 figure, while cyclone death rates fell a hundredfold since 1970",
+      "source": "RIMES assessment, Dec 2026"
+    },
     {
       "topic": "Health · Dengue",
       "value": "44,691",
@@ -215,20 +230,6 @@
         "nowLabel": "Now",
         "now": 894,
         "nowText": "$894m"
-      }
-    },
-    {
-      "topic": "Health · HIV",
-      "value": "2,305",
-      "label": "People newly diagnosed with HIV in Bangladesh in the 12 months to October 2026, up 22%; 285 died of HIV-related causes",
-      "source": "DGHS HIV bulletin, Nov 2026",
-      "compare": {
-        "beforeLabel": "A year earlier",
-        "before": 1891,
-        "beforeText": "1,891",
-        "nowLabel": "Now",
-        "now": 2305,
-        "nowText": "2,305"
       }
     }
   ],
@@ -272,6 +273,13 @@
   ],
   "pinnedSpecials": [
     {
+      "slug": "bad-cop-worse-cop-what-cop31-left-bangladesh",
+      "label": "Devlens Explainer · Climate finance",
+      "headline": "Bad COP, worse COP: what COP31 left Bangladesh",
+      "summary": "The adaptation finance target Bangladesh backed was dropped. It came home with Tk 784 crore in grants, while it needs $8.5bn a year and gets under $0.5bn from abroad.",
+      "published": "2026-11-27"
+    },
+    {
       "slug": "aid-cuts-push-bangladesh-ngos-from-services-to-lending",
       "label": "Special report · NGO financing",
       "headline": "Aid cuts are pushing Bangladesh's NGOs from services to lending",
@@ -297,22 +305,23 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "3 Dec",
-      "headline": "High Court keeps false-promise-of-marriage offence, sets 10 tests",
-      "text": "The High Court upheld Section 9Kha on 2 December but ruled that a failed marriage after consensual sex is not in itself a crime; 1,701 cases were filed under it in 15 months. A new study finds no Bangladeshi law bans exploiting aid recipients for sex.",
+      "date": "4 Dec",
+      "headline": "Satkhira teacher held after pupil reports abuse; verdict after 22 years",
+      "text": "A Class 5 girl in Tala refused to sit her exam, then told her family a teacher had sexually harassed her; police detained him. In Dhaka, a tribunal gave life imprisonment for a 2004 rape of a 16-year-old.",
       "sources": [
         {
-          "name": "The Daily Star",
-          "url": "https://www.thedailystar.net/news/bangladesh/news/failure-marry-after-consensual-sex-not-itself-crime-high-court-4339091"
+          "name": "Prothom Alo",
+          "url": "https://www.prothomalo.com/bangladesh/district/xe888xd9vy"
         },
         {
           "name": "Devlens",
-          "url": "/2026/12/03/high-court-upholds-section-9kha-false-promise-marriage-10-directives/"
+          "url": "/2026/12/04/16-days-satkhira-teacher-held-child-harassment-dhamrai-rape-verdict-22-years/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "16-days-satkhira-teacher-held-child-harassment-dhamrai-rape-verdict-22-years",
       "high-court-upholds-section-9kha-false-promise-marriage-10-directives",
       "pseah-legal-mapping-study-ngos-no-law-sexual-exploitation-aid",
       "disability-day-38-lakh-registered-few-know-therapy-services",
@@ -353,8 +362,8 @@
       }
     ],
     "strip": {
-      "text": "High Court keeps false-promise-of-marriage offence, sets 10 tests",
-      "url": "/2026/12/03/high-court-upholds-section-9kha-false-promise-marriage-10-directives/",
+      "text": "Satkhira teacher held after pupil reports abuse; verdict after 22 years",
+      "url": "/2026/12/04/16-days-satkhira-teacher-held-child-harassment-dhamrai-rape-verdict-22-years/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },
@@ -446,13 +455,5 @@
     "tagline": "25 Nov to 10 Dec · Ensure justice, protect survivors, end impunity",
     "helpLabel": "Need help now?",
     "followLabel": "Follow the campaign"
-  },
-  "scheduledLead": {
-    "from": "2026-12-04T07:55:00",
-    "slug": "who-pays-for-health-care-bangladesh-aid-falls-dengue-measles",
-    "label": "Health · Aid",
-    "headline": "Who pays for health care in Bangladesh as aid falls?",
-    "summary": "Record dengue and more than 1,400 measles deaths have hit as donor money for health shrinks. The health budget doubled, but under 4% of its development money was spent by October.",
-    "special": true
   }
 }
