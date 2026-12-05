@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "events": [
     {
       "id": "16-days-2026",
@@ -645,6 +645,32 @@
       "summary": "About 150 mental health experts, researchers and development practitioners discuss trauma-informed approaches and burnout among people working for social change.",
       "url": "https://www.tbsnews.net/bangladesh/health/dhaka-summit-calls-linking-mental-health-environmental-recovery-1622771",
       "source": "The Business Standard"
+    },
+    {
+      "id": "unhrc-special-session-rohingya-2026",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "kind": "Meeting",
+      "place": "Palais des Nations, Geneva",
+      "title": "UN Human Rights Council special session on the Rohingya",
+      "organiser": "UN Human Rights Council",
+      "summary": "Special session on the rights of Rohingya Muslims and other minorities in Myanmar after the ICJ genocide ruling, requested by the OIC and backed by Bangladesh. Starts 2pm Geneva time (7pm Dhaka).",
+      "url": "https://unb.com.bd/category/Bangladesh/un-human-rights-council-to-hold-special-session-on-rights-of-rohingyas-dec-7/202022",
+      "source": "UNB",
+      "coverage": "un-human-rights-council-special-session-rohingya-7-december-icj"
+    },
+    {
+      "id": "colours-of-possibilities-festival-shahjadpur-2026",
+      "start": "2026-12-04",
+      "end": "2026-12-05",
+      "kind": "Campaign",
+      "place": "Shahjadpur, Sirajganj",
+      "title": "Colours of Possibilities, Festival of Equality",
+      "organiser": "CSF Global and UNICEF Bangladesh",
+      "summary": "Two-day disability-inclusion festival for the International Day of Persons with Disabilities. At the opening, the health state minister said the Shishu Swarga model for children with disabilities will reach every upazila, starting with 23.",
+      "url": "https://www.tbsnews.net/bangladesh/health/shishu-swarga-children-disabilities-all-upazilas-muhit-1623201",
+      "source": "The Business Standard",
+      "coverage": "shishu-swarga-children-disabilities-every-upazila-23-pilot-muhit"
     }
   ]
 }

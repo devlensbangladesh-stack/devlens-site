@@ -1,16 +1,26 @@
 {
   "lead": {
-    "slug": "who-pays-for-health-care-bangladesh-aid-falls-dengue-measles",
-    "label": "Devlens Special · Health financing",
-    "headline": "Who pays for health care in Bangladesh as aid falls?",
-    "summary": "Record dengue and more than 1,400 measles deaths have hit as donor money for health shrinks. The health budget doubled, but under 4% of its development money was spent by October."
+    "slug": "un-human-rights-council-special-session-rohingya-7-december-icj",
+    "label": "Rohingya · Accountability",
+    "headline": "UN rights council calls special session on Rohingya for 7 December",
+    "summary": "Backed by 25 council members and Bangladesh, the Geneva meeting follows the ICJ finding that Myanmar breached the Genocide Convention. It is a test of whether member states pair words with money for the camps."
   },
   "alsoToday": {
-    "slug": "un-security-advisory-staff-travel-11-19-december-gopalganj-field-work",
-    "label": "Safety · Aid operations",
-    "headline": "UN limits staff travel and field work, 11 to 19 December",
-    "summary": "A UNDSS advisory asks agencies to halt non-essential work in Gopalganj, Madaripur, Narail, Shariatpur and nearby areas and to avoid missions from abroad.",
+    "slug": "devlens-analysis-interest-bill-overtakes-development-spending-first-time",
+    "label": "Analysis · Public finance",
+    "headline": "Bangladesh's interest bill overtakes development spending",
+    "summary": "The state paid Tk 1.42 lakh crore in interest in 2025-26, slightly more than it spent on development. Revenue is short and aid is falling, so schools, clinics and NGO partners face tighter money.",
     "plus": [
+      "who-pays-for-health-care-bangladesh-aid-falls-dengue-measles",
+      "shishu-swarga-children-disabilities-every-upazila-23-pilot-muhit",
+      "bangladeshi-workers-mongolia-59-stranded-unpaid-frostbite-plea",
+      "agricultural-marketing-project-director-tk-3-crore-12000-farmer-trainings",
+      "measles-deaths-1409-dengue-cases-ease-december-notifiable-disease",
+      "16-days-sherpur-madrasa-teacher-detained-rape-10-year-old-boy",
+      "oecd-bangladeshis-top-three-asylum-seekers-europe-italy-27480",
+      "unicef-red-crescent-train-5000-disaster-committee-members-25-districts",
+      "gazipur-garment-factory-gas-cylinder-blast-worker-dies-ali-fashion",
+      "un-security-advisory-staff-travel-11-19-december-gopalganj-field-work",
       "devlens-analysis-migrant-workers-doors-narrowing-libya-saudi-malaysia",
       "first-suspected-mpox-case-bangladesh-middle-east-returnee-isolated",
       "libya-eastern-government-bans-entry-bangladeshi-nationals",
@@ -194,10 +204,24 @@
   },
   "pills": {
     "fundingOpen": 8,
-    "newReports": 35,
-    "keyNumbers": 53
+    "newReports": 36,
+    "keyNumbers": 54
   },
   "numbers": [
+    {
+      "topic": "Finance · Debt",
+      "value": "Tk 1.42 lakh cr",
+      "label": "Interest paid on public debt in 2025-26, slightly more than actual development spending of about Tk 1.41 lakh crore, the first time this has happened",
+      "source": "Finance Division via The Daily Star, Dec 2026",
+      "compare": {
+        "beforeLabel": "2019-20",
+        "before": 58310,
+        "beforeText": "Tk 58,310 cr",
+        "nowLabel": "2025-26",
+        "now": 141590,
+        "nowText": "Tk 1,41,590 cr"
+      }
+    },
     {
       "topic": "Disaster · Losses",
       "value": "$21bn",
@@ -216,20 +240,6 @@
         "nowLabel": "November 2026",
         "now": 44691,
         "nowText": "44,691"
-      }
-    },
-    {
-      "topic": "Aid · Finance",
-      "value": "$894m",
-      "label": "Foreign aid disbursed to Bangladesh in July to October 2026, down 47% from a year earlier, while commitments more than doubled to $2.67 billion",
-      "source": "Economic Relations Division, Dec 2026",
-      "compare": {
-        "beforeLabel": "A year earlier",
-        "before": 1700,
-        "beforeText": "$1.70bn",
-        "nowLabel": "Now",
-        "now": 894,
-        "nowText": "$894m"
       }
     }
   ],
@@ -305,22 +315,23 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "4 Dec",
-      "headline": "Satkhira teacher held after pupil reports abuse; verdict after 22 years",
-      "text": "A Class 5 girl in Tala refused to sit her exam, then told her family a teacher had sexually harassed her; police detained him. In Dhaka, a tribunal gave life imprisonment for a 2004 rape of a 16-year-old.",
+      "date": "5 Dec",
+      "headline": "Sherpur madrasa teacher held over alleged rape of 10-year-old boy",
+      "text": "Police in Nalitabari detained a hifz madrasa teacher after a boy told his family he had been raped on 24 November; other parents allege earlier incidents. In Dhaka, Nari Hitoishee Foundation held a 16 Days seminar on legal aid and online harassment.",
       "sources": [
         {
           "name": "Prothom Alo",
-          "url": "https://www.prothomalo.com/bangladesh/district/xe888xd9vy"
+          "url": "https://www.prothomalo.com/bangladesh/district/qljlnecvkj"
         },
         {
           "name": "Devlens",
-          "url": "/2026/12/04/16-days-satkhira-teacher-held-child-harassment-dhamrai-rape-verdict-22-years/"
+          "url": "/2026/12/05/16-days-sherpur-madrasa-teacher-detained-rape-10-year-old-boy/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "16-days-sherpur-madrasa-teacher-detained-rape-10-year-old-boy",
       "16-days-satkhira-teacher-held-child-harassment-dhamrai-rape-verdict-22-years",
       "high-court-upholds-section-9kha-false-promise-marriage-10-directives",
       "pseah-legal-mapping-study-ngos-no-law-sexual-exploitation-aid",
@@ -362,8 +373,8 @@
       }
     ],
     "strip": {
-      "text": "Satkhira teacher held after pupil reports abuse; verdict after 22 years",
-      "url": "/2026/12/04/16-days-satkhira-teacher-held-child-harassment-dhamrai-rape-verdict-22-years/",
+      "text": "Sherpur madrasa teacher held over alleged rape of 10-year-old boy",
+      "url": "/2026/12/05/16-days-sherpur-madrasa-teacher-detained-rape-10-year-old-boy/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },
