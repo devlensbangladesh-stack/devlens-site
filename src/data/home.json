@@ -210,7 +210,7 @@
     "published": "2026-12-04"
   },
   "pills": {
-    "fundingOpen": 13,
+"fundingOpen": 14,
     "newReports": 38,
     "keyNumbers": 55
   },
@@ -280,6 +280,12 @@
       "funder": "DSHE (World Bank)",
       "deadline": "2026-12-09",
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479209"
+    },
+    {
+      "title": "ActionAid GRIP small grants for CSOs and CBOs",
+      "funder": "ActionAid Bangladesh",
+      "deadline": "2026-12-12",
+      "url": "https://actionaidbd.org/post/projects/strengthening-institutional-capacity-for-democratic-reforms-through-gender-responsive-and-inclusive-participation-in-decision-making-in-bangladesh"
     },
     {
       "title": "ADB Community Resilience Partnership call for solutions",
