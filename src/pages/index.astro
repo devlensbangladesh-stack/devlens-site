@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
+import { live as fundLive, typeCounts as fundTypes, typeOf as fundTypeOf } from '../lib/funding.js';
 import { posts, home, jobsData, bySlug, postUrl, catName, fmtDate, dhakaToday, openJobs, jobLabel, daysBetween } from '../lib/data.js';
 
 const today = dhakaToday();
@@ -26,10 +27,19 @@ const specialPosts = posts.filter((p) => p.categories.includes('devlens-special'
 const specialPool = specialPosts.filter((p) => p.slug !== home.lead.slug);
 const specialLatest = specialPool[0];
 const specialOlder = specialPool.slice(1, 6);
-// Homepage funding section (owner request, 6 Dec 2026): open calls from home.json `funding`, soonest deadline first.
+// Homepage funding band (owner request, 6 Dec 2026): echoes the jobs band (intro beside a list) but mirrored,
+// on a light background, with the next deadlines as a timeline. Counts come from the Funding page data.
 const fundingOpen = (home.funding || []).filter((f) => !f.deadline || f.deadline >= today).sort((x, y) => (x.deadline || '9999').localeCompare(y.deadline || '9999'));
-const fundingShow = fundingOpen.slice(0, 6);
-const fundWhen = (iso) => { if (!iso) return 'Rolling deadline'; const n = daysBetween(today, iso); return n <= 0 ? 'Closes today' : n === 1 ? 'Closes tomorrow' : `Closes in ${n} days`; };
+const fundingShow = fundingOpen.slice(0, 5).map((f) => {
+  const full = fundLive.find((o) => o.url === f.url);
+  const [, typeName] = full ? [full.type, full.typeName] : fundTypeOf({ title: f.title, note: '' });
+  const n = f.deadline ? daysBetween(today, f.deadline) : null;
+  return { ...f, typeName, n, soon: n !== null && n <= 3 };
+});
+const fundWhen = (n) => n === null ? 'Rolling' : n <= 0 ? 'Closes today' : n === 1 ? 'Tomorrow' : `${n} days left`;
+const fundWeek = fundLive.filter((o) => o.deadline && daysBetween(today, o.deadline) <= 7).length;
+const fundFunders = new Set(fundLive.map((o) => o.funder.replace(/<[^>]+>/g, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+Bangladesh$/i, '').trim())).size;
+const fundTypeShort = { 'Tender or RFQ': 'Tenders', 'Grant or call': 'Grants and calls', 'Consultancy': 'Consultancies', 'Fellowship': 'Fellowships', 'Award or prize': 'Awards and prizes' };
 const leadImg = lead?.image?.src;
 const spot = home.spotlight;
 const spotOn = spot && today >= spot.start && today <= spot.until;
@@ -238,32 +248,42 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
     </div>
   </section>
 
-  {fundingShow.length > 0 && (
-    <section class="section funding-home" aria-labelledby="fund-h">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">Grants, calls and tenders</p><h2 id="fund-h"><span style="color:#12b886">■</span> Funding open now</h2></div>
-          <a href="/funding/">All {home.pills.fundingOpen} open calls ↗</a>
+  {fundLive.length > 0 && (
+    <section class="fund-band" aria-labelledby="fund-h">
+      <div class="wrap fund-grid2">
+        <div class="fund-intro">
+          <span class="fund-pill">Funding and grants</span>
+          <h2 id="fund-h"><span class="mark">{fundLive.length} open calls</span> for NGOs, CSOs and suppliers</h2>
+          <p class="intro">Grants, calls for proposals, tenders and consultancies from donors, UN agencies and INGOs. Each one is checked against the funder's own notice and links straight to it.</p>
+          <dl class="fund-stats">
+            <div><dt>Closing in 7 days</dt><dd>{fundWeek}</dd></div>
+            <div><dt>Funders</dt><dd>{fundFunders}</dd></div>
+            <div><dt>Kinds of call</dt><dd>{fundTypes.length}</dd></div>
+          </dl>
+          <p class="fund-chips">{fundTypes.map((t) => <a href={`/funding/#${t.id}`}>{fundTypeShort[t.name] || t.name} <b>{t.n}</b></a>)}</p>
+          <div class="actions">
+            <a class="btn fund-btn" href="/funding/">Browse all funding ↗</a>
+            <a class="btn fund-ghost" href="/submit/">Share a funding call</a>
+          </div>
         </div>
-        <ul class="fund-grid">
-          {fundingShow.map((f) => {
-            const [d, m] = f.deadline ? dayMonth(f.deadline) : ['', ''];
-            const soon = f.deadline && daysBetween(today, f.deadline) <= 3;
-            return (
-              <li data-fund-deadline={f.deadline || ''}>
-                <a href={f.url} target="_blank" rel="noopener">
-                  <span class={`fund-date${soon ? ' soon' : ''}`}>{f.deadline ? <><b>{d}</b><small>{m}</small></> : <small>Rolling</small>}</span>
-                  <span class="fund-txt">
+        <div class="fund-runway">
+          <div class="runway-head"><p class="eyebrow">Deadline runway</p><a href="/funding/">Full calendar →</a></div>
+          <ol>
+            {fundingShow.map((f) => {
+              const [d, m] = f.deadline ? dayMonth(f.deadline) : ['—', ''];
+              return (
+                <li data-fund-deadline={f.deadline || ''} class={f.soon ? 'soon' : undefined}>
+                  <span class="rw-date"><b>{d}</b><small>{m}</small></span>
+                  <a href={f.url} target="_blank" rel="noopener">
+                    <span class="rw-top"><span class="rw-type">{f.typeName}</span><span class="rw-left">{fundWhen(f.n)}</span></span>
                     <strong>{f.title}</strong>
-                    <span class="fund-org">{f.funder}</span>
-                    <span class={`fund-when${soon ? ' soon' : ''}`}>{fundWhen(f.deadline)}</span>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        <p class="fund-foot">Every call is checked against the funder's own notice. <a href="/submit/">Send us a funding opportunity →</a></p>
+                    <span class="rw-org">{f.funder}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
     </section>
   )}
@@ -327,28 +347,67 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
       // Hide funding calls whose deadline has passed since the last build (Dhaka date).
       var t = new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
       document.querySelectorAll('[data-fund-deadline]').forEach(function (li) { var d = li.dataset.fundDeadline; if (d && d < t) li.remove(); });
-      var g = document.querySelector('.fund-grid'); if (g && !g.children.length) { var sec = g.closest('section'); if (sec) sec.remove(); }
+      
     })();
   </script>
   <script type="application/json" id="jobs-data" set:html={JSON.stringify(jobsData.jobs.map((j) => ({ s: j.sector, d: j.deadline })))} />
 </Base>
 <style>
-  .funding-home { border-top: 1px solid var(--line); }
-  .funding-home .section-head .eyebrow { margin-bottom: 6px; }
-  .fund-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .fund-grid a { display: flex; gap: 16px; align-items: flex-start; height: 100%; box-sizing: border-box; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
-  .fund-grid a:hover { border-color: var(--green); box-shadow: 0 10px 28px rgba(14,17,22,.08); transform: translateY(-2px); }
-  .fund-date { flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; background: var(--sand); color: var(--ink); font-weight: 800; line-height: 1; }
-  .fund-date b { font-size: 22px; }
-  .fund-date small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
-  .fund-date.soon { background: var(--amber); color: #fff; }
-  .fund-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .fund-txt strong { font-size: 16px; line-height: 1.35; }
-  .fund-org { font-size: 14px; color: var(--muted); }
-  .fund-when { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green-dark); margin-top: 4px; }
-  .fund-when.soon { color: var(--amber); }
-  .fund-foot { margin: 20px 0 0; font-size: 15px; color: var(--muted); }
-  .fund-foot a { font-weight: 700; }
-  @media (max-width: 900px) { .fund-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-  @media (max-width: 600px) { .fund-grid { grid-template-columns: minmax(0, 1fr); } }
+  /* Homepage funding band (6 Dec 2026): a light, mirrored cousin of the dark jobs band. */
+  .fund-band { position: relative; overflow: hidden; padding: 72px 0; background: #e8f5ee; color: var(--ink); }
+  .fund-band::before { content: ""; position: absolute; right: -120px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(18,184,134,.22), rgba(18,184,134,0) 70%); pointer-events: none; }
+  .fund-grid2 { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+  .fund-intro { order: 2; }
+  .fund-runway { order: 1; }
+  .fund-pill { display: inline-block; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: #e8f5ee; }
+  .fund-intro h2 { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 50px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; margin: 16px 0 14px; }
+  .fund-intro h2 .mark { background: linear-gradient(transparent 62%, rgba(18,184,134,.45) 62%); padding: 0 2px; }
+  .fund-intro .intro { margin: 0 0 22px; max-width: 540px; font-size: 18px; color: var(--ink-2); }
+  .fund-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 22px; border-top: 2px solid var(--ink); border-bottom: 1px solid rgba(14,17,22,.15); }
+  .fund-stats div { padding: 14px 12px 14px 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+  .fund-stats div + div { padding-left: 16px; border-left: 1px solid rgba(14,17,22,.15); }
+  .fund-stats dt { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .fund-stats dd { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .fund-chips { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .fund-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 8px 7px 14px; border-radius: 10px; background: #fff; border: 1px solid rgba(14,17,22,.12); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
+  .fund-chips a b { min-width: 22px; padding: 2px 6px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 12px; text-align: center; }
+  .fund-chips a:hover { border-color: var(--green-dark); }
+  .fund-intro .actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .fund-btn { background: var(--ink); color: #fff; }
+  .fund-btn:hover { background: var(--green-dark); color: #fff; }
+  .fund-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .runway-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .runway-head .eyebrow { margin: 0; color: var(--green-dark); }
+  .runway-head a { font-weight: 800; font-size: 14px; color: var(--ink); text-decoration: none; }
+  .fund-runway ol { list-style: none; margin: 0; padding: 0; position: relative; }
+  .fund-runway ol::before { content: ""; position: absolute; left: 27px; top: 10px; bottom: 10px; border-left: 2px dashed rgba(14,17,22,.22); }
+  .fund-runway li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .fund-runway li + li { margin-top: 12px; }
+  .rw-date { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); line-height: 1; margin-top: 6px; }
+  .rw-date b { font-size: 20px; font-weight: 800; }
+  .rw-date small { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
+  .fund-runway li.soon .rw-date { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .fund-runway li a { display: grid; gap: 4px; padding: 14px 18px; background: #fff; border-radius: 4px 16px 16px 16px; color: var(--ink); text-decoration: none; box-shadow: 0 1px 0 rgba(14,17,22,.06); transition: transform .15s, box-shadow .15s; }
+  .fund-runway li a:hover { transform: translateX(4px); box-shadow: 0 10px 24px rgba(14,17,22,.1); }
+  .rw-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .rw-type { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); }
+  .rw-left { flex: none; font-size: 12px; font-weight: 800; color: var(--ink-2); background: #eef1ef; border-radius: 999px; padding: 2px 9px; }
+  .fund-runway li.soon .rw-left { background: #fdecd3; color: var(--amber); }
+  .fund-runway strong { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.28; }
+  .rw-org { font-size: 14px; color: var(--muted); }
+  @media (max-width: 900px) {
+    .fund-band { padding: 56px 0; }
+    .fund-grid2 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .fund-intro, .fund-runway { order: 0; }
+    .fund-intro .actions .btn { flex: 1; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .fund-stats dd { font-size: 26px; }
+    .fund-stats dt { font-size: 10.5px; }
+    .fund-stats div + div { padding-left: 10px; }
+    .rw-date { width: 48px; height: 48px; }
+    .fund-runway li { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
+    .fund-runway ol::before { left: 23px; }
+    .fund-runway strong { font-size: 17px; }
+  }
 </style>
