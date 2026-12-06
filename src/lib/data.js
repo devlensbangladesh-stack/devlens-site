@@ -161,6 +161,8 @@ export function employerGroups(today = dhakaToday()) {
     .sort((a, b) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name));
 }
 export const hasJobPage = (j) => typeof j.description === 'string' && j.description.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length >= 60;
+// Where a job title links: our own job page when we have one (full description and safety note), else the advert.
+export const jobHref = (j) => (hasJobPage(j) ? jobPath(j) : j.url);
 
 // Keep advert HTML to plain structure: no scripts, styles, images, forms or inline handlers.
 const ALLOWED = new Set(['p', 'br', 'ul', 'ol', 'li', 'strong', 'b', 'em', 'i', 'h2', 'h3', 'h4', 'a', 'table', 'thead', 'tbody', 'tr', 'th', 'td']);
@@ -183,8 +185,21 @@ export const cleanJobHtml = (html = '') => html
 const EMPLOYMENT = ['FULL_TIME', 'PART_TIME', 'CONTRACTOR', 'TEMPORARY', 'INTERN', 'VOLUNTEER', 'PER_DIEM', 'OTHER'];
 const DIVISION_NAMES = Object.fromEntries(DIVISIONS.map(([id, name]) => [id, name + ' Division']));
 // schema.org JobPosting for one job, following Google's job posting guidelines. Only facts we hold go in.
+// Employment type from the advert's own contract wording ("Regular", "Contractual", "Full-time"...),
+// used when a job has no explicit `employmentType`. Only words the advert states count.
+export const employmentFromContract = (j) => {
+  const c = ` ${(j.contract || '').toLowerCase()} `;
+  const out = [];
+  if (j.consultancy || /\bconsultan|\btender\b|\bfreelanc/.test(c)) out.push('CONTRACTOR');
+  if (/\bintern(ship)?\b/.test(c)) out.push('INTERN');
+  if (/\bvolunteer/.test(c)) out.push('VOLUNTEER');
+  if (/\bpart[- ]time\b/.test(c)) out.push('PART_TIME');
+  if (/\bfull[- ]time\b|\bregular\b|\bpermanent\b/.test(c)) out.push('FULL_TIME');
+  if (!out.includes('CONTRACTOR') && /\bcontract(ual)?\b|\bfixed[- ]term\b|\btemporary\b/.test(c)) out.push('TEMPORARY');
+  return out;
+};
 export function jobPostingLd(j, site) {
-  const types = [].concat(j.employmentType || (j.consultancy ? 'CONTRACTOR' : [])).filter((t) => EMPLOYMENT.includes(t));
+  const types = [].concat(j.employmentType || employmentFromContract(j)).filter((t) => EMPLOYMENT.includes(t));
   const divs = divisionsOf(j.location).filter((d) => d !== 'nationwide');
   // Town: an explicit `city`, else the first known place name in the location text, in its original spelling.
   const town = (() => {
@@ -220,3 +235,28 @@ export function jobPostingLd(j, site) {
   }
   return ld;
 }
+
+// ---- Opportunities under a story: the jobs sectors a story belongs to, from its tags ----
+// Keys are jobs.json sector ids; values are story tags that point to that sector.
+const JOB_SECTOR_TAGS = {
+  'health-nutrition': ['health', 'health-support', 'health-nutrition', 'disease-outbreaks', 'nutrition', 'mental-health', 'maternal-health'],
+  'humanitarian-rohingya-response': ['humanitarian-rohingya-response', 'rohingya-response', 'coxs-bazar', 'humanitarian-response', 'rohingya'],
+  'gender-equality': ['gender-equality', 'women-empowerment', 'gender-based-violence-gbv-prevention-and-response'],
+  education: ['education', 'elementary-education', 'education-and-human-resource-development', 'youth-development'],
+  'food-security-agriculture': ['food-security', 'agriculture', 'food-security-agriculture'],
+  'livelihoods-microfinance': ['livelihoods-economic-empowerment', 'livelihood', 'poverty', 'poverty-reduction-decent-employment', 'social-protection', 'microfinance', 'migration', 'migrant-protection-and-support'],
+  'governance-human-rights': ['governance', 'human-rights', 'governance-human-rights', 'legal-aid-and-access-to-justice', 'digital-development', 'anti-trafficking-and-exploitation-prevention'],
+  'climate-disaster-resilience': ['climate-change', 'climate-disaster-resilience', 'disaster-risk-reduction', 'disaster-management', 'wash', 'environment'],
+  'development-cooperation': ['aid-financing', 'localisation', 'development-cooperation'],
+};
+// Best-matching sectors first; at most two, so the box stays on topic.
+export const storyJobSectors = (p) => {
+  const t = p.tags || [];
+  return Object.entries(JOB_SECTOR_TAGS)
+    .map(([id, words]) => [id, words.filter((w) => t.includes(w)).length, Math.min(...words.map((w) => t.indexOf(w)).filter((i) => i > -1))])
+    .filter(([, n]) => n > 0)
+    // More matching tags first; on a tie, the sector of the story's earlier (main) tag.
+    .sort((a, b) => b[1] - a[1] || a[2] - b[2])
+    .slice(0, 2)
+    .map(([id]) => id);
+};
