@@ -277,42 +277,44 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
 
   {fundLive.length > 0 && (
     <section class="fund-band" aria-labelledby="fund-h">
-      <div class="wrap fund-grid2">
-        <div class="fund-intro">
+      <div class="wrap fund-wrap">
+        <div class="fund-head">
           <span class="fund-pill">Funding and grants</span>
           <h2 id="fund-h"><span class="mark">{fundLive.length} open calls</span> for NGOs, CSOs and suppliers</h2>
-          <p class="intro">Grants, calls for proposals, tenders and consultancies from donors, UN agencies and INGOs. Each one is checked against the funder's own notice and links straight to it.</p>
-          <dl class="fund-stats">
-            <div><dt>Closing in 7 days</dt><dd>{fundWeek}</dd></div>
-            <div><dt>Funders</dt><dd>{fundFunders}</dd></div>
-            <div><dt>Kinds of call</dt><dd>{fundTypes.length}</dd></div>
-          </dl>
-          <p class="fund-chips">{fundTypes.map((t) => <a href={`/funding/#${t.id}`}>{fundTypeShort[t.name] || t.name} <b>{t.n}</b></a>)}</p>
-          <div class="actions">
-            <a class="btn fund-btn" href="/funding/">Browse all funding ↗</a>
-            <a class="btn fund-ghost" href="/submit/">Share a funding call</a>
-          </div>
         </div>
-        <div class="fund-runway">
-          <div class="runway-head"><p class="eyebrow">Deadline runway</p><a href="/funding/">Full calendar →</a></div>
-          <ol>
+        <p class="fund-intro">Grants, calls for proposals, tenders and consultancies from {fundFunders} funders, including donors, UN agencies and INGOs. Each one is checked against the funder's own notice and links straight to it.</p>
+        <div class="fund-actions">
+          <a class="btn fund-btn" href="/funding/">Browse all funding ↗</a>
+          <a class="btn fund-ghost" href="/submit/">Share a funding call</a>
+        </div>
+        <p class="fund-chips">
+          {fundWeek > 0 && <a class="hot" href="/funding/">Closing this week <b>{fundWeek}</b></a>}
+          {fundTypes.map((t) => <a href={`/funding/#${t.id}`}>{fundTypeShort[t.name] || t.name} <b>{t.n}</b></a>)}
+        </p>
+        <div class="fund-soon">
+          <div class="runway-head"><p class="eyebrow">Closing soonest</p><a href="/funding/">Full calendar →</a></div>
+          <ol class="fund-cards">
             {fundingShow.map((f) => {
               const [d, m] = f.deadline ? dayMonth(f.deadline) : ['—', ''];
               return (
                 <li data-fund-deadline={f.deadline || ''} class={f.soon ? 'soon' : undefined}>
-                  <span class="rw-date"><b>{d}</b><small>{m}</small></span>
                   <a href={f.url} target="_blank" rel="noopener">
-                    <span class="rw-top"><span class="rw-type">{f.typeName}</span><span class="rw-left">{fundWhen(f.n)}</span></span>
-                    <strong>{f.title}</strong>
-                    <span class="rw-org">{f.funder}</span>
+                    <span class="rw-date"><b>{d}</b><small>{m}</small></span>
+                    <span class="rw-body">
+                      <span class="rw-top"><span class="rw-type">{f.typeName}</span><span class="rw-left">{fundWhen(f.n)}</span></span>
+                      <strong>{f.title}</strong>
+                      <span class="rw-org">{f.funder}</span>
+                    </span>
                   </a>
                 </li>
               );
             })}
           </ol>
-          {fundRest.length > 0 && (
-            <details class="rw-more">
-              <summary><span>{fundRest.length} more open calls</span><i aria-hidden="true">+</i></summary>
+        </div>
+        {fundRest.length > 0 && (
+          <details class="rw-more">
+            <summary><span>{fundRest.length} more open calls</span><i aria-hidden="true">+</i></summary>
+            <div class="rw-groups">
               {fundGroups.map((g) => (
                 <div class="rw-group">
                   <p class="rw-gname">{g.name} <span>{g.items.length}</span></p>
@@ -331,9 +333,9 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
                   </ul>
                 </div>
               ))}
-            </details>
-          )}
-        </div>
+            </div>
+          </details>
+        )}
       </div>
     </section>
   )}
@@ -398,85 +400,94 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
       var t = new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
       document.querySelectorAll('[data-fund-deadline]').forEach(function (li) { var d = li.dataset.fundDeadline; if (d && d < t) li.remove(); });
       document.querySelectorAll('.rw-group').forEach(function (g) { if (!g.querySelector('li')) g.remove(); });
+      // Show every open call on wide screens; phones keep the list folded (6 Dec 2026).
+      var more = document.querySelector('.rw-more'); if (more && window.matchMedia('(min-width: 1101px)').matches) more.open = true;
       
     })();
   </script>
   <script type="application/json" id="jobs-data" set:html={JSON.stringify(jobsData.jobs.map((j) => ({ s: j.sector, d: j.deadline })))} />
 </Base>
 <style>
-  /* Homepage funding band (6 Dec 2026): a light, mirrored cousin of the dark jobs band. */
-  .fund-band { position: relative; overflow: hidden; padding: 72px 0; background: #e8f5ee; color: var(--ink); }
+  /* Homepage funding band (6 Dec 2026, reworked the same day): heading and actions on top, a filter row,
+     the three soonest calls side by side, and the rest in columns (open by default on wide screens). */
+  .fund-band { position: relative; overflow: hidden; padding: 64px 0 72px; background: #e8f5ee; color: var(--ink); border-top: 4px solid var(--green-dark); }
   .fund-band::before { content: ""; position: absolute; right: -120px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(18,184,134,.22), rgba(18,184,134,0) 70%); pointer-events: none; }
-  .fund-grid2 { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
-  .fund-intro { order: 2; }
-  .fund-runway { order: 1; }
+  .fund-wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; align-items: end; }
+  .fund-head { grid-column: 1 / -1; }
+  .fund-intro { grid-column: 1; }
+  .fund-actions { grid-column: 2; display: flex; gap: 10px; padding-bottom: 6px; }
+  .fund-chips, .fund-soon, .rw-more { grid-column: 1 / -1; }
   .fund-pill { display: inline-block; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: #e8f5ee; }
-  .fund-intro h2 { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 50px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; margin: 16px 0 14px; }
-  .fund-intro h2 .mark { background: linear-gradient(transparent 62%, rgba(18,184,134,.45) 62%); padding: 0 2px; }
-  .fund-intro .intro { margin: 0 0 22px; max-width: 540px; font-size: 18px; color: var(--ink-2); }
-  .fund-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 22px; border-top: 2px solid var(--ink); border-bottom: 1px solid rgba(14,17,22,.15); }
-  .fund-stats div { padding: 14px 12px 14px 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
-  .fund-stats div + div { padding-left: 16px; border-left: 1px solid rgba(14,17,22,.15); }
-  .fund-stats dt { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .fund-stats dd { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-  .fund-chips { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .fund-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 8px 7px 14px; border-radius: 10px; background: #fff; border: 1px solid rgba(14,17,22,.12); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
-  .fund-chips a b { min-width: 22px; padding: 2px 6px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 12px; text-align: center; }
-  .fund-chips a:hover { border-color: var(--green-dark); }
-  .fund-intro .actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .fund-btn { background: var(--ink); color: #fff; }
+  .fund-head h2 { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 46px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin: 14px 0 12px; }
+  .fund-head h2 .mark { background: linear-gradient(transparent 62%, rgba(18,184,134,.45) 62%); padding: 0 2px; }
+  .fund-intro { margin: 0; max-width: 680px; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+  .fund-btn { background: var(--ink); color: #fff; padding: 12px 20px; }
   .fund-btn:hover { background: var(--green-dark); color: #fff; }
-  .fund-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
-  .runway-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .fund-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: 12px 20px; }
+  .fund-ghost:hover { background: #fff; }
+  .fund-chips { margin: 28px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(14,17,22,.14); display: flex; flex-wrap: wrap; gap: 8px; }
+  .fund-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 8px 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(14,17,22,.12); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .fund-chips a b { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; text-align: center; }
+  .fund-chips a:hover { border-color: var(--green-dark); }
+  .fund-chips a.hot { background: #fdecd3; border-color: #f6c98f; color: var(--amber); }
+  .fund-chips a.hot b { background: var(--amber); }
+  .fund-soon { margin-top: 32px; }
+  .runway-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
   .runway-head .eyebrow { margin: 0; color: var(--green-dark); }
   .runway-head a { font-weight: 800; font-size: 14px; color: var(--ink); text-decoration: none; }
-  .fund-runway ol { list-style: none; margin: 0; padding: 0; position: relative; }
-  .fund-runway ol::before { content: ""; position: absolute; left: 27px; top: 10px; bottom: 10px; border-left: 2px dashed rgba(14,17,22,.22); }
-  .fund-runway ol > li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
-  .fund-runway ol > li + li { margin-top: 12px; }
-  .rw-date { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); line-height: 1; margin-top: 6px; }
-  .rw-date b { font-size: 20px; font-weight: 800; }
-  .rw-date small { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
-  .fund-runway ol > li.soon .rw-date { background: var(--amber); border-color: var(--amber); color: #fff; }
-  .fund-runway ol > li > a { display: grid; gap: 4px; padding: 14px 18px; background: #fff; border-radius: 4px 16px 16px 16px; color: var(--ink); text-decoration: none; box-shadow: 0 1px 0 rgba(14,17,22,.06); transition: transform .15s, box-shadow .15s; }
-  .fund-runway ol > li > a:hover { transform: translateX(4px); box-shadow: 0 10px 24px rgba(14,17,22,.1); }
-  .rw-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .runway-head a:hover { color: var(--green-dark); }
+  .fund-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fund-cards > li { display: flex; }
+  .fund-cards > li > a { flex: 1; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px; background: #fff; border: 1px solid rgba(14,17,22,.08); border-radius: 16px; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(14,17,22,.05); transition: transform .15s, box-shadow .15s; }
+  .fund-cards > li > a:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(14,17,22,.1); }
+  .rw-date { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 56px; height: 60px; border-radius: 12px; background: #fff; border: 2px solid var(--ink); line-height: 1; }
+  .rw-date b { font-size: 22px; font-weight: 800; }
+  .rw-date small { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
+  .fund-cards > li.soon .rw-date { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .rw-body { display: grid; gap: 6px; min-width: 0; }
+  .rw-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
   .rw-type { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); }
   .rw-left { flex: none; font-size: 12px; font-weight: 800; color: var(--ink-2); background: #eef1ef; border-radius: 999px; padding: 2px 9px; }
-  .fund-runway ol > li.soon .rw-left { background: #fdecd3; color: var(--amber); }
-  .fund-runway ol strong { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.28; }
+  .fund-cards > li.soon .rw-left { background: #fdecd3; color: var(--amber); }
+  .fund-cards strong { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.3; }
   .rw-org { font-size: 14px; color: var(--muted); }
-  .rw-more { margin-top: 16px; margin-left: 72px; background: rgba(255,255,255,.55); border: 1px solid rgba(14,17,22,.1); border-radius: 16px; }
-  .rw-more summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; cursor: pointer; font-weight: 800; font-size: 15px; }
+  .rw-more { margin-top: 16px; background: rgba(255,255,255,.6); border: 1px solid rgba(14,17,22,.1); border-radius: 16px; }
+  .rw-more summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; cursor: pointer; font-weight: 800; font-size: 15px; }
   .rw-more summary::-webkit-details-marker { display: none; }
   .rw-more summary i { font-style: normal; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 16px; transition: transform .2s; }
   .rw-more[open] summary i { transform: rotate(45deg); }
   .rw-more summary:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; border-radius: 16px; }
-  .rw-group { padding: 4px 18px 14px; }
-  .rw-gname { margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); }
+  .rw-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 28px; padding: 4px 20px 16px; }
+  .rw-gname { margin: 0 0 4px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); }
   .rw-gname span { color: var(--muted); }
-  .rw-group ul { list-style: none; margin: 0; padding: 0; }
+  .rw-group ul { list-style: none; margin: 0 0 12px; padding: 0; }
   .rw-group li + li { border-top: 1px solid rgba(14,17,22,.08); }
-  .rw-group a { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; padding: 9px 0; color: var(--ink); text-decoration: none; }
+  .rw-group a { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; padding: 9px 0; color: var(--ink); text-decoration: none; }
   .rw-group a:hover b { color: var(--green-dark); }
   .rg-date { font-size: 13px; font-weight: 800; white-space: nowrap; padding-top: 1px; }
   .rg-txt { display: grid; gap: 1px; min-width: 0; }
-  .rg-txt b { font-size: 15px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .rg-txt b { font-size: 15px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .rg-txt small { font-size: 13px; color: var(--muted); }
-  @media (max-width: 900px) {
-    .fund-band { padding: 56px 0; }
-    .fund-grid2 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .fund-intro, .fund-runway { order: 0; }
-    .fund-intro .actions .btn { flex: 1; text-align: center; }
+  @media (max-width: 1100px) {
+    .fund-wrap { grid-template-columns: minmax(0, 1fr); }
+    .fund-actions { grid-column: 1; grid-row: 6; padding: 0; margin-top: 20px; }
+    .fund-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .fund-cards > li > a { padding: 14px 16px; }
   }
-  @media (max-width: 480px) {
-    .rw-more { margin-left: 0; }
-    .fund-stats dd { font-size: 26px; }
-    .fund-stats dt { font-size: 10.5px; }
-    .fund-stats div + div { padding-left: 10px; }
-    .rw-date { width: 48px; height: 48px; }
-    .fund-runway ol > li { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
-    .fund-runway ol::before { left: 23px; }
-    .fund-runway ol strong { font-size: 17px; }
+  @media (max-width: 640px) {
+    .fund-band { padding: 44px 0 52px; }
+    .fund-head h2 { font-size: 30px; }
+    .fund-intro { font-size: 16px; }
+    .fund-chips { flex-wrap: nowrap; overflow-x: auto; margin: 22px -24px 0; padding: 16px 24px 4px; scrollbar-width: none; }
+    .fund-chips::-webkit-scrollbar { display: none; }
+    .fund-soon { margin-top: 24px; }
+    .fund-cards > li > a { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
+    .rw-date { width: 48px; height: 52px; }
+    .rw-date b { font-size: 19px; }
+    .fund-cards strong { font-size: 17px; }
+    .rw-more summary { padding: 14px 16px; }
+    .rw-groups { padding: 0 16px 12px; }
+    .fund-actions { flex-direction: column; }
+    .fund-actions .btn { text-align: center; }
   }
 </style>

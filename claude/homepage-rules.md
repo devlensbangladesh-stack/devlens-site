@@ -33,7 +33,7 @@ If no photo of the event itself is available, use any other publicly available p
 
 ## Funding box (`funding`)
 - Items with `title`, `funder`, `deadline` (YYYY-MM-DD), `url`. Remove items past their deadline; keep it in step with the funding page.
-- The homepage shows this list in the funding band under the jobs band (owner request, 6 Dec 2026): the three soonest deadlines as a "Deadline runway" timeline, with every other open call from the funding page in a collapsible list grouped by This week, Next week, Later and Rolling, beside an intro with counts and type chips taken from the funding page itself (src/lib/funding.js). Keep short, clear titles (under about 70 characters) and the funder's short name, and use the same `url` as the funding page row so the call type matches. Add every new call here as well as on the funding page.
+- The homepage shows this list in the funding band under the jobs band (owner request, 6 Dec 2026; layout reworked the same day for clarity): heading, intro and buttons on top, a chip row (Closing this week plus one chip per call type, counts from src/lib/funding.js), the three soonest deadlines as cards side by side ("Closing soonest"), then every other open call grouped by This week, Next week, Later and Rolling. The grouped list is open by default on wide screens and folded on phones. Keep short, clear titles (under about 70 characters) and the funder's short name, and use the same `url` as the funding page row so the call type matches. Add every new call here as well as on the funding page.
 
 ## Devlens Special (`special`, `pinnedSpecials`)
 - See `devlens-specials-pipeline.md`.
