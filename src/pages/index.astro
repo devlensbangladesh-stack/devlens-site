@@ -280,7 +280,7 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
       <div class="wrap fund-wrap">
         <div class="fund-head">
           <span class="fund-pill">Funding and grants</span>
-          <h2 id="fund-h"><span class="mark">{fundLive.length} open calls</span> for NGOs, CSOs and suppliers</h2>
+          <h2 id="fund-h">{fundLive.length} open calls for NGOs, CSOs and suppliers</h2>
         </div>
         <p class="fund-intro">Grants, calls for proposals, tenders and consultancies from {fundFunders} funders, including donors, UN agencies and INGOs. Each one is checked against the funder's own notice and links straight to it.</p>
         <div class="fund-actions">
@@ -419,7 +419,6 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
   .fund-chips, .fund-soon, .rw-more { grid-column: 1 / -1; }
   .fund-pill { display: inline-block; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: #e8f5ee; }
   .fund-head h2 { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 46px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin: 14px 0 12px; }
-  .fund-head h2 .mark { background: linear-gradient(transparent 62%, rgba(18,184,134,.45) 62%); padding: 0 2px; }
   .fund-intro { margin: 0; max-width: 680px; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
   .fund-btn { background: var(--ink); color: #fff; padding: 12px 20px; }
   .fund-btn:hover { background: var(--green-dark); color: #fff; }
