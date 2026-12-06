@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "actionaid-study-climate-disasters-debt-raise-violence-against-women",
-    "label": "Gender · Climate",
-    "headline": "Climate disasters and debt raise violence risk for women, ActionAid study finds",
-    "summary": "A study in eight climate-hit upazilas finds lost income and high-interest loans after cyclones and floods fuel abuse, child marriage and trafficking. ActionAid calls for cash instead of loans and a pause on microcredit instalments after disasters."
+    "slug": "bangladesh-confirms-first-mpox-case-saudi-returnee-51-contacts-traced",
+    "label": "Health · Mpox",
+    "headline": "Bangladesh confirms first mpox case; 51 contacts traced",
+    "summary": "IEDCR confirmed the country's first mpox case on 6 December in a man back from Saudi Arabia. He is recovering at the Infectious Diseases Hospital in Dhaka, and 51 contacts, including health workers, are being monitored."
   },
   "alsoToday": {
-    "slug": "garment-workers-dismissed-after-wage-rise-1573-cases-bgmea-costs",
-    "label": "Labour · Garments",
-    "headline": "Garment factories shed at least 1,573 workers after wage rise",
-    "summary": "Workers say senior staff and protesters are being dismissed or suspended in Savar, Ashulia and Gazipur. BGMEA puts the industry's extra wage costs at Tk 6,950 crore, and brands propose yearly inflation-linked wage reviews.",
+    "slug": "unesco-gem-report-only-38-percent-complete-higher-secondary-bangladesh",
+    "label": "Education · Dropouts",
+    "headline": "Only 38% finish higher secondary in Bangladesh: UNESCO",
+    "summary": "UNESCO's 2026 GEM Report puts higher secondary completion at 38%, against 57% across South Asia; only Afghanistan does worse in SAARC. About 550,000 regular students skipped this year's HSC. UNESCO presents its recommendations in Dhaka on 8 December.",
     "plus": [
+      "devlens-analysis-ganges-water-treaty-expires-12-december-what-next",
+      "measles-deaths-reach-1422-suspected-cases-273286-dengue-eases",
+      "16-days-bogura-factory-worker-raped-on-way-home-night-shift-three-held",
+      "pabna-mental-hospital-patient-dies-after-fight-on-ward-murder-case",
+      "universal-pension-scheme-roadshow-71-routes-dhaka-380416-registered",
+      "actionaid-study-climate-disasters-debt-raise-violence-against-women",
+      "garment-workers-dismissed-after-wage-rise-1573-cases-bgmea-costs",
       "devlens-research-summary-bids-graduate-unemployment-doubles-13-5-percent",
       "un-security-council-open-briefing-myanmar-rohingya-same-day-rights-council",
       "shastho-batayon-16263-health-helpline-shut-125568-calls-unanswered",
@@ -210,11 +217,17 @@
     "published": "2026-12-04"
   },
   "pills": {
-    "fundingOpen": 14,
-    "newReports": 38,
-    "keyNumbers": 55
+    "fundingOpen": 12,
+    "newReports": 39,
+    "keyNumbers": 56
   },
   "numbers": [
+    {
+      "topic": "Education",
+      "value": "38%",
+      "label": "Share of young people in Bangladesh who completed higher secondary education in 2024, against 57% across South Asia and 61% worldwide",
+      "source": "UNESCO GEM Report 2026, Dec 2026"
+    },
     {
       "topic": "Education · Jobs",
       "value": "13.5%",
@@ -242,27 +255,9 @@
         "now": 141590,
         "nowText": "Tk 1,41,590 cr"
       }
-    },
-    {
-      "topic": "Disaster · Losses",
-      "value": "$21bn",
-      "label": "Direct disaster losses to households in Bangladesh in 2015-2020, nearly ten times the 2009-2014 figure, while cyclone death rates fell a hundredfold since 1970",
-      "source": "RIMES assessment, Dec 2026"
     }
   ],
   "funding": [
-    {
-      "title": "UNDP solar for Cox's Bazar plastic recovery sites",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-06",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52001"
-    },
-    {
-      "title": "D-Prize poverty solutions funding",
-      "funder": "D-Prize",
-      "deadline": "2026-12-06",
-      "url": "https://d-prize.org/"
-    },
     {
       "title": "UNDP RFP: AIPL Lab practitioner platform and advisory",
       "funder": "UNDP Bangladesh",
@@ -352,22 +347,23 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "6 Dec",
-      "headline": "ActionAid: climate disasters and debt raise violence risk for women",
-      "text": "An ActionAid study in eight climate-hit upazilas found lost income and high-interest loans after disasters fuel abuse, child marriage and trafficking. It urges cash instead of loans and GBV prevention in the Standing Orders on Disaster.",
+      "date": "7 Dec",
+      "headline": "Bogura factory worker raped on her way home from a shift; three held",
+      "text": "Police in Bogura's Shajahanpur arrested three men on 6 December after a young factory worker was taken at knifepoint and raped as she walked home from a night shift. Her mother filed the case under the Women and Children Repression Prevention Act.",
       "sources": [
         {
-          "name": "bdnews24.com",
-          "url": "https://bangla.bdnews24.com/bangladesh/2q2vukrphd"
+          "name": "Prothom Alo",
+          "url": "https://www.prothomalo.com/bangladesh/district/n6fa1cnhdw"
         },
         {
           "name": "Devlens",
-          "url": "/2026/12/06/actionaid-study-climate-disasters-debt-raise-violence-against-women/"
+          "url": "/2026/12/07/16-days-bogura-factory-worker-raped-on-way-home-night-shift-three-held/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "16-days-bogura-factory-worker-raped-on-way-home-night-shift-three-held",
       "actionaid-study-climate-disasters-debt-raise-violence-against-women",
       "16-days-sherpur-madrasa-teacher-detained-rape-10-year-old-boy",
       "16-days-satkhira-teacher-held-child-harassment-dhamrai-rape-verdict-22-years",
@@ -411,8 +407,8 @@
       }
     ],
     "strip": {
-      "text": "Climate disasters and debt raise violence risk for women, ActionAid finds",
-      "url": "/2026/12/06/actionaid-study-climate-disasters-debt-raise-violence-against-women/",
+      "text": "Bogura factory worker raped on way home from shift; three held",
+      "url": "/2026/12/07/16-days-bogura-factory-worker-raped-on-way-home-night-shift-three-held/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },

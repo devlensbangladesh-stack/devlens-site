@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "events": [
     {
       "id": "16-days-2026",
@@ -747,6 +747,45 @@
       "summary": "Three days of first-phase technical talks on a free trade agreement, aimed at keeping market access after LDC graduation. Labour standards and wages are likely to feature.",
       "url": "https://unb.com.bd/category/Business/govt-eyes-permanent-wage-framework-to-stave-off-labour-unrest/202071",
       "source": "UNB"
+    },
+    {
+      "id": "unesco-gem-report-bangladesh-dialogue-2026",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "kind": "Dialogue",
+      "place": "Dhaka",
+      "title": "National policy dialogue on UNESCO's 2026 GEM Report findings for Bangladesh",
+      "organiser": "UNESCO Dhaka",
+      "summary": "UNESCO's Dhaka office presents the Bangladesh findings of the 2026 Global Education Monitoring Report, including a 38% higher secondary completion rate, with policy recommendations for officials and education groups.",
+      "url": "https://en.prothomalo.com/youth/education/evklh44scw",
+      "source": "Prothom Alo",
+      "coverage": "unesco-gem-report-only-38-percent-complete-higher-secondary-bangladesh"
+    },
+    {
+      "id": "ganges-water-treaty-expiry-2026",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "kind": "Deadline",
+      "place": "Bangladesh and India",
+      "title": "1996 Ganges Water Sharing Treaty expires",
+      "organiser": "Governments of Bangladesh and India",
+      "summary": "The 30-year treaty that shares dry-season Ganges water at Farakka expires. India had not responded to Bangladesh's calls for renewal talks as of 6 December.",
+      "url": "https://www.thedailystar.net/business/global-economy/south-asia/news/ganges-treaty-expires-six-days-india-yet-respond-calls-talks-4354156",
+      "source": "The Daily Star",
+      "coverage": "devlens-analysis-ganges-water-treaty-expires-12-december-what-next"
+    },
+    {
+      "id": "universal-pension-roadshow-dhaka-2026",
+      "start": "2026-12-06",
+      "end": "2026-12-26",
+      "kind": "Campaign",
+      "place": "Dhaka (71 routes)",
+      "title": "Universal Pension Scheme roadshow across Dhaka",
+      "organiser": "National Pension Authority",
+      "summary": "A 21-day roadshow with two campaign vehicles on 71 routes, including the Korail slum area, explaining how workers, the self-employed and migrants can join the Universal Pension Scheme.",
+      "url": "https://unb.com.bd/category/Bangladesh/npa-launches-21-day-roadshow-to-encourage-enrolment-in-universal-pension-scheme/202157",
+      "source": "UNB",
+      "coverage": "universal-pension-scheme-roadshow-71-routes-dhaka-380416-registered"
     }
   ]
 }
