@@ -33,6 +33,7 @@ If no photo of the event itself is available, use any other publicly available p
 
 ## Funding box (`funding`)
 - Items with `title`, `funder`, `deadline` (YYYY-MM-DD), `url`. Remove items past their deadline; keep it in step with the funding page.
+- The homepage shows this list as the "Funding open now" section (owner request, 6 Dec 2026): the six soonest deadlines as cards, under the jobs band. Keep short, clear titles (under about 70 characters) and the funder's short name. Add every new call here as well as on the funding page.
 
 ## Devlens Special (`special`, `pinnedSpecials`)
 - See `devlens-specials-pipeline.md`.

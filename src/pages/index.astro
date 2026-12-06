@@ -26,6 +26,10 @@ const specialPosts = posts.filter((p) => p.categories.includes('devlens-special'
 const specialPool = specialPosts.filter((p) => p.slug !== home.lead.slug);
 const specialLatest = specialPool[0];
 const specialOlder = specialPool.slice(1, 6);
+// Homepage funding section (owner request, 6 Dec 2026): open calls from home.json `funding`, soonest deadline first.
+const fundingOpen = (home.funding || []).filter((f) => !f.deadline || f.deadline >= today).sort((x, y) => (x.deadline || '9999').localeCompare(y.deadline || '9999'));
+const fundingShow = fundingOpen.slice(0, 6);
+const fundWhen = (iso) => { if (!iso) return 'Rolling deadline'; const n = daysBetween(today, iso); return n <= 0 ? 'Closes today' : n === 1 ? 'Closes tomorrow' : `Closes in ${n} days`; };
 const leadImg = lead?.image?.src;
 const spot = home.spotlight;
 const spotOn = spot && today >= spot.start && today <= spot.until;
@@ -234,6 +238,36 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
     </div>
   </section>
 
+  {fundingShow.length > 0 && (
+    <section class="section funding-home" aria-labelledby="fund-h">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Grants, calls and tenders</p><h2 id="fund-h"><span style="color:#12b886">■</span> Funding open now</h2></div>
+          <a href="/funding/">All {home.pills.fundingOpen} open calls ↗</a>
+        </div>
+        <ul class="fund-grid">
+          {fundingShow.map((f) => {
+            const [d, m] = f.deadline ? dayMonth(f.deadline) : ['', ''];
+            const soon = f.deadline && daysBetween(today, f.deadline) <= 3;
+            return (
+              <li data-fund-deadline={f.deadline || ''}>
+                <a href={f.url} target="_blank" rel="noopener">
+                  <span class={`fund-date${soon ? ' soon' : ''}`}>{f.deadline ? <><b>{d}</b><small>{m}</small></> : <small>Rolling</small>}</span>
+                  <span class="fund-txt">
+                    <strong>{f.title}</strong>
+                    <span class="fund-org">{f.funder}</span>
+                    <span class={`fund-when${soon ? ' soon' : ''}`}>{fundWhen(f.deadline)}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="fund-foot">Every call is checked against the funder's own notice. <a href="/submit/">Send us a funding opportunity →</a></p>
+      </div>
+    </section>
+  )}
+
   {specialLatest && (
     <section class="section special">
       <div class="wrap">
@@ -288,5 +322,33 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
       var d = s.querySelector('[data-spot-day]'); if (d) d.textContent = 'Day ' + n + ' of ' + s.dataset.spotDays;
     })();
   </script>
+  <script is:inline>
+    (function () {
+      // Hide funding calls whose deadline has passed since the last build (Dhaka date).
+      var t = new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
+      document.querySelectorAll('[data-fund-deadline]').forEach(function (li) { var d = li.dataset.fundDeadline; if (d && d < t) li.remove(); });
+      var g = document.querySelector('.fund-grid'); if (g && !g.children.length) { var sec = g.closest('section'); if (sec) sec.remove(); }
+    })();
+  </script>
   <script type="application/json" id="jobs-data" set:html={JSON.stringify(jobsData.jobs.map((j) => ({ s: j.sector, d: j.deadline })))} />
 </Base>
+<style>
+  .funding-home { border-top: 1px solid var(--line); }
+  .funding-home .section-head .eyebrow { margin-bottom: 6px; }
+  .fund-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fund-grid a { display: flex; gap: 16px; align-items: flex-start; height: 100%; box-sizing: border-box; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .fund-grid a:hover { border-color: var(--green); box-shadow: 0 10px 28px rgba(14,17,22,.08); transform: translateY(-2px); }
+  .fund-date { flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; background: var(--sand); color: var(--ink); font-weight: 800; line-height: 1; }
+  .fund-date b { font-size: 22px; }
+  .fund-date small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
+  .fund-date.soon { background: var(--amber); color: #fff; }
+  .fund-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .fund-txt strong { font-size: 16px; line-height: 1.35; }
+  .fund-org { font-size: 14px; color: var(--muted); }
+  .fund-when { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green-dark); margin-top: 4px; }
+  .fund-when.soon { color: var(--amber); }
+  .fund-foot { margin: 20px 0 0; font-size: 15px; color: var(--muted); }
+  .fund-foot a { font-weight: 700; }
+  @media (max-width: 900px) { .fund-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 600px) { .fund-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
