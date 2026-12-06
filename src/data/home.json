@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "un-human-rights-council-special-session-rohingya-7-december-icj",
-    "label": "Rohingya · Accountability",
-    "headline": "UN rights council calls special session on Rohingya for 7 December",
-    "summary": "Backed by 25 council members and Bangladesh, the Geneva meeting follows the ICJ finding that Myanmar breached the Genocide Convention. It is a test of whether member states pair words with money for the camps."
+    "slug": "actionaid-study-climate-disasters-debt-raise-violence-against-women",
+    "label": "Gender · Climate",
+    "headline": "Climate disasters and debt raise violence risk for women, ActionAid study finds",
+    "summary": "A study in eight climate-hit upazilas finds lost income and high-interest loans after cyclones and floods fuel abuse, child marriage and trafficking. ActionAid calls for cash instead of loans and a pause on microcredit instalments after disasters."
   },
   "alsoToday": {
-    "slug": "devlens-analysis-interest-bill-overtakes-development-spending-first-time",
-    "label": "Analysis · Public finance",
-    "headline": "Bangladesh's interest bill overtakes development spending",
-    "summary": "The state paid Tk 1.42 lakh crore in interest in 2025-26, slightly more than it spent on development. Revenue is short and aid is falling, so schools, clinics and NGO partners face tighter money.",
+    "slug": "garment-workers-dismissed-after-wage-rise-1573-cases-bgmea-costs",
+    "label": "Labour · Garments",
+    "headline": "Garment factories shed at least 1,573 workers after wage rise",
+    "summary": "Workers say senior staff and protesters are being dismissed or suspended in Savar, Ashulia and Gazipur. BGMEA puts the industry's extra wage costs at Tk 6,950 crore, and brands propose yearly inflation-linked wage reviews.",
     "plus": [
+      "devlens-research-summary-bids-graduate-unemployment-doubles-13-5-percent",
+      "un-security-council-open-briefing-myanmar-rohingya-same-day-rights-council",
+      "shastho-batayon-16263-health-helpline-shut-125568-calls-unanswered",
+      "bids-brac-khichuri-index-day-wage-buys-two-meals-not-three",
+      "sundarbans-smart-pass-permit-forest-user-cards-30000-forest-workers",
+      "un-human-rights-council-special-session-rohingya-7-december-icj",
+      "devlens-analysis-interest-bill-overtakes-development-spending-first-time",
       "who-pays-for-health-care-bangladesh-aid-falls-dengue-measles",
       "shishu-swarga-children-disabilities-every-upazila-23-pilot-muhit",
       "bangladeshi-workers-mongolia-59-stranded-unpaid-frostbite-plea",
@@ -204,10 +211,24 @@
   },
   "pills": {
     "fundingOpen": 13,
-    "newReports": 36,
-    "keyNumbers": 54
+    "newReports": 38,
+    "keyNumbers": 55
   },
   "numbers": [
+    {
+      "topic": "Education · Jobs",
+      "value": "13.5%",
+      "label": "Unemployment among people with a university or college degree in 2024, double the 2013 rate, while the national rate fell to 3.7%",
+      "source": "BIDS Youth Watch 2026 (BBS Labour Force Survey), Dec 2026",
+      "compare": {
+        "beforeLabel": "2013",
+        "before": 6.7,
+        "beforeText": "6.7%",
+        "nowLabel": "2024",
+        "now": 13.5,
+        "nowText": "13.5%"
+      }
+    },
     {
       "topic": "Finance · Debt",
       "value": "Tk 1.42 lakh cr",
@@ -227,20 +248,6 @@
       "value": "$21bn",
       "label": "Direct disaster losses to households in Bangladesh in 2015-2020, nearly ten times the 2009-2014 figure, while cyclone death rates fell a hundredfold since 1970",
       "source": "RIMES assessment, Dec 2026"
-    },
-    {
-      "topic": "Health · Dengue",
-      "value": "44,691",
-      "label": "Dengue cases recorded in November 2026, the most for any November, ahead of 40,716 in November 2023",
-      "source": "DGHS via Prothom Alo, Dec 2026",
-      "compare": {
-        "beforeLabel": "November 2025",
-        "before": 24535,
-        "beforeText": "24,535",
-        "nowLabel": "November 2026",
-        "now": 44691,
-        "nowText": "44,691"
-      }
     }
   ],
   "funding": [
@@ -339,22 +346,23 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "5 Dec",
-      "headline": "Sherpur madrasa teacher held over alleged rape of 10-year-old boy",
-      "text": "Police in Nalitabari detained a hifz madrasa teacher after a boy told his family he had been raped on 24 November; other parents allege earlier incidents. In Dhaka, Nari Hitoishee Foundation held a 16 Days seminar on legal aid and online harassment.",
+      "date": "6 Dec",
+      "headline": "ActionAid: climate disasters and debt raise violence risk for women",
+      "text": "An ActionAid study in eight climate-hit upazilas found lost income and high-interest loans after disasters fuel abuse, child marriage and trafficking. It urges cash instead of loans and GBV prevention in the Standing Orders on Disaster.",
       "sources": [
         {
-          "name": "Prothom Alo",
-          "url": "https://www.prothomalo.com/bangladesh/district/qljlnecvkj"
+          "name": "bdnews24.com",
+          "url": "https://bangla.bdnews24.com/bangladesh/2q2vukrphd"
         },
         {
           "name": "Devlens",
-          "url": "/2026/12/05/16-days-sherpur-madrasa-teacher-detained-rape-10-year-old-boy/"
+          "url": "/2026/12/06/actionaid-study-climate-disasters-debt-raise-violence-against-women/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "actionaid-study-climate-disasters-debt-raise-violence-against-women",
       "16-days-sherpur-madrasa-teacher-detained-rape-10-year-old-boy",
       "16-days-satkhira-teacher-held-child-harassment-dhamrai-rape-verdict-22-years",
       "high-court-upholds-section-9kha-false-promise-marriage-10-directives",
@@ -397,8 +405,8 @@
       }
     ],
     "strip": {
-      "text": "Sherpur madrasa teacher held over alleged rape of 10-year-old boy",
-      "url": "/2026/12/05/16-days-sherpur-madrasa-teacher-detained-rape-10-year-old-boy/",
+      "text": "Climate disasters and debt raise violence risk for women, ActionAid finds",
+      "url": "/2026/12/06/actionaid-study-climate-disasters-debt-raise-violence-against-women/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },

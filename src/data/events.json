@@ -695,6 +695,58 @@
       "summary": "The national day marking victory in the 1971 Liberation War, and a public holiday on the government's 2026 list. Government offices, banks and many NGO offices close.",
       "url": "https://www.thedailystar.net/news/bangladesh/news/govt-announces-official-list-public-holidays-2026-4031596",
       "source": "The Daily Star"
+    },
+    {
+      "id": "abcd-bids-conference-2026",
+      "start": "2026-12-06",
+      "end": "2026-12-07",
+      "kind": "Conference",
+      "place": "Multipurpose Hall, Bangladesh Military Museum, Dhaka",
+      "title": "Annual BIDS Conference on Development 2026: Roads to Recovery",
+      "organiser": "Bangladesh Institute of Development Studies (BIDS)",
+      "summary": "Two days of new research on the economy, jobs, food prices and migration. Day one papers include the BIDS-BRAC Khichuri Index (a day's wage buys about two meals, not three) and Youth Watch 2026 (graduate unemployment at 13.5%).",
+      "url": "https://bids.org.bd/page/abcd2026",
+      "source": "BIDS",
+      "coverage": "bids-brac-khichuri-index-day-wage-buys-two-meals-not-three",
+      "coverageLabel": "Khichuri Index"
+    },
+    {
+      "id": "unsc-myanmar-open-briefing-2026-12-07",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "kind": "Meeting",
+      "place": "UN Headquarters, New York",
+      "title": "UN Security Council open briefing on Myanmar",
+      "organiser": "UN Security Council",
+      "summary": "The first open Security Council briefing on Myanmar since April 2024, requested by the UK after the ICJ genocide ruling, on the same day as the Human Rights Council special session on the Rohingya.",
+      "url": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/2-un-councils-discuss-rohingya-crisis-the-same-day-4353766",
+      "source": "The Daily Star",
+      "coverage": "un-security-council-open-briefing-myanmar-rohingya-same-day-rights-council"
+    },
+    {
+      "id": "actionaid-5-10-15-conference-2026",
+      "start": "2026-12-05",
+      "end": "2026-12-05",
+      "kind": "Conference",
+      "place": "Gulshan, Dhaka",
+      "title": "ActionAid conference: climate change and gender-based violence findings",
+      "organiser": "ActionAid Bangladesh",
+      "summary": "ActionAid presented preliminary findings from eight climate-hit upazilas: disasters, debt and lost income raise the risk of violence, child marriage and trafficking. It called for cash instead of loans after disasters and GBV prevention in the Standing Orders on Disaster.",
+      "url": "https://bangla.bdnews24.com/bangladesh/2q2vukrphd",
+      "source": "bdnews24.com",
+      "coverage": "actionaid-study-climate-disasters-debt-raise-violence-against-women"
+    },
+    {
+      "id": "eu-bangladesh-fta-talks-round-1",
+      "start": "2026-12-15",
+      "end": "2026-12-17",
+      "kind": "Meeting",
+      "place": "To be announced",
+      "title": "First round of EU-Bangladesh free trade agreement talks",
+      "organiser": "Ministry of Commerce and the European Union",
+      "summary": "Three days of first-phase technical talks on a free trade agreement, aimed at keeping market access after LDC graduation. Labour standards and wages are likely to feature.",
+      "url": "https://unb.com.bd/category/Business/govt-eyes-permanent-wage-framework-to-stave-off-labour-unrest/202071",
+      "source": "UNB"
     }
   ]
 }
