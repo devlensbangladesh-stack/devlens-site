@@ -2,6 +2,7 @@
 import Base from '../../../../layouts/Base.astro';
 import { posts, postUrl, catName, fmtDate, fmtShort, firstImage, openJobs, dhakaToday, jobsData, jobHref, hasJobPage, storyJobSectors } from '../../../../lib/data.js';
 import { live as fundLive, text as plain } from '../../../../lib/funding.js';
+import SignupForm from '../../../../components/SignupForm.astro';
 
 export function getStaticPaths() {
   return posts.map((p) => {
@@ -118,6 +119,11 @@ const share = [
             )}
           </aside>
         )}
+        <aside class="brief-box" aria-labelledby="brief-h">
+          <h2 id="brief-h">Get the Devlens Brief</h2>
+          <p>The week's development-sector news, open jobs and funding calls in Bangladesh, every Sunday morning.</p>
+          <SignupForm button="Subscribe free" />
+        </aside>
         <div class="article-foot">
           {post.tags?.length > 0 && <p>Topics: {post.tags.map((t, k) => <>{k > 0 && ' · '}<a href={`/tag/${t}/`}>{t.replace(/-/g, ' ')}</a></>)}</p>}
           <p>Spotted an error? <a href="/submit/">Tell us</a> and we will correct it. Read our <a href="/editorial-standards/">editorial standards</a>.</p>

@@ -1229,3 +1229,8 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .opps .opp .o { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
 .opps .opp:hover .t { text-decoration: underline; }
 .opps-more { display: inline-block; margin: 8px 0 14px; font-size: 14px; font-weight: 700; color: var(--green-dark); }
+
+/* Newsletter sign-up under stories */
+.brief-box { margin: 28px 0 8px; padding: 22px; border-radius: 16px; background: var(--sand); }
+.brief-box h2 { font-size: 20px; margin: 0 0 4px; }
+.brief-box > p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
