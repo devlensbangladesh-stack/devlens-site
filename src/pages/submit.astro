@@ -52,7 +52,7 @@ const places = ['Nationwide', 'Dhaka', 'Chattogram', "Cox's Bazar", 'Khulna', 'R
             </div>
           </div>
           <div class="sub-field">
-            <label for="f-url" id="l-url">Link to the original source *</label>
+            <label for="f-url" id="l-url">Link to the original source (optional)</label>
             <input id="f-url" type="url" inputmode="url" placeholder="https://" />
             <p class="sub-hint" id="h-url">A press release, report PDF, circular or official page. We cite original sources.</p>
             <p class="sub-err" id="e-url"></p>
@@ -185,12 +185,12 @@ const places = ['Nationwide', 'Dhaka', 'Chattogram', "Cox's Bazar", 'Khulna', 'R
   const form = $('sub-form');
   const typeName = Object.fromEntries(types);
   const labels = {
-    news: { date: 'Date published', url: 'Link to the original source *', summary: 'Short summary *', hint: 'A press release, report or official page. We cite original sources.' },
-    research: { date: 'Date published', url: 'Link to the report or PDF *', summary: 'Key findings *', hint: 'Link to the full report or the publisher page.' },
-    funding: { date: 'Application deadline', url: 'Link to the official call *', summary: 'Who can apply, amount and focus *', hint: 'The funder\'s own page or call document.' },
-    job: { date: 'Application deadline', url: 'Link to the job advert *', summary: 'Role, duty station and contract *', hint: 'The employer\'s own vacancy page or circular.' },
-    event: { date: 'Event date', url: 'Link to the event or registration page *', summary: 'What, where, who should attend *', hint: 'Registration or information page.' },
-    correction: { date: 'Date of the Devlens story', url: 'Link to the Devlens story *', summary: 'What is wrong and what is correct *', hint: 'Please give a source for the correct information in your summary.' },
+    news: { date: 'Date published', url: 'Link to the original source (optional)', summary: 'Short summary *', hint: 'A press release, report or official page. We cite original sources.' },
+    research: { date: 'Date published', url: 'Link to the report or PDF (optional)', summary: 'Key findings *', hint: 'Link to the full report or the publisher page.' },
+    funding: { date: 'Application deadline', url: 'Link to the official call (optional)', summary: 'Who can apply, amount and focus *', hint: 'The funder\'s own page or call document.' },
+    job: { date: 'Application deadline', url: 'Link to the job advert (optional)', summary: 'Role, duty station and contract *', hint: 'The employer\'s own vacancy page or circular.' },
+    event: { date: 'Event date', url: 'Link to the event or registration page (optional)', summary: 'What, where, who should attend *', hint: 'Registration or information page.' },
+    correction: { date: 'Date of the Devlens story', url: 'Link to the Devlens story (optional)', summary: 'What is wrong and what is correct *', hint: 'Please give a source for the correct information in your summary.' },
   };
   const f = (id) => $(id).value.trim();
   const type = () => (form.querySelector('input[name="type"]:checked') || {}).value || 'news';
@@ -219,7 +219,7 @@ const places = ['Nationwide', 'Dhaka', 'Chattogram', "Cox's Bazar", 'Khulna', 'R
     const check = (k, cond, msg) => { if (!cond) { err(k, msg); ok = false; } else err(k, ''); };
     check('title', f('f-title').length >= 10, 'Please give a headline of at least 10 characters.');
     check('org', f('f-org').length >= 2, 'Please name the organisation.');
-    check('url', validUrl(f('f-url')), 'Please add a full link starting with https://');
+    check('url', !f('f-url') || validUrl(f('f-url')), 'Please add a full link starting with https://, or leave it empty.');
     check('summary', f('f-summary').length >= 40, 'Please add a summary of at least 40 characters.');
     check('sector', chosen().length > 0, 'Choose at least one sector.');
     check('name', f('f-name').length >= 2, 'Please enter your name.');
@@ -238,7 +238,7 @@ const places = ['Nationwide', 'Dhaka', 'Chattogram', "Cox's Bazar", 'Khulna', 'R
       'Location: ' + $('f-place').value,
     ];
     if ($('f-date').value) lines.push(labels[t].date + ': ' + fmtDate($('f-date').value));
-    lines.push('Link: ' + f('f-url'), '', 'Summary:', f('f-summary'), '', '---',
+    lines.push('Link: ' + (f('f-url') || 'not given'), '', 'Summary:', f('f-summary'), '', '---',
       'From: ' + f('f-name') + (f('f-role') ? ', ' + f('f-role') : ''),
       'Email: ' + f('f-email'));
     if (f('f-phone')) lines.push('Phone: ' + f('f-phone'));
