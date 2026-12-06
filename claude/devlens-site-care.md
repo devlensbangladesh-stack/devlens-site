@@ -14,7 +14,7 @@ Write in plain English. No em dashes, no hype words.
 
 ## 1. Health (every run)
 1. Clone, `npm ci`, `npm run build`, `node scripts/site-check.mjs --md /tmp/check.md`.
-2. Read any open `site-check` issue (`gh issue list --label site-check`).
+2. Read any open `site-check` issue: `gh api "repos/devlensbangladesh-stack/devlens-site/issues?labels=site-check&state=open"` (use `gh api` REST calls; `gh issue`, `gh pr` and other GraphQL commands are blocked in Claude sessions).
 3. Fix every error. Typical fixes:
    - Broken internal link: find the right URL (often the story's date in the address is wrong) and change only that link.
    - Expired job still built, or past-deadline jobs left in `jobs.json`: remove them.
