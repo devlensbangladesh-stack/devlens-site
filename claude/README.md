@@ -2,6 +2,8 @@
 
 Rules for the scheduled Devlens runs (morning about 05:41 Dhaka, afternoon about 15:41 Dhaka) and for manual updates.
 
+Runs started by a GitHub pull-request webhook, or outside the scheduled windows, must not publish: see section 0 of `publish-workflow.md`.
+
 | File | What it covers |
 |---|---|
 | `devlens-writing-standard.md` | How to write and source stories, analysis and research summaries |
