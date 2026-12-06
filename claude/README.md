@@ -12,6 +12,9 @@ Runs started by a GitHub pull-request webhook, or outside the scheduled windows,
 | `devlens-job-sources.md` | Where to find jobs and how to list them |
 | `homepage-rules.md` | Lead story, Also today, key numbers, funding box |
 | `publish-workflow.md` | Validate, build, push, fallbacks, run log |
+| `devlens-site-care.md` | Weekly site care and growth run: checks, fixes, Search Console, Analytics, report |
+| `devlens-social.md` | Daily LinkedIn and Facebook posts: where, what, how, and what never to do |
+| `site-care-log.md`, `social-log.md` | Logs for the two runs above |
 | `devlens-run-log.md` | One line when a run starts and one with the result (latest 60) |
 | `pending/` | Patches saved when a push fails, applied by the next run |
 

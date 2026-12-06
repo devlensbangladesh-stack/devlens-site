@@ -1,0 +1,52 @@
+name: Site check
+# Builds the site and runs scripts/site-check.mjs (broken links, structured data,
+# sitemap, canonical tags, expired jobs, stalled daily updates).
+# Errors open (or update) one GitHub issue labelled "site-check"; a clean run closes it.
+# Warnings only appear in the run summary; the weekly site-care run reads them.
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'scripts/**', 'public/**', 'astro.config.mjs']
+  schedule:
+    - cron: '47 3 * * *'   # 09:47 Dhaka, after the morning update
+    - cron: '47 11 * * *'  # 17:47 Dhaka, after the afternoon update
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: site-check
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build
+        run: npm ci || npm install; npm run build
+      - name: Check the built site
+        id: check
+        run: |
+          set +e
+          node scripts/site-check.mjs --md report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the site-check issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          gh label create site-check --color d73a4a --description "Problems found by the automatic site check" 2>/dev/null || true
+          open=$(gh issue list --label site-check --state open --json number --jq '.[0].number')
+          run="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if [ "$STATUS" = "1" ]; then
+            { cat report.md; echo; echo "Run: $run"; } > body.md
+            if [ -n "$open" ]; then gh issue edit "$open" --body-file body.md; gh issue comment "$open" --body "Still failing: $run";
+            else gh issue create --title "Site check: problems found on devlensbd.org" --label site-check --body-file body.md; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Fixed: the latest check passed. $run"
+          fi
+          exit 0
