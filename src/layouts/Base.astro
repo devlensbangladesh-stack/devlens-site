@@ -20,6 +20,9 @@ const longDate = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const strip = homeData.spotlight && homeData.spotlight.strip && today >= homeData.spotlight.start && today <= homeData.spotlight.until ? homeData.spotlight : null;
 const stripDay = strip ? Math.round((Date.parse(today) - Date.parse(strip.start)) / 86400000) + 1 : 0;
+// On the homepage, when the bar would repeat the lead story, point it at the campaign section instead (review, 6 Dec 2026).
+const stripRepeatsLead = strip && Astro.url.pathname === '/' && homeData.lead && strip.strip.url && strip.strip.url.includes(homeData.lead.slug);
+const stripMsg = stripRepeatsLead ? { text: 'Campaign news, figures and where to get help', url: '#spotlight' } : strip ? strip.strip : null;
 const ogImage = new URL(image || '/media/2026/11/devlens-share-card.jpg', Astro.site);
 const siteUrl = Astro.site.href.replace(/\/$/, '');
 const orgLd = {
@@ -126,7 +129,7 @@ const nav = [
       <div class="wrap">
         <span class="tag">{strip.title}</span>
         <span class="day" data-strip-day>Day {stripDay} of {strip.days}</span>
-        <a class="msg" href={strip.strip.url}>{strip.strip.text} →</a>
+        <a class="msg" href={stripMsg.url}>{stripMsg.text} →</a>
         {strip.strip.help && <a class="help" href={strip.strip.helpUrl}>{strip.strip.help}</a>}
       </div>
     </div>

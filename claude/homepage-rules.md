@@ -103,3 +103,7 @@ The site already outputs titles, descriptions, social cards, structured data (Ne
 ## Devlens Special section (automatic)
 - The newest live post in the `devlens-special` category is shown as a news card with photo. The next five appear as links under "Earlier specials".
 - No home.json edit is needed. A special with a future `publishAt` stays hidden until it goes live.
+
+## No repeats of the lead in the campaign spotlight (6 Dec 2026)
+- The page code handles this automatically: on the homepage, if the spotlight `today` item or `strip` points to the lead story, the orange bar links to the campaign section instead, "Today in the campaign" shows the newest other campaign story, and the coverage list leaves the lead out.
+- Better still, the daily run should give `spotlight.today` and `spotlight.strip` a different campaign item from the homepage lead when one exists.

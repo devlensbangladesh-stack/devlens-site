@@ -57,6 +57,13 @@ const leadImg = lead?.image?.src;
 const spot = home.spotlight;
 const spotOn = spot && today >= spot.start && today <= spot.until;
 const spotStories = spotOn ? (spot.stories || []).map(bySlug).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date)) : [];
+// No repeats of the homepage lead inside the campaign section (review, 6 Dec 2026): when "Today in the
+// campaign" is the lead story, show the newest other campaign story there, and leave the lead out of the coverage list.
+const leadPath = lead ? postUrl(lead) : '';
+const todayIsLead = !!(spot?.today && leadPath && [spot.today.url, ...(spot.today.sources || []).map((x) => x.url)].some((u) => u && (u === leadPath || u.replace(/^https?:\/\/[^/]+/, '') === leadPath)));
+const spotOthers = spotStories.filter((p) => p.slug !== home.lead.slug);
+const todayAlt = todayIsLead ? spotOthers[0] : null;
+const coverList = todayAlt ? spotOthers.slice(1) : spotOthers;
 const spotHelp = spotOn ? (spot.links || []).filter((l) => /^tel:/.test(l.url)) : [];
 const spotFollow = spotOn ? (spot.links || []).filter((l) => !/^tel:/.test(l.url)) : [];
 const spotStatsAll = spotOn && spot.data ? spot.data.items : [];
@@ -102,7 +109,14 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
           )}
         </div>
         <div class="spot-cols">
-          {spot.today && (
+          {todayAlt ? (
+            <div class="spot-card spot-today">
+              <p class="kicker">Latest in the campaign · {fmtDate(todayAlt.date)}</p>
+              <h3 class="spot-today-h"><a href={postUrl(todayAlt)}>{todayAlt.title}</a></h3>
+              <p>{todayAlt.excerpt}</p>
+              <p class="src"><a href={postUrl(todayAlt)}>Read the story →</a></p>
+            </div>
+          ) : spot.today && (
             <div class="spot-card spot-today">
               <p class="kicker">{spot.todayLabel || 'Today'} · {spot.today.date}</p>
               {spot.today.headline && <h3 class="spot-today-h">{spot.today.headline}</h3>}
@@ -132,21 +146,21 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
               <p class="src">Tap a figure for its source. {spot.data.note || ''}</p>
             </div>
           )}
-          {spotStories.length > 0 && (
+          {coverList.length > 0 && (
             <div class="spot-card spot-cover">
               <p class="kicker">Devlens coverage · {spotStories.length} {spotStories.length === 1 ? 'story' : 'stories'}</p>
-              <a class="spot-feature" href={postUrl(spotStories[0])}>
-                {spotStories[0].image && <img src={spotStories[0].image.src} alt={spotStories[0].image.alt || ''} width="640" height="360" loading="lazy" />}
-                <strong>{spotStories[0].title}</strong>
-                <span>{fmtDate(spotStories[0].date)}</span>
+              <a class="spot-feature" href={postUrl(coverList[0])}>
+                {coverList[0].image && <img src={coverList[0].image.src} alt={coverList[0].image.alt || ''} width="640" height="360" loading="lazy" />}
+                <strong>{coverList[0].title}</strong>
+                <span>{fmtDate(coverList[0].date)}</span>
               </a>
               <ul class="spot-stories">
-                {spotStories.slice(1, 3).map((p) => <li><a href={postUrl(p)}>{p.title}</a><span>{fmtDate(p.date)}</span></li>)}
+                {coverList.slice(1, 3).map((p) => <li><a href={postUrl(p)}>{p.title}</a><span>{fmtDate(p.date)}</span></li>)}
               </ul>
-              {spotStories.length > 3 && (
+              {coverList.length > 3 && (
                 <details class="spot-more">
-                  <summary>Show {spotStories.length - 3} earlier {spotStories.length - 3 === 1 ? 'story' : 'stories'}</summary>
-                  <ul class="spot-stories">{spotStories.slice(3).map((p) => <li><a href={postUrl(p)}>{p.title}</a><span>{fmtDate(p.date)}</span></li>)}</ul>
+                  <summary>Show {coverList.length - 3} earlier {coverList.length - 3 === 1 ? 'story' : 'stories'}</summary>
+                  <ul class="spot-stories">{coverList.slice(3).map((p) => <li><a href={postUrl(p)}>{p.title}</a><span>{fmtDate(p.date)}</span></li>)}</ul>
                 </details>
               )}
             </div>
