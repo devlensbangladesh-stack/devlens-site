@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
-import { jobsData, dhakaToday, jobLabel, fmtShort, fmtDate, daysBetween, DIVISIONS, divisionsOf, jobPath, hasJobPage, employerGroups } from '../lib/data.js';
+import { jobsData, dhakaToday, jobLabel, fmtShort, fmtDate, daysBetween, DIVISIONS, divisionsOf, jobPath, hasJobPage, employerGroups, jobHref } from '../lib/data.js';
 
 const today = dhakaToday();
 const jobs = jobsData.jobs.filter((j) => !j.deadline || j.deadline >= today);
@@ -58,7 +58,7 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
       <p style="color:#6b6f76;margin:0 0 20px"><span data-stat="soon">{soon.length}</span> roles have deadlines on or before <span data-week-out>{dayMonth(weekOut)}</span>. Apply now, these go fast.</p>
       <div class="grid" id="soon-grid">
         {soon.map((j) => { const l = jobLabel(j.deadline, today); return (
-          <a class="mini" href={j.url} style={`border-top-color:${l.color}`}><span class="lab" style={`color:${l.color}`}>{l.text} · {fmtShort(j.deadline)}</span><span class="t">{j.title}</span><span class="o">{j.org} · {j.location}</span></a>
+          <a class="mini" href={jobHref(j)} rel={hasJobPage(j) ? undefined : 'noopener'} style={`border-top-color:${l.color}`}><span class="lab" style={`color:${l.color}`}>{l.text} · {fmtShort(j.deadline)}</span><span class="t">{j.title}</span><span class="o">{j.org} · {j.location}</span></a>
         ); })}
       </div>
     </section>

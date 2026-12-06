@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
 import { live as fundLive, typeCounts as fundTypes, typeOf as fundTypeOf } from '../lib/funding.js';
-import { posts, home, jobsData, bySlug, postUrl, catName, fmtDate, dhakaToday, openJobs, jobLabel, daysBetween } from '../lib/data.js';
+import { posts, home, jobsData, bySlug, postUrl, catName, fmtDate, dhakaToday, openJobs, jobLabel, daysBetween, jobHref } from '../lib/data.js';
 
 const today = dhakaToday();
 const lead = bySlug(home.lead.slug);
@@ -18,7 +18,7 @@ const shortName = { 'Food security and agriculture': 'Food security', 'Governanc
 const featured = jobs.filter((j) => j.featured).slice(0, 3);
 
 
-const soonJobs = jobs.filter((j) => j.deadline).map((j) => ({ kind: 'Job', title: j.title, org: `${j.org} · ${j.location}`, url: j.url, deadline: j.deadline }));
+const soonJobs = jobs.filter((j) => j.deadline).map((j) => ({ kind: 'Job', title: j.title, org: `${j.org} · ${j.location}`, url: jobHref(j), deadline: j.deadline }));
 const soonList = soonJobs.slice().sort((x, y) => x.deadline.localeCompare(y.deadline)).slice(0, 8);
 const dayMonth = (iso) => { const d = new Date(iso + 'T12:00:00Z'); return [d.getUTCDate(), d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })]; };
 // Devlens Special section: the newest special as a news card, older ones as links (owner request, 27 Nov 2026).
@@ -259,7 +259,7 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
               const lab = jobLabel(j.deadline, today);
               return (
                 <li data-job-deadline={j.deadline || ''}>
-                  <a href={j.url}>
+                  <a href={jobHref(j)}>
                     <span class="tag">{j.featured}</span>
                     <strong>{j.title}</strong>
                     <span class="org"><b>{j.org}</b> · {j.location}</span>

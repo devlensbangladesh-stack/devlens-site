@@ -1,6 +1,7 @@
 ---
 import Base from '../../../../layouts/Base.astro';
-import { posts, postUrl, catName, fmtDate, firstImage } from '../../../../lib/data.js';
+import { posts, postUrl, catName, fmtDate, fmtShort, firstImage, openJobs, dhakaToday, jobsData, jobHref, hasJobPage, storyJobSectors } from '../../../../lib/data.js';
+import { live as fundLive, text as plain } from '../../../../lib/funding.js';
 
 export function getStaticPaths() {
   return posts.map((p) => {
@@ -43,6 +44,16 @@ const crumbs = {
     { '@type': 'ListItem', position: 3, name: post.title, item: url },
   ],
 };
+// Opportunities box: open jobs and funding calls in the story's sectors (owner request, 7 Dec 2026).
+const oppSectors = storyJobSectors(post);
+const oppJobs = oppSectors.length ? openJobs(dhakaToday())
+  .filter((j) => oppSectors.includes(j.sector))
+  .sort((a, b) => oppSectors.indexOf(a.sector) - oppSectors.indexOf(b.sector) || (a.deadline || '9999').localeCompare(b.deadline || '9999'))
+  .slice(0, 3) : [];
+const oppFunds = oppSectors.length ? fundLive.filter((o) => o.url && oppSectors.includes(o.sector)).slice(0, 2) : [];
+const oppSector = jobsData.sectors.find((x) => x.id === oppSectors[0]);
+const oppNames = oppSectors.filter((id) => oppJobs.some((j) => j.sector === id) || oppFunds.some((o) => o.sector === id))
+  .map((id) => jobsData.sectors.find((x) => x.id === id)?.name).filter(Boolean);
 const share = [
   ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`],
   ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`],
@@ -79,6 +90,34 @@ const share = [
           <p><strong>Devlens Bangladesh</strong> is an independent news and information platform based in Dhaka, covering the NGO, humanitarian and development sector. Every figure in this story is attributed to its source and linked where it is online. <a href="/editorial-standards/">How we report</a> · <a href="/about/">About us</a></p>
         </aside>
         <div class="share" aria-label="Share this story"><span>Share</span>{share.map(([n, h]) => <a href={h} target="_blank" rel="noopener">{n}</a>)}</div>
+        {(oppJobs.length > 0 || oppFunds.length > 0) && (
+          <aside class="opps" aria-labelledby="opps-h">
+            <h2 id="opps-h">Jobs and funding in this field</h2>
+            {oppNames.length > 0 && <p class="opps-sub">{oppNames.join(' · ')}</p>}
+            {oppJobs.length > 0 && (
+              <div class="opps-col">
+                <p class="opps-k">Open jobs</p>
+                {oppJobs.map((j) => (
+                  <a class="opp" href={jobHref(j)} rel={hasJobPage(j) ? undefined : 'noopener'} data-opp-deadline={j.deadline || ''}>
+                    <span class="t">{j.title}</span><span class="o">{j.org} · {j.location}{j.deadline && <> · closes {fmtShort(j.deadline)}</>}</span>
+                  </a>
+                ))}
+                <a class="opps-more" href={`/jobs/#${oppSectors[0]}`}>All {oppSector ? oppSector.name.toLowerCase() : ''} jobs →</a>
+              </div>
+            )}
+            {oppFunds.length > 0 && (
+              <div class="opps-col">
+                <p class="opps-k">Funding calls</p>
+                {oppFunds.map((o) => (
+                  <a class="opp" href={o.url} rel="noopener" target="_blank" data-opp-deadline={o.deadline || ''}>
+                    <span class="t">{plain(o.title)}</span><span class="o">{plain(o.funder)}{o.deadline ? <> · closes {fmtShort(o.deadline)}</> : ' · rolling'}</span>
+                  </a>
+                ))}
+                <a class="opps-more" href="/funding/">All open funding →</a>
+              </div>
+            )}
+          </aside>
+        )}
         <div class="article-foot">
           {post.tags?.length > 0 && <p>Topics: {post.tags.map((t, k) => <>{k > 0 && ' · '}<a href={`/tag/${t}/`}>{t.replace(/-/g, ' ')}</a></>)}</p>}
           <p>Spotted an error? <a href="/submit/">Tell us</a> and we will correct it. Read our <a href="/editorial-standards/">editorial standards</a>.</p>
@@ -102,4 +141,11 @@ const share = [
       </div>
     </section>
   )}
+  <script is:inline>
+    (function () { var t = new Date(Date.now() + 6 * 3600000).toISOString().slice(0, 10);
+      document.querySelectorAll('[data-opp-deadline]').forEach(function (a) { if (a.dataset.oppDeadline && a.dataset.oppDeadline < t) a.remove(); });
+      document.querySelectorAll('.opps-col').forEach(function (c) { if (!c.querySelector('.opp')) c.remove(); });
+      var b = document.querySelector('.opps'); if (b && !b.querySelector('.opp')) b.remove();
+    })();
+  </script>
 </Base>
