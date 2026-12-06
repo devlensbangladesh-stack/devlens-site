@@ -1,0 +1,19 @@
+{
+  "about": "Queue of Devlens social posts. The daily social run adds one post per platform per day (see claude/devlens-social.md). Make.com reads /social/linkedin.xml and /social/facebook.xml and publishes each new item to the Devlens pages. Never edit or reuse an id once published.",
+  "posts": [
+    {
+      "id": "2026-12-07-linkedin",
+      "date": "2026-12-07",
+      "platform": "linkedin",
+      "url": "https://devlensbd.org/jobs/",
+      "text": "💼 85 open NGO, INGO and UN jobs in Bangladesh this week, each checked against the employer's own advert.\n\nA few closing soon:\nUNDP: Project Analyst (Gender), Dhaka. Closes 8 Dec\nBRAC International: Manager, Budget and Reporting, Dhaka. Closes 8 Dec\nBRAC: Programme Manager, Health and Nutrition, Cox's Bazar. Closes 9 Dec\nFriendship: Programme Officer, Health, Dhaka. Closes 9 Dec\nBRAC: Specialist, Agriculture and Food Security. Closes 10 Dec\n\nAll roles by sector and division: https://devlensbd.org/jobs/\n\n#Bangladesh #NGO #Jobs"
+    },
+    {
+      "id": "2026-12-07-facebook",
+      "date": "2026-12-07",
+      "platform": "facebook",
+      "url": "https://devlensbd.org/jobs/",
+      "text": "💼 85 open NGO, INGO and UN jobs in Bangladesh this week.\n\nUNDP: Project Analyst (Gender), Dhaka. Closes 8 Dec\nBRAC: Programme Manager, Health and Nutrition, Cox's Bazar. Closes 9 Dec\nFriendship: Programme Officer, Health, Dhaka. Closes 9 Dec\nBRAC: Specialist, Agriculture and Food Security. Closes 10 Dec\n\nSee all jobs: https://devlensbd.org/jobs/\nNever pay to apply for any job.\n\n#NGOJobs #Bangladesh"
+    }
+  ]
+}

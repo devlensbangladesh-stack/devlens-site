@@ -1,12 +1,21 @@
 # Social posting (daily run)
 
-The owner asked for Devlens to be promoted on its own LinkedIn and Facebook pages every day, automatically, without waiting for review. Posts share what Devlens has already published. They bring readers to devlensbd.org.
+The owner asked for Devlens to be promoted on its own LinkedIn and Facebook pages every day, automatically, without waiting for review and without depending on any of his devices. Posts share what Devlens has already published. They bring readers to devlensbd.org.
+
+## How posting works (no browser, no device)
+1. The daily social run (a cloud session) writes the day's posts into `src/data/social.json` and pushes to `main`.
+2. Cloudflare rebuilds the site. `/social/linkedin.xml` and `/social/facebook.xml` then list the new posts (`src/pages/social/[platform].xml.js`).
+3. Make.com (free plan, owner's Devlens account) watches those two feeds and publishes each new item to the Devlens page on that platform, using the item text as the post and the item link as the link.
+
+Each post in `social.json`: `{"id": "YYYY-MM-DD-linkedin", "date": "YYYY-MM-DD", "platform": "linkedin" or "facebook", "url": "https://devlensbd.org/...", "text": "full post text"}`. One post per platform per date. Never change or reuse an `id` once pushed: Make treats each id as a new post. Keep only the latest 60 posts in the file (delete the oldest). To schedule ahead, give a future `date`; the item appears in the feed on that day's next build.
+
+The run never opens Facebook or LinkedIn and never uses a browser.
 
 ## The only two places to post
 - Facebook Page "DevLens Bangladesh": https://www.facebook.com/61596271460489
 - LinkedIn Page "Devlens Bangladesh": https://www.linkedin.com/company/144052802/ (post from the admin view: https://www.linkedin.com/company/144052802/admin/page-posts/published/)
 
-The owner's Chrome is also an admin of other pages, including **Islamic Relief Bangladesh**, and is signed in to his personal profiles. Never post anywhere except the two pages above. Before pressing Post, check on screen that the author shown is "DevLens Bangladesh" / "Devlens Bangladesh". If it is anything else, or you cannot tell, stop and report. Do not post from a personal profile, a group, or another page.
+The owner also manages other pages, including **Islamic Relief Bangladesh**. The Make.com connections point only at the two Devlens pages. If anyone ever changes them, they must keep pointing only at these two pages.
 
 ## What to post
 Only items published on devlensbd.org. Every fact must come from the Devlens page you link to. Never add facts, figures or claims from memory or from other sites.
@@ -33,14 +42,17 @@ Do not post about suicide, self-harm, sexual violence cases, or the deaths of na
 - Plain, neutral English. No em dashes. No hype words ("game-changer", "exciting", "don't miss"). No emojis except one at the start of jobs and funding posts (💼 jobs, 💰 funding). No opinions on parties or politicians.
 - Always link to the devlensbd.org page, not to the original source. Let the platform build the link preview; do not upload images.
 - Never write as the owner ("I"). Write as Devlens ("Devlens" or no subject).
+- Put the devlensbd.org link inside the text as well as in `url` (Facebook and LinkedIn show the preview from it).
 
 ## Never
 - Reply to comments or messages, react, follow, invite, tag people or pages, or join groups.
 - Boost, promote or pay for anything; accept any terms; change page settings.
-- Post the same devlensbd.org URL twice on the same page within 30 days. Check `claude/social-log.md` first.
+- Post the same devlensbd.org URL twice on the same page within 30 days (hub pages excepted, see below).
 - Post if devlensbd.org is down or the linked page does not load.
 
 ## Log and report
-Append to `claude/social-log.md`: `YYYY-MM-DD | Facebook/LinkedIn | URL shared | link to the post (if shown) | ok/failed: reason`. Keep the latest 120 lines. Push the log change following `publish-workflow.md` (branch `auto/YYYY-MM-DD-social` if a direct push is rejected).
+The queue itself is the log: `src/data/social.json` keeps the latest 60 posts. Before writing, check it so no devlensbd.org URL is shared twice on the same platform within 30 days (the jobs and funding hub pages are the exception: they may be shared every week).
 
-If Chrome is not reachable, a sign-in or checkpoint appears, or the page shown is not the Devlens page, do not work around it. Post nothing on that platform and report the exact reason in a push notification.
+After pushing, wait for Cloudflare to publish and open https://devlensbd.org/social/linkedin.xml and /social/facebook.xml to confirm today's items are listed. Report in one push notification: the first line of each post and its link, or why a platform was skipped.
+
+If devlensbd.org is down, do not queue posts that link to pages that do not load.
