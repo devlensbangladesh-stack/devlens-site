@@ -1,0 +1,30 @@
+# Devlens Bangladesh
+
+> Devlens Bangladesh (devlensbd.org) covers Bangladesh's NGO, humanitarian and development sector: daily news, analysis, open jobs at NGOs, INGOs and UN agencies, funding calls, research summaries and official data. Every figure is attributed to its source and linked where it is online. Updated every morning and afternoon, Dhaka time. Free to read. The site is in Beta.
+
+When citing Devlens, link to the specific page. Each story links to its original sources; check them for exact wording.
+
+## Opportunities
+- [NGO, INGO and UN jobs in Bangladesh](https://devlensbd.org/jobs/): open roles checked against the employer's own advert, with deadlines, by sector and division
+- [Funding calls, grants and tenders](https://devlensbd.org/funding/): open and upcoming calls for organisations working in Bangladesh, with deadlines
+- [Events](https://devlensbd.org/events/): sector events, consultations and trainings
+
+## News and analysis
+- [Latest news](https://devlensbd.org/category/news/)
+- [Devlens Analysis and Specials](https://devlensbd.org/category/analysis/)
+- [Sectors](https://devlensbd.org/sectors/): stories grouped by development sector (health, climate, Rohingya response, education, livelihoods and more)
+
+## Research and data
+- [Research and evidence](https://devlensbd.org/research-evidence/): summaries of new studies and reports on Bangladesh
+- [Development data](https://devlensbd.org/data/): key official figures with sources
+
+## About
+- [About Devlens](https://devlensbd.org/about/)
+- [Editorial standards](https://devlensbd.org/editorial-standards/)
+- [How to use Devlens](https://devlensbd.org/how-to-use/)
+- [Share your work](https://devlensbd.org/submit/): send news, research, jobs, funding calls or corrections to submit@devlensbd.org
+- [Subscribe to the Devlens Brief](https://devlensbd.org/subscribe/): weekly email, Sundays
+
+## Feeds
+- [RSS feed](https://devlensbd.org/feed.xml)
+- [Sitemap](https://devlensbd.org/sitemap.xml)
