@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "actionaid-study-climate-disasters-debt-raise-violence-against-women",
-    "label": "Gender · Climate",
-    "headline": "Climate disasters and debt raise violence risk for women, ActionAid study finds",
-    "summary": "A study in eight climate-hit upazilas finds lost income and high-interest loans after cyclones and floods fuel abuse, child marriage and trafficking. ActionAid calls for cash instead of loans and a pause on microcredit instalments after disasters."
+    "slug": "mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert",
+    "label": "Health · Outbreaks",
+    "headline": "Bangladesh confirms first mpox case in Saudi Arabia returnee",
+    "summary": "IEDCR confirmed the case on 6 December in a migrant worker treated at the Infectious Diseases Hospital in Dhaka. Contacts are being monitored and airports and ports are on alert, as measles deaths reach 1,422."
   },
   "alsoToday": {
-    "slug": "garment-workers-dismissed-after-wage-rise-1573-cases-bgmea-costs",
-    "label": "Labour · Garments",
-    "headline": "Garment factories shed at least 1,573 workers after wage rise",
-    "summary": "Workers say senior staff and protesters are being dismissed or suspended in Savar, Ashulia and Gazipur. BGMEA puts the industry's extra wage costs at Tk 6,950 crore, and brands propose yearly inflation-linked wage reviews.",
+    "slug": "mahila-parishad-discriminatory-laws-reform-marital-rape-section-9kha-16-days",
+    "label": "Gender · Justice",
+    "headline": "Mahila Parishad seeks reform of laws that fail women survivors",
+    "summary": "The women's rights group proposed changes to rape, marital rape, dowry, divorce and guardianship laws, and said the High Court's Section 9Kha principles put the burden of proof on women.",
     "plus": [
+      "devlens-analysis-mpox-measles-dengue-health-system-run-on-projects",
+      "mjf-disability-rights-act-enforcement-55-percent-no-schooling-16-days",
+      "forestland-216785-acres-still-occupied-coxs-bazar-42268-acres",
+      "government-bank-borrowing-tk-76000-crore-five-months-68-percent-target",
+      "universal-pension-roadshow-dhaka-380416-enrolled-four-schemes",
+      "actionaid-study-climate-disasters-debt-raise-violence-against-women",
+      "garment-workers-dismissed-after-wage-rise-1573-cases-bgmea-costs",
       "devlens-research-summary-bids-graduate-unemployment-doubles-13-5-percent",
       "un-security-council-open-briefing-myanmar-rohingya-same-day-rights-council",
       "shastho-batayon-16263-health-helpline-shut-125568-calls-unanswered",
@@ -210,11 +217,25 @@
     "published": "2026-12-04"
   },
   "pills": {
-    "fundingOpen": 14,
+    "fundingOpen": 13,
     "newReports": 38,
-    "keyNumbers": 55
+    "keyNumbers": 56
   },
   "numbers": [
+    {
+      "topic": "Finance · Borrowing",
+      "value": "Tk 76,000 cr",
+      "label": "Net government borrowing from banks in July to November 2026, 68% of the full-year target and double the same period last year",
+      "source": "Bangladesh Bank via The Business Standard, Dec 2026",
+      "compare": {
+        "beforeLabel": "Jul-Nov FY26",
+        "before": 37000,
+        "beforeText": "Tk 37,000 cr",
+        "nowLabel": "Jul-Nov FY27",
+        "now": 76000,
+        "nowText": "Tk 76,000 cr"
+      }
+    },
     {
       "topic": "Education · Jobs",
       "value": "13.5%",
@@ -242,26 +263,14 @@
         "now": 141590,
         "nowText": "Tk 1,41,590 cr"
       }
-    },
-    {
-      "topic": "Disaster · Losses",
-      "value": "$21bn",
-      "label": "Direct disaster losses to households in Bangladesh in 2015-2020, nearly ten times the 2009-2014 figure, while cyclone death rates fell a hundredfold since 1970",
-      "source": "RIMES assessment, Dec 2026"
     }
   ],
   "funding": [
     {
       "title": "UNDP solar for Cox's Bazar plastic recovery sites",
       "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-06",
+      "deadline": "2026-12-07",
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52001"
-    },
-    {
-      "title": "D-Prize poverty solutions funding",
-      "funder": "D-Prize",
-      "deadline": "2026-12-06",
-      "url": "https://d-prize.org/"
     },
     {
       "title": "UNDP RFP: AIPL Lab practitioner platform and advisory",
@@ -352,22 +361,24 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "6 Dec",
-      "headline": "ActionAid: climate disasters and debt raise violence risk for women",
-      "text": "An ActionAid study in eight climate-hit upazilas found lost income and high-interest loans after disasters fuel abuse, child marriage and trafficking. It urges cash instead of loans and GBV prevention in the Standing Orders on Disaster.",
+      "date": "7 Dec",
+      "headline": "Mahila Parishad seeks reform of laws that fail women survivors",
+      "text": "Bangladesh Mahila Parishad proposed changes to the rape, marital rape, dowry and divorce laws, and said the High Court's 9Kha principles shift the burden of proof onto women. An MJF forum heard that 54.74% of people with disabilities have no formal education.",
       "sources": [
         {
-          "name": "bdnews24.com",
-          "url": "https://bangla.bdnews24.com/bangladesh/2q2vukrphd"
+          "name": "Dhaka Post",
+          "url": "https://www.dhakapost.com/national/503512"
         },
         {
           "name": "Devlens",
-          "url": "/2026/12/06/actionaid-study-climate-disasters-debt-raise-violence-against-women/"
+          "url": "/2026/12/07/mahila-parishad-discriminatory-laws-reform-marital-rape-section-9kha-16-days/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "mahila-parishad-discriminatory-laws-reform-marital-rape-section-9kha-16-days",
+      "mjf-disability-rights-act-enforcement-55-percent-no-schooling-16-days",
       "actionaid-study-climate-disasters-debt-raise-violence-against-women",
       "16-days-sherpur-madrasa-teacher-detained-rape-10-year-old-boy",
       "16-days-satkhira-teacher-held-child-harassment-dhamrai-rape-verdict-22-years",
@@ -411,8 +422,8 @@
       }
     ],
     "strip": {
-      "text": "Climate disasters and debt raise violence risk for women, ActionAid finds",
-      "url": "/2026/12/06/actionaid-study-climate-disasters-debt-raise-violence-against-women/",
+      "text": "Mahila Parishad seeks reform of laws that fail women survivors",
+      "url": "/2026/12/07/mahila-parishad-discriminatory-laws-reform-marital-rape-section-9kha-16-days/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "events": [
     {
       "id": "16-days-2026",
@@ -76,7 +76,9 @@
       "organiser": "Asian Pacific Association for the Study of the Liver and Hepatology Society, Dhaka",
       "summary": "A regional medical conference on metabolic dysfunction-associated fatty liver disease (MAFLD), a growing non-communicable disease concern in Bangladesh.",
       "url": "https://apasl-stc2026dhaka.org/",
-      "source": "APASL STC 2026"
+      "source": "APASL STC 2026",
+      "coverage": "mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert",
+      "coverageLabel": "Health minister on mpox alert"
     },
     {
       "id": "rokeya-day-2026",
@@ -747,6 +749,58 @@
       "summary": "Three days of first-phase technical talks on a free trade agreement, aimed at keeping market access after LDC graduation. Labour standards and wages are likely to feature.",
       "url": "https://unb.com.bd/category/Business/govt-eyes-permanent-wage-framework-to-stave-off-labour-unrest/202071",
       "source": "UNB"
+    },
+    {
+      "id": "ahrb-health-policy-dialogue-2026-12-05",
+      "start": "2026-12-05",
+      "end": "2026-12-05",
+      "kind": "Dialogue",
+      "place": "CIRDAP auditorium, Dhaka",
+      "title": "Policy dialogue: Are health policies, priorities and investments heading in the right direction?",
+      "organiser": "Alliance for Health Reforms Bangladesh, with SAJIDA Foundation",
+      "summary": "Experts called for a 15 to 20-year national health policy in place of project-based planning. The PM's health adviser said health gets 1.01% of GDP and 140,000 health workers will be deployed.",
+      "url": "https://www.tbsnews.net/bangladesh/health/experts-call-long-term-health-policy-end-project-based-approach-1624131",
+      "source": "The Business Standard",
+      "coverage": "devlens-analysis-mpox-measles-dengue-health-system-run-on-projects"
+    },
+    {
+      "id": "mjf-disability-rights-discussion-2026-12-06",
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "kind": "Dialogue",
+      "place": "MJF office, Mirpur, Dhaka",
+      "title": "Two Decades of Advancing Disability Rights: Achievements, Challenges and the Way Forward",
+      "organiser": "Manusher Jonno Foundation",
+      "summary": "A 16 Days discussion on enforcing the 2013 disability rights act. Speakers cited BBS data that 54.74% of persons with disabilities have no formal education.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/disability-rights-need-action-not-just-legislation-4354426",
+      "source": "The Daily Star",
+      "coverage": "mjf-disability-rights-act-enforcement-55-percent-no-schooling-16-days"
+    },
+    {
+      "id": "mahila-parishad-discriminatory-laws-2026-12-06",
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "kind": "Dialogue",
+      "place": "Bangladesh Mahila Parishad, Dhaka",
+      "title": "Prevailing discriminatory laws and what to do",
+      "organiser": "Bangladesh Mahila Parishad",
+      "summary": "A 16 Days and Human Rights Day discussion that set out reforms to rape, marital rape, dowry, divorce, maintenance and guardianship laws.",
+      "url": "https://www.dhakapost.com/national/503512",
+      "source": "Dhaka Post",
+      "coverage": "mahila-parishad-discriminatory-laws-reform-marital-rape-section-9kha-16-days"
+    },
+    {
+      "id": "universal-pension-roadshow-dhaka-2026",
+      "start": "2026-12-06",
+      "end": "2026-12-26",
+      "kind": "Campaign",
+      "place": "71 routes across Dhaka city",
+      "title": "Universal Pension Scheme roadshow",
+      "organiser": "National Pension Authority",
+      "summary": "A 21-day campaign with two vehicles explaining the four pension schemes and how to register. The schemes had 380,416 members on 23 November.",
+      "url": "https://unb.com.bd/category/Bangladesh/npa-launches-21-day-roadshow-to-encourage-enrolment-in-universal-pension-scheme/202157",
+      "source": "UNB",
+      "coverage": "universal-pension-roadshow-dhaka-380416-enrolled-four-schemes"
     }
   ]
 }
