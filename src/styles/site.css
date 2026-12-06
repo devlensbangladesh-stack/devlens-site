@@ -1202,3 +1202,16 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .header-slogan { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.2; white-space: nowrap; }
 @media (max-width: 600px) { .header-slogan { font-size: 10.5px; letter-spacing: 0; } .logo-wrap { min-width: 0; } }
 @media (max-width: 380px) { .header-slogan { white-space: normal; max-width: 150px; } }
+
+/* Homepage polish on phones (review, 6 Dec 2026): lead buttons side by side at equal width;
+   "What you can do" cards as a compact 2 x 2 grid instead of four tall rows. */
+@media (max-width: 480px) {
+  .lead .actions { display: flex; gap: 10px; flex-wrap: nowrap; }
+  .lead .actions .btn { flex: 1 1 0; min-width: 0; margin: 0; padding-left: 10px; padding-right: 10px; text-align: center; white-space: nowrap; font-size: 15px; }
+  .uses-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .uses-grid a { padding: 16px; gap: 4px; }
+  .uses-grid strong { font-size: 30px; }
+  .uses-grid b { font-size: 16px; }
+  .uses-grid span { font-size: 13px; }
+}
+@media (max-width: 359px) { .lead .actions .btn { font-size: 13.5px; padding-left: 6px; padding-right: 6px; } }
