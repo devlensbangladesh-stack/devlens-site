@@ -203,7 +203,7 @@
     "published": "2026-12-04"
   },
   "pills": {
-    "fundingOpen": 8,
+    "fundingOpen": 13,
     "newReports": 36,
     "keyNumbers": 54
   },
@@ -269,16 +269,40 @@
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52073"
     },
     {
-      "title": "World Bank EARN project: online training provider for 25,000 youth",
-      "funder": "Department of Youth Development (World Bank)",
-      "deadline": "2026-12-21",
-      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479310"
+      "title": "World Bank LAISE: review of multimedia classrooms and teachers' AI literacy",
+      "funder": "DSHE (World Bank)",
+      "deadline": "2026-12-09",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479209"
     },
     {
       "title": "ADB Community Resilience Partnership call for solutions",
       "funder": "Asian Development Bank",
       "deadline": "2026-12-15",
       "url": "https://www.adb.org/news/events/community-resilience-partnership-program-partnership-forum-2027-call-solutions"
+    },
+    {
+      "title": "UNDP national consultant: Climate Fiscal Framework update",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-16",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52343"
+    },
+    {
+      "title": "UNDP RFP: final evaluation of climate resilience project",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-17",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52346"
+    },
+    {
+      "title": "World Bank EARN project: online training provider for 25,000 youth",
+      "funder": "Department of Youth Development (World Bank)",
+      "deadline": "2026-12-21",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479310"
+    },
+    {
+      "title": "B-STRONG disaster preparedness: communication consultancy",
+      "funder": "LGED (World Bank)",
+      "deadline": "2026-12-30",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485164"
     }
   ],
   "pinnedSpecials": [

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "events": [
     {
       "id": "16-days-2026",
@@ -671,6 +671,30 @@
       "url": "https://www.tbsnews.net/bangladesh/health/shishu-swarga-children-disabilities-all-upazilas-muhit-1623201",
       "source": "The Business Standard",
       "coverage": "shishu-swarga-children-disabilities-every-upazila-23-pilot-muhit"
+    },
+    {
+      "id": "iccdrm-2026",
+      "start": "2026-12-08",
+      "end": "2026-12-09",
+      "kind": "Conference",
+      "place": "Nabab Nawab Ali Chowdhury Senate Bhaban, University of Dhaka",
+      "title": "International Conference on Climate and Disaster Risk Management (ICCDRM 2026)",
+      "organiser": "Institute of Disaster Management and Vulnerability Studies (IDMVS), University of Dhaka",
+      "summary": "A two-day international conference on climate change and disaster risk management, with keynotes, plenaries and technical sessions. It is open to researchers, government officials, humanitarian practitioners and development partners, so NGOs working on disaster preparedness and resilience can take part.",
+      "url": "https://www.du.ac.bd/webPost/97/27482",
+      "source": "University of Dhaka"
+    },
+    {
+      "id": "victory-day-2026",
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "kind": "National day",
+      "place": "Nationwide",
+      "title": "Victory Day",
+      "organiser": "Government of Bangladesh",
+      "summary": "The national day marking victory in the 1971 Liberation War, and a public holiday on the government's 2026 list. Government offices, banks and many NGO offices close.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/govt-announces-official-list-public-holidays-2026-4031596",
+      "source": "The Daily Star"
     }
   ]
 }
