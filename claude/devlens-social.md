@@ -1,13 +1,13 @@
 # Social posting (daily run)
 
-The owner asked for Devlens to be promoted on its own LinkedIn and Facebook pages every day, automatically, without waiting for review and without depending on any of his devices. Posts share what Devlens has already published. They bring readers to devlensbd.org.
+The owner asked for Devlens to be promoted on its own LinkedIn and Facebook pages every day, automatically, including the day's lead story and important news, without waiting for review and without depending on any of his devices. Posts share what Devlens has already published. They bring readers to devlensbd.org.
 
 ## How posting works (no browser, no device)
 1. The daily social run (a cloud session) writes the day's posts into `src/data/social.json` and pushes to `main`.
 2. Cloudflare rebuilds the site. `/social/linkedin.xml` and `/social/facebook.xml` then list the new posts (`src/pages/social/[platform].xml.js`).
 3. Make.com (free plan, owner's Devlens account) watches those two feeds and publishes each new item to the Devlens page on that platform, using the item text as the post and the item link as the link.
 
-Each post in `social.json`: `{"id": "YYYY-MM-DD-linkedin", "date": "YYYY-MM-DD", "platform": "linkedin" or "facebook", "url": "https://devlensbd.org/...", "text": "full post text"}`. One post per platform per date. Never change or reuse an `id` once pushed: Make treats each id as a new post. Keep only the latest 60 posts in the file (delete the oldest). To schedule ahead, give a future `date`; the item appears in the feed on that day's next build.
+Each post in `social.json`: `{"id": "YYYY-MM-DD-linkedin", "date": "YYYY-MM-DD", "platform": "linkedin" or "facebook", "url": "https://devlensbd.org/...", "text": "full post text"}`. Ids: `YYYY-MM-DD-<platform>` for the weekly-rhythm post, `YYYY-MM-DD-lead-<platform>` for the lead story post, `YYYY-MM-DD-news-<platform>` for an important-news post. At most 3 posts per platform per date (one of each kind). Never change or reuse an `id` once pushed: Make treats each id as a new post. Keep only the latest 120 posts in the file (delete the oldest). To schedule ahead, give a future `date`; the item appears in the feed on that day's next build.
 
 The run never opens Facebook or LinkedIn and never uses a browser.
 
@@ -20,7 +20,9 @@ The owner also manages other pages, including **Islamic Relief Bangladesh**. The
 ## What to post
 Only items published on devlensbd.org. Every fact must come from the Devlens page you link to. Never add facts, figures or claims from memory or from other sites.
 
-One post per page per day, at most. Weekly rhythm (Dhaka time):
+Up to three posts per page per day: the weekly-rhythm post (Monday to Saturday), the lead story post, and, only when there is one, an important-news post.
+
+### 1. Weekly rhythm (Dhaka time)
 
 | Day | Post |
 |---|---|
@@ -30,13 +32,25 @@ One post per page per day, at most. Weekly rhythm (Dhaka time):
 | Thursday | The newest Devlens Analysis, Explainer, Research Summary or Special (else the top story) |
 | Friday | Jobs closing in the next 7 days, link to /jobs/#closing-soon |
 | Saturday | A data or research story (a figure from an official source), else the top story |
-| Sunday | No post (the Devlens Brief newsletter goes out) |
+| Sunday | No rhythm post (the Devlens Brief newsletter goes out). The lead story and important-news posts below still run. |
+
+### 2. Lead story (every day)
+The lead is `lead` in `src/data/home.json` (the morning news run sets it). Post it every day, Sunday included, as long as:
+- its slug has not already been posted on that platform (any kind of post) in the last 30 days, and
+- it passes the "Do not post about" rule below.
+If the lead is unchanged since yesterday or fails a rule, skip the lead post for that day; do not swap in another story under the lead id. On Tuesday, Thursday and Saturday, if the rhythm post would be the same story as the lead, choose the next best story for the rhythm post.
+
+The story URL is `https://devlensbd.org/YYYY/MM/DD/<slug>/`, using the date in the story's own file (`src/data/posts/<slug>.json`, field `date`). Open it to check it loads before queueing.
+
+### 3. Important news (only when it happens)
+Add one important-news post on a day when a story published on devlensbd.org in the last 24 hours, other than the lead, is clearly major for people in the sector. Examples: an official confirmation of a new disease outbreak or a sharp rise in one; a cyclone, flood or other disaster warning or impact with official figures; a government decision that changes rules for NGOs (NGO Affairs Bureau, FD forms, foreign donations); new donor or UN funding of US$100 million or more for Bangladesh; a major official data release (BBS poverty, inflation, labour force); a major Rohingya response decision. Most days have none: when in doubt, skip. Never more than one per platform per day.
 
 Choosing a story: prefer NGO, humanitarian and development news that is useful to people working in the sector (new data, new funding, policy changes that affect NGOs, research findings). Skip politics-only stories, crime stories, and anything not clearly verified on the page.
 
 Do not post about suicide, self-harm, sexual violence cases, or the deaths of named individuals, even when Devlens covered them. Choose another item.
 
 ## How it reads
+- Lead and important-news posts follow the same format as story posts. Start with the news itself, not with "Breaking" or "Important".
 - LinkedIn: 3 to 6 short lines. First line says what happened, with the key number. One line on why it matters for people in the sector. Then the link. 2 or 3 hashtags at the end from: #Bangladesh #NGO #Development #Humanitarian #Jobs #Funding #ClimateChange #PublicHealth #Rohingya.
 - Facebook: 2 to 4 short lines, plainer, then the link. 1 or 2 hashtags at most. Jobs and funding posts list items as short lines ("BRAC: Senior Officer, MEAL. Closes 19 Dec").
 - Plain, neutral English. No em dashes. No hype words ("game-changer", "exciting", "don't miss"). No emojis except one at the start of jobs and funding posts (💼 jobs, 💰 funding). No opinions on parties or politicians.
@@ -51,7 +65,7 @@ Do not post about suicide, self-harm, sexual violence cases, or the deaths of na
 - Post if devlensbd.org is down or the linked page does not load.
 
 ## Log and report
-The queue itself is the log: `src/data/social.json` keeps the latest 60 posts. Before writing, check it so no devlensbd.org URL is shared twice on the same platform within 30 days (the jobs and funding hub pages are the exception: they may be shared every week).
+The queue itself is the log: `src/data/social.json` keeps the latest 60 posts. Before writing, check it so no devlensbd.org URL is shared twice on the same platform within 30 days, whatever the kind of post (the jobs and funding hub pages are the exception: they may be shared every week).
 
 After pushing, wait for Cloudflare to publish and open https://devlensbd.org/social/linkedin.xml and /social/facebook.xml to confirm today's items are listed. Report in one push notification: the first line of each post and its link, or why a platform was skipped.
 

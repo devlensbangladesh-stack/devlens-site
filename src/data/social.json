@@ -1,5 +1,5 @@
 {
-  "about": "Queue of Devlens social posts. The daily social run adds one post per platform per day (see claude/devlens-social.md). Make.com reads /social/linkedin.xml and /social/facebook.xml and publishes each new item to the Devlens pages. Never edit or reuse an id once published.",
+  "about": "Queue of Devlens social posts. The daily social run adds, per platform per day, a weekly-rhythm post, the homepage lead story and, when there is one, an important-news post (see claude/devlens-social.md). Make.com reads /social/linkedin.xml and /social/facebook.xml and publishes each new item to the Devlens pages. Never edit or reuse an id once published.",
   "posts": [
     {
       "id": "2026-12-07-linkedin",
@@ -14,6 +14,20 @@
       "platform": "facebook",
       "url": "https://devlensbd.org/jobs/",
       "text": "💼 85 open NGO, INGO and UN jobs in Bangladesh this week.\n\nUNDP: Project Analyst (Gender), Dhaka. Closes 8 Dec\nBRAC: Programme Manager, Health and Nutrition, Cox's Bazar. Closes 9 Dec\nFriendship: Programme Officer, Health, Dhaka. Closes 9 Dec\nBRAC: Specialist, Agriculture and Food Security. Closes 10 Dec\n\nSee all jobs: https://devlensbd.org/jobs/\nNever pay to apply for any job.\n\n#NGOJobs #Bangladesh"
+    },
+    {
+      "id": "2026-12-07-lead-linkedin",
+      "date": "2026-12-07",
+      "platform": "linkedin",
+      "url": "https://devlensbd.org/2026/12/07/mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert/",
+      "text": "Bangladesh has confirmed its first mpox case, in a man who returned from Saudi Arabia. IEDCR confirmed the result on 6 December.\n\nHis contacts have been traced and tested, with no other infection found so far. All airports, land ports and sea ports are on alert.\n\nThe case comes as DGHS counts 1,422 measles-related deaths this year, adding pressure on health and migration programmes.\n\nRead more: https://devlensbd.org/2026/12/07/mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert/\n\n#Bangladesh #PublicHealth #Humanitarian"
+    },
+    {
+      "id": "2026-12-07-lead-facebook",
+      "date": "2026-12-07",
+      "platform": "facebook",
+      "url": "https://devlensbd.org/2026/12/07/mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert/",
+      "text": "Bangladesh has confirmed its first mpox case, in a man who returned from Saudi Arabia. He is being treated at the Infectious Diseases Hospital in Dhaka, and airports and ports are on alert.\n\nRead more: https://devlensbd.org/2026/12/07/mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert/\n\n#Bangladesh #PublicHealth"
     }
   ]
 }
