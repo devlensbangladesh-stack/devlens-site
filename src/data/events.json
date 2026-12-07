@@ -706,11 +706,11 @@
       "place": "Multipurpose Hall, Bangladesh Military Museum, Dhaka",
       "title": "Annual BIDS Conference on Development 2026: Roads to Recovery",
       "organiser": "Bangladesh Institute of Development Studies (BIDS)",
-      "summary": "Two days of new research on the economy, jobs, food prices and migration. Day one papers include the BIDS-BRAC Khichuri Index (a day's wage buys about two meals, not three) and Youth Watch 2026 (graduate unemployment at 13.5%).",
+      "summary": "Two days of new research on the economy, jobs, food prices and migration. Day one papers included the BIDS-BRAC Khichuri Index (a day's wage buys about two meals, not three), Youth Watch 2026 (graduate unemployment at 13.5%) and a study of 50 economies warning that weak governance puts Bangladesh at risk of a middle-income trap; the finance minister said growth may slow for some time.",
       "url": "https://bids.org.bd/page/abcd2026",
       "source": "BIDS",
-      "coverage": "bids-brac-khichuri-index-day-wage-buys-two-meals-not-three",
-      "coverageLabel": "Khichuri Index"
+      "coverage": "bids-middle-income-trap-governance-50-economies-learning-poverty",
+      "coverageLabel": "Middle-income trap study"
     },
     {
       "id": "unsc-myanmar-open-briefing-2026-12-07",
@@ -801,6 +801,20 @@
       "url": "https://unb.com.bd/category/Bangladesh/npa-launches-21-day-roadshow-to-encourage-enrolment-in-universal-pension-scheme/202157",
       "source": "UNB",
       "coverage": "universal-pension-roadshow-dhaka-380416-enrolled-four-schemes"
+    },
+    {
+      "id": "rapid-family-card-study-launch-2026",
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "kind": "Launch",
+      "place": "CIRDAP auditorium, Dhaka",
+      "title": "RAPID study launch: Family Card could lift 1.06 crore people out of poverty",
+      "organiser": "Research and Policy Integration for Development (RAPID), The Asia Foundation",
+      "summary": "RAPID presented its study on reshaping social protection around the Family Card. It estimates poverty rose to 24.6% since 2022 and says covering all 84 lakh poor households could cut it to 18.2%.",
+      "url": "https://unb.com.bd/category/Bangladesh/family-card-can-wipe-out-four-years-of-rising-poverty-lift-106cr-people-above-poverty-line-rapid/202173",
+      "source": "UNB",
+      "coverage": "family-card-rapid-study-1-06-crore-out-of-poverty-24-6-percent",
+      "coverageLabel": "Family Card study"
     }
   ]
 }

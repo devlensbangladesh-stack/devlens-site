@@ -45,3 +45,4 @@ Run log for scheduled and manual runs. Keep only the latest 60 entries.
 - 7 Dec 2026, ~01:00 Dhaka, morning (fired early via PR #3 webhook), PUBLISHED to main ffb5287: 7 news stories + 1 Analysis (health system run on projects). Lead: first mpox case confirmed, Saudi returnee. (Result line backfilled by the 01:04 run; the original run did not append it.)
 - 7 Dec 2026, 01:04 Dhaka, morning (fired early via PR #5 webhook), started
 - 7 Dec 2026, 01:10 Dhaka, morning (PR #5 webhook), SKIPPED: 7 Dec morning edition already live (ffb5287, checked devlensbd.org shows mpox lead and Mahila Parishad story). No new content; log-only commit. PR #5 (submit page source link optional) already merged as 2c7623f.
+- 7 Dec 2026, 08:04 Dhaka, morning (scheduled; top-up, edition already live ffb5287), started
