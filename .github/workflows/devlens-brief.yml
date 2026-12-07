@@ -1,0 +1,44 @@
+name: Devlens Brief weekly email
+# Builds the Devlens Brief from the site's own data and sends it through the
+# MailerLite API to the "Devlens Brief" group. Runs in GitHub's cloud every
+# Sunday at 08:33 Dhaka time, so no computer needs to be on.
+# Needs the repository secret MAILERLITE_API_TOKEN.
+# If a run fails, GitHub emails the repository owner.
+on:
+  schedule:
+    - cron: '33 2 * * 0'   # Sunday 08:33 Dhaka (02:33 UTC)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build only, do not send'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: devlens-brief
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build and send the Brief
+        env:
+          MAILERLITE_API_TOKEN: ${{ secrets.MAILERLITE_API_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/send-brief.mjs --dry-run
+          else
+            node scripts/send-brief.mjs
+          fi
+      - name: Keep a copy of the email
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: devlens-brief
+          path: brief.html
+          if-no-files-found: ignore
