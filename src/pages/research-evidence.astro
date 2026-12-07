@@ -186,7 +186,7 @@ const summaryOf = (o) => text(o.post?.excerpt || '').replace(/\s*\[(…|\.\.\.)\
           <div><strong>{summaries}</strong><span>Devlens Research Summaries</span></div>
           <div><strong>{orgs}</strong><span>organisations in the table</span></div>
         </div>
-        <p class="checked">{newest && <>Latest added: <b>{dayMonth(newest.added)}</b>. </>}Table last updated: {lastUpdated || '—'}.</p>
+        <p class="checked">{newest && <>Latest added: <b>{dayMonth(newest.added)}</b>. </>}Table last updated: {newest ? fmt(newest.added, { day: 'numeric', month: 'long', year: 'numeric' }) : (lastUpdated || '—')}.</p>
       </div>
     </section>
 
