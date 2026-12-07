@@ -11,6 +11,13 @@ Each post in `social.json`: `{"id": "YYYY-MM-DD-linkedin", "date": "YYYY-MM-DD",
 
 The run never opens Facebook or LinkedIn and never uses a browser.
 
+## Every post carries a Devlens card (owner's instruction, 7 Dec 2026)
+Every post goes out with the Devlens photo card (the "Devlens social photo card" design: Devlens badge, a kind label such as LEAD STORY, the topic, headline, summary, devlensbd.org and the date). The build makes it; the run writes nothing extra:
+- `src/lib/social-card.js` draws a 1200x628 card per post at `/social/cards/<id>.png`. A story post uses the story's own photo (with its credit), title, excerpt and tags. Jobs and funding posts get a text card: the post's first line as headline and up to 4 "Closes" lines.
+- `/s/<id>/` is a share page (not indexed) whose link preview is that card; it sends readers on to the story with utm tags. The feeds link to it, put it in the text in place of the story URL, and give the card as the item's image (enclosure and media:content).
+- To change what a card says, add `"card": {"headline": "...", "summary": "...", "label": "..."}` to the post. Never put facts there that are not on the linked Devlens page.
+- A story with no photo (`image` null) gets a text card. Do not add photos from elsewhere.
+
 ## The only two places to post
 - Facebook Page "DevLens Bangladesh": https://www.facebook.com/61596271460489
 - LinkedIn Page "Devlens Bangladesh": https://www.linkedin.com/company/144052802/ (post from the admin view: https://www.linkedin.com/company/144052802/admin/page-posts/published/)

@@ -1,0 +1,46 @@
+---
+// Share page for one social post: Facebook and LinkedIn read its tags and show the Devlens card as the
+// link preview; readers are sent straight on to the Devlens page (with a utm tag so Analytics credits the platform).
+// Not indexed. Not built on Base.astro, so its og:url and og:image stay those of the card.
+import social from '../../data/social.json';
+import { cardFor } from '../../lib/social-card.js';
+
+export function getStaticPaths() {
+  return (social.posts || []).filter((p) => p.id && p.url && p.text).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const card = cardFor(post);
+const self = new URL(`/s/${post.id}/`, Astro.site).href;
+const image = new URL(`/social/cards/${post.id}.png`, Astro.site).href;
+const dest = new URL(post.url);
+dest.searchParams.set('utm_source', post.platform);
+dest.searchParams.set('utm_medium', 'social');
+dest.searchParams.set('utm_campaign', 'devlens-daily');
+const title = card.headline;
+const description = (card.summary || post.text.split('\n').slice(1).join(' ')).replace(/\s+/g, ' ').trim().slice(0, 200);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title} | Devlens Bangladesh</title>
+<meta name="robots" content="noindex, follow" />
+<meta name="description" content={description} />
+<meta property="og:site_name" content="Devlens Bangladesh" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={self} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="628" />
+<meta property="og:image:alt" content={`Devlens Bangladesh: ${title}`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={image} />
+<script is:inline define:vars={{ to: dest.href }}>location.replace(to);</script>
+</head>
+<body style="font-family: system-ui, sans-serif; padding: 40px">
+<p><a href={dest.href}>{title}</a> on Devlens Bangladesh</p>
+</body>
+</html>
