@@ -47,9 +47,10 @@ If a story cannot meet this, fold it into a related story or the morning brief i
 - Say plainly when Devlens relied on press reports and has not seen the full document.
 
 ## JSON (src/data/posts/<slug>.json)
-Fields, in this order: `slug`, `date`, `modified`, `title`, `excerpt`, `categories`, `tags`, `image`, `content`.
+Fields, in this order: `slug`, `date`, `modified`, `title`, `seoTitle` (only when needed), `excerpt`, `categories`, `tags`, `image`, `content`.
 - `slug`: lowercase, hyphens, descriptive, includes key figures. Never reuse a slug.
 - `date`/`modified`: `YYYY-MM-DDTHH:MM:00`, Dhaka time.
+- `seoTitle`: add it when `title` is longer than 60 characters. A short search title of 60 characters or fewer, used only in the browser tab and Google results; the page and social posts keep `title`. Keep the key fact, figure and place, and the source if it carries the story ("..., UNHCR"). Drop the "Devlens Analysis:" or "Devlens Research Summary:" prefix. Plain words, no em dashes, no clickbait, and nothing the story does not say.
 - `excerpt`: one or two sentences, under about 200 characters.
 - `categories`: from `src/data/categories.json` (usually `news`; `analysis`; add `data` for data stories).
 - `tags`: NGOAB sectors and sub-sectors from `src/data/tags.json`, plus `national` or a place tag. Never invent a tag.

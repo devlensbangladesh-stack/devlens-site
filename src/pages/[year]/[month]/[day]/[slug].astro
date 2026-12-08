@@ -64,7 +64,7 @@ const share = [
   ['Email', `mailto:?subject=${enc(post.title)}&body=${enc(url)}`],
 ];
 ---
-<Base title={post.title} description={post.excerpt} noindex={isThin(post)} image={post.image?.src} imageAlt={post.image?.alt} type="article" published={post.date} modified={post.modified || post.date} section={sectionName} tags={(post.tags || []).map((t) => t.replace(/-/g, ' '))} wpBlocks>
+<Base title={post.title} seoTitle={post.seoTitle} description={post.excerpt} noindex={isThin(post)} image={post.image?.src} imageAlt={post.image?.alt} type="article" published={post.date} modified={post.modified || post.date} section={sectionName} tags={(post.tags || []).map((t) => t.replace(/-/g, ' '))} wpBlocks>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <article>
