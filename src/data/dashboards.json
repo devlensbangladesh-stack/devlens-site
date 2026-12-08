@@ -138,6 +138,7 @@
         { "label": "Dengue deaths", "title": "Dengue deaths a year", "kind": "bar", "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026*"], "series": [{ "name": "Deaths", "values": [179, 7, 105, 281, 1705, 575, 413, 508] }], "highlight": 7, "note": "* 2026 to 18 November." }
       ],
       "sources": [
+        { "name": "Devlens measles and dengue tracker (daily DGHS figures)", "url": "/outbreak-tracker/" },
         { "name": "The Business Standard, dengue deaths 2019 to 2023 (DGHS)", "url": "https://www.tbsnews.net/node/767546" },
         { "name": "bdnews24.com, 2024 dengue toll (DGHS)", "url": "https://bdnews24.com/bangladesh/132abdd18e3d" },
         { "name": "The Daily Star, 2025 dengue toll", "url": "https://online92.thedailystar.net/news/bangladesh/news/year-deadly-dengue-outbreak-4070236" },

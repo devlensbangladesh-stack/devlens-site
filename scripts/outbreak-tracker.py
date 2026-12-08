@@ -1,0 +1,57 @@
+import json,glob,os
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+P={json.load(open(f))['slug']:json.load(open(f)) for f in glob.glob('src/data/posts/*.json')}
+def url(slug):
+    d=P[slug]['date'][:10].split('-'); return f"/{d[0]}/{d[1]}/{d[2]}/{slug}/"
+def link(slug,text): return f'<a href="{url(slug)}">{text}</a>'
+def bars(rows,fmt=lambda v:f"{v:,}",cap=""):
+    mx=max(r[1] for r in rows)
+    h='<figure class="trk-chart"><figcaption>'+cap+'</figcaption><ul class="trk-bars">'
+    for i,(lab,v,*_) in enumerate(rows):
+        hl=' trk-hl' if i==len(rows)-1 else ''
+        h+=f'<li class="{hl.strip()}"><span class="trk-lab">{lab}</span><span class="trk-track"><span class="trk-fill" style="width:{max(2,round(v/mx*100,1))}%"></span></span><span class="trk-val">{fmt(v)}</span></li>'
+    return h+'</ul></figure>'
+def table(head,rows):
+    h='<figure class="wp-block-table"><table><thead><tr>'+''.join(f'<th>{x}</th>' for x in head)+'</tr></thead><tbody>'
+    for r in rows: h+='<tr>'+''.join(f'<td>{x}</td>' for x in r)+'</tr>'
+    return h+'</tbody></table></figure>'
+
+measles=[("14 Oct",1073,"IFRC operation update, 22 Oct (suspected deaths)","measles-outbreak-passes-200000-suspected-cases"),
+("8 Nov",1282,"DGHS, via The Business Standard","measles-death-toll-1282-bangladesh-outbreak-november"),
+("10 Nov",1289,"DGHS, via The Business Standard","measles-deaths-1289-241556-suspected-cases-november-10"),
+("13 Nov",1304,"DGHS, via bdnews24.com and The Business Standard","measles-deaths-1304-245562-suspected-cases-november-13"),
+("17 Nov",1323,"DGHS","measles-deaths-1323-dengue-deaths-pass-500-november-17"),
+("19 Nov",1336,"DGHS, via The Business Standard","measles-deaths-1336-health-scorecard-leaves-out-measles"),
+("24 Nov",1361,"DGHS, via bdnews24.com","measles-vaccine-questions-iedcr-antibody-study-24-percent-unprotected"),
+("28 Nov",1385,"DGHS bulletin, via The Financial Express","measles-deaths-reach-1385-eight-more-961-new-symptomatic-cases"),
+("2 Dec",1402,"DGHS, via The Business Standard","measles-deaths-pass-1400-vaccination-older-children-women-before-pregnancy"),
+("4 Dec",1409,"DGHS, via The Business Standard","measles-deaths-1409-dengue-cases-ease-december-notifiable-disease"),
+("6 Dec",1422,"DGHS","devlens-analysis-mpox-measles-dengue-health-system-run-on-projects"),
+("7 Dec",1425,"DGHS bulletin, via The Financial Express","measles-deaths-1425-mpox-patient-improving-three-contacts-isolated")]
+mcases=[("8 Nov",238840),("10 Nov",241556),("13 Nov",245562),("17 Nov",250797),("19 Nov",253408),("24 Nov",259190)]
+dmonth=[("June",13,2907),("July",36,9206),("August",43,20536),("September",148,43774),("October",174,53000)]
+dnov=[("Nov 2023",40716),("Nov 2024",29652),("Nov 2025",24535),("Nov 2026",44691)]
+ddeaths=[("7 Nov",458,1674,"dengue-458-deaths-147580-cases-november-2026"),("9 Nov",466,2260,"dengue-2260-admissions-466-deaths-november-9"),
+("10 Nov",474,1595,"dengue-1595-admissions-474-deaths-november-10"),("11 Nov",478,1900,"dengue-1900-admissions-478-deaths-november-11"),
+("12 Nov",481,1960,"dengue-1960-admissions-481-deaths-november-12"),("13 Nov",483,1255,"dengue-1255-admissions-483-deaths-november-13"),
+("18 Nov",508,1674,"dengue-1674-admissions-508-deaths-november-18"),("6 Dec",537,None,"devlens-analysis-mpox-measles-dengue-health-system-run-on-projects")]
+dyear=[("2019",179),("2020",7),("2021",105),("2022",281),("2023",1705),("2024",575),("2025",413),("2026*",537)]
+
+c='<p class="trk-lede">Bangladesh is living through a measles outbreak that has killed more than 1,400 people, almost all children, and a dengue season that has run far past its usual peak. This page brings together the official daily figures Devlens has reported since October, so you can see the trend in one place instead of one day at a time.</p>'
+c+='<div class="trk-kpis"><div><strong>1,425</strong><span>measles deaths since 15 March (1,318 with symptoms, 107 confirmed)</span><small>to 7 Dec 2026</small></div><div><strong>537</strong><span>dengue deaths in 2026, more than all of 2025 (413)</span><small>to 6 Dec 2026</small></div><div><strong>44,691</strong><span>dengue cases in November, the most of any November on record</span><small>Nov 2026</small></div><div><strong>24%</strong><span>of sampled children had no protective measles antibodies (IEDCR, about 300 children, 3 districts)</span><small>reported 25 Nov</small></div></div>'
+c+='<h2 class="wp-block-heading">What the numbers show</h2><ul><li>Measles deaths kept rising through November by about five a day, even after four vaccination rounds in six months. Suspected cases passed a quarter of a million on 17 November.</li><li>Dengue usually eases after the monsoon. In 2026 it did the opposite: October had more dengue deaths than any other month this year and November had more cases than any November since records began, including 2023, the worst dengue year Bangladesh has had.</li><li>Most dengue patients are now treated outside Dhaka city (about 78% of this year&#8217;s cases), where hospitals have fewer beds for severe cases.</li><li>Both counts include only patients who reach hospital, so the real burden is higher.</li></ul>'
+c+='<h2 class="wp-block-heading">Measles</h2>'+bars([(a,b) for a,b,*_ in measles],cap="Measles deaths since 15 March 2026, running total by DGHS report date. The 14 October figure is the IFRC count of suspected deaths.")
+c+=bars(mcases,cap="Suspected measles cases since 15 March 2026, running total")
+c+=table(["Date (24 hours to 8am)","Deaths since 15 March","Source","Devlens story"],[[a,f"{b:,}",s,link(sl,"Read")] for a,b,s,sl in measles])
+c+='<h2 class="wp-block-heading">Dengue</h2>'+bars(dnov,cap="Dengue cases in November, by year")
+c+=bars([(a,b) for a,b,_ in dmonth],cap="Dengue deaths by month, 2026")
+c+=bars([(a,v) for a,_,v in dmonth],cap="Dengue hospital admissions by month, 2026 (October is about 53,000)")
+c+=bars(dyear,cap="Dengue deaths a year. * 2026 to 6 December.")
+c+=table(["Date (24 hours to 8am)","Deaths this year","Admitted that day","Devlens story"],[[a,f"{b:,}",(f"{v:,}" if v else "not reported"),link(sl,"Read")] for a,b,v,sl in ddeaths])
+c+='<h2 class="wp-block-heading">Read more</h2><ul>'
+for sl,t in [("who-pays-for-health-care-bangladesh-aid-falls-dengue-measles","Devlens Special: Who pays for health care in Bangladesh as aid falls?"),("devlens-analysis-mpox-measles-dengue-health-system-run-on-projects","Devlens Analysis: Outbreaks test a health system run on projects"),("measles-november-cases-above-october-catch-up-campaign-sylhet-infants","Measles cases rose in November despite the catch-up drive"),("dengue-november-2026-record-44691-cases-post-monsoon","Dengue: November 2026 worst on record"),("who-coxs-bazar-october-measles-3034-cases-dengue-14-deaths-health-appeal-56-million","WHO: measles and dengue persist in the Rohingya camps")]:
+    c+=f'<li>{link(sl,t)}</li>'
+c+='</ul><h2 class="wp-block-heading">About these figures</h2><p class="trk-note">All counts come from the Directorate General of Health Services (DGHS) daily bulletins, as reported by the outlets named in each row, except the 14 October measles figure (IFRC) and the monthly dengue figures (DGHS, via The Daily Star and Prothom Alo). DGHS counts &#8220;measles deaths&#8221; as deaths of confirmed cases plus deaths with measles-like symptoms. Yearly dengue deaths for 2019 to 2025 are from DGHS, via The Business Standard, bdnews24.com and The Daily Star. Dates are the end of the 24-hour reporting period. Gaps between dates are days Devlens did not report the figures, not days with no deaths. Spotted an error? Email us through the <a href="/contact/">contact page</a>.</p>'
+c+='<p class="trk-note">Last updated: 8 December 2026.</p>'
+json.dump({"slug":"outbreak-tracker","title":"Measles and dengue tracker 2026","excerpt":"Measles and dengue in Bangladesh, 2026: daily DGHS death and case figures in one place, with charts, monthly totals and a source for every number.","content":c,"modified":"2026-12-08T20:40:00"},open('src/data/pages/outbreak-tracker.json','w'),ensure_ascii=False,indent=1)
+print(len(c))

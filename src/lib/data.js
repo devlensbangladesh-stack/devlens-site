@@ -28,7 +28,8 @@ export const TAG_INDEX_MIN = 5;
 // but are kept out of search and sitemaps, and carry no ad unit. Longer or original pieces are unaffected.
 export const THIN_WORDS = 250;
 export const postWords = (p) => (p.content || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-export const isThin = (p) => postWords(p) < THIN_WORDS && !(p.categories || []).some((c) => ['analysis', 'devlens-special', 'research'].includes(c));
+// Daily-count stories folded into a tracker page (p.tracker) are also kept out of search.
+export const isThin = (p) => !!p.tracker || postWords(p) < THIN_WORDS && !(p.categories || []).some((c) => ['analysis', 'devlens-special', 'research'].includes(c));
 // `home.scheduledLead` ({from, slug, label, headline, summary, special}) takes over the lead at the first build after `from`.
 // The previous lead then becomes the main "Also today" item, and the old main item moves to the front of `plus`.
 const sl = home.scheduledLead;

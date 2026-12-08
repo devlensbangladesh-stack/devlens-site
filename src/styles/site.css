@@ -1240,3 +1240,21 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .brief-box { margin: 28px 0 8px; padding: 22px; border-radius: 16px; background: var(--sand); }
 .brief-box h2 { font-size: 20px; margin: 0 0 4px; }
 .brief-box > p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
+
+/* Outbreak tracker page (8 Dec 2026) */
+.trk-lede{font-size:1.15rem;line-height:1.55}
+.trk-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
+.trk-kpis>div{background:var(--sand);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.trk-kpis strong{font-family:var(--serif);font-size:1.9rem;line-height:1.1;color:var(--ink)}
+.trk-kpis span{font-size:.92rem;line-height:1.35}
+.trk-kpis small{color:#5b5b57;font-size:.8rem}
+.trk-chart{margin:20px 0 28px}
+.trk-chart figcaption{font-weight:600;margin-bottom:10px;font-size:.95rem}
+.trk-bars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trk-bars li{display:grid;grid-template-columns:76px 1fr 64px;align-items:center;gap:10px;font-size:.88rem;margin:0}
+.trk-track{background:var(--sand);border-radius:3px;height:18px;overflow:hidden}
+.trk-fill{display:block;height:100%;background:#0b8f68;opacity:.55}
+.trk-hl .trk-fill{opacity:1}
+.trk-val{text-align:right;font-variant-numeric:tabular-nums}
+.trk-note{color:#5b5b57;font-size:.9rem}
+.trk-callout{background:var(--sand);border-left:4px solid #0b8f68;padding:10px 14px;margin:0 0 20px;font-size:.95rem}

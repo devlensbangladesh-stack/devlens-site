@@ -86,6 +86,7 @@ const share = [
         {post.image && !firstImage(post.content) && (
           <figure style="margin:0 0 1.5em"><img src={post.image.src} {...srcsetFor(post.image.src, SIZES.article)} alt={post.image.alt} width={post.image.width} height={post.image.height} fetchpriority="high" style="border-radius:16px" />{post.image.credit ? <figcaption class="img-credit">Photo: {post.image.creditUrl ? <a href={post.image.creditUrl} rel="noopener">{post.image.credit}</a> : post.image.credit}</figcaption> : /AI-generated/i.test(post.image.alt || '') && <figcaption class="img-credit">AI-generated illustration</figcaption>}</figure>
         )}
+        {post.tracker && <p class="trk-callout">This daily update is part of the <a href={`/${post.tracker}/`}>Devlens measles and dengue tracker</a>, which shows every day's figures and the trend in one place.</p>}
         <div class="prose wp-content" set:html={bodyHtml} />
         <aside class="newsroom-box" aria-label="About Devlens Bangladesh">
           <img src="/favicon.svg" alt="" width="44" height="44" />
