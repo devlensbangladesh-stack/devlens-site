@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "events": [
     {
       "id": "16-days-2026",
@@ -654,12 +654,13 @@
       "end": "2026-12-07",
       "kind": "Meeting",
       "place": "Palais des Nations, Geneva",
-      "title": "UN Human Rights Council special session on the Rohingya",
+      "title": "UN Human Rights Council special session on the Rohingya adopts resolution on ICJ ruling",
       "organiser": "UN Human Rights Council",
-      "summary": "Special session on the rights of Rohingya Muslims and other minorities in Myanmar after the ICJ genocide ruling, requested by the OIC and backed by Bangladesh. Starts 2pm Geneva time (7pm Dhaka).",
+      "summary": "The 40th special session adopted a resolution without a vote urging Myanmar to comply fully with the ICJ genocide judgment and calling for sustained aid and responsibility-sharing for Rohingya refugees and host communities in Bangladesh. China broke with the consensus.",
       "url": "https://unb.com.bd/category/Bangladesh/un-human-rights-council-to-hold-special-session-on-rights-of-rohingyas-dec-7/202022",
       "source": "UNB",
-      "coverage": "un-human-rights-council-special-session-rohingya-7-december-icj"
+      "coverage": "un-rights-council-resolution-myanmar-comply-icj-rohingya-genocide-ruling",
+      "coverageLabel": "Resolution adopted"
     },
     {
       "id": "colours-of-possibilities-festival-shahjadpur-2026",
@@ -815,6 +816,34 @@
       "source": "UNB",
       "coverage": "family-card-rapid-study-1-06-crore-out-of-poverty-24-6-percent",
       "coverageLabel": "Family Card study"
+    },
+    {
+      "id": "brac-eu-returnee-women-consultation-2026",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "kind": "Consultation",
+      "place": "BRAC Centre, Mohakhali, Dhaka",
+      "title": "National consultation: dignified reintegration of returnee women migrants",
+      "organiser": "BRAC Migration Programme (Prottasha-2, funded by the European Union and BRAC)",
+      "summary": "Officials, NGOs and the ILO discussed social protection and reintegration for women returning from work abroad. The minister for women and children affairs cited collateral-free loans of Tk 50,000 to Tk 2 lakh for returnees.",
+      "url": "https://bangla.bdnews24.com/bangladesh/u6d3gdn0tt",
+      "source": "bdnews24.com",
+      "coverage": "returnee-women-migrants-reintegration-brac-eu-consultation-loans-16-days",
+      "coverageLabel": "Returnee women story"
+    },
+    {
+      "id": "ecnec-meeting-8-december-2026",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "kind": "Meeting",
+      "place": "Bangladesh Secretariat, Dhaka",
+      "title": "ECNEC meeting with 13 projects, including Tk 44,712 crore upazila hospitals plan",
+      "organiser": "Executive Committee of the National Economic Council (ECNEC)",
+      "summary": "ECNEC is due to consider 13 projects, among them a plan to rebuild 445 upazila health complexes with ICUs, dialysis and cancer screening. Its decision will shape rural health services to 2030.",
+      "url": "https://www.prothomalo.com/business/economics/mjp4hm11ym",
+      "source": "Prothom Alo",
+      "coverage": "upazila-health-complexes-151-beds-icu-tk-44712-crore-project-ecnec",
+      "coverageLabel": "Upazila hospitals plan"
     }
   ]
 }

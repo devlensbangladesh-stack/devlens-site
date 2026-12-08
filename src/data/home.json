@@ -1,16 +1,24 @@
 {
   "lead": {
-    "slug": "mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert",
-    "label": "Health · Outbreaks",
-    "headline": "Bangladesh confirms first mpox case in Saudi Arabia returnee",
-    "summary": "IEDCR confirmed the case on 6 December in a migrant worker treated at the Infectious Diseases Hospital in Dhaka. Contacts are being monitored and airports and ports are on alert, as measles deaths reach 1,422."
+    "slug": "un-rights-council-resolution-myanmar-comply-icj-rohingya-genocide-ruling",
+    "label": "Rohingya · Justice",
+    "headline": "UN rights council tells Myanmar to obey Rohingya genocide ruling",
+    "summary": "The Human Rights Council adopted a resolution without a vote on 7 December urging Myanmar to comply with the ICJ judgment and calling for sustained aid to Rohingya refugees and host communities in Bangladesh."
   },
   "alsoToday": {
-    "slug": "family-card-rapid-study-1-06-crore-out-of-poverty-24-6-percent",
-    "label": "Social protection · Poverty",
-    "headline": "Family Card for all poor homes could lift 1.06 crore: RAPID",
-    "summary": "RAPID estimates poverty has risen to 24.6% since 2022 and says covering all 84 lakh poor households with Tk 2,500 a month could cut it to 18.2%, partly paid for by merging overlapping programmes.",
+    "slug": "upazila-health-complexes-151-beds-icu-tk-44712-crore-project-ecnec",
+    "label": "Health · Hospitals",
+    "headline": "Tk 44,712 crore plan to give upazila hospitals ICUs and 151 beds",
+    "summary": "The project, due before ECNEC on 8 December, would rebuild 445 upazila health complexes with ICUs, dialysis and cancer screening, while 48% of upazila doctor posts are vacant.",
     "plus": [
+      "devlens-analysis-inflation-below-8-percent-wages-still-trail-prices",
+      "measles-deaths-1425-mpox-patient-improving-three-contacts-isolated",
+      "returnee-women-migrants-reintegration-brac-eu-consultation-loans-16-days",
+      "suckermouth-catfish-high-court-order-buriganga-96-percent-bounty-plan",
+      "cabinet-approves-carbon-market-framework-article-6-waste-to-energy-tax-break",
+      "bids-study-migration-remittances-push-up-farmland-prices-tk-3472-decimal",
+      "mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert",
+      "family-card-rapid-study-1-06-crore-out-of-poverty-24-6-percent",
       "bids-middle-income-trap-governance-50-economies-learning-poverty",
       "mahila-parishad-discriminatory-laws-reform-marital-rape-section-9kha-16-days",
       "devlens-analysis-mpox-measles-dengue-health-system-run-on-projects",
@@ -219,11 +227,25 @@
     "published": "2026-12-04"
   },
   "pills": {
-    "fundingOpen": 13,
-    "newReports": 40,
-    "keyNumbers": 56
+    "fundingOpen": 10,
+    "newReports": 41,
+    "keyNumbers": 57
   },
   "numbers": [
+    {
+      "topic": "Economy · Prices",
+      "value": "7.97%",
+      "label": "Inflation in November 2026, the first reading below 8% in 52 months; wage growth was 7.71%, still behind prices as it has been since February 2022",
+      "source": "BBS via bdnews24.com, Dec 2026",
+      "compare": {
+        "beforeLabel": "October",
+        "before": 8.27,
+        "beforeText": "8.27%",
+        "nowLabel": "November",
+        "now": 7.97,
+        "nowText": "7.97%"
+      }
+    },
     {
       "topic": "Finance · Borrowing",
       "value": "Tk 76,000 cr",
@@ -251,35 +273,9 @@
         "now": 13.5,
         "nowText": "13.5%"
       }
-    },
-    {
-      "topic": "Finance · Debt",
-      "value": "Tk 1.42 lakh cr",
-      "label": "Interest paid on public debt in 2025-26, slightly more than actual development spending of about Tk 1.41 lakh crore, the first time this has happened",
-      "source": "Finance Division via The Daily Star, Dec 2026",
-      "compare": {
-        "beforeLabel": "2019-20",
-        "before": 58310,
-        "beforeText": "Tk 58,310 cr",
-        "nowLabel": "2025-26",
-        "now": 141590,
-        "nowText": "Tk 1,41,590 cr"
-      }
     }
   ],
   "funding": [
-    {
-      "title": "UNDP solar for Cox's Bazar plastic recovery sites",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-07",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52001"
-    },
-    {
-      "title": "UNDP RFP: AIPL Lab practitioner platform and advisory",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-07",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=51793"
-    },
     {
       "title": "UNDP national consultant, steel decarbonisation",
       "funder": "UNDP Bangladesh",
@@ -363,22 +359,23 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "7 Dec",
-      "headline": "Mahila Parishad seeks reform of laws that fail women survivors",
-      "text": "Bangladesh Mahila Parishad proposed changes to the rape, marital rape, dowry and divorce laws, and said the High Court's 9Kha principles shift the burden of proof onto women. An MJF forum heard that 54.74% of people with disabilities have no formal education.",
+      "date": "8 Dec",
+      "headline": "Returnee women migrants need their own safety net, meeting hears",
+      "text": "At a BRAC and EU consultation on 7 December, the women and children affairs minister said returnee women can get collateral-free loans of Tk 50,000 to Tk 2 lakh, and an EU official urged steps to end violence against women at home and abroad.",
       "sources": [
         {
-          "name": "Dhaka Post",
-          "url": "https://www.dhakapost.com/national/503512"
+          "name": "bdnews24.com",
+          "url": "https://bangla.bdnews24.com/bangladesh/u6d3gdn0tt"
         },
         {
           "name": "Devlens",
-          "url": "/2026/12/07/mahila-parishad-discriminatory-laws-reform-marital-rape-section-9kha-16-days/"
+          "url": "/2026/12/08/returnee-women-migrants-reintegration-brac-eu-consultation-loans-16-days/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "returnee-women-migrants-reintegration-brac-eu-consultation-loans-16-days",
       "mahila-parishad-discriminatory-laws-reform-marital-rape-section-9kha-16-days",
       "mjf-disability-rights-act-enforcement-55-percent-no-schooling-16-days",
       "actionaid-study-climate-disasters-debt-raise-violence-against-women",
@@ -424,8 +421,8 @@
       }
     ],
     "strip": {
-      "text": "Mahila Parishad seeks reform of laws that fail women survivors",
-      "url": "/2026/12/07/mahila-parishad-discriminatory-laws-reform-marital-rape-section-9kha-16-days/",
+      "text": "Returnee women migrants need their own safety net",
+      "url": "/2026/12/08/returnee-women-migrants-reintegration-brac-eu-consultation-loans-16-days/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },
