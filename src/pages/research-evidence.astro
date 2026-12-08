@@ -1,4 +1,5 @@
 ---
+import { srcsetFor, SIZES } from '../lib/img.js';
 // Research & Evidence. Laid out like the Funding page: hero with counts, a coverage timeline,
 // sector and type filters, and cards grouped by sector (or listed newest first).
 // Two sources feed it:
@@ -175,7 +176,7 @@ const summaryOf = (o) => text(o.post?.excerpt || '').replace(/\s*\[(…|\.\.\.)\
 <Base title="Bangladesh development research and reports" description={`${all.length} reports, evaluations, briefs and studies on Bangladesh's development and humanitarian sector, summarised with the author, date and a link to the original.`}>
   <div class="wrap fund res">
     <section class="fund-hero">
-      {hero && <img class="fund-hero-img" src={hero.src} alt="" width="1280" height="720" fetchpriority="high" />}
+      {hero && <img class="fund-hero-img" src={hero.src} {...srcsetFor(hero.src, SIZES.full)} alt="" width="1280" height="720" fetchpriority="high" />}
       <div class="fund-hero-in">
         <p class="eyebrow">Research &amp; Evidence</p>
         <h1>Reports and studies on Bangladesh, in plain words</h1>

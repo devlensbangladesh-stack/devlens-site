@@ -1,4 +1,5 @@
 ---
+import { srcsetFor, SIZES } from '../lib/img.js';
 import { home, postUrl, fmtDate, postSectors, sectorInfo, sectorList } from '../lib/data.js';
 const { list } = Astro.props;
 const rename = { 'public-order-and-safety': 'Rights, justice & safety' };
@@ -81,7 +82,7 @@ const blocks = [{ pair: false, list: major }, ...(minor.length ? [{ pair: minor.
   {lead && (
     <section class="nw-top" id="top-stories" aria-label="Top stories">
       <article class="nw-lead nw-item" data-sectors={lead.sectors.join(' ')}>
-        {lead.p.image && <a class="nw-img" href={postUrl(lead.p)}><img src={lead.p.image.src} alt={lead.p.image.alt} width="1280" height="720" fetchpriority="high" /></a>}
+        {lead.p.image && <a class="nw-img" href={postUrl(lead.p)}><img src={lead.p.image.src} {...srcsetFor(lead.p.image.src, SIZES.article)} alt={lead.p.image.alt} width="1280" height="720" fetchpriority="high" /></a>}
         <p class="nw-kicker">Lead story{lead.label && <> · {lead.label}</>}</p>
         <h2><a href={postUrl(lead.p)}>{lead.headline}</a></h2>
         <p class="nw-dek">{lead.summary}</p>
@@ -111,7 +112,7 @@ const blocks = [{ pair: false, list: major }, ...(minor.length ? [{ pair: minor.
       <div class="nw-press-grid">
         {press.map((c) => (
           <article class="nw-press-card nw-item" data-sectors={c.sectors.join(' ')}>
-            {c.p.image && <a class="nw-img" href={postUrl(c.p)}><img src={c.p.image.src} alt={c.p.image.alt} loading="lazy" /></a>}
+            {c.p.image && <a class="nw-img" href={postUrl(c.p)}><img src={c.p.image.src} {...srcsetFor(c.p.image.src, SIZES.card)} alt={c.p.image.alt} loading="lazy" decoding="async" /></a>}
             <div>
               {c.p.releasedBy && <span class="nw-from">{c.p.releasedBy}</span>}
               <h3><a href={postUrl(c.p)}>{c.p.title}</a></h3>
@@ -135,7 +136,7 @@ const blocks = [{ pair: false, list: major }, ...(minor.length ? [{ pair: minor.
           <div class="nw-grid">
             {s.items.map((c, i) => (
               <article class="nw-card nw-item" data-sectors={c.sectors.join(' ')} data-extra={i >= SHOW ? '1' : null} hidden={i >= SHOW}>
-                {c.p.image ? <a class="nw-img" href={postUrl(c.p)} tabindex="-1"><img src={c.p.image.src} alt={c.p.image.alt} loading="lazy" /></a> : <a class="nw-img nw-noimg" href={postUrl(c.p)} tabindex="-1" aria-hidden="true">{(c.sectors[0] && sectorInfo(c.sectors[0])?.icon) || '📰'}</a>}
+                {c.p.image ? <a class="nw-img" href={postUrl(c.p)} tabindex="-1"><img src={c.p.image.src} {...srcsetFor(c.p.image.src, SIZES.card)} alt={c.p.image.alt} loading="lazy" decoding="async" /></a> : <a class="nw-img nw-noimg" href={postUrl(c.p)} tabindex="-1" aria-hidden="true">{(c.sectors[0] && sectorInfo(c.sectors[0])?.icon) || '📰'}</a>}
                 <div class="nw-card-body">
                   {c.kicker && <span class="nw-kicker">{c.kicker}</span>}
                   <h3><a href={postUrl(c.p)}>{c.p.title}</a></h3>

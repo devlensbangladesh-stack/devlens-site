@@ -1,4 +1,5 @@
 ---
+import { srcsetFor, SIZES } from '../../../../lib/img.js';
 import Base from '../../../../layouts/Base.astro';
 import { posts, postUrl, catName, fmtDate, fmtShort, firstImage, openJobs, dhakaToday, jobsData, jobHref, hasJobPage, storyJobSectors } from '../../../../lib/data.js';
 import { live as fundLive, text as plain } from '../../../../lib/funding.js';
@@ -15,9 +16,9 @@ const i = posts.findIndex((p) => p.slug === post.slug);
 const score = (p) => (p.tags || []).filter((t) => (post.tags || []).includes(t) && t !== 'national').length * 2 + p.categories.filter((c) => post.categories.includes(c) && c !== 'news').length;
 const related = posts.filter((p) => p.slug !== post.slug).map((p) => [score(p), p]).filter(([n]) => n > 0)
   .sort((a, b) => b[0] - a[0] || b[1].date.localeCompare(a[1].date)).slice(0, 3).map(([, p]) => p);
-// Lazy-load every image in the story except the first one.
+// Lazy-load every image in the story except the first one (and that one too when the story has a hero photo, so only one image gets high priority).
 let imgN = 0;
-const bodyHtml = post.content.replace(/<img(?![^>]*\bloading=)/g, (m) => (imgN++ === 0 ? '<img fetchpriority="high"' : '<img loading="lazy" decoding="async"'));
+const bodyHtml = post.content.replace(/<img(?![^>]*\bloading=)/g, (m) => (imgN++ === 0 && !post.image ? '<img fetchpriority="high"' : '<img loading="lazy" decoding="async"'));
 const words = post.content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 220));
 const url = new URL(postUrl(post), Astro.site).href;
@@ -83,7 +84,7 @@ const share = [
     <div class="article-body">
       <div class="wrap">
         {post.image && !firstImage(post.content) && (
-          <figure style="margin:0 0 1.5em"><img src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} fetchpriority="high" style="border-radius:16px" />{post.image.credit ? <figcaption class="img-credit">Photo: {post.image.creditUrl ? <a href={post.image.creditUrl} rel="noopener">{post.image.credit}</a> : post.image.credit}</figcaption> : /AI-generated/i.test(post.image.alt || '') && <figcaption class="img-credit">AI-generated illustration</figcaption>}</figure>
+          <figure style="margin:0 0 1.5em"><img src={post.image.src} {...srcsetFor(post.image.src, SIZES.article)} alt={post.image.alt} width={post.image.width} height={post.image.height} fetchpriority="high" style="border-radius:16px" />{post.image.credit ? <figcaption class="img-credit">Photo: {post.image.creditUrl ? <a href={post.image.creditUrl} rel="noopener">{post.image.credit}</a> : post.image.credit}</figcaption> : /AI-generated/i.test(post.image.alt || '') && <figcaption class="img-credit">AI-generated illustration</figcaption>}</figure>
         )}
         <div class="prose wp-content" set:html={bodyHtml} />
         <aside class="newsroom-box" aria-label="About Devlens Bangladesh">
@@ -138,7 +139,7 @@ const share = [
         <div class="grid-3">
           {related.map((p) => (
             <article class="story">
-              {p.image && <a href={postUrl(p)}><img src={p.image.src} alt={p.image.alt} loading="lazy" /></a>}
+              {p.image && <a href={postUrl(p)}><img src={p.image.src} {...srcsetFor(p.image.src, SIZES.card)} alt={p.image.alt} loading="lazy" decoding="async" /></a>}
               <h3><a href={postUrl(p)}>{p.title}</a></h3>
               <span class="date">{fmtDate(p.date)}</span>
             </article>
