@@ -116,6 +116,24 @@ document.querySelectorAll('form[data-ml-signup]').forEach(function (f) {
   });
 });
 
+// Outbound clicks in Google Analytics (via Cloudflare Zaraz), added Dec 2026.
+// "job_apply_click" for apply links to an employer's advert; "outbound_click" for any other external link.
+// Only the link's address, site and a short label are sent: nothing about the reader.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a || !window.zaraz || !zaraz.track) return;
+  var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+  if (!/^https?:$/.test(u.protocol) || u.hostname === location.hostname || /(^|\.)devlensbd\.(org|pages\.dev)$/.test(u.hostname)) return;
+  var onJobs = location.pathname.indexOf('/jobs/') === 0;
+  var isApply = a.classList.contains('apply') || !!a.closest('.job-cta') || (onJobs && /apply/i.test(a.textContent));
+  var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+  try {
+    zaraz.track(isApply ? 'job_apply_click' : 'outbound_click', {
+      link_url: u.origin + u.pathname, link_domain: u.hostname, link_text: label, page_path: location.pathname,
+    });
+  } catch (err) {}
+}, true);
+
 // Chart tooltips: hover, focus or tap any element with data-tip inside a .dv-chart.
 (function () {
   var tip = null;
