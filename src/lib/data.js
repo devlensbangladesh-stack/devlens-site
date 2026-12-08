@@ -24,6 +24,11 @@ export const categories = categoriesData;
 export const tags = Object.values(tagModules)[0]?.default || [];
 // Tag pages with fewer stories than this stay out of Google (noindex) and out of sitemap.xml: thin lists hold back the whole site.
 export const TAG_INDEX_MIN = 5;
+// AdSense "low value content" fix (8 Dec 2026): short rewrites of other outlets' reports stay readable
+// but are kept out of search and sitemaps, and carry no ad unit. Longer or original pieces are unaffected.
+export const THIN_WORDS = 250;
+export const postWords = (p) => (p.content || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+export const isThin = (p) => postWords(p) < THIN_WORDS && !(p.categories || []).some((c) => ['analysis', 'devlens-special', 'research'].includes(c));
 // `home.scheduledLead` ({from, slug, label, headline, summary, special}) takes over the lead at the first build after `from`.
 // The previous lead then becomes the main "Also today" item, and the old main item moves to the front of `plus`.
 const sl = home.scheduledLead;

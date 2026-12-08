@@ -1,7 +1,7 @@
 ---
 import { srcsetFor, SIZES } from '../../../../lib/img.js';
 import Base from '../../../../layouts/Base.astro';
-import { posts, postUrl, catName, fmtDate, fmtShort, firstImage, openJobs, dhakaToday, jobsData, jobHref, hasJobPage, storyJobSectors } from '../../../../lib/data.js';
+import { posts, postUrl, catName, fmtDate, fmtShort, firstImage, openJobs, dhakaToday, jobsData, jobHref, hasJobPage, storyJobSectors, isThin } from '../../../../lib/data.js';
 import { live as fundLive, text as plain } from '../../../../lib/funding.js';
 import SignupForm from '../../../../components/SignupForm.astro';
 
@@ -64,7 +64,7 @@ const share = [
   ['Email', `mailto:?subject=${enc(post.title)}&body=${enc(url)}`],
 ];
 ---
-<Base title={post.title} description={post.excerpt} image={post.image?.src} imageAlt={post.image?.alt} type="article" published={post.date} modified={post.modified || post.date} section={sectionName} tags={(post.tags || []).map((t) => t.replace(/-/g, ' '))} wpBlocks>
+<Base title={post.title} description={post.excerpt} noindex={isThin(post)} image={post.image?.src} imageAlt={post.image?.alt} type="article" published={post.date} modified={post.modified || post.date} section={sectionName} tags={(post.tags || []).map((t) => t.replace(/-/g, ' '))} wpBlocks>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <article>

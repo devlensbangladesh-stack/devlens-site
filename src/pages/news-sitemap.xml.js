@@ -1,7 +1,8 @@
-import { posts, postUrl } from '../lib/data.js';
+import { posts as allPosts, postUrl, isThin } from '../lib/data.js';
 
 // Google News sitemap: stories published in the last two days.
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+const posts = allPosts.filter((p) => !isThin(p));
 export function GET({ site }) {
   const cutoff = Date.now() - 2 * 86400000;
   let recent = posts.filter((p) => Date.parse(p.date + '+06:00') >= cutoff);

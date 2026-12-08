@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 // Version tag for /devlens.js so a new deploy is picked up at once despite browser caching.
 const jsVer = crypto.createHash('md5').update(fs.readFileSync(process.cwd() + '/public/devlens.js')).digest('hex').slice(0, 8);
-const { title, description: rawDesc = 'News, funding, jobs, research and data for Bangladesh\'s development and humanitarian sector, updated every day.', image, imageAlt, wpBlocks = false, type = 'website', published, modified, noindex = false, section, tags = [] } = Astro.props;
+const { title, description: rawDesc = 'News, funding, jobs, research and data for Bangladesh\'s development and humanitarian sector, updated every day.', image, imageAlt, wpBlocks = false, type = 'website', published, modified, noindex = false, ads = true, section, tags = [] } = Astro.props;
 // Keep titles short enough for search results: add the brand only when it fits in about 65 characters.
 const fullTitle = !title ? 'Devlens Bangladesh: NGO news, jobs and funding in Bangladesh'
   : title.length <= 44 ? `${title} | Devlens Bangladesh`
@@ -146,7 +146,7 @@ const nav = [
 
   <main id="main"><slot /></main>
 
-  <AdUnit />
+  {ads && !noindex && <AdUnit />}
 
   <footer class="site-footer">
     <div class="wrap footer-grid">

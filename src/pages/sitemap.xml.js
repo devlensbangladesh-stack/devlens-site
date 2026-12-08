@@ -1,4 +1,4 @@
-import { posts, pages, postUrl, categories, jobsData, dhakaToday, hasJobPage, jobPath, TAG_INDEX_MIN, employerGroups } from '../lib/data.js';
+import { isThin, posts, pages, postUrl, categories, jobsData, dhakaToday, hasJobPage, jobPath, TAG_INDEX_MIN, employerGroups } from '../lib/data.js';
 import eventsData from '../data/events.json';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -28,7 +28,7 @@ export function GET({ site }) {
   const tagCount = {};
   posts.forEach((p) => (p.tags || []).forEach((t) => { (tagCount[t] ||= []).push(p); }));
   for (const [t, list] of Object.entries(tagCount)) if (list.length >= TAG_INDEX_MIN) add(`/tag/${t}/`, day(list[0].modified || list[0].date));
-  for (const p of posts) {
+  for (const p of posts.filter((x) => !isThin(x))) {
     const img = p.image?.src ? `<image:image><image:loc>${esc(abs(p.image.src))}</image:loc></image:image>` : '';
     add(postUrl(p), day(p.modified || p.date), img);
   }
