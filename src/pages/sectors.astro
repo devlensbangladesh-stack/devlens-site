@@ -24,16 +24,20 @@ const sectors = [...html.matchAll(/background-color:(#[0-9a-fA-F]{3,8})[^>]*>\s*
 if (sectors.length < 10) throw new Error(`sectors page: only ${sectors.length} sector cards found in sectors.json`);
 
 // Groups by what NGOs in Bangladesh look for most (owner request, 9 Dec 2026). Order inside each group is by
-// importance: open jobs per sector on Devlens, Devlens story counts, and Google Trends searches (December 2026:
-// education is the most-searched sector, then mental health, disability, digital rights and AI, indigenous peoples
-// and eco-tourism). A sector not listed here falls into the last group.
+// Google search interest first (Google Trends, Bangladesh, past 12 months, checked 9 December 2026, every term
+// scored against "education" = 100, English or Bangla spelling, whichever was higher), then open jobs per sector
+// on Devlens and Devlens story counts. Scores: education 100, health 77, flood 13, Sundarbans 10, mental health 7,
+// digital Bangladesh 6, disability 5, climate change 5, local government 4, cyclone 3, Rohingya 3, human rights 3,
+// poverty 3, food safety 2, air pollution 1.5, food security 1.4, arsenic 1, safe water 1, microfinance 1,
+// child marriage 0.5, social safety net 0.3, women empowerment 0.2. Agriculture, energy, housing, transport, faith
+// and tree planting were not measured and keep their order. A sector not listed here falls into the last group.
 const GROUPS = [
   { id: 'priority', name: 'Most followed by NGOs', note: 'The sectors with the most jobs, funding, stories and searches.',
-    tags: ['health', 'disaster-management', 'education-and-human-resource-development', 'social-protection', 'poverty-reduction-decent-employment', 'climate-change', 'women-empowerment'] },
+    tags: ['education-and-human-resource-development', 'health', 'disaster-management', 'social-protection', 'climate-change', 'poverty-reduction-decent-employment', 'women-empowerment'] },
   { id: 'rights', name: 'Rights, governance and digital', note: 'Human rights, civic space, local government and technology.',
-    tags: ['public-order-and-safety', 'innovation-science-and-information-technology'] },
+    tags: ['innovation-science-and-information-technology', 'public-order-and-safety'] },
   { id: 'nature', name: 'Environment, water and food', note: 'Ecologically critical areas, rivers, WASH, farming, food security and safety, and energy.',
-    tags: ['environmental-conservation-and-sustainable-development', 'wash', 'agriculture', 'food-assistance', 'power-and-energy', 'afforestation-tree-plantation'] },
+    tags: ['environmental-conservation-and-sustainable-development', 'food-assistance', 'wash', 'agriculture', 'power-and-energy', 'afforestation-tree-plantation'] },
   { id: 'community', name: 'Housing, transport and community', note: 'Shelter, roads and road safety, faith and culture.',
     tags: ['housing-and-community-amenities', 'transport-and-communication', 'faith-based-culture-and-recreation'] },
 ];
@@ -41,8 +45,10 @@ const tagOf = (x) => (x.href || '').match(/^\/tag\/([^/]+)\/?$/)?.[1];
 const groups = GROUPS.map((g) => ({ ...g, items: g.tags.map((t) => sectors.find((x) => tagOf(x) === t)).filter(Boolean) }));
 const placed = new Set(groups.flatMap((g) => g.items));
 groups[groups.length - 1].items.push(...sectors.filter((x) => !placed.has(x)));
-// Most searched topics: sub-sectors readers look for most (Google Trends, December 2026) and the adviser's picks.
-const HOT = ['elementary-education', 'secondary-education', 'mental-health', 'persons-with-special-needs-pwsn-persons-with-disabilities-pwd', 'digital-development', 'indigenous-peoples', 'humanitarian-rohingya-response', 'climate-finance', 'child-marriage', 'eco-tourism', 'ecologically-critical-areas', 'food-security', 'food-safety'];
+// Most searched topics: sub-sectors with the highest search interest (Google Trends, Bangladesh, past 12 months,
+// 9 December 2026), highest first. ecologically-critical-areas, food-security and food-safety are the adviser's
+// picks and always stay.
+const HOT = ['elementary-education', 'secondary-education', 'natural-disaster', 'ecologically-critical-areas', 'mental-health', 'digital-development', 'persons-with-special-needs-pwsn-persons-with-disabilities-pwd', 'climate-change', 'local-government', 'humanitarian-rohingya-response', 'human-rights', 'food-safety', 'air-pollution', 'food-security'];
 const allSubs = sectors.flatMap((x) => x.subs);
 const hot = HOT.map((t) => allSubs.find((x) => x.href === `/tag/${t}/`)).filter(Boolean);
 ---
