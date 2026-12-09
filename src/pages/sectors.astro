@@ -22,28 +22,63 @@ const sectors = [...html.matchAll(/background-color:(#[0-9a-fA-F]{3,8})[^>]*>\s*
   return { bg, icon, href: link?.[1], name: link?.[2] || strip(h), count: live(link?.[1], +count), subs };
 });
 if (sectors.length < 10) throw new Error(`sectors page: only ${sectors.length} sector cards found in sectors.json`);
+
+// Groups by what NGOs in Bangladesh look for most (owner request, 9 Dec 2026). Order inside each group is by
+// importance: open jobs per sector on Devlens, Devlens story counts, and Google Trends searches (December 2026:
+// education is the most-searched sector, then mental health, disability, digital rights and AI, indigenous peoples
+// and eco-tourism). A sector not listed here falls into the last group.
+const GROUPS = [
+  { id: 'priority', name: 'Most followed by NGOs', note: 'The sectors with the most jobs, funding, stories and searches.',
+    tags: ['health', 'disaster-management', 'education-and-human-resource-development', 'social-protection', 'poverty-reduction-decent-employment', 'climate-change', 'women-empowerment'] },
+  { id: 'rights', name: 'Rights, governance and digital', note: 'Human rights, civic space, local government and technology.',
+    tags: ['public-order-and-safety', 'innovation-science-and-information-technology'] },
+  { id: 'nature', name: 'Environment, water and food', note: 'Ecologically critical areas, rivers, WASH, farming, food security and safety, and energy.',
+    tags: ['environmental-conservation-and-sustainable-development', 'wash', 'agriculture', 'food-assistance', 'power-and-energy', 'afforestation-tree-plantation'] },
+  { id: 'community', name: 'Housing, transport and community', note: 'Shelter, roads and road safety, faith and culture.',
+    tags: ['housing-and-community-amenities', 'transport-and-communication', 'faith-based-culture-and-recreation'] },
+];
+const tagOf = (x) => (x.href || '').match(/^\/tag\/([^/]+)\/?$/)?.[1];
+const groups = GROUPS.map((g) => ({ ...g, items: g.tags.map((t) => sectors.find((x) => tagOf(x) === t)).filter(Boolean) }));
+const placed = new Set(groups.flatMap((g) => g.items));
+groups[groups.length - 1].items.push(...sectors.filter((x) => !placed.has(x)));
+// Most searched topics: sub-sectors readers look for most (Google Trends, December 2026) and the adviser's picks.
+const HOT = ['elementary-education', 'secondary-education', 'mental-health', 'persons-with-special-needs-pwsn-persons-with-disabilities-pwd', 'digital-development', 'indigenous-peoples', 'humanitarian-rohingya-response', 'climate-finance', 'child-marriage', 'eco-tourism', 'ecologically-critical-areas', 'food-security', 'food-safety'];
+const allSubs = sectors.flatMap((x) => x.subs);
+const hot = HOT.map((t) => allSubs.find((x) => x.href === `/tag/${t}/`)).filter(Boolean);
 ---
 <Base title="NGO sectors in Bangladesh: news by sector" description={p.excerpt || 'The 18 NGO Affairs Bureau sectors and their sub-sectors, with Devlens news, research, funding and jobs for each.'}>
   <header class="page-head"><div class="wrap"><h1>{p.title}</h1></div></header>
   <div class="wrap page-body sectors-page">
     <div class="prose wp-content sec-intro" set:html={intro} />
     <p class="sec-tools"><button type="button" class="sec-all" data-sec-all>Open all sectors</button></p>
-    <div class="sec-list">
-      {sectors.map((s) => (
-        <details class="sec" style={`--bg:${s.bg}`}>
-          <summary>
-            <span class="sec-name"><span class="ico" aria-hidden="true" set:html={s.icon} /> <span set:html={s.name} /> <span class="n">({s.count} {s.count === 1 ? 'story' : 'stories'})</span></span>
-            <span class="toggle" aria-hidden="true"><span class="show">{s.subs.length} {s.subs.length === 1 ? 'sub-sector' : 'sub-sectors'}</span><span class="hide">Hide</span></span>
-          </summary>
-          <div class="sec-body">
-            {s.href && s.count > 0 && <p class="sec-main"><a href={s.href}>See all {s.count} {s.count === 1 ? 'story' : 'stories'} on <span set:html={s.name} /> →</a></p>}
-            {s.subs.length > 0 && <ul class="sec-subs">
-              {s.subs.map((x) => <li>{x.n > 0 ? <a href={x.href} set:html={x.name} /> : <span class="empty" title="No stories yet" set:html={x.name} />} <span class="n">{x.n}</span></li>)}
-            </ul>}
-          </div>
-        </details>
-      ))}
-    </div>
+    {hot.length > 0 && (
+      <section class="sec-hot" aria-labelledby="sec-hot-h">
+        <h2 id="sec-hot-h">Most searched topics</h2>
+        <p>What people in Bangladesh's development sector look for most.</p>
+        <div class="sec-chips">{hot.map((x) => x.n > 0 ? <a href={x.href}><span set:html={x.name} /> <span class="n">{x.n}</span></a> : <span class="chip-empty" title="No stories yet" set:html={x.name} />)}</div>
+      </section>
+    )}
+    {groups.filter((g) => g.items.length).map((g, gi) => (
+      <section class="sec-group" aria-labelledby={`grp-${g.id}`}>
+        <div class="sec-group-head"><h2 id={`grp-${g.id}`}>{g.name}</h2><p>{g.note}</p></div>
+        <div class="sec-list">
+          {g.items.map((s) => (
+            <details class="sec" style={`--bg:${s.bg}`}>
+              <summary>
+                <span class="sec-name"><span class="ico" aria-hidden="true" set:html={s.icon} /> <span set:html={s.name} /> <span class="n">({s.count} {s.count === 1 ? 'story' : 'stories'})</span></span>
+                <span class="toggle" aria-hidden="true"><span class="show">{s.subs.length} {s.subs.length === 1 ? 'sub-sector' : 'sub-sectors'}</span><span class="hide">Hide</span></span>
+              </summary>
+              <div class="sec-body">
+                {s.href && s.count > 0 && <p class="sec-main"><a href={s.href}>See all {s.count} {s.count === 1 ? 'story' : 'stories'} on <span set:html={s.name} /> →</a></p>}
+                {s.subs.length > 0 && <ul class="sec-subs">
+                  {s.subs.map((x) => <li>{x.n > 0 ? <a href={x.href} set:html={x.name} /> : <span class="empty" title="No stories yet" set:html={x.name} />} <span class="n">{x.n}</span></li>)}
+                </ul>}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
   <script is:inline>
     (function () {
