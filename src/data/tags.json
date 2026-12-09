@@ -15,14 +15,49 @@
   "description": ""
  },
  {
+  "slug": "air-pollution",
+  "name": "Air Pollution",
+  "description": "Air quality, brick kilns, vehicle and industrial emissions, and their health costs."
+ },
+ {
   "slug": "anti-trafficking-and-exploitation-prevention",
   "name": "Anti-Trafficking and Exploitation Prevention",
   "description": ""
  },
  {
+  "slug": "anticipatory-action",
+  "name": "Early Warning and Anticipatory Action",
+  "description": "Early warning systems, forecast-based cash and preparedness before disasters strike."
+ },
+ {
+  "slug": "antimicrobial-resistance",
+  "name": "Antimicrobial Resistance",
+  "description": "Antibiotic misuse and drug-resistant infections."
+ },
+ {
+  "slug": "arsenic-salinity",
+  "name": "Safe Drinking Water: Arsenic and Salinity",
+  "description": "Arsenic in groundwater, salinity on the coast and access to safe drinking water."
+ },
+ {
+  "slug": "biodiversity-wildlife",
+  "name": "Biodiversity and Wildlife",
+  "description": "Wildlife, forests, fisheries and species protection, and conflicts between people and wildlife."
+ },
+ {
   "slug": "birth-registration",
   "name": "Birth Registration",
   "description": ""
+ },
+ {
+  "slug": "child-labour",
+  "name": "Child Labour",
+  "description": "Working children, hazardous work and efforts to end child labour."
+ },
+ {
+  "slug": "child-marriage",
+  "name": "Child Marriage",
+  "description": "Marriage before 18, its prevention and its effects on girls' schooling and health."
  },
  {
   "slug": "child-protection",
@@ -35,6 +70,11 @@
   "description": ""
  },
  {
+  "slug": "civic-space-ngo-regulation",
+  "name": "Civic Space and NGO Regulation",
+  "description": "NGO registration and rules, the NGO Affairs Bureau, foreign donations law, and freedoms of association and expression."
+ },
+ {
   "slug": "climate-change",
   "name": "Climate Change",
   "description": ""
@@ -43,6 +83,16 @@
   "slug": "climate-disaster-resilience",
   "name": "Climate & Disaster Resilience",
   "description": ""
+ },
+ {
+  "slug": "climate-displacement",
+  "name": "Climate Migration and Displacement",
+  "description": "People moving or displaced because of floods, river erosion, salinity, cyclones and other climate pressures."
+ },
+ {
+  "slug": "climate-finance",
+  "name": "Climate Finance",
+  "description": "Money for climate adaptation and mitigation in Bangladesh: grants, loans, funds and who receives them."
  },
  {
   "slug": "community-based-protection-cbp",
@@ -85,9 +135,19 @@
   "description": ""
  },
  {
+  "slug": "early-childhood-development",
+  "name": "Early Childhood Development",
+  "description": "Pre-primary education, early learning and care for young children."
+ },
+ {
   "slug": "eco-tourism",
   "name": "Tourism (Eco and Community-based)",
   "description": ""
+ },
+ {
+  "slug": "ecologically-critical-areas",
+  "name": "Ecologically Critical Areas (ECA)",
+  "description": "Areas the government has declared ecologically critical under the Bangladesh Environment Conservation Act, 1995, such as parts of the Sundarbans, haors, rivers and the coast: their protection, management and the people who depend on them."
  },
  {
   "slug": "education",
@@ -110,6 +170,11 @@
   "description": ""
  },
  {
+  "slug": "extreme-heat",
+  "name": "Extreme Heat",
+  "description": "Heatwaves and their effects on health, work, schools and cities."
+ },
+ {
   "slug": "faith-based-culture-and-recreation",
   "name": "Faith-based Culture and Recreation",
   "description": ""
@@ -118,6 +183,11 @@
   "slug": "family-planning",
   "name": "Family Planning",
   "description": ""
+ },
+ {
+  "slug": "financial-inclusion-microfinance",
+  "name": "Financial Inclusion and Microfinance",
+  "description": "Microcredit, savings, mobile money, bank accounts for the poor and the institutions that provide them."
  },
  {
   "slug": "fisheries",
@@ -133,6 +203,11 @@
   "slug": "food-distribution",
   "name": "Food Distribution",
   "description": ""
+ },
+ {
+  "slug": "food-safety",
+  "name": "Food Safety",
+  "description": "Food adulteration, food standards and testing, and the work of the Bangladesh Food Safety Authority."
  },
  {
   "slug": "food-security",
@@ -285,9 +360,19 @@
   "description": ""
  },
  {
+  "slug": "local-government",
+  "name": "Local Government",
+  "description": "Union and upazila parishads, municipalities, city corporations and local service delivery."
+ },
+ {
   "slug": "localisation",
   "name": "Localisation",
   "description": ""
+ },
+ {
+  "slug": "loss-and-damage",
+  "name": "Loss and Damage",
+  "description": "Climate losses that adaptation cannot prevent, and funding to address them."
  },
  {
   "slug": "lpg-cylinder",
@@ -298,6 +383,11 @@
   "slug": "man-made-disaster",
   "name": "Man-made Disaster",
   "description": ""
+ },
+ {
+  "slug": "maternal-newborn-child-health",
+  "name": "Maternal, Newborn and Child Health",
+  "description": "Pregnancy and birth care, newborn and child survival, and midwifery."
  },
  {
   "slug": "mental-health",
@@ -330,14 +420,29 @@
   "description": ""
  },
  {
+  "slug": "non-communicable-diseases",
+  "name": "Non-communicable Diseases",
+  "description": "Diabetes, hypertension, heart disease, cancer and other long-term illnesses."
+ },
+ {
   "slug": "nutrition",
   "name": "Nutrition",
   "description": ""
  },
  {
+  "slug": "older-persons",
+  "name": "Older Persons",
+  "description": "Old age allowances, pensions, care and the needs of an ageing population."
+ },
+ {
   "slug": "persons-with-special-needs-pwsn-persons-with-disabilities-pwd",
   "name": "Persons with Special Needs (PWSN) / Persons with Disabilities (PWD)",
   "description": ""
+ },
+ {
+  "slug": "plastic-chemical-pollution",
+  "name": "Plastic and Chemical Pollution",
+  "description": "Plastic and polythene waste, industrial and chemical pollution, and e-waste."
  },
  {
   "slug": "poverty",
@@ -395,6 +500,11 @@
   "description": ""
  },
  {
+  "slug": "rivers-wetlands",
+  "name": "Rivers, Haors and Wetlands",
+  "description": "River pollution and encroachment, haors, beels and wetlands, and the livelihoods tied to them."
+ },
+ {
   "slug": "road-safety",
   "name": "Road Safety",
   "description": ""
@@ -415,6 +525,11 @@
   "description": ""
  },
  {
+  "slug": "secondary-education",
+  "name": "Secondary Education and Dropout",
+  "description": "Secondary schooling, dropout, stipends and learning after primary school."
+ },
+ {
   "slug": "sex-workers-rights-and-protection",
   "name": "Sex Workers' Rights and Protection",
   "description": ""
@@ -428,6 +543,11 @@
   "slug": "social-protection",
   "name": "Social Protection",
   "description": ""
+ },
+ {
+  "slug": "social-safety-nets",
+  "name": "Social Safety Nets",
+  "description": "Government allowances, cash transfers, food and family card schemes, and who they reach."
  },
  {
   "slug": "technical-and-vocational-education-and-training-tvet",
@@ -448,6 +568,11 @@
   "slug": "transport-and-communication",
   "name": "Transport and Communication",
   "description": ""
+ },
+ {
+  "slug": "urban-poverty",
+  "name": "Urban Poverty and Informal Settlements",
+  "description": "Slums and informal settlements, the urban poor, evictions and city services."
  },
  {
   "slug": "wash",
