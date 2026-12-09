@@ -55,7 +55,7 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--green-dark); }
 .header-actions { display: flex; gap: 10px; }
 .menu-toggle { display: none; background: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: 8px 16px; font: 700 14px var(--font); }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .menu-toggle { display: inline-block; }
   .site-nav { display: none; width: 100%; flex-direction: column; gap: 12px; order: 3; padding: 8px 0; }
   .site-nav.open { display: flex; }
@@ -655,9 +655,9 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .search-results .gsc-cursor-page { font-family: var(--font); font-weight: 700; color: var(--ink) !important; padding: 4px 9px; }
 .search-results .gsc-cursor-current-page { background: var(--ink); color: #fff !important; border-radius: 999px; }
 
-/* Mobile header: one row (logo, search, menu); Share and Subscribe live inside the menu */
+/* Mobile and tablet header (up to 1100px): one row (logo, search, menu); Share and Subscribe live inside the menu */
 .nav-cta { display: none; }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .header-row { gap: 10px; padding-top: 12px; padding-bottom: 12px; }
   .brand { flex: 1 1 auto; min-width: 0; }
   .header-actions { order: 2; width: auto; }
@@ -1266,3 +1266,15 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .writer-box p { margin: 0; font-size: 16px; line-height: 1.5; }
 .writer-box .eyebrow { display: block; margin: 0 0 4px; color: #0b8f68; }
 .vp-writer { font-size: 14px; color: #6b6f76; margin: -4px 0 12px; }
+
+/* Desktop header (1101px and up): logo, menu and buttons on one row. The date is dropped here
+   because logo + date + 8 links + 3 buttons need about 1,260px and the row is only 1,192px wide. */
+@media (min-width: 1101px) {
+  .header-row { flex-wrap: nowrap; }
+  .today { display: none; }
+  .site-nav { flex-wrap: nowrap; gap: 16px; margin-left: auto; white-space: nowrap; }
+  .header-actions { flex: none; }
+}
+@media (min-width: 1101px) and (max-width: 1179px) {
+  .header-actions .btn-outline { display: none; }
+}
