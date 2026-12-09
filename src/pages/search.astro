@@ -1,7 +1,7 @@
 ---
 // Search: Devlens's own index (Pagefind), rebuilt with the site on every deploy, so new stories,
 // jobs and funding calls are searchable as soon as they go live. Google's index is not used.
-// Each result opens the top of the full page: no section anchors or highlight fragments.
+// Each result links to the exact item (the job, the funder's notice, the report), not to a list page.
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Search" description="Search Devlens Bangladesh: news, jobs, funding, research and data on Bangladesh's development sector." noindex ads={false}>
@@ -46,13 +46,13 @@ import Base from '../layouts/Base.astro';
       note.textContent = 'Searching…';
 
       var PAGE = 15, state = { type: params.get('type') || '', sort: params.get('sort') === 'new' ? 'new' : 'rel' };
-      var order = ['News', 'Analysis', 'Viewpoint', 'Job', 'Jobs', 'Funding', 'Research', 'Data', 'Events', 'Page'];
-      var labels = { News: 'News', Analysis: 'Analysis', Viewpoint: 'Viewpoints', Job: 'Jobs', Jobs: 'Job lists', Funding: 'Funding', Research: 'Research', Data: 'Data', Events: 'Events', Page: 'Pages' };
-      var single = { News: 'News', Analysis: 'Analysis', Viewpoint: 'Viewpoint', Job: 'Job', Jobs: 'Job list', Funding: 'Funding', Research: 'Research', Data: 'Data', Events: 'Events', Page: 'Page' };
+      var order = ['News', 'Analysis', 'Viewpoint', 'Job', 'Funding', 'Research', 'Events', 'Data', 'Page'];
+      var labels = { News: 'News', Analysis: 'Analysis', Viewpoint: 'Viewpoints', Job: 'Jobs', Funding: 'Funding', Research: 'Research', Data: 'Data', Events: 'Events', Page: 'Pages' };
+      var single = { News: 'News', Analysis: 'Analysis', Viewpoint: 'Viewpoint', Job: 'Job', Events: 'Event', Funding: 'Funding', Research: 'Research', Data: 'Data', Page: 'Page' };
       var today = new Date(Date.now() + 6 * 3600000).toISOString().slice(0, 10);
       var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
       var fmt = function (d) { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return d; } };
-      // Always link to the page itself, never to a #section inside it.
+      // Each result is one item: a story, a job, a funding call, a report or an event.
       var pageUrl = function (u) { return String(u || '').split('#')[0]; };
       var pf, all = [], shown = 0, typeCounts = {};
 
@@ -75,12 +75,18 @@ import Base from '../layouts/Base.astro';
         var html = '';
         data.forEach(function (d) {
           var m = d.meta || {}, t = (d.filters && d.filters.type && d.filters.type[0]) || 'Page';
-          if (t === 'Job' && m.deadline && m.deadline < today) return; // closed since the last build
-          var when = t === 'Job' ? (m.deadline ? 'Closes ' + fmt(m.deadline) : 'Open until filled') : (m.date ? fmt(m.date) : '');
+          if ((t === 'Job' || t === 'Funding') && m.deadline && m.deadline < today) return; // closed since the last build
+          var when = t === 'Job' ? (m.deadline ? 'Closes ' + fmt(m.deadline) : 'Open until filled')
+            : t === 'Funding' ? (m.deadline ? 'Deadline ' + fmt(m.deadline) : 'Rolling')
+            : t === 'Events' ? (m.when || '') : (m.date ? fmt(m.date) : '');
           var title = (m.title || '').replace(/\s*\|\s*Devlens( Bangladesh)?$/, '');
-          html += '<li class="sr-item"><p class="sr-meta"><span class="sr-type sr-' + t.toLowerCase() + '">' + esc(single[t] || t) + '</span>' + (when ? '<span>' + esc(when) + '</span>' : '') + '</p>'
-            + '<h2><a href="' + esc(pageUrl(d.url)) + '">' + esc(title) + '</a></h2>'
-            + '<p class="sr-ex">' + d.excerpt + '</p></li>';
+          var url = pageUrl(d.url), ext = /^https?:/.test(url) && url.indexOf(location.host) < 0;
+          var host = ''; if (ext) { try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) {} }
+          html += '<li class="sr-item"><p class="sr-meta"><span class="sr-type sr-' + t.toLowerCase() + '">' + esc(single[t] || t) + '</span>'
+            + (m.source ? '<span>' + esc(m.source) + '</span>' : '') + (when ? '<span>' + esc(when) + '</span>' : '') + '</p>'
+            + '<h2><a href="' + esc(url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(title) + (ext ? ' <span class="sr-ext" aria-hidden="true">↗</span>' : '') + '</a></h2>'
+            + '<p class="sr-ex">' + d.excerpt + '</p>'
+            + (ext ? '<p class="sr-host">Opens ' + esc(host) + ' in a new tab</p>' : '') + '</li>';
         });
         list.insertAdjacentHTML('beforeend', html);
         shown = from + slice.length;

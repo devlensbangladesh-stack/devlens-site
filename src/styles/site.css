@@ -666,6 +666,10 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .sr-item h2 a:hover { color: var(--green-dark); text-decoration: underline; }
 .sr-ex { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
 .sr-ex mark { background: #fdf0c4; color: inherit; padding: 0 1px; }
+.sr-ext { font-size: .8em; color: var(--muted); }
+.sr-host { margin: 4px 0 0; font-size: 12px; color: var(--faint); }
+.sr-type.sr-research { color: #7c3aed; }
+.sr-type.sr-events { color: #be185d; }
 .sr-more-wrap { margin: 22px 0 0; }
 
 /* Mobile and tablet header (up to 1100px): one row (logo, search, menu); Share and Subscribe live inside the menu */

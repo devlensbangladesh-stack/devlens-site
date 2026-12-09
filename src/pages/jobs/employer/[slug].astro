@@ -22,7 +22,7 @@ const crumbs = {
   ],
 };
 ---
-<Base ads={false} searchType="Jobs" title={`${group.name} Job Circular ${year}: open jobs in Bangladesh`} description={`${n} open ${group.name} jobs in Bangladesh, with deadlines and links to the official advert. Checked every day by Devlens Bangladesh. Never pay to apply.`}>
+<Base ads={false} title={`${group.name} Job Circular ${year}: open jobs in Bangladesh`} description={`${n} open ${group.name} jobs in Bangladesh, with deadlines and links to the official advert. Checked every day by Devlens Bangladesh. Never pay to apply.`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <div class="wrap job-page employer-page">
     <p class="crumbs"><a href="/">Home</a> › <a href="/jobs/">Jobs</a> › {group.name}</p>

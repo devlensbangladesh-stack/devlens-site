@@ -8,6 +8,7 @@ import { srcsetFor, SIZES } from '../lib/img.js';
 //  2. Every published post in the Research category, plus every Devlens Research Summary
 //     (slug starting "devlens-research-summary"). Posts already linked from the table are not repeated.
 import Base from '../layouts/Base.astro';
+import SearchItems from '../components/SearchItems.astro';
 import { pages, posts, postUrl, dhakaToday, daysBetween, jobsData } from '../lib/data.js';
 import photoQueue from '../../photo-queue.json';
 
@@ -173,7 +174,8 @@ const ago = (iso) => {
 const freshness = (o) => (o.added ? Math.max(4, 100 - Math.min(96, (daysBetween(o.added, today) / 60) * 100)) : 4);
 const summaryOf = (o) => text(o.post?.excerpt || '').replace(/\s*\[(…|\.\.\.)\]\s*$/, '');
 ---
-<Base searchType="Research" title="Bangladesh development research and reports" description={`${all.length} reports, evaluations, briefs and studies on Bangladesh's development and humanitarian sector, summarised with the author, date and a link to the original.`}>
+<Base title="Bangladesh development research and reports" description={`${all.length} reports, evaluations, briefs and studies on Bangladesh's development and humanitarian sector, summarised with the author, date and a link to the original.`}>
+  <SearchItems items={all.map((o) => ({ url: o.url, title: o.title, type: 'Research', date: o.added || '', source: o.org || '', text: [o.org, o.typeName, o.theme, o.dateText, summaryOf(o)].filter(Boolean).join('. ') }))} />
   <div class="wrap fund res">
     <section class="fund-hero">
       {hero && <img class="fund-hero-img" src={hero.src} {...srcsetFor(hero.src, SIZES.full)} alt="" width="1280" height="720" fetchpriority="high" />}

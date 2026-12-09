@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SearchItems from '../components/SearchItems.astro';
 import EventItem from '../components/EventItem.astro';
 import eventsData from '../data/events.json';
 import { dhakaToday, bySlug, postUrl } from '../lib/data.js';
@@ -35,7 +36,8 @@ const evLd = {
 };
 const updated = fmt(eventsData.updated, { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base searchType="Events" title="Development sector events in Bangladesh" description="Conferences, dialogues, campaigns and key dates for Bangladesh's development sector, with Devlens coverage of each.">
+<Base title="Development sector events in Bangladesh" description="Conferences, dialogues, campaigns and key dates for Bangladesh's development sector, with Devlens coverage of each.">
+  <SearchItems items={events.map((e) => ({ url: e.url || e.post, title: e.title, type: 'Events', date: e.start, when: e.when, source: e.organiser || e.source || '', text: [e.kind, e.place, e.when, e.organiser, e.summary].filter(Boolean).join('. ') }))} />
   {evLd.itemListElement.length > 0 && <script type="application/ld+json" slot="head" set:html={JSON.stringify(evLd)} />}
   <div class="wrap events-page">
     <header class="ev-head">

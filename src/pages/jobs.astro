@@ -17,7 +17,7 @@ const year = today.slice(0, 4);
 const employers = employerGroups(today);
 const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 ---
-<Base ads={false} searchType="Jobs" title={`NGO Job Circular ${year}: BRAC, UN and INGO jobs in Bangladesh`} description={`NGO job circular ${year}: ${jobs.length} open NGO, INGO, UN and research jobs in Bangladesh, checked every day against the employer's own advert. Browse by employer, division and sector. No fees.`}>
+<Base ads={false} title={`NGO Job Circular ${year}: BRAC, UN and INGO jobs in Bangladesh`} description={`NGO job circular ${year}: ${jobs.length} open NGO, INGO, UN and research jobs in Bangladesh, checked every day against the employer's own advert. Browse by employer, division and sector. No fees.`}>
   <div class="wrap">
     <section class="jobs-hero">
       <h1>NGO job circular {year}: find your next role in Bangladesh's development sector</h1>

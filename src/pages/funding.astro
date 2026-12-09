@@ -5,6 +5,7 @@ import { srcsetFor, SIZES } from '../lib/img.js';
 // a deadline calendar and filters. Status is worked out from the deadline, so a call whose
 // deadline has passed never shows as open, even if the JSON has not been updated yet.
 import Base from '../layouts/Base.astro';
+import SearchItems from '../components/SearchItems.astro';
 import { pages, dhakaToday, daysBetween, jobsData } from '../lib/data.js';
 
 import { html, today, toIso, text, sectionFor, TYPES, SECTORS, sectorById, STATUS, live, typeCounts } from '../lib/funding.js';
@@ -48,7 +49,8 @@ const leftText = (o) => {
 };
 const urgency = (o) => (o.deadline ? Math.max(4, 100 - Math.min(100, (daysBetween(today, o.deadline) / 30) * 100)) : 0);
 ---
-<Base searchType="Funding" title="NGO funding opportunities and grants for Bangladesh" description={`${live.length} open grants, calls for proposals, tenders and awards for organisations working in Bangladesh, with funder, size and deadline. Checked against each funder's own notice.`}>
+<Base title="NGO funding opportunities and grants for Bangladesh" description={`${live.length} open grants, calls for proposals, tenders and awards for organisations working in Bangladesh, with funder, size and deadline. Checked against each funder's own notice.`}>
+  <SearchItems items={live.map((o) => ({ url: o.url, title: o.title, type: 'Funding', deadline: o.deadline || '', source: text(o.funder), text: [o.funder, o.typeName, sectorById[o.sector]?.name, o.note, o.size, o.deadlineText].filter(Boolean).join('. ') }))} />
   <div class="wrap fund">
     <section class="fund-hero">
       <img class="fund-hero-img" src="/media/2026/11/photo-coastal-embankment-mangroves-amdad.jpg" {...srcsetFor('/media/2026/11/photo-coastal-embankment-mangroves-amdad.jpg', SIZES.full)} alt="" width="1280" height="720" fetchpriority="high" />
