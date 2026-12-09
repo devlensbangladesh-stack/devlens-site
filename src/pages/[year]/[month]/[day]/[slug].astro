@@ -36,7 +36,7 @@ const ld = {
   about: { '@type': 'Place', name: 'Bangladesh' },
   datePublished: post.date + '+06:00', dateModified: (post.modified || post.date) + '+06:00', mainEntityOfPage: url,
   image: post.image ? [new URL(post.image.src, Astro.site).href] : undefined,
-  author: post.author ? { '@type': 'Person', name: post.author.name, jobTitle: post.author.role || undefined, worksFor: post.author.organisation ? { '@type': 'Organization', name: post.author.organisation } : undefined }
+  author: post.author ? { '@type': 'Person', name: post.author.name, jobTitle: post.author.role || undefined, worksFor: post.author.organisation ? { '@type': 'Organization', name: post.author.organisation, url: post.author.organisationUrl || undefined } : undefined }
     : post.releasedBy ? { '@type': 'Organization', name: post.releasedBy } : { '@type': 'Organization', name: 'Devlens Bangladesh', url: site + '/about/' },
   publisher: { '@id': site + '/#organization' },
 };
@@ -95,7 +95,11 @@ const share = [
         {post.author?.bio && (
           <aside class="writer-box" aria-label="About the writer">
             {post.author.photo && <img src={post.author.photo} alt={post.author.name} width="88" height="88" loading="lazy" />}
-            <p><span class="eyebrow">About the writer</span>{post.author.bio}</p>
+            <p><span class="eyebrow">About the writer</span>{(() => {
+              const a = post.author;
+              const i = a.organisationUrl && a.organisation ? a.bio.indexOf(a.organisation) : -1;
+              return i < 0 ? a.bio : <>{a.bio.slice(0, i)}<a href={a.organisationUrl} target="_blank" rel="noopener">{a.organisation}</a>{a.bio.slice(i + a.organisation.length)}</>;
+            })()}</p>
           </aside>
         )}
         {isOpinion && <p class="trk-callout">This is an opinion piece. The views are the writer's own and do not necessarily reflect those of Devlens Bangladesh. Edited by Devlens to its editorial standards. <a href="/category/viewpoints/">More Viewpoints</a> · <a href="/submit/">Write for Viewpoints</a></p>}
