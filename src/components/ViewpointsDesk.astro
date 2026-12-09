@@ -1,0 +1,114 @@
+---
+// Viewpoints page, laid out like the News desk (owner request, 9 Dec 2026):
+// the newest Viewpoint is the lead, every earlier one is a link in the rail beside it.
+import { srcsetFor, SIZES } from '../lib/img.js';
+import { postUrl, fmtDate } from '../lib/data.js';
+const { list, intro } = Astro.props;
+const lead = list[0];
+const more = list.slice(1);
+const writer = (p) => p.author ? [p.author.name, p.author.organisation].filter(Boolean).join(', ') : 'Devlens Bangladesh';
+---
+<header class="nw-head">
+  <div class="wrap nw-head-row">
+    <div>
+      <p class="eyebrow">Opinion and commentary</p>
+      <h1>Viewpoints</h1>
+    </div>
+    <p class="nw-head-intro">{intro}</p>
+  </div>
+  <div class="wrap"><div class="vp-rule"></div></div>
+</header>
+
+<div class="wrap nw-page">
+  {lead ? (
+    <section class="nw-top" aria-label="Viewpoints">
+      <article class="nw-lead">
+        {lead.image && <a class="nw-img" href={postUrl(lead)}><img src={lead.image.src} {...srcsetFor(lead.image.src, SIZES.article)} alt={lead.image.alt} width="1280" height="720" fetchpriority="high" /></a>}
+        <p class="nw-kicker">Latest Viewpoint</p>
+        <h2><a href={postUrl(lead)}>{lead.title}</a></h2>
+        <p class="vp-by">
+          {lead.author?.photo && <img src={lead.author.photo} alt="" width="36" height="36" />}
+          <span>By {writer(lead)}</span>
+        </p>
+        <p class="nw-dek">{lead.excerpt}</p>
+        <span class="nw-date">{fmtDate(lead.date)}</span>
+      </article>
+      <aside class="nw-latest" aria-labelledby="vp-more-h">
+        <h2 id="vp-more-h" class="nw-rail-h">More Viewpoints</h2>
+        {more.length > 0 ? (
+          <ol>
+            {more.map((p) => (
+              <li>
+                <a href={postUrl(p)}>{p.title}</a>
+                <span class="vp-writer">By {writer(p)}</span>
+                <span class="nw-date">{fmtDate(p.date)}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="vp-soon">More Viewpoints are coming soon.</p>
+        )}
+        <div class="vp-write">
+          <p><strong>Write for Viewpoints</strong></p>
+          <p>Practitioners, researchers and others working on Bangladesh's development are welcome to send an opinion piece. Views are the writer's own; we check every fact.</p>
+          <a class="btn btn-outline" href="/submit/">Send a Viewpoint</a>
+        </div>
+      </aside>
+    </section>
+  ) : (
+    <p class="vp-soon">The first Viewpoints are coming soon.</p>
+  )}
+</div>
+
+<style>
+  .nw-head { padding-top: 26px; }
+  .nw-head-row { display: grid; grid-template-columns: auto minmax(0, 520px); justify-content: space-between; align-items: end; gap: 12px 40px; }
+  .nw-head .eyebrow { margin-bottom: 2px; }
+  .nw-head h1 { font-size: 56px; margin: 0; line-height: 1; }
+  .nw-head-intro { margin: 0 0 4px; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+  .vp-rule { margin-top: 20px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--line); height: 6px; }
+
+  .nw-page { padding-top: 28px; padding-bottom: 64px; }
+  .nw-img { display: block; overflow: hidden; border-radius: 12px; }
+  .nw-img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--sand); transition: transform .35s ease; }
+  a.nw-img:hover img { transform: scale(1.03); }
+  .nw-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); margin: 16px 0 6px; line-height: 1.35; }
+  .nw-date { display: block; font-size: 13px; color: var(--faint); margin-top: 8px; }
+  .nw-dek { color: var(--ink-2); margin: 0; font-size: 18.5px; max-width: 760px; }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  .nw-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; }
+  .nw-lead h2 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; }
+  .vp-by { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+  .vp-by img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+
+  .nw-latest { border-left: 1px solid var(--line); padding-left: 32px; }
+  .nw-rail-h { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0; padding-bottom: 10px; border-bottom: 3px solid var(--green); }
+  .nw-latest ol { list-style: none; margin: 0; padding: 0; counter-reset: lt; }
+  .nw-latest li { position: relative; padding: 14px 0 14px 34px; border-bottom: 1px solid var(--line); counter-increment: lt; }
+  .nw-latest li::before { content: counter(lt); position: absolute; left: 0; top: 12px; font-size: 22px; font-weight: 800; color: #cfd3d0; line-height: 1; }
+  .nw-latest li > a { font-weight: 800; font-size: 16.5px; line-height: 1.32; text-decoration: none; }
+  .nw-latest li > a:hover { text-decoration: underline; }
+  .vp-writer { display: block; font-size: 13.5px; color: var(--ink-2); margin-top: 4px; }
+  .nw-latest .nw-date { margin-top: 2px; font-size: 12.5px; }
+  .vp-soon { color: var(--muted); font-size: 15px; margin: 14px 0; }
+  .vp-write { margin-top: 22px; background: var(--sand); border-radius: 14px; padding: 18px 20px; }
+  .vp-write p { margin: 0 0 8px; font-size: 15px; color: var(--ink-2); }
+  .vp-write p strong { color: var(--ink); font-size: 16px; }
+  .vp-write .btn { margin-top: 6px; font-size: 14px; padding: 9px 18px; }
+
+  @media (max-width: 1000px) {
+    .nw-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .nw-latest { border-left: 0; padding-left: 0; }
+  }
+  @media (max-width: 640px) {
+    .nw-head { padding-top: 20px; }
+    .nw-head-row { grid-template-columns: minmax(0, 1fr); }
+    .nw-head h1 { font-size: 42px; }
+    .nw-head-intro { font-size: 15.5px; }
+    .nw-page { padding-top: 20px; }
+    .nw-lead h2 { font-size: 28px; }
+    .nw-dek { font-size: 17px; }
+  }
+</style>
