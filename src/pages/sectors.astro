@@ -56,7 +56,6 @@ const hot = HOT.map((t) => allSubs.find((x) => x.href === `/tag/${t}/`)).filter(
   <header class="page-head"><div class="wrap"><h1>{p.title}</h1></div></header>
   <div class="wrap page-body sectors-page">
     <div class="prose wp-content sec-intro" set:html={intro} />
-    <p class="sec-tools"><button type="button" class="sec-all" data-sec-all>Open all sectors</button></p>
     {hot.length > 0 && (
       <section class="sec-hot" aria-labelledby="sec-hot-h">
         <h2 id="sec-hot-h">Most searched topics</h2>
@@ -64,6 +63,7 @@ const hot = HOT.map((t) => allSubs.find((x) => x.href === `/tag/${t}/`)).filter(
         <div class="sec-chips">{hot.map((x) => x.n > 0 ? <a href={x.href}><span set:html={x.name} /> <span class="n">{x.n}</span></a> : <span class="chip-empty" title="No stories yet" set:html={x.name} />)}</div>
       </section>
     )}
+    <div class="sec-tools"><p>{sectors.length} sectors in {groups.filter((g) => g.items.length).length} groups. Choose a sector to see its sub-sectors.</p><button type="button" class="sec-all" data-sec-all>Open all sectors</button></div>
     {groups.filter((g) => g.items.length).map((g, gi) => (
       <section class="sec-group" aria-labelledby={`grp-${g.id}`}>
         <div class="sec-group-head"><h2 id={`grp-${g.id}`}>{g.name}</h2><p>{g.note}</p></div>
@@ -71,8 +71,9 @@ const hot = HOT.map((t) => allSubs.find((x) => x.href === `/tag/${t}/`)).filter(
           {g.items.map((s) => (
             <details class="sec" style={`--bg:${s.bg}`}>
               <summary>
-                <span class="sec-name"><span class="ico" aria-hidden="true" set:html={s.icon} /> <span set:html={s.name} /> <span class="n">({s.count} {s.count === 1 ? 'story' : 'stories'})</span></span>
-                <span class="toggle" aria-hidden="true"><span class="show">{s.subs.length} {s.subs.length === 1 ? 'sub-sector' : 'sub-sectors'}</span><span class="hide">Hide</span></span>
+                <span class="ico" aria-hidden="true" set:html={s.icon} />
+                <span class="sec-txt"><span class="sec-name" set:html={s.name} /><span class="sec-meta">{s.count} {s.count === 1 ? 'story' : 'stories'} · {s.subs.length} {s.subs.length === 1 ? 'sub-sector' : 'sub-sectors'}</span></span>
+                <span class="chev" aria-hidden="true"></span>
               </summary>
               <div class="sec-body">
                 {s.href && s.count > 0 && <p class="sec-main"><a href={s.href}>See all {s.count} {s.count === 1 ? 'story' : 'stories'} on <span set:html={s.name} /> →</a></p>}
