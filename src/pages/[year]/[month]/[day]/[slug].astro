@@ -66,7 +66,7 @@ const share = [
   ['Email', `mailto:?subject=${enc(post.title)}&body=${enc(url)}`],
 ];
 ---
-<Base title={post.title} seoTitle={post.seoTitle} description={post.excerpt} noindex={isThin(post)} image={post.image?.src} imageAlt={post.image?.alt} type="article" published={post.date} modified={post.modified || post.date} section={sectionName} tags={(post.tags || []).map((t) => t.replace(/-/g, ' '))} wpBlocks>
+<Base title={post.title} seoTitle={post.seoTitle} description={post.excerpt} noindex={isThin(post)} image={post.image?.src} imageAlt={post.image?.alt} type="article" published={post.date} modified={post.modified || post.date} section={sectionName} tags={(post.tags || []).map((t) => t.replace(/-/g, ' '))} searchType={isOpinion ? 'Viewpoint' : (post.categories || []).includes('analysis') ? 'Analysis' : 'News'} searchDate={post.date} wpBlocks>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <article>
@@ -103,13 +103,13 @@ const share = [
           </aside>
         )}
         {isOpinion && <p class="trk-callout">This is an opinion piece. The views are the writer's own and do not necessarily reflect those of Devlens Bangladesh. Edited by Devlens to its editorial standards. <a href="/category/viewpoints/">More Viewpoints</a> · <a href="/submit/">Write for Viewpoints</a></p>}
-        <aside class="newsroom-box" aria-label="About Devlens Bangladesh">
+        <aside data-pagefind-ignore class="newsroom-box" aria-label="About Devlens Bangladesh">
           <img src="/favicon.svg" alt="" width="44" height="44" />
           <p><strong>Devlens Bangladesh</strong> is an independent news and information platform based in Dhaka, covering the NGO, humanitarian and development sector. Every figure in this story is attributed to its source and linked where it is online. <a href="/editorial-standards/">How we report</a> · <a href="/about/">About us</a></p>
         </aside>
-        <div class="share" aria-label="Share this story"><span>Share</span>{share.map(([n, h]) => <a href={h} target="_blank" rel="noopener">{n}</a>)}</div>
+        <div data-pagefind-ignore class="share" aria-label="Share this story"><span>Share</span>{share.map(([n, h]) => <a href={h} target="_blank" rel="noopener">{n}</a>)}</div>
         {(oppJobs.length > 0 || oppFunds.length > 0) && (
-          <aside class="opps" aria-labelledby="opps-h">
+          <aside data-pagefind-ignore class="opps" aria-labelledby="opps-h">
             <h2 id="opps-h">Jobs and funding in this field</h2>
             {oppNames.length > 0 && <p class="opps-sub">{oppNames.join(' · ')}</p>}
             {oppJobs.length > 0 && (
@@ -136,12 +136,12 @@ const share = [
             )}
           </aside>
         )}
-        <aside class="brief-box" aria-labelledby="brief-h">
+        <aside data-pagefind-ignore class="brief-box" aria-labelledby="brief-h">
           <h2 id="brief-h">Get the Devlens Brief</h2>
           <p>The week's development-sector news, open jobs and funding calls in Bangladesh, every Sunday morning.</p>
           <SignupForm button="Subscribe free" />
         </aside>
-        <div class="article-foot">
+        <div data-pagefind-ignore class="article-foot">
           {post.tags?.length > 0 && <p>Topics: {post.tags.map((t, k) => <>{k > 0 && ' · '}<a href={`/tag/${t}/`}>{t.replace(/-/g, ' ')}</a></>)}</p>}
           <p>Spotted an error? <a href="/submit/">Tell us</a> and we will correct it. Read our <a href="/editorial-standards/">editorial standards</a>.</p>
         </div>
@@ -149,7 +149,7 @@ const share = [
     </div>
   </article>
   {related.length > 0 && (
-    <section class="section sand">
+    <section data-pagefind-ignore class="section sand">
       <div class="wrap">
         <div class="section-head"><h2>Related</h2></div>
         <div class="grid-3">

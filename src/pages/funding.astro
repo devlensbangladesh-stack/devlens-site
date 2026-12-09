@@ -48,7 +48,7 @@ const leftText = (o) => {
 };
 const urgency = (o) => (o.deadline ? Math.max(4, 100 - Math.min(100, (daysBetween(today, o.deadline) / 30) * 100)) : 0);
 ---
-<Base title="NGO funding opportunities and grants for Bangladesh" description={`${live.length} open grants, calls for proposals, tenders and awards for organisations working in Bangladesh, with funder, size and deadline. Checked against each funder's own notice.`}>
+<Base searchType="Funding" title="NGO funding opportunities and grants for Bangladesh" description={`${live.length} open grants, calls for proposals, tenders and awards for organisations working in Bangladesh, with funder, size and deadline. Checked against each funder's own notice.`}>
   <div class="wrap fund">
     <section class="fund-hero">
       <img class="fund-hero-img" src="/media/2026/11/photo-coastal-embankment-mangroves-amdad.jpg" {...srcsetFor('/media/2026/11/photo-coastal-embankment-mangroves-amdad.jpg', SIZES.full)} alt="" width="1280" height="720" fetchpriority="high" />

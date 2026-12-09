@@ -173,7 +173,7 @@ const ago = (iso) => {
 const freshness = (o) => (o.added ? Math.max(4, 100 - Math.min(96, (daysBetween(o.added, today) / 60) * 100)) : 4);
 const summaryOf = (o) => text(o.post?.excerpt || '').replace(/\s*\[(…|\.\.\.)\]\s*$/, '');
 ---
-<Base title="Bangladesh development research and reports" description={`${all.length} reports, evaluations, briefs and studies on Bangladesh's development and humanitarian sector, summarised with the author, date and a link to the original.`}>
+<Base searchType="Research" title="Bangladesh development research and reports" description={`${all.length} reports, evaluations, briefs and studies on Bangladesh's development and humanitarian sector, summarised with the author, date and a link to the original.`}>
   <div class="wrap fund res">
     <section class="fund-hero">
       {hero && <img class="fund-hero-img" src={hero.src} {...srcsetFor(hero.src, SIZES.full)} alt="" width="1280" height="720" fetchpriority="high" />}

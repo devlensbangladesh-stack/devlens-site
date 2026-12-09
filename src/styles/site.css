@@ -632,7 +632,7 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .job-similar .mini .o { display: block; font-size: 13px; color: var(--faint); }
 @media (max-width: 600px) { .job-head { padding: 22px 18px; } }
 
-/* Site search (Google Programmable Search) */
+/* Site search (Devlens own index, Pagefind) */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .header-actions { align-items: center; }
 .search-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; flex: none; }
@@ -645,15 +645,28 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .search-page .search-form { padding: 0; margin: 0 0 28px; max-width: 760px; }
 .search-results { min-height: 320px; padding-bottom: 72px; }
 .search-note { color: var(--muted); font-size: 15px; }
-/* Keep Google's results in the Devlens font and colours */
-.search-results .gsc-control-cse { padding: 0; border: 0; background: transparent; font-family: var(--font); }
-.search-results .gs-title, .search-results .gs-title b { font-family: var(--font) !important; font-weight: 700; color: var(--ink) !important; text-decoration: none; }
-.search-results .gs-title:hover { color: var(--green-dark) !important; }
-.search-results .gs-snippet { font-family: var(--font); color: var(--ink-2); font-size: 15px; line-height: 1.5; }
-.search-results .gs-visibleUrl { color: var(--green-dark) !important; }
-.search-results .gsc-webResult.gsc-result { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.search-results .gsc-cursor-page { font-family: var(--font); font-weight: 700; color: var(--ink) !important; padding: 4px 9px; }
-.search-results .gsc-cursor-current-page { background: var(--ink); color: #fff !important; border-radius: 999px; }
+.sr-bar { display: grid; gap: 12px; margin: 0 0 8px; max-width: 760px; }
+.sr-count { margin: 0; font-weight: 700; color: var(--ink-2); }
+.sr-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.sr-types { display: flex; flex-wrap: wrap; gap: 6px; }
+.sr-types button { font: 700 13px var(--font); padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.sr-types button span { color: var(--muted); font-weight: 600; }
+.sr-types button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.sr-types button[aria-pressed="true"] span { color: #ddd; }
+.sr-sort { font-size: 13px; font-weight: 700; color: var(--muted); }
+.sr-sort select { font: 600 14px var(--font); padding: 5px 8px; border-radius: 8px; border: 1.5px solid var(--line); background: #fff; margin-left: 4px; }
+.sr-list { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.sr-item { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.sr-meta { margin: 0 0 4px; display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+.sr-type { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green-dark); }
+.sr-job .sr-type, .sr-type.sr-job { color: #b45309; }
+.sr-type.sr-funding { color: #1d4ed8; }
+.sr-item h2 { font-size: 19px; line-height: 1.3; margin: 0 0 6px; }
+.sr-item h2 a { color: var(--ink); text-decoration: none; }
+.sr-item h2 a:hover { color: var(--green-dark); text-decoration: underline; }
+.sr-ex { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.sr-ex mark { background: #fdf0c4; color: inherit; padding: 0 1px; }
+.sr-more-wrap { margin: 22px 0 0; }
 
 /* Mobile and tablet header (up to 1100px): one row (logo, search, menu); Share and Subscribe live inside the menu */
 .nav-cta { display: none; }

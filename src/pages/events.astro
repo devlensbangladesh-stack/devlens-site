@@ -35,7 +35,7 @@ const evLd = {
 };
 const updated = fmt(eventsData.updated, { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base title="Development sector events in Bangladesh" description="Conferences, dialogues, campaigns and key dates for Bangladesh's development sector, with Devlens coverage of each.">
+<Base searchType="Events" title="Development sector events in Bangladesh" description="Conferences, dialogues, campaigns and key dates for Bangladesh's development sector, with Devlens coverage of each.">
   {evLd.itemListElement.length > 0 && <script type="application/ld+json" slot="head" set:html={JSON.stringify(evLd)} />}
   <div class="wrap events-page">
     <header class="ev-head">

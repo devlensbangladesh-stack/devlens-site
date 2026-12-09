@@ -52,7 +52,7 @@ const HOT = ['elementary-education', 'secondary-education', 'natural-disaster', 
 const allSubs = sectors.flatMap((x) => x.subs);
 const hot = HOT.map((t) => allSubs.find((x) => x.href === `/tag/${t}/`)).filter(Boolean);
 ---
-<Base title="NGO sectors in Bangladesh: news by sector" description={p.excerpt || 'The 18 NGO Affairs Bureau sectors and their sub-sectors, with Devlens news, research, funding and jobs for each.'}>
+<Base searchType="Page" title="NGO sectors in Bangladesh: news by sector" description={p.excerpt || 'The 18 NGO Affairs Bureau sectors and their sub-sectors, with Devlens news, research, funding and jobs for each.'}>
   <header class="page-head"><div class="wrap"><h1>{p.title}</h1></div></header>
   <div class="wrap page-body sectors-page">
     <div class="prose wp-content sec-intro" set:html={intro} />

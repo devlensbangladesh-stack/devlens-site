@@ -31,13 +31,13 @@ const similar = jobsData.jobs
   .slice(0, 4);
 const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\./, ''); } catch { return 'the original advert'; } })();
 ---
-<Base ads={false} title={`${j.title}, ${j.badge || j.org}`} description={`${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Full job description and how to apply.`}>
+<Base ads={false} searchType="Job" searchDate={j.added} title={`${j.title}, ${j.badge || j.org}`} description={`${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Full job description and how to apply.`}>
   {j.deadline && <meta name="googlebot" slot="head" content={`unavailable_after: ${j.deadline}T23:59:00+06:00`} />}
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <div class="wrap job-page">
-    <p class="crumbs"><a href="/">Home</a> › <a href="/jobs/">Jobs</a>{sector && <> › <a href={`/jobs/#${sector.id}`}>{sector.name}</a></>}</p>
-    <header class="job-head" style={sector ? `border-top-color:${sector.color}` : ''}>
+    <p class="crumbs" data-pagefind-ignore><a href="/">Home</a> › <a href="/jobs/">Jobs</a>{sector && <> › <a href={`/jobs/#${sector.id}`}>{sector.name}</a></>}</p>
+    <header class="job-head" data-pagefind-meta={j.deadline ? `deadline:${j.deadline}` : undefined} style={sector ? `border-top-color:${sector.color}` : ''}>
       <p class="org">{j.org}</p>
       <h1>{j.title}</h1>
       <p class="pills-row">
@@ -63,12 +63,12 @@ const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\.
       <p class="job-cta"><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">Apply on {sourceHost} ↗</a></p>
     </section>
 
-    <aside class="job-safety">
+    <aside class="job-safety" data-pagefind-ignore>
       <strong>🚫 Never pay to apply.</strong> Real NGOs, INGOs and UN agencies never ask for a fee or deposit. If anyone does, walk away and <a href="/submit/">tell us</a>.
     </aside>
 
     {similar.length > 0 && (
-      <section class="job-similar">
+      <section class="job-similar" data-pagefind-ignore>
         <h2>More {sector ? sector.name.toLowerCase() : ''} jobs</h2>
         {similar.map((x) => (
           <a class="mini" href={hasJobPage(x) ? jobPath(x) : x.url} rel={hasJobPage(x) ? undefined : 'noopener'}>
