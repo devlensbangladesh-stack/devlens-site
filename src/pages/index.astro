@@ -207,6 +207,32 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
     </section>
   )}
 
+  {vpLatest && (
+    <section class="section special viewpoints-home">
+      <div class="wrap">
+        <div class="section-head"><h2><span style="color:#12b886">■</span> Viewpoints</h2><a href="/category/viewpoints/">All Viewpoints ↗</a></div>
+        <div class="special-wrap" style={vpOlder.length ? undefined : 'grid-template-columns:minmax(0,1fr)'}>
+          <article class="special-latest">
+            {vpLatest.image && <a class="img" href={postUrl(vpLatest)}><img src={vpLatest.image.src} {...srcsetFor(vpLatest.image.src, SIZES.card)} alt={vpLatest.image.alt} width="1280" height="720" loading="lazy" /></a>}
+            <div class="text">
+              <p class="eyebrow" style="color:#0b8f68">Opinion · {fmtDate(vpLatest.date)}</p>
+              <h3><a href={postUrl(vpLatest)}>{vpLatest.title}</a></h3>
+              {vpLatest.author && <p class="vp-writer">By {vpLatest.author.name}{vpLatest.author.organisation && <>, {vpLatest.author.organisation}</>}</p>}
+              <p>{vpLatest.excerpt}</p>
+              <a class="more" href={postUrl(vpLatest)}>Read the Viewpoint →</a>
+            </div>
+          </article>
+          {vpOlder.length > 0 && (
+            <aside class="special-prev">
+              <p class="eyebrow">Earlier Viewpoints</p>
+              <ul>{vpOlder.map((p) => <li><a href={postUrl(p)}>{p.title}</a><span>{p.author ? p.author.name : fmtDate(p.date)}</span></li>)}</ul>
+            </aside>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="uses" aria-labelledby="uses-h">
     <div class="wrap">
       <div class="uses-head">
@@ -363,32 +389,6 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
             <aside class="special-prev">
               <p class="eyebrow">Earlier specials</p>
               <ul>{specialOlder.map((p) => <li><a href={postUrl(p)}>{p.title}</a><span>{fmtDate(p.date)}</span></li>)}</ul>
-            </aside>
-          )}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {vpLatest && (
-    <section class="section special" style="padding-top:0">
-      <div class="wrap">
-        <div class="section-head"><h2><span style="color:#12b886">■</span> Viewpoints</h2><a href="/category/viewpoints/">All Viewpoints ↗</a></div>
-        <div class="special-wrap" style={vpOlder.length ? undefined : 'grid-template-columns:minmax(0,1fr)'}>
-          <article class="special-latest">
-            {vpLatest.image && <a class="img" href={postUrl(vpLatest)}><img src={vpLatest.image.src} {...srcsetFor(vpLatest.image.src, SIZES.card)} alt={vpLatest.image.alt} width="1280" height="720" loading="lazy" /></a>}
-            <div class="text">
-              <p class="eyebrow" style="color:#0b8f68">Opinion · {fmtDate(vpLatest.date)}</p>
-              <h3><a href={postUrl(vpLatest)}>{vpLatest.title}</a></h3>
-              {vpLatest.author && <p class="vp-writer">By {vpLatest.author.name}{vpLatest.author.organisation && <>, {vpLatest.author.organisation}</>}</p>}
-              <p>{vpLatest.excerpt}</p>
-              <a class="more" href={postUrl(vpLatest)}>Read the Viewpoint →</a>
-            </div>
-          </article>
-          {vpOlder.length > 0 && (
-            <aside class="special-prev">
-              <p class="eyebrow">Earlier Viewpoints</p>
-              <ul>{vpOlder.map((p) => <li><a href={postUrl(p)}>{p.title}</a><span>{p.author ? p.author.name : fmtDate(p.date)}</span></li>)}</ul>
             </aside>
           )}
         </div>
