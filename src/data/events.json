@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "events": [
     {
       "id": "16-days-2026",
@@ -90,7 +90,9 @@
       "organiser": "Ministry of Women and Children Affairs",
       "summary": "Marks the birth and death anniversary of Begum Rokeya Sakhawat Hossain, a pioneer of women's education. The government presents the Rokeya Padak to women for their contribution to women's rights and education.",
       "url": "https://mowca.gov.bd/",
-      "source": "Ministry of Women and Children Affairs"
+      "source": "Ministry of Women and Children Affairs",
+      "coverage": "devlens-analysis-begum-rokeya-day-girls-school-marriage-safety",
+      "coverageLabel": "Devlens Analysis: girls, school and marriage"
     },
     {
       "id": "human-rights-day-2026",
@@ -837,13 +839,53 @@
       "end": "2026-12-08",
       "kind": "Meeting",
       "place": "Bangladesh Secretariat, Dhaka",
-      "title": "ECNEC meeting with 13 projects, including Tk 44,712 crore upazila hospitals plan",
+      "title": "ECNEC approves Tk 61,671 crore in health projects for upazila, union and ward care",
       "organiser": "Executive Committee of the National Economic Council (ECNEC)",
-      "summary": "ECNEC is due to consider 13 projects, among them a plan to rebuild 445 upazila health complexes with ICUs, dialysis and cancer screening. Its decision will shape rural health services to 2030.",
+      "summary": "ECNEC approved eight projects worth Tk 72,745 crore, including Tk 44,752 crore to rebuild upazila health complexes, Tk 13,556 crore for union and ward facilities and a Tk 3,363 crore TB, HIV and malaria project.",
       "url": "https://www.prothomalo.com/business/economics/mjp4hm11ym",
       "source": "Prothom Alo",
-      "coverage": "upazila-health-complexes-151-beds-icu-tk-44712-crore-project-ecnec",
-      "coverageLabel": "Upazila hospitals plan"
+      "coverage": "ecnec-approves-tk-61671-crore-health-projects-upazila-union-ward",
+      "coverageLabel": "ECNEC health approvals"
+    },
+    {
+      "id": "campe-unesco-gem-dialogue-2026-12-08",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "kind": "Dialogue",
+      "place": "Bangladesh-China Friendship Conference Centre, Dhaka",
+      "title": "CAMPE and UNESCO dialogue: harassed girls kept home or married off",
+      "organiser": "CAMPE with UNESCO and the Global Partnership for Education",
+      "summary": "The dialogue \"Countdown to 2030: Access and Equity in Bangladesh\" heard CAMPE's Safe Schools for Every Child study and UNESCO's 2026 GEM Report, which found only one in four married girls aged 15 to 17 stays in school.",
+      "url": "https://www.tbsnews.net/bangladesh/education/only-25-adolescent-girls-able-continue-education-after-marriage-unesco-1627201",
+      "source": "The Business Standard",
+      "coverage": "campe-unesco-study-harassment-girls-school-married-off-16-days",
+      "coverageLabel": "CAMPE study"
+    },
+    {
+      "id": "blast-icj-seminar-2026-12-08",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "kind": "Dialogue",
+      "place": "Supreme Court Bar Association auditorium, Dhaka",
+      "title": "BLAST seminar on the ICJ Rohingya genocide ruling and sexual violence",
+      "organiser": "Bangladesh Legal Aid and Services Trust (BLAST)",
+      "summary": "The UN human rights office said Arakan Army land seizures make Rohingya return harder; speakers called for legal aid and evidence work for survivors of sexual violence.",
+      "url": "https://www.prothomalo.com/bangladesh/biwrvfhls3",
+      "source": "Prothom Alo",
+      "coverage": "blast-seminar-icj-ruling-rohingya-arakan-army-land-return-survivors",
+      "coverageLabel": "BLAST seminar"
+    },
+    {
+      "id": "ascodd-18-dhaka-2026",
+      "start": "2026-12-08",
+      "end": "2026-12-10",
+      "kind": "Conference",
+      "place": "Dhaka",
+      "title": "18th Asian Conference on Diarrhoeal Disease and Nutrition (ASCODD)",
+      "organiser": "icddr,b with UNICEF and WaterAid",
+      "summary": "About 450 scientists and health leaders from 21 countries discuss diarrhoea, cholera vaccination and child malnutrition; nearly one in four children under five in Bangladesh was underweight in 2025, The Daily Star reported.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/one-four-under-five-children-underweight-4356131",
+      "source": "The Daily Star"
     }
   ]
 }

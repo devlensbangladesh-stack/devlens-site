@@ -1,16 +1,22 @@
 {
   "lead": {
-    "slug": "un-rights-council-resolution-myanmar-comply-icj-rohingya-genocide-ruling",
-    "label": "Rohingya · Justice",
-    "headline": "UN rights council tells Myanmar to obey Rohingya genocide ruling",
-    "summary": "The Human Rights Council adopted a resolution without a vote on 7 December urging Myanmar to comply with the ICJ judgment and calling for sustained aid to Rohingya refugees and host communities in Bangladesh."
+    "slug": "ecnec-approves-tk-61671-crore-health-projects-upazila-union-ward",
+    "label": "Health · Primary care",
+    "headline": "ECNEC approves Tk 61,671 crore for upazila and union health care",
+    "summary": "Three government-funded health projects took 85% of the day's approvals. The planning state minister said 25,000 doctors are ready to be hired within two months."
   },
   "alsoToday": {
-    "slug": "upazila-health-complexes-151-beds-icu-tk-44712-crore-project-ecnec",
-    "label": "Health · Hospitals",
-    "headline": "Tk 44,712 crore plan to give upazila hospitals ICUs and 151 beds",
-    "summary": "The project, due before ECNEC on 8 December, would rebuild 445 upazila health complexes with ICUs, dialysis and cancer screening, while 48% of upazila doctor posts are vacant.",
+    "slug": "campe-unesco-study-harassment-girls-school-married-off-16-days",
+    "label": "Education · Girls",
+    "headline": "Harassed girls kept home or married off, CAMPE study finds",
+    "summary": "A study presented on 8 December found girls harassed near school are withdrawn or married off, and UNESCO says only one in four married girls aged 15 to 17 stays in school.",
     "plus": [
+      "devlens-analysis-begum-rokeya-day-girls-school-marriage-safety",
+      "blast-seminar-icj-ruling-rohingya-arakan-army-land-return-survivors",
+      "high-court-rule-nhrc-act-section-19-rights-commission-probe-security-forces",
+      "second-mpox-case-bangladesh-jeddah-returnee-not-linked-first-case",
+      "un-rights-council-resolution-myanmar-comply-icj-rohingya-genocide-ruling",
+      "upazila-health-complexes-151-beds-icu-tk-44712-crore-project-ecnec",
       "civicus-monitor-2026-bangladesh-repressed-32-of-100-journalists-detained-cyber-law",
       "teknaf-rohingya-camps-24-27-72-hour-alert-attack-sabotage-fears",
       "bids-occupational-hazards-garment-workers-73-64-percent-two-to-four-risks-lfs",
@@ -230,11 +236,17 @@
     "published": "2026-12-04"
   },
   "pills": {
-    "fundingOpen": 10,
-    "newReports": 43,
-    "keyNumbers": 57
+    "fundingOpen": 9,
+    "newReports": 44,
+    "keyNumbers": 58
   },
   "numbers": [
+    {
+      "topic": "Health · Facilities",
+      "value": "Tk 61,671 cr",
+      "label": "Cost of three health projects approved by ECNEC on 8 December 2026 for upazila, union and ward facilities and TB, HIV and malaria, 85% of the day's approvals",
+      "source": "ECNEC via Financial Express and bdnews24.com, Dec 2026"
+    },
     {
       "topic": "Economy · Prices",
       "value": "7.97%",
@@ -262,29 +274,9 @@
         "now": 76000,
         "nowText": "Tk 76,000 cr"
       }
-    },
-    {
-      "topic": "Education · Jobs",
-      "value": "13.5%",
-      "label": "Unemployment among people with a university or college degree in 2024, double the 2013 rate, while the national rate fell to 3.7%",
-      "source": "BIDS Youth Watch 2026 (BBS Labour Force Survey), Dec 2026",
-      "compare": {
-        "beforeLabel": "2013",
-        "before": 6.7,
-        "beforeText": "6.7%",
-        "nowLabel": "2024",
-        "now": 13.5,
-        "nowText": "13.5%"
-      }
     }
   ],
   "funding": [
-    {
-      "title": "UNDP national consultant, steel decarbonisation",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-08",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52073"
-    },
     {
       "title": "World Bank LAISE: review of multimedia classrooms and teachers' AI literacy",
       "funder": "DSHE (World Bank)",
@@ -362,22 +354,24 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "8 Dec",
-      "headline": "Returnee women migrants need their own safety net, meeting hears",
-      "text": "At a BRAC and EU consultation on 7 December, the women and children affairs minister said returnee women can get collateral-free loans of Tk 50,000 to Tk 2 lakh, and an EU official urged steps to end violence against women at home and abroad.",
+      "date": "9 Dec",
+      "headline": "On Rokeya Day, study finds harassed girls are married off",
+      "text": "A CAMPE study presented on 8 December found girls harassed near school are kept home or married off while harassers go unpunished. UNESCO says only one in four married girls aged 15 to 17 stays in school.",
       "sources": [
         {
-          "name": "bdnews24.com",
-          "url": "https://bangla.bdnews24.com/bangladesh/u6d3gdn0tt"
+          "name": "The Daily Star",
+          "url": "https://www.thedailystar.net/news/bangladesh/news/girls-harassment-means-lost-freedom-and-education-4356166"
         },
         {
           "name": "Devlens",
-          "url": "/2026/12/08/returnee-women-migrants-reintegration-brac-eu-consultation-loans-16-days/"
+          "url": "/2026/12/09/campe-unesco-study-harassment-girls-school-married-off-16-days/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "campe-unesco-study-harassment-girls-school-married-off-16-days",
+      "devlens-analysis-begum-rokeya-day-girls-school-marriage-safety",
       "returnee-women-migrants-reintegration-brac-eu-consultation-loans-16-days",
       "mahila-parishad-discriminatory-laws-reform-marital-rape-section-9kha-16-days",
       "mjf-disability-rights-act-enforcement-55-percent-no-schooling-16-days",
@@ -424,8 +418,8 @@
       }
     ],
     "strip": {
-      "text": "Returnee women migrants need their own safety net",
-      "url": "/2026/12/08/returnee-women-migrants-reintegration-brac-eu-consultation-loans-16-days/",
+      "text": "Harassed girls kept home or married off, CAMPE study finds",
+      "url": "/2026/12/09/campe-unesco-study-harassment-girls-school-married-off-16-days/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },
