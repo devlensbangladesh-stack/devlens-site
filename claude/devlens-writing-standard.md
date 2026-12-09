@@ -46,6 +46,13 @@ If a story cannot meet this, fold it into a related story or the morning brief i
 - Research Summary sections: intro, The source, Where things stand (if useful), Finding 1..n, What it means for the development sector, Limits of the evidence, The bottom line, Sources.
 - Say plainly when Devlens relied on press reports and has not seen the full document.
 
+## Viewpoints (signed opinion, added 9 Dec 2026)
+- Opinion pieces from outside writers go in category `viewpoints` only (page: /category/viewpoints/, also in the footer). Never add `news` or `analysis`; the daily runs never write Viewpoints themselves and never make one the homepage lead.
+- Add `"author": {"name": "...", "role": "...", "organisation": "..."}` after `tags`. The article page then shows "By <name>, <role>, <organisation> · Viewpoint", marks it `OpinionNewsArticle` with the writer as a Person, and adds a note that the views are the writer's own.
+- Keep the writer's argument and wording. Edit only for house style (British spelling, "44%", headings, no em dashes), clarity and typos. No dateline, no `Why it matters` or `What to watch`.
+- Check every fact and figure against its source, link it in the text, and list the links under `Sources`. Remove or ask about anything that cannot be verified.
+- End the body with an italic line: "<name> is <role> of <organisation>." Add any declared interest there.
+
 ## JSON (src/data/posts/<slug>.json)
 Fields, in this order: `slug`, `date`, `modified`, `title`, `seoTitle` (only when needed), `excerpt`, `categories`, `tags`, `image`, `content`.
 - `slug`: lowercase, hyphens, descriptive, includes key figures. Never reuse a slug.

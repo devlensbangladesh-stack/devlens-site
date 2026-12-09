@@ -25,7 +25,8 @@ const url = new URL(postUrl(post), Astro.site).href;
 const enc = encodeURIComponent;
 const updated = post.modified && post.modified.slice(0, 10) !== post.date.slice(0, 10) ? post.modified : null;
 const site = Astro.site.href.replace(/\/$/, '');
-const kind = post.categories.includes('analysis') || /^Devlens (Analysis|Explainer)/.test(post.title) ? 'AnalysisNewsArticle'
+const isOpinion = post.categories.includes('viewpoints');
+const kind = isOpinion ? 'OpinionNewsArticle' : post.categories.includes('analysis') || /^Devlens (Analysis|Explainer)/.test(post.title) ? 'AnalysisNewsArticle'
   : /^Devlens Research Summary/.test(post.title) ? 'ReportageNewsArticle' : 'NewsArticle';
 const sectionName = catName(post.categories.find((c) => c !== 'news') || post.categories[0] || 'news');
 const ld = {
@@ -35,7 +36,8 @@ const ld = {
   about: { '@type': 'Place', name: 'Bangladesh' },
   datePublished: post.date + '+06:00', dateModified: (post.modified || post.date) + '+06:00', mainEntityOfPage: url,
   image: post.image ? [new URL(post.image.src, Astro.site).href] : undefined,
-  author: post.releasedBy ? { '@type': 'Organization', name: post.releasedBy } : { '@type': 'Organization', name: 'Devlens Bangladesh', url: site + '/about/' },
+  author: post.author ? { '@type': 'Person', name: post.author.name, jobTitle: post.author.role || undefined, worksFor: post.author.organisation ? { '@type': 'Organization', name: post.author.organisation } : undefined }
+    : post.releasedBy ? { '@type': 'Organization', name: post.releasedBy } : { '@type': 'Organization', name: 'Devlens Bangladesh', url: site + '/about/' },
   publisher: { '@id': site + '/#organization' },
 };
 const crumbs = {
@@ -76,7 +78,9 @@ const share = [
         </p>
         <h1>{post.title}</h1>
         {post.excerpt && <p class="standfirst">{post.excerpt}</p>}
-        {post.releasedBy
+        {post.author
+          ? <p class="byline">By {post.author.name}{post.author.role && <>, {post.author.role}</>}{post.author.organisation && <>, {post.author.organisation}</>} · Viewpoint · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>
+          : post.releasedBy
           ? <p class="byline">Press release from {post.releasedBy} · Edited by Devlens Bangladesh · Not sponsored · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>
           : <p class="byline">By Devlens Bangladesh · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>}
       </div>
@@ -88,6 +92,7 @@ const share = [
         )}
         {post.tracker && <p class="trk-callout">This daily update is part of the <a href={`/${post.tracker}/`}>Devlens measles and dengue tracker</a>, which shows every day's figures and the trend in one place.</p>}
         <div class="prose wp-content" set:html={bodyHtml} />
+        {isOpinion && <p class="trk-callout">This is an opinion piece. The views are the writer's own and do not necessarily reflect those of Devlens Bangladesh. Facts and figures have been checked against their sources. <a href="/category/viewpoints/">More Viewpoints</a> · <a href="/submit/">Write for Viewpoints</a></p>}
         <aside class="newsroom-box" aria-label="About Devlens Bangladesh">
           <img src="/favicon.svg" alt="" width="44" height="44" />
           <p><strong>Devlens Bangladesh</strong> is an independent news and information platform based in Dhaka, covering the NGO, humanitarian and development sector. Every figure in this story is attributed to its source and linked where it is online. <a href="/editorial-standards/">How we report</a> · <a href="/about/">About us</a></p>
