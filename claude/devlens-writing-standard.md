@@ -51,7 +51,9 @@ If a story cannot meet this, fold it into a related story or the morning brief i
 - Add `"author": {"name": "...", "role": "...", "organisation": "..."}` after `tags`. The article page then shows "By <name>, <role>, <organisation> · Viewpoint", marks it `OpinionNewsArticle` with the writer as a Person, and adds a note that the views are the writer's own.
 - Keep the writer's argument and wording. Edit only for house style (British spelling, "44%", headings, no em dashes), clarity and typos. No dateline, no `Why it matters` or `What to watch`.
 - Check every fact and figure against its source, link it in the text, and list the links under `Sources`. Remove or ask about anything that cannot be verified.
-- End the body with an italic line: "<name> is <role> of <organisation>." Add any declared interest there.
+- Put the writer line in `author.bio` ("<name> is <role> of <organisation>.", plus any declared interest); the page shows it in an "About the writer" box. Do not repeat it in `content`.
+- Writer photo (only one the writer or owner supplied): a square headshot in `author.photo` (shown round in the byline and writer box) and a 1280x720 crop as `image` with credit "Courtesy of <name>" (used on the homepage, the Viewpoints page and link previews; the article page does not show it as a hero). Strip EXIF when saving.
+- The homepage shows the newest Viewpoint in its own section after Devlens Special, automatically.
 
 ## JSON (src/data/posts/<slug>.json)
 Fields, in this order: `slug`, `date`, `modified`, `title`, `seoTitle` (only when needed), `excerpt`, `categories`, `tags`, `image`, `content`.

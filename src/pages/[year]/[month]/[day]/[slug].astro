@@ -79,7 +79,7 @@ const share = [
         <h1>{post.title}</h1>
         {post.excerpt && <p class="standfirst">{post.excerpt}</p>}
         {post.author
-          ? <p class="byline">By {post.author.name}{post.author.role && <>, {post.author.role}</>}{post.author.organisation && <>, {post.author.organisation}</>} · Viewpoint · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>
+          ? <p class="byline byline-author">{post.author.photo && <img class="byline-photo" src={post.author.photo} alt="" width="40" height="40" />}<span>By {post.author.name}{post.author.role && <>, {post.author.role}</>}{post.author.organisation && <>, {post.author.organisation}</>} · Viewpoint · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</span></p>
           : post.releasedBy
           ? <p class="byline">Press release from {post.releasedBy} · Edited by Devlens Bangladesh · Not sponsored · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>
           : <p class="byline">By Devlens Bangladesh · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>}
@@ -87,11 +87,17 @@ const share = [
     </header>
     <div class="article-body">
       <div class="wrap">
-        {post.image && !firstImage(post.content) && (
+        {post.image && !post.author?.photo && !firstImage(post.content) && (
           <figure style="margin:0 0 1.5em"><img src={post.image.src} {...srcsetFor(post.image.src, SIZES.article)} alt={post.image.alt} width={post.image.width} height={post.image.height} fetchpriority="high" style="border-radius:16px" />{post.image.credit ? <figcaption class="img-credit">Photo: {post.image.creditUrl ? <a href={post.image.creditUrl} rel="noopener">{post.image.credit}</a> : post.image.credit}</figcaption> : /AI-generated/i.test(post.image.alt || '') && <figcaption class="img-credit">AI-generated illustration</figcaption>}</figure>
         )}
         {post.tracker && <p class="trk-callout">This daily update is part of the <a href={`/${post.tracker}/`}>Devlens measles and dengue tracker</a>, which shows every day's figures and the trend in one place.</p>}
         <div class="prose wp-content" set:html={bodyHtml} />
+        {post.author?.bio && (
+          <aside class="writer-box" aria-label="About the writer">
+            {post.author.photo && <img src={post.author.photo} alt={post.author.name} width="88" height="88" loading="lazy" />}
+            <p><span class="eyebrow">About the writer</span>{post.author.bio}</p>
+          </aside>
+        )}
         {isOpinion && <p class="trk-callout">This is an opinion piece. The views are the writer's own and do not necessarily reflect those of Devlens Bangladesh. Facts and figures have been checked against their sources. <a href="/category/viewpoints/">More Viewpoints</a> · <a href="/submit/">Write for Viewpoints</a></p>}
         <aside class="newsroom-box" aria-label="About Devlens Bangladesh">
           <img src="/favicon.svg" alt="" width="44" height="44" />

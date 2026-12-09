@@ -1258,3 +1258,11 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .trk-val{text-align:right;font-variant-numeric:tabular-nums}
 .trk-note{color:#5b5b57;font-size:.9rem}
 .trk-callout{background:var(--sand);border-left:4px solid #0b8f68;padding:10px 14px;margin:0 0 20px;font-size:.95rem}
+/* Viewpoints: writer photo in the byline and the writer box (9 Dec 2026) */
+.byline-author { display: flex; align-items: center; gap: 10px; }
+.byline-photo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+.writer-box { display: flex; gap: 18px; align-items: center; margin: 28px 0 18px; padding: 18px 20px; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
+.writer-box img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex: none; }
+.writer-box p { margin: 0; font-size: 16px; line-height: 1.5; }
+.writer-box .eyebrow { display: block; margin: 0 0 4px; color: #0b8f68; }
+.vp-writer { font-size: 14px; color: #6b6f76; margin: -4px 0 12px; }
