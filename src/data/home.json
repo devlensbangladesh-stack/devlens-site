@@ -1,16 +1,22 @@
 {
   "lead": {
-    "slug": "ecnec-approves-tk-61671-crore-health-projects-upazila-union-ward",
-    "label": "Health · Primary care",
-    "headline": "ECNEC approves Tk 61,671 crore for upazila and union health care",
-    "summary": "Three government-funded health projects took 85% of the day's approvals. The planning state minister said 25,000 doctors are ready to be hired within two months."
+    "slug": "who-report-unsafe-water-sanitation-22400-deaths-bangladesh-2023",
+    "label": "WASH · Health",
+    "headline": "Unsafe water and sanitation killed 22,400 in Bangladesh, WHO says",
+    "summary": "A new WHO report ranks Bangladesh eighth for deaths from unsafe water, sanitation and hygiene in 2023, though the toll has fallen 60% since 2000. Only 39.3% of people drink safely managed water."
   },
   "alsoToday": {
-    "slug": "campe-unesco-study-harassment-girls-school-married-off-16-days",
-    "label": "Education · Girls",
-    "headline": "Harassed girls kept home or married off, CAMPE study finds",
-    "summary": "A study presented on 8 December found girls harassed near school are withdrawn or married off, and UNESCO says only one in four married girls aged 15 to 17 stays in school.",
+    "slug": "16-days-ends-women-disabilities-justice-indigenous-women-online-abuse",
+    "label": "Gender · 16 Days",
+    "headline": "16 Days ends: women with disabilities still wait for justice",
+    "summary": "As the campaign closes on Human Rights Day, a rape case from 2016 in Dhamrai is still stuck, and indigenous women face sexualised abuse online after the CHT attack.",
     "plus": [
+      "devlens-analysis-adb-cuts-growth-forecast-3-5-percent-inflation-9-5-percent",
+      "government-to-phase-out-13-highly-hazardous-pesticides-food-safety",
+      "human-rights-day-36-percent-births-unregistered-street-children-hijras-id",
+      "bhola-school-meals-55218-pupils-468-schools-attendance-dropout",
+      "ecnec-approves-tk-61671-crore-health-projects-upazila-union-ward",
+      "campe-unesco-study-harassment-girls-school-married-off-16-days",
       "ngo-affairs-bureau-online-platform-2800-ngos-registration-fund-release-undp-australia",
       "ecnec-tk-9193-crore-single-digital-id-ekid-world-bank-safety-net-duplication",
       "devlens-analysis-begum-rokeya-day-girls-school-marriage-safety",
@@ -238,11 +244,17 @@
     "published": "2026-12-04"
   },
   "pills": {
-    "fundingOpen": 9,
-    "newReports": 44,
-    "keyNumbers": 58
+    "fundingOpen": 7,
+    "newReports": 45,
+    "keyNumbers": 59
   },
   "numbers": [
+    {
+      "topic": "WASH · Health",
+      "value": "22,400",
+      "label": "Deaths in Bangladesh in 2023 from unsafe drinking water, sanitation and hygiene, the eighth-highest toll worldwide, though down 60% since 2000",
+      "source": "WHO, Dec 2026"
+    },
     {
       "topic": "Health · Facilities",
       "value": "Tk 61,671 cr",
@@ -262,29 +274,9 @@
         "now": 7.97,
         "nowText": "7.97%"
       }
-    },
-    {
-      "topic": "Finance · Borrowing",
-      "value": "Tk 76,000 cr",
-      "label": "Net government borrowing from banks in July to November 2026, 68% of the full-year target and double the same period last year",
-      "source": "Bangladesh Bank via The Business Standard, Dec 2026",
-      "compare": {
-        "beforeLabel": "Jul-Nov FY26",
-        "before": 37000,
-        "beforeText": "Tk 37,000 cr",
-        "nowLabel": "Jul-Nov FY27",
-        "now": 76000,
-        "nowText": "Tk 76,000 cr"
-      }
     }
   ],
   "funding": [
-    {
-      "title": "World Bank LAISE: review of multimedia classrooms and teachers' AI literacy",
-      "funder": "DSHE (World Bank)",
-      "deadline": "2026-12-09",
-      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479209"
-    },
     {
       "title": "ActionAid GRIP small grants for CSOs and CBOs",
       "funder": "ActionAid Bangladesh",
@@ -356,22 +348,23 @@
     },
     "todayLabel": "Today in the campaign",
     "today": {
-      "date": "9 Dec",
-      "headline": "On Rokeya Day, study finds harassed girls are married off",
-      "text": "A CAMPE study presented on 8 December found girls harassed near school are kept home or married off while harassers go unpunished. UNESCO says only one in four married girls aged 15 to 17 stays in school.",
+      "date": "10 Dec",
+      "headline": "Campaign ends: disabled survivors still wait years for justice",
+      "text": "A Dhamrai woman with a disability says she was raped in 2016; her case is still at the witness stage. The 2024 national survey found women with moderate to severe disabilities face more controlling behaviour from husbands (78.1% vs 66.5%).",
       "sources": [
         {
           "name": "The Daily Star",
-          "url": "https://www.thedailystar.net/news/bangladesh/news/girls-harassment-means-lost-freedom-and-education-4356166"
+          "url": "https://www.thedailystar.net/news/bangladesh/news/when-justice-shuts-its-doors-women-disabilities-4357141"
         },
         {
           "name": "Devlens",
-          "url": "/2026/12/09/campe-unesco-study-harassment-girls-school-married-off-16-days/"
+          "url": "/2026/12/10/16-days-ends-women-disabilities-justice-indigenous-women-online-abuse/"
         }
       ]
     },
     "watch": [],
     "stories": [
+      "16-days-ends-women-disabilities-justice-indigenous-women-online-abuse",
       "campe-unesco-study-harassment-girls-school-married-off-16-days",
       "devlens-analysis-begum-rokeya-day-girls-school-marriage-safety",
       "returnee-women-migrants-reintegration-brac-eu-consultation-loans-16-days",
@@ -420,8 +413,8 @@
       }
     ],
     "strip": {
-      "text": "Harassed girls kept home or married off, CAMPE study finds",
-      "url": "/2026/12/09/campe-unesco-study-harassment-girls-school-married-off-16-days/",
+      "text": "16 Days ends: women with disabilities still wait for justice",
+      "url": "/2026/12/10/16-days-ends-women-disabilities-justice-indigenous-women-online-abuse/",
       "help": "Helpline 109",
       "helpUrl": "tel:109"
     },

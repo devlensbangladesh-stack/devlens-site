@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "events": [
     {
       "id": "16-days-2026",
@@ -104,7 +104,9 @@
       "organiser": "United Nations",
       "summary": "Marks the adoption of the Universal Declaration of Human Rights. The 16 Days campaign ends on this day; Devlens will publish a wrap-up.",
       "url": "https://www.un.org/en/observances/human-rights-day",
-      "source": "United Nations"
+      "source": "United Nations",
+      "coverage": "human-rights-day-36-percent-births-unregistered-street-children-hijras-id",
+      "coverageLabel": "Birth registration gap"
     },
     {
       "id": "uhc-day-2026",
@@ -886,6 +888,45 @@
       "summary": "About 450 scientists and health leaders from 21 countries discuss diarrhoea, cholera vaccination and child malnutrition; nearly one in four children under five in Bangladesh was underweight in 2025, The Daily Star reported.",
       "url": "https://www.thedailystar.net/news/bangladesh/news/one-four-under-five-children-underweight-4356131",
       "source": "The Daily Star"
+    },
+    {
+      "id": "adb-ado-december-2026",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "kind": "Launch",
+      "place": "Online (Manila)",
+      "title": "ADB cuts Bangladesh growth forecast to 3.5% in Asian Development Outlook December 2026",
+      "organiser": "Asian Development Bank",
+      "summary": "ADB lowered its 2026-27 growth forecast for Bangladesh from 4.0% to 3.5% and raised its inflation forecast to 9.5%, citing weak investment, bank stress and energy shortages.",
+      "url": "https://www.adb.org/outlook",
+      "source": "ADB",
+      "coverage": "devlens-analysis-adb-cuts-growth-forecast-3-5-percent-inflation-9-5-percent",
+      "coverageLabel": "Devlens Analysis"
+    },
+    {
+      "id": "who-wash-burden-report-2026",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "kind": "Launch",
+      "place": "Geneva and Abu Dhabi",
+      "title": "WHO report: unsafe water and sanitation killed 22,400 in Bangladesh in 2023",
+      "organiser": "World Health Organization",
+      "summary": "WHO launched new estimates of deaths from unsafe water, sanitation and hygiene during the 2026 UN Water Conference; Bangladesh ranks eighth by number of deaths.",
+      "url": "https://www.who.int/news/item/08-12-2026-water-sanitation-and-hygiene-improvements-saved-3.8-million-lives-since-2000-yet-the-most-vulnerable-continue-to-bear-the-greatest-burden",
+      "source": "WHO",
+      "coverage": "who-report-unsafe-water-sanitation-22400-deaths-bangladesh-2023"
+    },
+    {
+      "id": "bangladesh-malaysia-jwg-4-2026",
+      "start": "2026-12-09",
+      "end": "2026-12-11",
+      "kind": "Meeting",
+      "place": "Putrajaya, Malaysia",
+      "title": "Fourth Bangladesh-Malaysia Joint Working Group on worker recruitment",
+      "organiser": "Malaysia's Ministry of Human Resources and Bangladesh's Ministry of Expatriates' Welfare",
+      "summary": "The two governments are discussing a new or extended memorandum of understanding on recruiting Bangladeshi workers, as the 2021 agreement expires this month; costs, welfare and ethical recruitment are on the agenda.",
+      "url": "https://www.tbsnews.net/bangladesh/migration/bangladesh-malaysia-discuss-new-mou-worker-recruitment-existing-deal-nears",
+      "source": "The Business Standard"
     }
   ]
 }
