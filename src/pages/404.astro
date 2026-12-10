@@ -5,12 +5,22 @@ import Base from '../layouts/Base.astro';
   <header class="page-head"><div class="wrap"><h1>Page not found</h1><p>The page may have moved. Try the <a href="/">homepage</a>, the latest <a href="/category/news/">news</a> or open <a href="/jobs/">jobs</a>.</p></div></header>
   <div style="height:120px"></div>
   <script is:inline>
-    // Closed jobs are removed after their deadline, so their old addresses land here. Tell job seekers what happened.
+    // Closed jobs, employer pages with too few open jobs and topic tags with no stories are not built, so their old
+    // addresses land here. Tell readers what happened and where to go instead.
     (function () {
-      if (location.pathname.indexOf('/jobs/') !== 0) return;
-      var h = document.querySelector('.page-head h1'), p = document.querySelector('.page-head p');
-      if (h) h.textContent = 'This job has closed';
-      if (p) p.innerHTML = 'The deadline for this job has passed, so we removed it. See the <a href="/jobs/">open NGO, UN and INGO jobs in Bangladesh</a>, updated every day.';
+      var path = location.pathname, h = document.querySelector('.page-head h1'), p = document.querySelector('.page-head p'), t, m;
+      if (path.indexOf('/jobs/employer/') === 0) {
+        t = 'No open jobs from this organisation';
+        m = 'This organisation has no open jobs listed on Devlens right now. See all <a href="/jobs/">open NGO, UN and INGO jobs in Bangladesh</a>, updated every day.';
+      } else if (path.indexOf('/jobs/') === 0) {
+        t = 'This job has closed';
+        m = 'The deadline for this job has passed, so we removed it. See the <a href="/jobs/">open NGO, UN and INGO jobs in Bangladesh</a>, updated every day.';
+      } else if (path.indexOf('/tag/') === 0) {
+        t = 'No stories on this topic yet';
+        m = 'We have not published a story on this topic yet. Browse <a href="/sectors/">all sectors</a> or the latest <a href="/category/news/">news</a>.';
+      } else return;
+      if (h) h.textContent = t;
+      if (p) p.innerHTML = m;
     })();
   </script>
 </Base>
