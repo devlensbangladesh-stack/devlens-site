@@ -506,5 +506,13 @@
     "tagline": "25 Nov to 10 Dec · Ensure justice, protect survivors, end impunity",
     "helpLabel": "Need help now?",
     "followLabel": "Follow the campaign"
+  },
+  "scheduledLead": {
+    "from": "2026-12-11T07:55:00",
+    "slug": "bangladesh-ldc-extension-three-more-years-reforms",
+    "label": "Special report · LDC graduation",
+    "headline": "Three more years: is Bangladesh using its LDC extension, or waiting it out?",
+    "summary": "The UN moved Bangladesh's LDC exit to 2029 on condition that it fixes its weaknesses. Six weeks on, bad loans have risen to 33.8% and only two of a targeted eight to ten trade deals are done.",
+    "special": true
   }
 }
