@@ -1364,3 +1364,33 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
   .sectors-page .sec-name { font-size: 16px; }
   .sectors-page .sec-body { padding: 12px 14px 14px; }
 }
+
+/* ===== Footer headings in brand green (Pantone 3395 C match), Dec 2026 ===== */
+.site-footer .footer-grid .eyebrow,
+.site-footer .tone-dark .social-label { color: var(--green) !important; }
+
+/* ===== Events page in the Funding / Research layout (Dec 2026) ===== */
+.events-page .ev-section { margin-top: 36px; --gc: var(--green); }
+.events-page .ev-now-sec { --gc: #c2410c; }
+.events-page .ev-past-sec { --gc: #b8bcc2; }
+.events-page .ev-filters { padding-bottom: 6px; }
+.events-page .fund-filter-note { margin-top: 0; }
+.events-page .ev-section > h2.fgroup-h { font-size: 20px; display: block; }
+.events-page .ev-now-sec .dot { width: 12px; height: 12px; border-radius: 3px; background: var(--gc); display: inline-block; margin-right: 10px; vertical-align: 1px; }
+.events-page .ev { border-radius: 18px; padding: 20px 22px; transition: box-shadow .15s; }
+.events-page .ev:hover { box-shadow: 0 6px 18px rgba(14,17,22,.07); }
+.events-page .ev-past-sec .ev-date { background: #f3f3ee; color: var(--muted); }
+.events-page .ev-past-sec .ev h3 { font-size: 18px; }
+.events-page .fund-info { margin-top: 48px; }
+.events-page .ev-filters .fund-chips { margin-bottom: 12px; }
+@media (max-width: 700px) {
+  .events-page .ev { padding: 16px; }
+  .events-page .ev-section > h2.fgroup-h { font-size: 18px; }
+}
+/* The header's `.today { display: none }` also hid today's bar in the day strips (Funding, Research, Events). */
+.cal-strip .cal-day.today { display: flex; }
+/* Events day strip: three weeks on phones so the bars stay readable. */
+@media (max-width: 700px) {
+  .events-page .cal-strip .cal-day:nth-child(n+22) { display: none; }
+  .events-page .ev-after { display: none; }
+}

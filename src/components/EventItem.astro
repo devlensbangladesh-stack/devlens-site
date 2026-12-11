@@ -1,7 +1,7 @@
 ---
 const { e } = Astro.props;
 ---
-<article class="ev" data-start={e.start} data-end={e.end}>
+<article class="ev" data-start={e.start} data-end={e.end} data-group={e.group}>
   <div class="ev-date" aria-hidden="true"><span class="d">{e.day}</span><span class="m">{e.mon}</span></div>
   <div class="ev-body">
     <p class="ev-meta"><span class="kind">{e.kind}</span> · {e.place} · <span class="when">{e.when}</span></p>

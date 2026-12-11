@@ -1,12 +1,16 @@
 ---
+// Events. Laid out like the Funding and Research pages (Dec 2026): photo hero with counts,
+// a day strip for the next five weeks, type filters, then the event lists.
 import Base from '../layouts/Base.astro';
 import SearchItems from '../components/SearchItems.astro';
 import EventItem from '../components/EventItem.astro';
 import eventsData from '../data/events.json';
 import { dhakaToday, bySlug, postUrl } from '../lib/data.js';
+import { srcsetFor, SIZES } from '../lib/img.js';
 
 const today = dhakaToday();
 const fmt = (iso, opts) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', ...opts });
+const addDays = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10);
 const when = (e) => {
   if (e.start === e.end) return fmt(e.start, { day: 'numeric', month: 'short', year: 'numeric' });
   const sameMonth = e.start.slice(0, 7) === e.end.slice(0, 7);
@@ -14,14 +18,45 @@ const when = (e) => {
     ? `${fmt(e.start, { day: 'numeric' })} to ${fmt(e.end, { day: 'numeric', month: 'short', year: 'numeric' })}`
     : `${fmt(e.start, { day: 'numeric', month: 'short' })} to ${fmt(e.end, { day: 'numeric', month: 'short', year: 'numeric' })}`;
 };
+
+// Filter groups: the event kinds in events.json, folded into a few readable types.
+const GROUPS = [
+  { id: 'conference', name: 'Conferences', kinds: ['Conference', 'Summit'] },
+  { id: 'dialogue', name: 'Dialogues', kinds: ['Dialogue', 'Consultation'] },
+  { id: 'meeting', name: 'Meetings', kinds: ['Meeting'] },
+  { id: 'workshop', name: 'Workshops', kinds: ['Workshop'] },
+  { id: 'launch', name: 'Launches and campaigns', kinds: ['Launch', 'Campaign'] },
+  { id: 'dates', name: 'Key dates', kinds: ['Observance', 'National day', 'Deadline', 'Court ruling'] },
+];
+const groupOf = (kind) => (GROUPS.find((g) => g.kinds.includes(kind)) || GROUPS[GROUPS.length - 1]).id;
+
 const events = eventsData.events.map((e) => {
   const post = e.coverage ? bySlug(e.coverage) : null;
   if (e.coverage && !post) throw new Error(`events.json: no story with slug ${e.coverage}`);
-  return { ...e, when: when(e), day: fmt(e.start, { day: 'numeric' }), mon: fmt(e.start, { month: 'short' }), post: post ? postUrl(post) : null };
+  return { ...e, when: when(e), day: fmt(e.start, { day: 'numeric' }), mon: fmt(e.start, { month: 'short' }), post: post ? postUrl(post) : null, group: groupOf(e.kind) };
 });
 const now = events.filter((e) => e.start <= today && e.end >= today).sort((a, b) => a.end.localeCompare(b.end));
 const next = events.filter((e) => e.start > today).sort((a, b) => a.start.localeCompare(b.start));
-const past = events.filter((e) => e.end < today).sort((a, b) => b.end.localeCompare(a.end) || b.start.localeCompare(a.start));
+const past = events.filter((e) => e.end < today).sort((a, b) => b.end.localeCompare(a.end) || b.start.localeCompare(a.start)).slice(0, 12);
+const shown = [...now, ...next, ...past];
+
+// Hero counts.
+const week = addDays(today, 7);
+const thisWeek = next.filter((e) => e.start <= week).length;
+const withCoverage = [...now, ...next].filter((e) => e.post).length;
+const nextUp = next[0];
+
+// Day strip: one bar per day for five weeks; a bar's height is the number of events running that day.
+const SPAN = 35;
+const days = Array.from({ length: SPAN }, (_, i) => {
+  const iso = addDays(today, i);
+  const items = [...now, ...next].filter((e) => e.start <= iso && e.end >= iso);
+  return { iso, d: Number(iso.slice(8)), mon: iso.slice(8) === '01' || i === 0, items, wk: new Date(iso + 'T12:00:00Z').getUTCDay(), hot: i <= 7 };
+});
+const maxPerDay = Math.max(1, ...days.map((d) => d.items.length));
+const after = next.filter((e) => e.start > days[days.length - 1].iso).length;
+const groupCounts = GROUPS.map((g) => ({ ...g, n: shown.filter((e) => e.group === g.id).length })).filter((g) => g.n);
+
 const evLd = {
   '@context': 'https://schema.org', '@type': 'ItemList', name: "Development sector events in Bangladesh",
   itemListElement: [...now, ...next].filter((e) => ['Conference', 'Dialogue', 'Workshop', 'Launch', 'Summit', 'Consultation'].includes(e.kind) && e.url).map((e, i) => ({
@@ -35,45 +70,101 @@ const evLd = {
   })),
 };
 const updated = fmt(eventsData.updated, { day: 'numeric', month: 'long', year: 'numeric' });
+const heroImg = '/media/2026/12/photo-cirdap-conference-centre-dhaka-family-card-study.jpg';
 ---
 <Base title="Development sector events in Bangladesh" description="Conferences, dialogues, campaigns and key dates for Bangladesh's development sector, with Devlens coverage of each.">
   <SearchItems items={events.map((e) => ({ url: e.url || e.post, title: e.title, type: 'Events', date: e.start, when: e.when, source: e.organiser || e.source || '', text: [e.kind, e.place, e.when, e.organiser, e.summary].filter(Boolean).join('. ') }))} />
   {evLd.itemListElement.length > 0 && <script type="application/ld+json" slot="head" set:html={JSON.stringify(evLd)} />}
-  <div class="wrap events-page">
-    <header class="ev-head">
-      <p class="eyebrow">Events</p>
-      <h1>What's on in Bangladesh's development sector</h1>
-      <p class="lede">Conferences, dialogues, campaigns and key dates that matter to NGOs, donors and researchers, with links to the organisers and to Devlens coverage. Updated every day.</p>
-      <p class="ev-updated">Last updated: {updated}</p>
-    </header>
+  <div class="wrap fund events-page">
+    <section class="fund-hero">
+      <img class="fund-hero-img" src={heroImg} {...srcsetFor(heroImg, SIZES.full)} alt="" width="1280" height="650" fetchpriority="high" />
+      <div class="fund-hero-in">
+        <p class="eyebrow">Events</p>
+        <h1>What's on in Bangladesh's development sector</h1>
+        <p class="lede">Conferences, dialogues, campaigns and key dates that matter to NGOs, donors and researchers, with links to the organisers and to Devlens coverage.</p>
+        <div class="stats">
+          <div><strong data-estat="now">{now.length}</strong><span>happening now</span></div>
+          <div><strong data-estat="week">{thisWeek}</strong><span>start within 7 days</span></div>
+          <div><strong data-estat="next">{next.length}</strong><span>coming up</span></div>
+          <div><strong>{withCoverage}</strong><span>with Devlens coverage</span></div>
+        </div>
+        <p class="checked">Last updated: {updated}.{nextUp && <> Next up: <b>{fmt(nextUp.start, { day: 'numeric', month: 'short' })}</b>, {nextUp.title}.</>}</p>
+      </div>
+    </section>
+
+    <section class="fund-cal" aria-labelledby="ev-cal-h">
+      <div class="fund-sec-head">
+        <h2 id="ev-cal-h">The next five weeks</h2>
+        <p>Each bar is a day; taller bars mean more events are on. Select a day to see only those events.</p>
+      </div>
+      <div class="cal-strip" role="group" aria-label="Events by day">
+        {days.map((d) => (
+          <button type="button" class={`cal-day${d.items.length ? ' has' : ''}${d.wk === 5 ? ' fri' : ''}${d.items.length && d.hot ? ' hot' : ''}`} data-day={d.iso} disabled={!d.items.length} aria-pressed="false"
+            aria-label={`${fmt(d.iso, { weekday: 'long', day: 'numeric', month: 'long' })}: ${d.items.length} ${d.items.length === 1 ? 'event' : 'events'}`}
+            title={d.items.length ? d.items.map((e) => e.title).join('\n') : undefined}>
+            <span class="bar" style={`--h:${d.items.length ? 28 + (d.items.length / maxPerDay) * 72 : 6}%`}>{d.items.length > 0 && <b>{d.items.length}</b>}</span>
+            <span class="dn">{d.d}</span>
+            <span class="mn">{d.mon ? fmt(d.iso, { month: 'short' }) : ''}</span>
+          </button>
+        ))}
+      </div>
+      <p class="cal-key">
+        <span><i class="k-today"></i>Today</span><span><i class="k-hot"></i>This week</span><span><i class="k-has"></i>Later</span>
+        {after > 0 && <span class="ev-after">+{after} after {fmt(days[days.length - 1].iso, { day: 'numeric', month: 'short' })}</span>}
+      </p>
+    </section>
+
+    <div class="fund-sectors ev-filters">
+      <div class="fund-chips" role="group" aria-label="Filter by type">
+        <span class="fc-label">Type</span>
+        <button type="button" class="ff on" data-group="all" aria-pressed="true">All <span class="n">{shown.length}</span></button>
+        {groupCounts.map((g) => <button type="button" class="ff" data-group={g.id} aria-pressed="false">{g.name} <span class="n">{g.n}</span></button>)}
+      </div>
+    </div>
+    <p class="fund-filter-note" data-filter-note hidden><span></span> <button type="button" data-clear>Show all</button></p>
 
     <section class="ev-section ev-now-sec" data-ev-section="now" hidden={!now.length}>
-      <h2><span class="dot" aria-hidden="true"></span> Happening now</h2>
+      <h2 class="fgroup-h"><span class="dot" aria-hidden="true"></span>Happening now <span class="n" data-ev-count="now">{now.length}</span></h2>
       <div class="ev-list" data-ev-list="now">{now.map((e) => <EventItem e={e} />)}</div>
     </section>
 
-    <section class="ev-section">
-      <h2>Coming up</h2>
+    <section class="ev-section" data-ev-section="next">
+      <h2 class="fgroup-h"><i aria-hidden="true"></i>Coming up <span class="n" data-ev-count="next">{next.length}</span></h2>
       <div class="ev-list" data-ev-list="next">{next.map((e) => <EventItem e={e} />)}</div>
       <p class="ev-empty" data-ev-empty="next" hidden={next.length > 0}>No upcoming events listed yet. Know of one? <a href="/submit/">Tell us</a>.</p>
     </section>
 
-    <section class="ev-section">
-      <h2>Recent events</h2>
-      <div class="ev-list" data-ev-list="past">{past.slice(0, 12).map((e) => <EventItem e={e} />)}</div>
+    <section class="ev-section ev-past-sec" data-ev-section="past">
+      <h2 class="fgroup-h"><i aria-hidden="true"></i>Recent events <span class="n" data-ev-count="past">{past.length}</span></h2>
+      <div class="ev-list" data-ev-list="past">{past.map((e) => <EventItem e={e} />)}</div>
     </section>
 
-    <section class="cta-box" style="margin:48px 0 72px">
-      <div>
+    <section class="fund-info">
+      <div class="fund-rules">
+        <h2>How we list events</h2>
+        <ul>
+          <li>Every listing links to the organiser's own page or to a news report that gives the date and venue.</li>
+          <li>Dates follow Bangladesh time. Finished events move to Recent events on their own.</li>
+          <li>Where Devlens has reported on an event, the listing links to that story.</li>
+          <li>Listing an event is free. Coverage cannot be bought.</li>
+        </ul>
+      </div>
+      <div class="fund-cta">
         <h2>Running an event?</h2>
         <p>List your conference, training, webinar, launch or consultation on Devlens for free. Send the date, venue, organiser and a link to the official page.</p>
+        <p class="btns">
+          <a class="btn btn-green" href="/submit/">Share your event ↗</a>
+          <a class="btn btn-ghost" href="/subscribe/">Get the weekly brief</a>
+        </p>
       </div>
-      <div><a class="btn btn-green" href="/submit/">Share your event ↗</a></div>
     </section>
+
+    <p class="fund-credit">Top image: CIRDAP International Conference Centre, Dhaka. Photo: <a href="https://commons.wikimedia.org/wiki/File:CIRDAP_Dhaka.jpg" rel="noopener">Wasiul Bahar / Wikimedia Commons</a>.</p>
   </div>
 
   <script is:inline>
-    // Sort events into Happening now / Coming up / Recent by today's Dhaka date, so the page stays right between updates.
+    // Sort events into Happening now / Coming up / Recent by today's Dhaka date, so the page stays right between updates,
+    // then wire up the type filter and the day strip.
     (function () {
       var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
       var items = Array.prototype.slice.call(document.querySelectorAll('.events-page article.ev'));
@@ -92,8 +183,54 @@ const updated = fmt(eventsData.updated, { day: 'numeric', month: 'long', year: '
         var box = document.querySelector('[data-ev-list="' + k + '"]'); if (!box) return;
         lists[k].forEach(function (a) { box.appendChild(a); });
       });
-      var sec = document.querySelector('[data-ev-section="now"]'); if (sec) sec.hidden = !lists.now.length;
-      var em = document.querySelector('[data-ev-empty="next"]'); if (em) em.hidden = lists.next.length > 0;
+      var stat = function (k, v) { var el = document.querySelector('[data-estat="' + k + '"]'); if (el) el.textContent = v; };
+      var wk = new Date(Date.parse(today + 'T12:00:00Z') + 7 * 86400000).toISOString().slice(0, 10);
+      stat('now', lists.now.length); stat('next', lists.next.length);
+      stat('week', lists.next.filter(function (a) { return a.dataset.start <= wk; }).length);
+      document.querySelectorAll('.cal-day').forEach(function (b) {
+        var d = b.getAttribute('data-day');
+        if (d < today) { b.classList.add('past'); b.disabled = true; }
+        if (d === today) b.classList.add('today');
+      });
+
+      var group = 'all', day = null;
+      var note = document.querySelector('[data-filter-note]');
+      var all = [].concat(lists.now, lists.next, lists.past);
+      function press(sel, attr, val) {
+        document.querySelectorAll(sel).forEach(function (b) { var on = b.getAttribute(attr) === val; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      }
+      function apply() {
+        var n = 0;
+        all.forEach(function (a) {
+          var ok = (group === 'all' || a.dataset.group === group) && (!day || (a.dataset.start <= day && a.dataset.end >= day));
+          a.hidden = !ok; if (ok) n++;
+        });
+        ['now', 'next', 'past'].forEach(function (k) {
+          var sec = document.querySelector('[data-ev-section="' + k + '"]'); if (!sec) return;
+          var c = sec.querySelectorAll('article.ev:not([hidden])').length;
+          sec.hidden = !c && (k !== 'next' || group !== 'all' || day);
+          var cnt = sec.querySelector('[data-ev-count]'); if (cnt) cnt.textContent = c;
+        });
+        var em = document.querySelector('[data-ev-empty="next"]'); if (em) em.hidden = lists.next.length > 0;
+        press('.ev-filters .ff', 'data-group', group); press('.cal-day', 'data-day', day);
+        if (group !== 'all' || day) {
+          var bits = [];
+          if (group !== 'all') { var b = document.querySelector('.ev-filters .ff[data-group="' + group + '"]'); bits.push(b.childNodes[0].textContent.trim().toLowerCase()); }
+          if (day) bits.push('on ' + new Date(day + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }));
+          note.querySelector('span').textContent = 'Showing ' + n + (n === 1 ? ' event' : ' events') + ': ' + bits.join(', ') + '.';
+          note.hidden = false;
+        } else note.hidden = true;
+      }
+      document.querySelectorAll('.ev-filters .ff').forEach(function (b) { b.addEventListener('click', function () { group = b.getAttribute('data-group'); apply(); }); });
+      document.querySelectorAll('.cal-day').forEach(function (b) {
+        b.addEventListener('click', function () {
+          day = day === b.getAttribute('data-day') ? null : b.getAttribute('data-day'); apply();
+          if (day) document.querySelector('.ev-filters').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+      var clear = document.querySelector('[data-clear]');
+      if (clear) clear.addEventListener('click', function () { group = 'all'; day = null; apply(); });
+      apply();
     })();
   </script>
 </Base>
