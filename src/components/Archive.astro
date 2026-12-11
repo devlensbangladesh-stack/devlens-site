@@ -1,9 +1,10 @@
 ---
 import { srcsetFor, SIZES } from '../lib/img.js';
 import { postUrl, catName, fmtDate } from '../lib/data.js';
-const { title, intro, list } = Astro.props;
+import PageHead from './PageHead.astro';
+const { title, intro, list, eyebrow } = Astro.props;
 ---
-<header class="page-head"><div class="wrap"><h1>{title}</h1>{intro && <p style="font-size:19px;color:#3b4450;max-width:760px">{intro}</p>}</div></header>
+<PageHead eyebrow={eyebrow} title={title} intro={intro} />
 <div class="wrap page-body">
   {list.length === 0 && <p>No stories here yet.</p>}
   <div class="archive-list">

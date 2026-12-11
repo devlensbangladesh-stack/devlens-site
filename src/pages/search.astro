@@ -1,14 +1,12 @@
 ---
+import PageHead from '../components/PageHead.astro';
 // Search: Devlens's own index (Pagefind), rebuilt with the site on every deploy, so new stories,
 // jobs and funding calls are searchable as soon as they go live. Google's index is not used.
 // Each result links to the exact item (the job, the funder's notice, the report), not to a list page.
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Search" description="Search Devlens Bangladesh: news, jobs, funding, research and data on Bangladesh's development sector." noindex ads={false}>
-  <header class="page-head"><div class="wrap">
-    <p class="eyebrow" style="color:#0b8f68">Search Devlens</p>
-    <h1>Find a story, job or funding call</h1>
-  </div></header>
+  <PageHead eyebrow="Search Devlens" title="Find a story, job or funding call" />
 
   <div class="wrap page-body search-page">
     <form class="search-form" id="search-page-form" action="/search/" method="get" role="search">

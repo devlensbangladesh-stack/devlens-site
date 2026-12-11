@@ -1,0 +1,15 @@
+---
+// Shared page heading, in the style of the News and Viewpoints desks (Dec 2026):
+// small eyebrow, large title, optional intro to the right, and a heavy rule underneath.
+const { eyebrow, title, intro, hideTitle = false } = Astro.props;
+---
+<header class={`page-head ph${hideTitle ? ' ph-hidden' : ''}`}>
+  <div class="wrap ph-row">
+    <div>
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+    </div>
+    {(intro || Astro.slots.has('default')) && <div class="ph-intro">{intro ? <p>{intro}</p> : <slot />}</div>}
+  </div>
+  <div class="wrap"><div class="ph-rule"></div></div>
+</header>

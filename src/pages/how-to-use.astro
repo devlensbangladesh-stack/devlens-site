@@ -1,4 +1,5 @@
 ---
+import PageHead from '../components/PageHead.astro';
 // How to use Devlens: a plain guide for new readers (added 28 Nov 2026 after reader feedback).
 import Base from '../layouts/Base.astro';
 import { home, openJobs, dhakaToday } from '../lib/data.js';
@@ -58,11 +59,7 @@ const faqs = [
 ];
 ---
 <Base searchType="Page" title="How to use Devlens" description="A quick guide to Devlens Bangladesh: daily development news, NGO jobs, funding calls, research summaries, data and events, and how to get the most from them.">
-  <header class="page-head guide-head"><div class="wrap">
-    <p class="eyebrow" style="color:#0b8f68">New to Devlens?</p>
-    <h1>How to use Devlens</h1>
-    <p class="guide-lede">Devlens Bangladesh brings the development sector's news, jobs, funding, research and data together in one place, checked against the original sources. Here is how to get the most from it in a few minutes a day.</p>
-  </div></header>
+  <PageHead eyebrow="New to Devlens?" title="How to use Devlens" intro="Devlens Bangladesh brings the development sector's news, jobs, funding, research and data together in one place, checked against the original sources. Here is how to get the most from it in a few minutes a day." />
 
   <div class="wrap page-body">
     <section class="guide-who" aria-labelledby="who-h">

@@ -4,10 +4,12 @@ import Base from '../layouts/Base.astro';
 import { pages } from '../lib/data.js';
 import home from '../data/home.json';
 import Dashboards from '../components/Dashboards.astro';
+import PageHead from '../components/PageHead.astro';
 export function getStaticPaths() {
   return pages.filter((p) => p.slug !== 'subscribe' && p.slug !== 'submit' && p.slug !== 'events' && p.slug !== 'sectors' && p.slug !== 'funding' && p.slug !== 'research-evidence').map((p) => ({ params: { page: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
+const EYEBROWS = { about: 'About us', advertise: 'Work with us', contact: 'Get in touch', 'editorial-standards': 'How we work', 'privacy-policy': 'Your data', resources: 'Toolkit', data: 'Data and indicators', 'outbreak-tracker': 'Health tracker', 'for-ngos': 'For NGOs' };
 // Search-friendly titles for the main section pages (the on-page heading stays the same).
 const seoTitles = {
   funding: 'NGO funding opportunities and grants for Bangladesh',
@@ -18,7 +20,7 @@ const seoTitles = {
 };
 ---
 <Base searchType={p.slug === "data" ? "Data" : "Page"} ads={!["contact", "privacy-policy", "advertise", "submit", "subscribe"].includes(p.slug)} title={seoTitles[p.slug] || p.title} description={p.excerpt} wpBlocks>
-  <header class="page-head"><div class="wrap"><h1>{p.title}</h1></div></header>
+  <PageHead eyebrow={EYEBROWS[p.slug] || 'Devlens'} title={p.title} hideTitle={p.slug === 'for-ngos'} />
   {p.hero && <div class="wrap"><figure class="page-hero"><img src={p.hero.src} {...srcsetFor(p.hero.src, SIZES.article)} alt={p.hero.alt} width={p.hero.width} height={p.hero.height} fetchpriority="high" /><figcaption>AI-generated illustration</figcaption></figure></div>}
   {p.slug === 'data' && home.numbers?.length > 0 && (
     <section class="wrap latest-figures" aria-labelledby="latest-figures-h">

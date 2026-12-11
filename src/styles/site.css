@@ -1394,3 +1394,33 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
   .events-page .cal-strip .cal-day:nth-child(n+22) { display: none; }
   .events-page .ev-after { display: none; }
 }
+
+/* ===== Shared page heading (PageHead.astro), matching the News and Viewpoints desks (Dec 2026) ===== */
+.page-head.ph { padding: 26px 0 0; }
+.ph-row { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 520px); justify-content: space-between; align-items: end; gap: 12px 40px; }
+.ph-row:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.page-head.ph .eyebrow { margin: 0 0 2px; }
+.page-head.ph h1 { font-family: var(--font); font-size: 56px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin: 0; }
+.ph-intro p { margin: 0 0 4px; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+.ph-intro a { color: var(--green-dark); }
+.ph-rule { border-top: 3px solid var(--ink); margin: 20px 0 32px; }
+.page-head.ph-hidden .ph-row, .page-head.ph-hidden .ph-rule { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.page-head.ph-hidden { padding: 0; }
+@media (max-width: 760px) {
+  .page-head.ph { padding-top: 20px; }
+  .ph-row { grid-template-columns: minmax(0, 1fr); }
+  .page-head.ph h1 { font-size: 40px; }
+  .ph-intro p { font-size: 15.5px; }
+  .ph-rule { margin: 16px 0 24px; }
+}
+
+/* Text pages: keep lines to a comfortable reading length. */
+.page-about .prose, .page-advertise .prose, .page-contact .prose,
+.page-editorial-standards .prose, .page-privacy-policy .prose { max-width: 760px; }
+.page-resources .prose > p, .page-resources .prose > ul, .page-resources .prose > ol,
+.page-outbreak-tracker .prose > p, .page-outbreak-tracker .prose > ul { max-width: 820px; }
+
+/* Short pages (404, empty search): keep the footer at the bottom of the screen. */
+#main { min-height: 62vh; }
+/* Lead paragraphs on text pages carry an inline size that fell to 14px on phones. */
+.page-body .prose > p:first-child[style*="font-size"] { font-size: clamp(18px, 1rem + 0.4vw, 20px) !important; }

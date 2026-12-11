@@ -1,4 +1,5 @@
 ---
+import PageHead from '../components/PageHead.astro';
 // Subscribe: sign-up for the Devlens Brief, sent to MailerLite (group "Devlens Brief", double opt-in).
 // Same card style as the Submit page, in a single column.
 import Base from '../layouts/Base.astro';
@@ -24,11 +25,7 @@ const faqs = [
 ];
 ---
 <Base ads={false} title="Subscribe" description="The Devlens Brief: Bangladesh's development sector, open funding, jobs and new research, in your inbox. Free.">
-  <header class="page-head"><div class="wrap">
-    <p class="eyebrow" style="color:#0b8f68">The Devlens Brief</p>
-    <h1>A clearer view, in your inbox</h1>
-    <p class="sub-lede">What is happening in Bangladesh's development sector, plus open funding, jobs and new research. Free.</p>
-  </div></header>
+  <PageHead eyebrow="The Devlens Brief" title="A clearer view, in your inbox" intro="What is happening in Bangladesh's development sector, plus open funding, jobs and new research. Free." />
 
   <div class="wrap page-body">
     <div class="sub-grid">
