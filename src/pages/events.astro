@@ -6,7 +6,6 @@ import SearchItems from '../components/SearchItems.astro';
 import EventItem from '../components/EventItem.astro';
 import eventsData from '../data/events.json';
 import { dhakaToday, bySlug, postUrl } from '../lib/data.js';
-import { srcsetFor, SIZES } from '../lib/img.js';
 
 const today = dhakaToday();
 const fmt = (iso, opts) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', ...opts });
@@ -33,7 +32,11 @@ const groupOf = (kind) => (GROUPS.find((g) => g.kinds.includes(kind)) || GROUPS[
 const events = eventsData.events.map((e) => {
   const post = e.coverage ? bySlug(e.coverage) : null;
   if (e.coverage && !post) throw new Error(`events.json: no story with slug ${e.coverage}`);
-  return { ...e, when: when(e), day: fmt(e.start, { day: 'numeric' }), mon: fmt(e.start, { month: 'short' }), post: post ? postUrl(post) : null, group: groupOf(e.kind) };
+  const multi = e.start !== e.end, sameMon = e.start.slice(0, 7) === e.end.slice(0, 7);
+  return { ...e, when: when(e), day: fmt(e.start, { day: 'numeric' }), mon: fmt(e.start, { month: 'short' }),
+    dayLabel: multi && sameMon ? `${fmt(e.start, { day: 'numeric' })}–${fmt(e.end, { day: 'numeric' })}` : null,
+    toLabel: multi && !sameMon ? fmt(e.end, { day: 'numeric', month: 'short' }) : null,
+    post: post ? postUrl(post) : null, group: groupOf(e.kind) };
 });
 const now = events.filter((e) => e.start <= today && e.end >= today).sort((a, b) => a.end.localeCompare(b.end));
 const next = events.filter((e) => e.start > today).sort((a, b) => a.start.localeCompare(b.start));
@@ -45,6 +48,8 @@ const week = addDays(today, 7);
 const thisWeek = next.filter((e) => e.start <= week).length;
 const withCoverage = [...now, ...next].filter((e) => e.post).length;
 const nextUp = next[0];
+const SLIMK = ['Observance', 'National day', 'Deadline', 'Court ruling'];
+const spotlight = next.filter((e) => !SLIMK.includes(e.kind)).slice(0, 4);
 
 // Day strip: one bar per day for five weeks; a bar's height is the number of events running that day.
 const SPAN = 35;
@@ -70,32 +75,55 @@ const evLd = {
   })),
 };
 const updated = fmt(eventsData.updated, { day: 'numeric', month: 'long', year: 'numeric' });
-const heroImg = '/media/2026/12/photo-cirdap-conference-centre-dhaka-family-card-study.jpg';
 ---
 <Base title="Development sector events in Bangladesh" description="Conferences, dialogues, campaigns and key dates for Bangladesh's development sector, with Devlens coverage of each.">
   <SearchItems items={events.map((e) => ({ url: e.url || e.post, title: e.title, type: 'Events', date: e.start, when: e.when, source: e.organiser || e.source || '', text: [e.kind, e.place, e.when, e.organiser, e.summary].filter(Boolean).join('. ') }))} />
   {evLd.itemListElement.length > 0 && <script type="application/ld+json" slot="head" set:html={JSON.stringify(evLd)} />}
   <div class="wrap fund events-page">
-    <section class="fund-hero">
-      <img class="fund-hero-img" src={heroImg} {...srcsetFor(heroImg, SIZES.full)} alt="" width="1280" height="650" fetchpriority="high" />
-      <div class="fund-hero-in">
-        <p class="eyebrow">Events</p>
-        <h1>What's on in Bangladesh's development sector</h1>
-        <p class="lede">Conferences, dialogues, campaigns and key dates that matter to NGOs, donors and researchers, with links to the organisers and to Devlens coverage.</p>
-        <div class="stats">
-          <div><strong data-estat="now">{now.length}</strong><span>happening now</span></div>
-          <div><strong data-estat="week">{thisWeek}</strong><span>start within 7 days</span></div>
-          <div><strong data-estat="next">{next.length}</strong><span>coming up</span></div>
-          <div><strong>{withCoverage}</strong><span>with Devlens coverage</span></div>
-        </div>
-        <p class="checked">Last updated: {updated}.{nextUp && <> Next up: <b>{fmt(nextUp.start, { day: 'numeric', month: 'short' })}</b>, {nextUp.title}.</>}</p>
+    <section class="evx-hero">
+      <div class="evx-hero-main">
+        <p class="evx-tag">Events calendar</p>
+        <h1><span class="hl"><span data-estat="next">{next.length}</span> events ahead</span> on Bangladesh's development calendar</h1>
+        <p class="lede">Conferences, dialogues, campaigns and key dates that matter to NGOs, donors and researchers. Every listing links to the organiser, and to Devlens coverage where we have reported on it.</p>
+        <dl class="evx-stats">
+          <div class="s-now"><dt>Happening now</dt><dd data-estat="now">{now.length}</dd></div>
+          <div class="s-week"><dt>Start within 7 days</dt><dd data-estat="week">{thisWeek}</dd></div>
+          <div><dt>With Devlens coverage</dt><dd>{withCoverage}</dd></div>
+        </dl>
+        <p class="btns">
+          <a class="btn btn-green" href="#ev-agenda">See the agenda ↓</a>
+          <a class="btn evx-ghost" href="/submit/">List your event for free</a>
+        </p>
       </div>
+      {spotlight.length > 0 && (
+        <aside class="evx-spot" aria-labelledby="ev-spot-h">
+          <p class="evx-spot-h" id="ev-spot-h">Coming up next</p>
+          <ol>
+            {spotlight.map((e) => (
+              <li data-end={e.end} data-start={e.start}>
+                <a href={e.url || e.post || '#ev-agenda'} {...(e.url ? { rel: 'noopener', target: '_blank' } : {})}>
+                  <span class="tile"><b>{e.dayLabel || e.day}</b><i>{e.mon}</i></span>
+                  <span class="txt">
+                    <span class="k">{e.kind}<em data-live hidden>On now</em></span>
+                    <strong>{e.title}</strong>
+                    <span class="o">{e.organiser || e.source}{e.place ? ` · ${e.place}` : ''}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p class="evx-updated">Updated {updated}</p>
+        </aside>
+      )}
     </section>
 
-    <section class="fund-cal" aria-labelledby="ev-cal-h">
-      <div class="fund-sec-head">
-        <h2 id="ev-cal-h">The next five weeks</h2>
-        <p>Each bar is a day; taller bars mean more events are on. Select a day to see only those events.</p>
+    <section class="fund-cal evx-cal" aria-labelledby="ev-cal-h">
+      <div class="evx-cal-head">
+        <div>
+          <p class="eyebrow">At a glance</p>
+          <h2 id="ev-cal-h">The next five weeks</h2>
+        </div>
+        <p>Each bar is a day; taller bars mean more is on. Select a day to see only those events.</p>
       </div>
       <div class="cal-strip" role="group" aria-label="Events by day">
         {days.map((d) => (
@@ -112,31 +140,30 @@ const heroImg = '/media/2026/12/photo-cirdap-conference-centre-dhaka-family-card
         <span><i class="k-today"></i>Today</span><span><i class="k-hot"></i>This week</span><span><i class="k-has"></i>Later</span>
         {after > 0 && <span class="ev-after">+{after} after {fmt(days[days.length - 1].iso, { day: 'numeric', month: 'short' })}</span>}
       </p>
-    </section>
-
-    <div class="fund-sectors ev-filters">
-      <div class="fund-chips" role="group" aria-label="Filter by type">
-        <span class="fc-label">Type</span>
-        <button type="button" class="ff on" data-group="all" aria-pressed="true">All <span class="n">{shown.length}</span></button>
-        {groupCounts.map((g) => <button type="button" class="ff" data-group={g.id} aria-pressed="false">{g.name} <span class="n">{g.n}</span></button>)}
+      <div class="ev-filters evx-filters">
+        <div class="fund-chips" role="group" aria-label="Filter by type">
+          <span class="fc-label">Show</span>
+          <button type="button" class="ff on" data-group="all" aria-pressed="true">All <span class="n">{shown.length}</span></button>
+          {groupCounts.map((g) => <button type="button" class="ff" data-group={g.id} aria-pressed="false">{g.name} <span class="n">{g.n}</span></button>)}
+        </div>
       </div>
-    </div>
+    </section>
     <p class="fund-filter-note" data-filter-note hidden><span></span> <button type="button" data-clear>Show all</button></p>
 
     <section class="ev-section ev-now-sec" data-ev-section="now" hidden={!now.length}>
-      <h2 class="fgroup-h"><span class="dot" aria-hidden="true"></span>Happening now <span class="n" data-ev-count="now">{now.length}</span></h2>
-      <div class="ev-list" data-ev-list="now">{now.map((e) => <EventItem e={e} />)}</div>
+      <div class="evx-sec-head"><h2><span class="live" aria-hidden="true"></span>Happening now <span class="n" data-ev-count="now">{now.length}</span></h2></div>
+      <div class="ev-list ev-grid" data-ev-list="now">{now.map((e) => <EventItem e={e} />)}</div>
     </section>
 
-    <section class="ev-section" data-ev-section="next">
-      <h2 class="fgroup-h"><i aria-hidden="true"></i>Coming up <span class="n" data-ev-count="next">{next.length}</span></h2>
-      <div class="ev-list" data-ev-list="next">{next.map((e) => <EventItem e={e} />)}</div>
+    <section class="ev-section ev-next-sec" data-ev-section="next" id="ev-agenda">
+      <div class="evx-sec-head"><h2>Coming up <span class="n" data-ev-count="next">{next.length}</span></h2><p>In date order, grouped by month. Key dates such as UN days and deadlines are shown in lighter rows.</p></div>
+      <div class="ev-list ev-agenda" data-ev-list="next">{next.map((e) => <EventItem e={e} />)}</div>
       <p class="ev-empty" data-ev-empty="next" hidden={next.length > 0}>No upcoming events listed yet. Know of one? <a href="/submit/">Tell us</a>.</p>
     </section>
 
     <section class="ev-section ev-past-sec" data-ev-section="past">
-      <h2 class="fgroup-h"><i aria-hidden="true"></i>Recent events <span class="n" data-ev-count="past">{past.length}</span></h2>
-      <div class="ev-list" data-ev-list="past">{past.map((e) => <EventItem e={e} />)}</div>
+      <div class="evx-sec-head"><h2>Recent events <span class="n" data-ev-count="past">{past.length}</span></h2><p>The last few weeks, with links to what was said and to Devlens reporting.</p></div>
+      <div class="ev-list ev-grid ev-past" data-ev-list="past">{past.map((e) => <EventItem e={e} />)}</div>
     </section>
 
     <section class="fund-info">
@@ -158,8 +185,6 @@ const heroImg = '/media/2026/12/photo-cirdap-conference-centre-dhaka-family-card
         </p>
       </div>
     </section>
-
-    <p class="fund-credit">Top image: CIRDAP International Conference Centre, Dhaka. Photo: <a href="https://commons.wikimedia.org/wiki/File:CIRDAP_Dhaka.jpg" rel="noopener">Wasiul Bahar / Wikimedia Commons</a>.</p>
   </div>
 
   <script is:inline>
@@ -193,6 +218,13 @@ const heroImg = '/media/2026/12/photo-cirdap-conference-centre-dhaka-family-card
         if (d === today) b.classList.add('today');
       });
 
+      // Spotlight: drop finished events, flag ones already running.
+      document.querySelectorAll('.evx-spot li').forEach(function (li) {
+        if (li.dataset.end < today) li.remove();
+        else if (li.dataset.start <= today) { var t = li.querySelector('[data-live]'); if (t) t.hidden = false; }
+      });
+      var spot = document.querySelector('.evx-spot li:nth-child(n+5)'); if (spot) spot.remove();
+
       var group = 'all', day = null;
       var note = document.querySelector('[data-filter-note]');
       var all = [].concat(lists.now, lists.next, lists.past);
@@ -211,6 +243,18 @@ const heroImg = '/media/2026/12/photo-cirdap-conference-centre-dhaka-family-card
           sec.hidden = !c && (k !== 'next' || group !== 'all' || day);
           var cnt = sec.querySelector('[data-ev-count]'); if (cnt) cnt.textContent = c;
         });
+        // Month headings in the agenda, rebuilt for whatever is visible.
+        var ag = document.querySelector('[data-ev-list="next"]');
+        if (ag) {
+          ag.querySelectorAll('.ev-month').forEach(function (h) { h.remove(); });
+          var last = '';
+          ag.querySelectorAll('article.ev:not([hidden])').forEach(function (a) {
+            var m = a.dataset.month; if (m === last) return; last = m;
+            var h = document.createElement('h3'); h.className = 'ev-month';
+            h.textContent = new Date(m + '-01T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+            ag.insertBefore(h, a);
+          });
+        }
         var em = document.querySelector('[data-ev-empty="next"]'); if (em) em.hidden = lists.next.length > 0;
         press('.ev-filters .ff', 'data-group', group); press('.cal-day', 'data-day', day);
         if (group !== 'all' || day) {

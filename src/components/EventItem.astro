@@ -1,16 +1,23 @@
 ---
+// One event row. Agenda layout (Dec 2026 redesign): date tile, details, then links.
+// Key dates (UN days, national days, deadlines) render as lighter "slim" rows.
 const { e } = Astro.props;
+const SLIM = ['Observance', 'National day', 'Deadline', 'Court ruling'];
+const slim = SLIM.includes(e.kind);
 ---
-<article class="ev" data-start={e.start} data-end={e.end} data-group={e.group}>
-  <div class="ev-date" aria-hidden="true"><span class="d">{e.day}</span><span class="m">{e.mon}</span></div>
-  <div class="ev-body">
-    <p class="ev-meta"><span class="kind">{e.kind}</span> · {e.place} · <span class="when">{e.when}</span></p>
-    <h3>{e.url ? <a href={e.url} rel="noopener" target="_blank">{e.title}</a> : e.post ? <a href={e.post}>{e.title}</a> : e.title}</h3>
-    {e.organiser && <p class="ev-org">{e.organiser}</p>}
-    <p class="ev-sum">{e.summary}</p>
-    {(e.post || e.url) && <p class="ev-links">
-      {e.post && <a class="cov" href={e.post}>{e.coverageLabel || 'Devlens coverage'} →</a>}
-      {e.url && <a class="src" href={e.url} rel="noopener" target="_blank">{e.source || 'Organiser'} ↗</a>}
-    </p>}
+<article class={`ev${slim ? ' slim' : ''}`} data-start={e.start} data-end={e.end} data-group={e.group} data-month={e.start.slice(0, 7)}>
+  <div class={`ev-date${e.dayLabel ? ' rng' : ''}`} aria-hidden="true">
+    <span class="d">{e.dayLabel || e.day}</span><span class="m">{e.mon}</span>
+    {e.toLabel && <span class="to">to {e.toLabel}</span>}
   </div>
+  <div class="ev-body">
+    <p class="ev-meta"><span class="kind">{e.kind}</span><span class="sep" aria-hidden="true"></span><span class="when">{e.when}</span></p>
+    <h3>{e.url ? <a href={e.url} rel="noopener" target="_blank">{e.title}</a> : e.post ? <a href={e.post}>{e.title}</a> : e.title}</h3>
+    <p class="ev-where">{e.organiser && <span class="org">{e.organiser}</span>}<span class="place">{e.place}</span></p>
+    <p class="ev-sum">{e.summary}</p>
+  </div>
+  {(e.post || e.url) && <p class="ev-links">
+    {e.post && <a class="cov" href={e.post}>{e.coverageLabel || 'Devlens coverage'} →</a>}
+    {e.url && <a class="src" href={e.url} rel="noopener" target="_blank">{e.source || 'Organiser'} ↗</a>}
+  </p>}
 </article>
