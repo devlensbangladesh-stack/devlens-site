@@ -7,7 +7,7 @@ The owner asked for Devlens to be promoted on its own LinkedIn and Facebook page
 2. Cloudflare rebuilds the site. `/social/linkedin.xml` and `/social/facebook.xml` then list the new posts (`src/pages/social/[platform].xml.js`).
 3. Make.com (free plan, owner's Devlens account) watches those two feeds and publishes each new item to the Devlens page on that platform, using the item text as the post and the item link as the link.
 
-Each post in `social.json`: `{"id": "YYYY-MM-DD-linkedin", "date": "YYYY-MM-DD", "platform": "linkedin" or "facebook", "url": "https://devlensbd.org/...", "text": "full post text"}`. Ids: `YYYY-MM-DD-<platform>` for the weekly-rhythm post, `YYYY-MM-DD-lead-<platform>` for the lead story post, `YYYY-MM-DD-news-<platform>` for an important-news post. At most 3 posts per platform per date (one of each kind). Never change or reuse an `id` once pushed: Make treats each id as a new post. Keep only the latest 120 posts in the file (delete the oldest). To schedule ahead, give a future `date`; the item appears in the feed on that day's next build.
+Each post in `social.json`: `{"id": "YYYY-MM-DD-linkedin", "date": "YYYY-MM-DD", "platform": "linkedin" or "facebook", "url": "https://devlensbd.org/...", "text": "full post text"}`. Ids: `YYYY-MM-DD-<platform>` for the weekly-rhythm post, `YYYY-MM-DD-lead-<platform>` for the lead story post, `YYYY-MM-DD-news-<platform>` for an important-news post. At most 3 posts per platform per date (one of each kind), except Friday, which also gets a funding post (`YYYY-MM-DD-funding-<platform>`), so up to 4. Never change or reuse an `id` once pushed: Make treats each id as a new post. Keep only the latest 120 posts in the file (delete the oldest). To schedule ahead, give a future `date`; the item appears in the feed on that day's next build.
 
 The run never opens Facebook or LinkedIn and never uses a browser.
 
@@ -38,7 +38,7 @@ Up to three posts per page per day: the weekly-rhythm post (Monday to Saturday),
 | Tuesday | The most useful story of the last 2 days |
 | Wednesday | Funding: 2 to 4 open calls from /funding/, link to /funding/ |
 | Thursday | The newest Devlens Analysis, Explainer, Research Summary or Special (else the top story) |
-| Friday | Jobs closing in the next 7 days, link to /jobs/#closing-soon |
+| Friday | Two posts (owner's instruction, 11 Dec 2026): jobs closing in the next 7 days, link to /jobs/#closing-soon (id `YYYY-MM-DD-<platform>`), and 2 to 5 open funding calls from /funding/, link to /funding/ (id `YYYY-MM-DD-funding-<platform>`) |
 | Saturday | A data or research story (a figure from an official source), else the top story |
 | Sunday | No rhythm post (the Devlens Brief newsletter goes out). The lead story and important-news posts below still run. |
 
