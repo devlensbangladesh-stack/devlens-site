@@ -6,11 +6,18 @@
     "summary": "The UN moved Bangladesh's LDC exit to 2029 on condition that it fixes its weaknesses. Six weeks on, bad loans have risen to 33.8% and only two of a targeted eight to ten trade deals are done."
   },
   "alsoToday": {
-    "slug": "who-report-unsafe-water-sanitation-22400-deaths-bangladesh-2023",
-    "label": "WASH · Health",
-    "headline": "Unsafe water and sanitation killed 22,400 in Bangladesh, WHO says",
-    "summary": "A new WHO report ranks Bangladesh eighth for deaths from unsafe water, sanitation and hygiene in 2023, though the toll has fallen 60% since 2000. Only 39.3% of people drink safely managed water.",
+    "slug": "family-planning-campaign-fertility-rate-2-4-december-13",
+    "label": "Health · Family planning",
+    "headline": "Year-long family planning drive starts as fertility rises to 2.4",
+    "summary": "The campaign opens on 13 December with a two-child slogan, after MICS 2025 showed fertility rising and contraceptive use falling to 58.2% of married women.",
     "plus": [
+      "sylhet-six-stone-quarries-reopen-government-managed-extraction-jaflong-excluded",
+      "devlens-analysis-women-labour-force-participation-falls-38-percent-factory-jobs-halve",
+      "no-separate-sexual-harassment-law-chapter-women-children-repression-act",
+      "netrokona-study-34-native-fish-species-lost-pesticides-barcik",
+      "union-parishad-elections-first-phase-1035-ups-january-21",
+      "matuail-landfill-120mw-waste-to-energy-plant-dscc-446-million",
+      "who-report-unsafe-water-sanitation-22400-deaths-bangladesh-2023",
       "16-days-ends-women-disabilities-justice-indigenous-women-online-abuse",
       "devlens-analysis-adb-cuts-growth-forecast-3-5-percent-inflation-9-5-percent",
       "government-to-phase-out-13-highly-hazardous-pesticides-food-safety",
@@ -245,11 +252,25 @@
     "published": "2026-12-11"
   },
   "pills": {
-    "fundingOpen": 7,
-    "newReports": 45,
-    "keyNumbers": 59
+    "fundingOpen": 10,
+    "newReports": 47,
+    "keyNumbers": 60
   },
   "numbers": [
+    {
+      "topic": "Gender · Labour",
+      "value": "38.4%",
+      "label": "Women's labour force participation in 2024, down from 42.8% in 2022; women's manufacturing jobs fell from 3.78 million in 2013 to 1.95 million",
+      "source": "RAPID analysis of BBS Labour Force Survey, Dec 2026",
+      "compare": {
+        "beforeLabel": "2022",
+        "before": 42.8,
+        "beforeText": "42.8%",
+        "nowLabel": "2024",
+        "now": 38.4,
+        "nowText": "38.4%"
+      }
+    },
     {
       "topic": "WASH · Health",
       "value": "22,400",
@@ -303,10 +324,28 @@
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52346"
     },
     {
+      "title": "UNDP RFP: feasibility study of the SURGE programme",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-20",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52435"
+    },
+    {
       "title": "World Bank EARN project: online training provider for 25,000 youth",
       "funder": "Department of Youth Development (World Bank)",
       "deadline": "2026-12-21",
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479310"
+    },
+    {
+      "title": "UNDP RFP: technical assurance of DLAS pilot readiness",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-21",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52466"
+    },
+    {
+      "title": "UNDP consultant: endline evaluation, Cox's Bazar landslide project",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-22",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52497"
     },
     {
       "title": "B-STRONG disaster preparedness: communication consultancy",

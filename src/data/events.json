@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "events": [
     {
       "id": "16-days-2026",
@@ -927,6 +927,71 @@
       "summary": "The two governments are discussing a new or extended memorandum of understanding on recruiting Bangladeshi workers, as the 2021 agreement expires this month; costs, welfare and ethical recruitment are on the agenda.",
       "url": "https://www.tbsnews.net/bangladesh/migration/bangladesh-malaysia-discuss-new-mou-worker-recruitment-existing-deal-nears",
       "source": "The Business Standard"
+    },
+    {
+      "id": "family-planning-campaign-launch-2026",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "kind": "Campaign",
+      "place": "Osmani Memorial Auditorium, Dhaka",
+      "title": "Launch of the year-long national family planning campaign",
+      "organiser": "Ministry of Health and Family Welfare",
+      "summary": "President Mirza Fakhrul Islam Alamgir is due to open a year-long campaign to expand contraceptive services and reproductive health awareness; NGOs and development partners are to take part.",
+      "url": "https://bdnews24.com/health/xa7zrvfrw8",
+      "source": "bdnews24.com",
+      "coverage": "family-planning-campaign-fertility-rate-2-4-december-13"
+    },
+    {
+      "id": "up-elections-nomination-deadline-phase-1",
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "kind": "Deadline",
+      "place": "63 districts",
+      "title": "Nomination deadline for first-phase Union Parishad elections",
+      "organiser": "Election Commission",
+      "summary": "Candidates for 1,035 Union Parishads in the first phase must file nomination papers by 24 December; scrutiny follows from 25 to 27 December.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/local-govt-polls-1035-ups-go-polls-first-phase-jan-21-4357901",
+      "source": "The Daily Star",
+      "coverage": "union-parishad-elections-first-phase-1035-ups-january-21"
+    },
+    {
+      "id": "up-elections-phase-1-2027",
+      "start": "2027-01-21",
+      "end": "2027-01-21",
+      "kind": "Meeting",
+      "place": "127 upazilas in 63 districts",
+      "title": "Union Parishad elections, first phase",
+      "organiser": "Election Commission",
+      "summary": "Voting in 1,035 Union Parishads, without party symbols, the first of five phases ending on 27 May; Union Parishads run safety net lists and village courts that NGOs work with.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/local-govt-polls-1035-ups-go-polls-first-phase-jan-21-4357901",
+      "source": "The Daily Star",
+      "coverage": "union-parishad-elections-first-phase-1035-ups-january-21"
+    },
+    {
+      "id": "rapid-fcdo-women-inclusive-development-2026",
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "kind": "Launch",
+      "place": "Dhaka",
+      "title": "RAPID study: women's labour force participation falls to 38.4%",
+      "organiser": "RAPID with the UK FCDO",
+      "summary": "A study of BBS labour data found women's participation fell from 42.8% in 2022 to 38.4% in 2024 and women's factory jobs nearly halved since 2013; the finance minister said the West Asia war had added $7 billion to import bills.",
+      "url": "https://bdnews24.com/bangladesh/x2o6imf4ef",
+      "source": "bdnews24.com",
+      "coverage": "devlens-analysis-women-labour-force-participation-falls-38-percent-factory-jobs-halve"
+    },
+    {
+      "id": "barcik-netrokona-native-fish-workshop-2026",
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "kind": "Workshop",
+      "place": "Netrokona",
+      "title": "BARCIK workshop: 34 native fish species lost in Netrokona",
+      "organiser": "BARCIK and Green Coalition",
+      "summary": "Field studies with 540 farmers linked the loss of 34 native fish species to pesticide run-off, harmful fishing and filled-in wetlands.",
+      "url": "https://bdnews24.com/bangladesh/2lpdr2vu5q",
+      "source": "bdnews24.com",
+      "coverage": "netrokona-study-34-native-fish-species-lost-pesticides-barcik"
     }
   ]
 }
