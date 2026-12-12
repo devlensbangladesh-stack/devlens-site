@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "events": [
     {
       "id": "16-days-2026",
@@ -748,7 +748,7 @@
       "start": "2026-12-15",
       "end": "2026-12-17",
       "kind": "Meeting",
-      "place": "To be announced",
+      "place": "Dhaka",
       "title": "First round of EU-Bangladesh free trade agreement talks",
       "organiser": "Ministry of Commerce and the European Union",
       "summary": "Three days of first-phase technical talks on a free trade agreement, aimed at keeping market access after LDC graduation. Labour standards and wages are likely to feature.",
@@ -992,6 +992,79 @@
       "url": "https://bdnews24.com/bangladesh/2lpdr2vu5q",
       "source": "bdnews24.com",
       "coverage": "netrokona-study-34-native-fish-species-lost-pesticides-barcik"
+    },
+    {
+      "id": "martyred-intellectuals-day-2026",
+      "start": "2026-12-14",
+      "end": "2026-12-14",
+      "kind": "National day",
+      "place": "Nationwide (Mirpur and Rayerbazar memorials, Dhaka)",
+      "title": "Martyred Intellectuals Day",
+      "organiser": "Government of Bangladesh (Ministry of Liberation War Affairs)",
+      "summary": "The day commemorates the teachers, doctors, writers and journalists killed in December 1971. Leaders lay wreaths at the Mirpur memorial and the Rayerbazar killing field, and districts and upazilas hold discussions. It is not a public holiday.",
+      "url": "https://en.wikipedia.org/wiki/Martyred_Intellectuals_Day",
+      "source": "Wikipedia"
+    },
+    {
+      "id": "social-services-day-2027",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "kind": "National day",
+      "place": "Nationwide",
+      "title": "National Social Services Day",
+      "organiser": "Department of Social Services, Ministry of Social Welfare",
+      "summary": "The government declared 2 January National Social Services Day in 2012. The Department of Social Services runs the main safety net allowances that many NGOs help people apply for.",
+      "url": "https://en.wikipedia.org/wiki/Department_of_Social_Services_(Bangladesh)",
+      "source": "Wikipedia (Department of Social Services)"
+    },
+    {
+      "id": "ekushey-book-fair-2027",
+      "start": "2027-01-07",
+      "end": "2027-02-06",
+      "kind": "Campaign",
+      "place": "Dhaka",
+      "title": "Amar Ekushey Book Fair 2027",
+      "organiser": "Bangla Academy",
+      "summary": "The month-long national book fair opens in January this time instead of its usual 1 February. Many NGOs, research groups and publishers launch reports, books and Bangla materials there.",
+      "url": "https://thefinancialexpress.com.bd/national/amar-ekushey-book-fair-2027-to-begin-on-january-7",
+      "source": "The Financial Express"
+    },
+    {
+      "id": "world-ntd-day-2027",
+      "start": "2027-01-30",
+      "end": "2027-01-30",
+      "kind": "Observance",
+      "place": "Global",
+      "title": "World Neglected Tropical Diseases Day",
+      "organiser": "World Health Organization",
+      "summary": "A WHO day on diseases of poverty such as kala-azar and lymphatic filariasis. Bangladesh was validated by WHO in 2023 as the first country to eliminate kala-azar as a public health problem.",
+      "url": "https://www.who.int/campaigns/world-ntd-day/2026",
+      "source": "WHO"
+    },
+    {
+      "id": "world-wetlands-day-2027",
+      "start": "2027-02-02",
+      "end": "2027-02-02",
+      "kind": "Observance",
+      "place": "Global",
+      "title": "World Wetlands Day",
+      "organiser": "United Nations and the Ramsar Convention on Wetlands",
+      "summary": "A day for the wetlands that Bangladesh depends on, from the haor basin in the north-east to the Sundarbans and Tanguar Haor, both Ramsar sites. Relevant to fisheries, flood resilience and livelihoods work.",
+      "url": "https://www.un.org/en/observances/world-wetlands-day",
+      "source": "United Nations"
+    },
+    {
+      "id": "up-elections-phase-2-2027",
+      "start": "2027-02-04",
+      "end": "2027-02-04",
+      "kind": "Meeting",
+      "place": "129 upazilas",
+      "title": "Union Parishad elections, second phase",
+      "organiser": "Election Commission",
+      "summary": "Voting in 1,085 Union Parishads in 129 upazilas, the second of five phases that run until 27 May. The first phase, in 1,035 Union Parishads, is on 21 January.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/local-govt-polls-1035-ups-go-polls-first-phase-jan-21-4357901",
+      "source": "The Daily Star",
+      "coverage": "union-parishad-elections-first-phase-1035-ups-january-21"
     }
   ]
 }

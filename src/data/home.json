@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "bangladesh-ldc-extension-three-more-years-reforms",
-    "label": "Special report · LDC graduation",
-    "headline": "Three more years: is Bangladesh using its LDC extension, or waiting it out?",
-    "summary": "The UN moved Bangladesh's LDC exit to 2029 on condition that it fixes its weaknesses. Six weeks on, bad loans have risen to 33.8% and only two of a targeted eight to ten trade deals are done."
+    "slug": "ganges-water-treaty-expires-no-talks-dry-season-sundarbans",
+    "label": "Water · Ganges treaty",
+    "headline": "Ganges water treaty expires with no talks before the dry season",
+    "summary": "The 1996 treaty lapses today with no talks scheduled. About 37% of Bangladesh's land depends on the river, and the dry season it covered starts on 1 January."
   },
   "alsoToday": {
-    "slug": "family-planning-campaign-fertility-rate-2-4-december-13",
-    "label": "Health · Family planning",
-    "headline": "Year-long family planning drive starts as fertility rises to 2.4",
-    "summary": "The campaign opens on 13 December with a two-child slogan, after MICS 2025 showed fertility rising and contraceptive use falling to 58.2% of married women.",
+    "slug": "foreign-project-aid-cut-tk-35000-crore-revised-adp-aid-halves",
+    "label": "Aid · Development budget",
+    "headline": "Foreign-funded projects face Tk 35,000 crore cut as aid halves",
+    "summary": "ERD proposes cutting project aid in the revised ADP by 31.8% after agencies spent 5.52% in four months, while aid inflows fell 47% and repayments ran at nearly twice that.",
     "plus": [
+      "girls-stipends-73-lakh-classes-six-to-twelve-december-30-textbooks",
+      "devlens-analysis-remittances-bypass-poorest-districts-5-8-percent",
+      "mics-2025-district-atlas-44-percent-young-children-anaemic-bhola-65",
+      "malaysia-labour-mou-extended-greece-pact-expires-february-libya-returns",
+      "savar-degraded-airshed-16-months-brick-kilns-waste-burning",
+      "bangladesh-ldc-extension-three-more-years-reforms",
+      "family-planning-campaign-fertility-rate-2-4-december-13",
       "sylhet-six-stone-quarries-reopen-government-managed-extraction-jaflong-excluded",
       "devlens-analysis-women-labour-force-participation-falls-38-percent-factory-jobs-halve",
       "no-separate-sexual-harassment-law-chapter-women-children-repression-act",
@@ -252,11 +259,17 @@
     "published": "2026-12-11"
   },
   "pills": {
-    "fundingOpen": 10,
-    "newReports": 47,
-    "keyNumbers": 60
+    "fundingOpen": 16,
+    "newReports": 48,
+    "keyNumbers": 61
   },
   "numbers": [
+    {
+      "topic": "Health · Nutrition",
+      "value": "43.9%",
+      "label": "Children aged 12 to 59 months who are anaemic, from 65.03% in Bhola to 28.69% in Habiganj; Barishal division is worst at 54.13%",
+      "source": "BBS and UNICEF, MICS 2025 District Atlas, Dec 2026"
+    },
     {
       "topic": "Gender · Labour",
       "value": "38.4%",
@@ -348,10 +361,40 @@
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52497"
     },
     {
+      "title": "UNICEF RFP: Khulna sanitation and FSM capacity programme",
+      "funder": "UNICEF Bangladesh",
+      "deadline": "2026-12-22",
+      "url": "https://www.ungm.org/Public/Notice/324055"
+    },
+    {
+      "title": "Road Safety Project: fiduciary review of BRTC driver training",
+      "funder": "RHD (World Bank)",
+      "deadline": "2026-12-22",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485849"
+    },
+    {
+      "title": "BIWTA River Information Services study",
+      "funder": "BIWTA (World Bank)",
+      "deadline": "2026-12-23",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484805"
+    },
+    {
+      "title": "B-STRONG disaster preparedness: internal audit consultancy",
+      "funder": "LGED (World Bank)",
+      "deadline": "2026-12-27",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485162"
+    },
+    {
       "title": "B-STRONG disaster preparedness: communication consultancy",
       "funder": "LGED (World Bank)",
       "deadline": "2026-12-30",
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485164"
+    },
+    {
+      "title": "IKI Small Grants 8th call: nature-based solutions",
+      "funder": "IKI Small Grants (Germany)",
+      "deadline": "2027-01-08",
+      "url": "https://iki-small-grants.de/funding/"
     }
   ],
   "pinnedSpecials": [
