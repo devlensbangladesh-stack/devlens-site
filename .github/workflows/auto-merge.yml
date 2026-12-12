@@ -14,7 +14,7 @@ jobs:
   merge:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 0
@@ -37,9 +37,9 @@ jobs:
           if bad:
               print('\n'.join(bad)); sys.exit(1)
           EOF
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Build the site
         run: npm ci || npm install && npm run build
       - name: Push to main and remove the branch

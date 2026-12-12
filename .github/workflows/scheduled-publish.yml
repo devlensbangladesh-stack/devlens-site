@@ -12,7 +12,7 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Rebuild if a scheduled time passed in the last 90 minutes
         run: |
           due=$(python3 - <<'PY'

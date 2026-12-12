@@ -129,13 +129,12 @@ if (subject.length > 140) subject = subject.slice(0, 137) + '...';
 writeFileSync('brief.html', html);
 summary(`**${subject}**`);
 summary(`Lead: ${lead.title} | top stories: ${top.length} | specials: ${specials.length} | analysis: ${feature ? 'yes' : 'no'} | jobs closing: ${closing.length} | funding: ${funding.length}`);
-if (DRY) { summary('Dry run: nothing sent. See brief.html.'); process.exit(0); }
-
 // ---- MailerLite ----
 const token = process.env.MAILERLITE_API_TOKEN;
 if (!token) {
-  summary('MAILERLITE_API_TOKEN is not set in the repository secrets. The Brief was not sent.');
-  process.exit(1);
+  summary(DRY ? 'Dry run: nothing sent. MAILERLITE_API_TOKEN is not set, so the MailerLite connection was not checked.'
+              : 'MAILERLITE_API_TOKEN is not set in the repository secrets. The Brief was not sent.');
+  process.exit(DRY ? 0 : 1);
 }
 async function ml(method, path, body) {
   const r = await fetch(API + path, {
@@ -148,6 +147,16 @@ async function ml(method, path, body) {
   return text ? JSON.parse(text) : {};
 }
 
+const groups = await ml('GET', `/groups?filter[name]=${encodeURIComponent(GROUP_NAME)}&limit=10`);
+const group = (groups.data || []).find((g) => g.name === GROUP_NAME);
+if (!group) throw new Error(`MailerLite group "${GROUP_NAME}" not found.`);
+
+// Dry run stops here: the token and group are checked (read-only), nothing is created or sent.
+if (DRY) {
+  summary(`Dry run: nothing sent. MailerLite token works; "${GROUP_NAME}" group has ${group.active_count ?? '?'} active subscribers. See brief.html.`);
+  process.exit(0);
+}
+
 // Never send twice in a week: stop if a Brief went out or is queued in the last 6 days.
 if (!FORCE) {
   for (const status of ['sent', 'ready']) {
@@ -157,10 +166,6 @@ if (!FORCE) {
     if (recent) { summary(`"${recent.name}" was already ${status === 'sent' ? 'sent' : 'queued'} this week. Not sending again.`); process.exit(0); }
   }
 }
-
-const groups = await ml('GET', `/groups?filter[name]=${encodeURIComponent(GROUP_NAME)}&limit=10`);
-const group = (groups.data || []).find((g) => g.name === GROUP_NAME);
-if (!group) throw new Error(`MailerLite group "${GROUP_NAME}" not found.`);
 
 const created = await ml('POST', '/campaigns', {
   name,
