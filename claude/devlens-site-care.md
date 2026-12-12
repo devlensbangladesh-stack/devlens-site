@@ -17,7 +17,7 @@ Write in plain English. No em dashes, no hype words.
 2. Read any open `site-check` issue: `gh api "repos/devlensbangladesh-stack/devlens-site/issues?labels=site-check&state=open"` (use `gh api` REST calls; `gh issue`, `gh pr` and other GraphQL commands are blocked in Claude sessions).
 3. Fix every error. Typical fixes:
    - Broken internal link: find the right URL (often the story's date in the address is wrong) and change only that link.
-   - Expired job still built, or past-deadline jobs left in `jobs.json`: remove them.
+   - Past-deadline jobs left in `jobs.json`: run `node scripts/archive-closed-jobs.mjs` (never delete them by hand; closed jobs keep a "This job has closed" page for 60 days). Expired JobPosting markup on a built page is a template bug: closed pages must not carry it.
    - Sitemap or canonical problems: fix the template in `src/pages` or `src/lib`, never by hand-editing built files.
    - Stalled daily update (no new story for 2+ days): do not write stories. Report it at the top of the report.
 4. Warnings: fix the safe ones. Missing meta descriptions, images without alt text, job `employmentType` that the advert's contract wording states. Do not rewrite story headlines to shorten them; editorial titles stay as published.

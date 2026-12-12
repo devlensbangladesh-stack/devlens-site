@@ -27,7 +27,8 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - Only jobs based in Bangladesh, or regional roles that can be based in Bangladesh.
 - Open the original advert and confirm title, organisation, location and deadline. Link to the employer's own page when it exists.
 - Skip duplicates (check `url` and `ref` in `src/data/jobs.json`).
-- Remove jobs whose `deadline` is before today. Jobs with no deadline: remove after 30 days from `added`.
+- Closed jobs: do not delete them by hand. Run `node scripts/archive-closed-jobs.mjs` on every update. It moves jobs whose `deadline` is before today (and jobs with no deadline 30 days after `added`) from `jobs.json` to `src/data/jobs-closed.json`, where a job with a page keeps its address for 60 days as a "This job has closed" page instead of a 404. Search visitors who land on an old job then see open jobs and get counted in Analytics.
+- A job removed early because the advert is gone (not because its deadline passed): delete it from `jobs.json` as before; do not archive it.
 
 ## Schema (src/data/jobs.json, `jobs` list)
 ```json
@@ -59,5 +60,5 @@ A job with a `description` gets its own page at `/jobs/<slug>/` with schema.org 
 - Never invent a description, salary or date. Google penalises job data that does not match the advert.
 - Do not change a job's `title`, `badge` or `url` after it is added: the page address is built from them. If one must change, set `"id"` to the old slug (shown in the page URL) to keep the address.
 - `featured`: optional, `"UN AGENCY"` or `"NATIONAL NGO"` The owner can also pin a job as `"DONOR"`.
-- Pinned top featured job (owner request, 3 Dec 2026): FCDO "Head of Communication (HEO)", British High Commission Dhaka, must stay the FIRST entry in `jobs.json` (top of the homepage Featured jobs) until its deadline, 14 December 2026. Do not move it, remove its `featured` value or put new jobs above it. After the deadline, remove it as usual.
+- Pinned top featured job (owner request, 3 Dec 2026): FCDO "Head of Communication (HEO)", British High Commission Dhaka, must stay the FIRST entry in `jobs.json` (top of the homepage Featured jobs) until its deadline, 14 December 2026. Do not move it, remove its `featured` value or put new jobs above it. After the deadline, the archive script moves it to `jobs-closed.json` as usual.
 - Copy the field set of an existing job of the same kind; omit optional fields rather than inventing values.

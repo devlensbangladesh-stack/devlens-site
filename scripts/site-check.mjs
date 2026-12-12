@@ -118,7 +118,7 @@ if (postsNoImage) warn('Images', `${postsNoImage} stories from the last 7 days h
 const jobs = JSON.parse(fs.readFileSync('src/data/jobs.json', 'utf8')).jobs || [];
 const openJobs = jobs.filter((j) => !j.deadline || j.deadline >= today);
 const staleJobs = jobs.length - openJobs.length;
-if (staleJobs) warn('Jobs', `${staleJobs} jobs past their deadline are still in jobs.json (hidden on the site, but should be removed)`);
+if (staleJobs) warn('Jobs', `${staleJobs} jobs past their deadline are still in jobs.json (shown as closed; run node scripts/archive-closed-jobs.mjs to move them to jobs-closed.json)`);
 if (openJobs.length < 20) warn('Jobs', `Only ${openJobs.length} open jobs listed`);
 const newJobs = jobs.filter((j) => j.added && daysAgo(j.added) <= 3).length;
 if (!newJobs) warn('Jobs', 'No new jobs added in the last 3 days');

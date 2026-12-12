@@ -1,6 +1,7 @@
 import categoriesData from '../data/categories.json';
 import home from '../data/home.json';
 import jobsData from '../data/jobs.json';
+import closedJobsData from '../data/jobs-closed.json';
 
 const postModules = import.meta.glob('../data/posts/*.json', { eager: true });
 const pageModules = import.meta.glob('../data/pages/*.json', { eager: true });
@@ -41,6 +42,9 @@ const homeLive = slLive ? {
   special: sl.special ? { slug: sl.slug, label: sl.label, headline: sl.headline, summary: sl.summary, published: sl.from.slice(0, 10) } : home.special,
 } : home;
 export { homeLive as home, jobsData };
+// Closed jobs kept for a while so their old addresses show a "This job has closed" page, not a 404
+// (filled by scripts/archive-closed-jobs.mjs).
+export const closedJobs = closedJobsData.jobs || [];
 
 export const postUrl = (p) => {
   const [y, m, d] = p.date.slice(0, 10).split('-');

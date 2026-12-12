@@ -1,16 +1,22 @@
 ---
 // One page per open job, built only when we hold the advert's full description.
 // Carries schema.org JobPosting so the role can appear in Google's job search.
+// Closed jobs (past deadline, or kept in jobs-closed.json) keep their address as a "This job has closed" page:
+// no apply button, no JobPosting data, not in site search or the sitemap, with open jobs from the same sector first.
 import Base from '../../layouts/Base.astro';
-import { jobsData, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, cleanJobHtml, jobPostingLd } from '../../lib/data.js';
+import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, cleanJobHtml, jobPostingLd } from '../../lib/data.js';
 
 export function getStaticPaths() {
   const today = dhakaToday();
-  return jobsData.jobs
-    .filter((j) => (!j.deadline || j.deadline >= today) && hasJobPage(j))
-    .map((j) => ({ params: { slug: jobSlug(j) }, props: { job: j } }));
+  const open = jobsData.jobs.filter((j) => hasJobPage(j));
+  const slugs = new Set(open.map(jobSlug));
+  const closed = closedJobs.filter((j) => hasJobPage(j) && !slugs.has(jobSlug(j)));
+  return [
+    ...open.map((j) => ({ params: { slug: jobSlug(j) }, props: { job: j, closed: !!(j.deadline && j.deadline < today) } })),
+    ...closed.map((j) => ({ params: { slug: jobSlug(j) }, props: { job: j, closed: true } })),
+  ];
 }
-const { job: j } = Astro.props;
+const { job: j, closed } = Astro.props;
 const today = dhakaToday();
 const l = jobLabel(j.deadline, today);
 const sector = jobsData.sectors.find((s) => s.id === j.sector);
@@ -25,15 +31,17 @@ const crumbs = {
 };
 const deadline = j.deadlineText || (j.deadline ? fmtDate(j.deadline) : 'See the advert');
 const intro = j.summary || `${j.org} is hiring a ${j.title} in ${j.location}. ${j.deadline ? `Apply by ${fmtDate(j.deadline)}.` : 'Check the advert for the closing date.'}`;
-const similar = jobsData.jobs
-  .filter((x) => x !== j && x.sector === j.sector && (!x.deadline || x.deadline >= today))
-  .sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'))
-  .slice(0, 4);
+const openOthers = jobsData.jobs
+  .filter((x) => x !== j && (!x.deadline || x.deadline >= today))
+  .sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'));
+let similar = openOthers.filter((x) => x.sector === j.sector).slice(0, closed ? 6 : 4);
+// A closed page always offers somewhere to go: top up with other open jobs if the sector has few.
+if (closed && similar.length < 6) similar = similar.concat(openOthers.filter((x) => !similar.includes(x)).slice(0, 6 - similar.length));
 const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\./, ''); } catch { return 'the original advert'; } })();
 ---
-<Base ads={false} searchType="Job" searchDate={j.added} title={`${j.title}, ${j.badge || j.org}`} description={`${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Full job description and how to apply.`}>
-  {j.deadline && <meta name="googlebot" slot="head" content={`unavailable_after: ${j.deadline}T23:59:00+06:00`} />}
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+<Base ads={false} searchType={closed ? undefined : 'Job'} searchDate={j.added} title={closed ? `Closed: ${j.title}, ${j.badge || j.org}` : `${j.title}, ${j.badge || j.org}`} description={closed ? `This ${j.title} job at ${j.org} has closed. See open NGO, UN and INGO jobs in Bangladesh on Devlens, updated every day.` : `${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Full job description and how to apply.`}>
+  {!closed && j.deadline && <meta name="googlebot" slot="head" content={`unavailable_after: ${j.deadline}T23:59:00+06:00`} />}
+  {!closed && <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />}
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <div class="wrap job-page">
     <p class="crumbs" data-pagefind-ignore><a href="/">Home</a> › <a href="/jobs/">Jobs</a>{sector && <> › <a href={`/jobs/#${sector.id}`}>{sector.name}</a></>}</p>
@@ -47,29 +55,17 @@ const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\.
       </p>
       {j.contract && <p class="contract">{j.contract}</p>}
       <div class="job-key">
-        <div><span>Deadline</span><strong data-job-deadline={j.deadline || ''} style={`color:${l.color}`}>{deadline}</strong></div>
+        <div><span>Deadline</span><strong data-job-page-deadline={j.deadline || ''} style={`color:${closed ? '#6b6f76' : l.color}`}>{deadline}</strong></div>
         <div><span>Listed on Devlens</span><strong>{fmtShort(j.added)}</strong></div>
         {j.ref && <div><span>Reference</span><strong>{j.ref.replace(/^Ref:\s*/i, '')}</strong></div>}
       </div>
-      <p class="job-closed" data-job-closed hidden>This role has passed its deadline. See <a href="/jobs/">open jobs</a>.</p>
-      <p class="job-cta"><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">{j.button || 'View advert'} on {sourceHost} ↗</a></p>
+      <p class="job-closed" data-job-closed hidden={!closed}>This job has closed. The deadline passed, so the employer is no longer taking applications. See the <a href="/jobs/">open NGO, UN and INGO jobs in Bangladesh</a>, updated every day.</p>
+      <p class="job-cta" hidden={closed}><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">{j.button || 'View advert'} on {sourceHost} ↗</a></p>
     </header>
 
-    <section class="job-desc">
-      <p class="lede">{intro}</p>
-      <h2>Job description</h2>
-      <div class="prose" set:html={cleanJobHtml(j.description)} />
-      <p class="source">Description from the employer's advert on <a href={j.url} rel="noopener" target="_blank">{sourceHost}</a>. Always check eligibility, the deadline and how to apply on the original advert. Devlens does not take applications.</p>
-      <p class="job-cta"><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">Apply on {sourceHost} ↗</a></p>
-    </section>
-
-    <aside class="job-safety" data-pagefind-ignore>
-      <strong>🚫 Never pay to apply.</strong> Real NGOs, INGOs and UN agencies never ask for a fee or deposit. If anyone does, walk away and <a href="/submit/">tell us</a>.
-    </aside>
-
-    {similar.length > 0 && (
+    {closed && similar.length > 0 && (
       <section class="job-similar" data-pagefind-ignore>
-        <h2>More {sector ? sector.name.toLowerCase() : ''} jobs</h2>
+        <h2>{closed ? 'Open jobs you can apply for' : `More ${sector ? sector.name.toLowerCase() : ''} jobs`}</h2>
         {similar.map((x) => (
           <a class="mini" href={hasJobPage(x) ? jobPath(x) : x.url} rel={hasJobPage(x) ? undefined : 'noopener'}>
             <span class="t">{x.title}</span><span class="o">{x.org} · {x.location}{x.deadline && <> · closes {fmtShort(x.deadline)}</>}</span>
@@ -78,11 +74,35 @@ const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\.
         <p><a href="/jobs/">See all open jobs →</a></p>
       </section>
     )}
+    <section class="job-desc">
+      {!closed && <p class="lede">{intro}</p>}
+      <h2>{closed ? 'Original job description' : 'Job description'}</h2>
+      <div class="prose" set:html={cleanJobHtml(j.description)} />
+      <p class="source">Description from the employer's advert on <a href={j.url} rel="noopener" target="_blank">{sourceHost}</a>. Always check eligibility, the deadline and how to apply on the original advert. Devlens does not take applications.</p>
+      <p class="job-cta" hidden={closed}><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">Apply on {sourceHost} ↗</a></p>
+    </section>
+
+    <aside class="job-safety" data-pagefind-ignore>
+      <strong>🚫 Never pay to apply.</strong> Real NGOs, INGOs and UN agencies never ask for a fee or deposit. If anyone does, walk away and <a href="/submit/">tell us</a>.
+    </aside>
+
+    {!closed && similar.length > 0 && (
+      <section class="job-similar" data-pagefind-ignore>
+        <h2>{closed ? 'Open jobs you can apply for' : `More ${sector ? sector.name.toLowerCase() : ''} jobs`}</h2>
+        {similar.map((x) => (
+          <a class="mini" href={hasJobPage(x) ? jobPath(x) : x.url} rel={hasJobPage(x) ? undefined : 'noopener'}>
+            <span class="t">{x.title}</span><span class="o">{x.org} · {x.location}{x.deadline && <> · closes {fmtShort(x.deadline)}</>}</span>
+          </a>
+        ))}
+        <p><a href="/jobs/">See all open jobs →</a></p>
+      </section>
+    )}
+
   </div>
   <script is:inline>
-    (function () { var el = document.querySelector('[data-job-deadline]'); if (!el || !el.dataset.jobDeadline) return;
+    (function () { var el = document.querySelector('[data-job-page-deadline]'); if (!el || !el.dataset.jobPageDeadline) return;
       var t = new Date(Date.now() + 6 * 3600000).toISOString().slice(0, 10);
-      if (el.dataset.jobDeadline < t) { document.querySelector('[data-job-closed]').hidden = false; document.querySelectorAll('.job-cta').forEach(function (c) { c.hidden = true; }); }
+      if (el.dataset.jobPageDeadline < t) { document.querySelector('[data-job-closed]').hidden = false; document.querySelectorAll('.job-cta').forEach(function (c) { c.hidden = true; }); }
     })();
   </script>
 </Base>
