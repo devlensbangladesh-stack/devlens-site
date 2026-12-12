@@ -20,7 +20,7 @@ const seoTitles = {
 };
 ---
 <Base searchType={p.slug === "data" ? "Data" : "Page"} ads={!["contact", "privacy-policy", "advertise", "submit", "subscribe"].includes(p.slug)} title={seoTitles[p.slug] || p.title} description={p.excerpt} wpBlocks>
-  <PageHead eyebrow={EYEBROWS[p.slug] || 'Devlens'} title={p.title} hideTitle={p.slug === 'for-ngos'} />
+  <PageHead eyebrow={EYEBROWS[p.slug] || p.eyebrow || 'Devlens'} title={p.title} hideTitle={p.slug === 'for-ngos'} />
   {p.hero && <div class="wrap"><figure class="page-hero"><img src={p.hero.src} {...srcsetFor(p.hero.src, SIZES.article)} alt={p.hero.alt} width={p.hero.width} height={p.hero.height} fetchpriority="high" /><figcaption>AI-generated illustration</figcaption></figure></div>}
   {p.slug === 'data' && home.numbers?.length > 0 && (
     <section class="wrap latest-figures" aria-labelledby="latest-figures-h">
