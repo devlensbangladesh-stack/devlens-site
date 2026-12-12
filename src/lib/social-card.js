@@ -46,12 +46,12 @@ const getFonts = () => fonts ||= [
   { name: 'Serif', data: font('source-serif-4', 'source-serif-4-latin-700-normal.woff'), weight: 700, style: 'normal' },
 ];
 
-const h = (type, style, ...children) => ({ type, props: { style: { display: 'flex', ...style }, children: children.flat().filter((c) => c !== null && c !== false && c !== undefined) } });
+const h = (type, style, ...children) => ({ type, props: { style: { display: 'flex', boxSizing: 'border-box', ...style }, children: children.flat().filter((c) => c !== null && c !== false && c !== undefined) } });
 const img = (src, style) => ({ type: 'img', props: { src, style } });
 
 const longDate = (d) => new Date(d.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const clean = (s = '') => s.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim();
-const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
+const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[,;:·-]+$/, '') + '…');
 // Summaries end on a full sentence where one fits, never mid-word; news cards should not trail off with "…".
 const cutSentence = (s, n) => {
   if (s.length <= n) return s;
@@ -113,62 +113,91 @@ export function cardFor(post) {
   return out;
 }
 
-// Card style (owner approved 9 Dec 2026, from the "NGOAB goes digital" card): a dark green panel with the white
-// Devlens logo, the date, a green kind pill, a big white serif headline with its first word (or `card.highlight`)
-// in gold, and a short summary; the story photo beside it (landscape) or under it (portrait); a green bar at the
-// bottom with devlensbd.org and a call to read on. Landscape 1200x628 is the link-preview card in the feeds;
-// portrait 1080x1350 is for photo posts (/social/cards/portrait/<id>.png).
+// Brand colours and the white logo shared by both card layouts (see the style note above tree()).
 const DG = '#0b3d2e', GOLD = '#f2c94c';
 let logo;
 const getLogo = () => logo ||= `data:image/png;base64,${fs.readFileSync(path.join(root, 'public/media/2026/10/devlens-logo-white.png')).toString('base64')}`;
 const KICK = { lead: 'Lead story', news: 'Important', jobs: 'Jobs', funding: 'Funding', story: 'Devlens' };
 const CTA = { jobs: 'See all jobs', funding: 'See all calls' };
 
-function headlineWords(text, highlight, size) {
+function headlineWords(text, highlight, size, align = 'left') {
   const hl = (highlight || text.split(/\s+/)[0] || '').trim();
   const lead = hl && text.startsWith(hl) ? hl : '';
   const rest = lead ? text.slice(lead.length).trim() : text;
   const words = [...(lead ? lead.split(/\s+/).map((w) => [w, GOLD]) : []), ...rest.split(/\s+/).filter(Boolean).map((w) => [w, '#fff'])];
-  return h('div', { flexWrap: 'wrap', fontFamily: 'Serif', fontSize: size, lineHeight: 1.08, fontWeight: 700, letterSpacing: -0.5 },
+  return h('div', { flexWrap: 'wrap', justifyContent: align === 'center' ? 'center' : 'flex-start', fontFamily: 'Serif', fontSize: size, lineHeight: 1.1, fontWeight: 700, letterSpacing: -0.5 },
     words.map(([w, color]) => h('span', { color, marginRight: Math.round(size * 0.21) }, w)));
 }
+
+// Card style (owner's instruction, 13 Dec 2026, from a news-outlet reference card): a dark green grain background,
+// the white Devlens logo centred at the top, the kind pill, a large centred white serif headline (first word or
+// `card.highlight` in gold), a short green rule, the photo set in a light sand mat, and a bottom line with
+// devlensbd.org and the date on the left and the photo credit on the right. No summary on the card: the caption
+// carries the detail. Portrait 1080x1350 is the photo post; landscape 1200x628 is the link preview.
+const SAND = '#f4f1e8';
+const grain = {};
+const getGrain = (k) => grain[k] ||= `data:image/jpeg;base64,${fs.readFileSync(path.join(root, `public/media/brand/card-grain-${k}.jpg`)).toString('base64')}`;
 
 function tree(c, layout = 'landscape') {
   const P = layout === 'portrait';
   const Wd = P ? 1080 : W, Ht = P ? 1350 : H;
   const photo = photoData(c.image);
-  const bar = P ? 110 : 78;
-  const headline = cut(clean(c.headline).replace(/[:;,.]+$/, ''), P ? 110 : 100);
-  const items = (c.items || []).slice(0, 3);
+  const headline = cut(clean(c.headline).replace(/[:;,.]+$/, ''), P ? 100 : 90);
   const n = headline.length;
-  const panelW = P || !photo ? Wd : 660;
-  const panelH = P && photo ? (items.length ? 600 + 40 * items.length : 600) : Ht - bar;
-  const size = P ? (n <= 22 ? 100 : n <= 45 ? 76 : n <= 75 ? 60 : 50)
-    : photo ? (n <= 22 ? 70 : n <= 45 ? 52 : n <= 75 ? 42 : 36)
-    : (n <= 30 ? 76 : n <= 60 ? 58 : 46);
-  const pad = P ? 64 : 44;
-  const kick = c.label || KICK[c.kind] || 'Devlens';
-  const padTop = P ? 56 : 36;
-  const panel = h('div', { width: panelW - 2 * pad, height: panelH - padTop, flexShrink: 0, background: DG, flexDirection: 'column', padding: `${padTop}px ${pad}px 0`, overflow: 'hidden' },
-    h('div', { justifyContent: 'space-between', alignItems: 'flex-start' },
-      img(getLogo(), { width: P ? 240 : 168, height: P ? 70 : 49 }),
-      h('div', { flexDirection: 'column', alignItems: 'flex-end', color: '#d6efe6', fontSize: P ? 27 : 18, fontWeight: 700, letterSpacing: 0.5 },
-        c.date ? longDate(c.date).toUpperCase() : '')),
-    h('div', { marginTop: P ? 52 : 26, marginBottom: P ? 16 : 12 },
-      h('div', { background: C.green, color: C.ink, fontSize: P ? 22 : 15, fontWeight: 800, letterSpacing: 1.6, textTransform: 'uppercase', padding: P ? '9px 18px' : '6px 13px', borderRadius: 999 }, cut(kick, 40))),
-    headlineWords(headline, c.highlight, size),
-    c.summary && n <= 75 ? h('div', { marginTop: P ? 22 : 14, color: '#e7f4ef', fontSize: P ? 30 : 19, lineHeight: 1.32, fontWeight: 600 }, cutSentence(clean(c.summary), P ? (n <= 45 ? 120 : 95) : (photo ? 115 : 170))) : null,
-    items.length ? h('div', { flexDirection: 'column', gap: P ? 14 : 8, marginTop: P ? 28 : 16 },
-      items.map((t) => h('div', { fontSize: P ? 26 : 20, color: '#e7f4ef', fontWeight: 600, alignItems: 'center', gap: 12 },
-        h('div', { width: P ? 12 : 9, height: P ? 12 : 9, borderRadius: 6, background: GOLD, flexShrink: 0 }), cut(clean(t), P ? 72 : 85)))) : null);
-  const credit = c.credit ? h('div', { position: 'absolute', right: 14, bottom: 12, fontSize: P ? 17 : 12, fontWeight: 500, color: '#fff', background: 'rgba(14,17,22,0.55)', padding: '3px 9px', borderRadius: 6 }, cut(c.credit, 70)) : null;
-  const photoBox = photo ? h('div', { position: 'relative', width: P ? Wd : Wd - panelW, height: P ? Ht - bar - panelH : Ht - bar, background: C.ink },
-    img(photo, { width: P ? Wd : Wd - panelW, height: P ? Ht - bar - panelH : Ht - bar, objectFit: 'cover' }), credit) : null;
-  const footer = h('div', { position: 'absolute', left: 0, bottom: 0, width: Wd - 2 * pad, height: bar, background: C.green, alignItems: 'center', justifyContent: 'space-between', padding: `0 ${pad}px` },
-    h('div', { fontSize: P ? 40 : 28, fontWeight: 800, color: C.ink }, 'devlensbd.org'),
-    h('div', { fontSize: P ? 26 : 19, fontWeight: 700, color: C.ink }, CTA[c.kind] || 'Read the full story'));
-  return h('div', { position: 'relative', width: Wd, height: Ht, background: DG, fontFamily: 'Manrope', flexDirection: P ? 'column' : 'row' },
-    panel, photoBox, footer);
+  const items = (c.items || []).slice(0, 3);
+  const kick = cut(c.label || KICK[c.kind] || 'Devlens', 40);
+  const credit = c.credit ? cut(c.credit, P ? 62 : 58) : '';
+  const date = c.date ? longDate(c.date) : '';
+  const bgStyle = { backgroundColor: '#0b3d2e', backgroundImage: `url(${getGrain(P ? 'portrait' : 'landscape')})`, backgroundSize: `${Wd}px ${Ht}px` };
+  const pill = h('div', { background: C.green, color: C.ink, fontSize: P ? 20 : 14, fontWeight: 800, letterSpacing: 1.6, textTransform: 'uppercase', padding: P ? '8px 18px' : '5px 12px', borderRadius: 999 }, kick);
+  const rule = h('div', { width: P ? 120 : 84, height: P ? 7 : 5, background: C.green, borderRadius: 2 });
+  // A listed item keeps its closing date whole: "Who: what" is shortened, " · Closes 17 Dec" never is.
+  const fitItem = (t, max) => {
+    const m = clean(t).match(/^(.*?)[.,;]?\s*((?:closes|deadline)[^.]*)\.?$/i);
+    if (!m) return cut(clean(t), max);
+    const tail = ' · ' + m[2].trim();
+    return cut(m[1].trim(), Math.max(12, max - tail.length)) + tail;
+  };
+  const itemList = items.length ? h('div', { flexDirection: 'column', gap: P ? 12 : 7, alignItems: 'flex-start' },
+    items.map((t) => h('div', { fontSize: P ? 24 : 16, color: '#e7f4ef', fontWeight: 600, alignItems: 'center', gap: 12 },
+      h('div', { width: 8, height: 8, borderRadius: 4, background: GOLD, flexShrink: 0 }), fitItem(t, P ? 66 : 52)))) : null;
+  const domain = h('div', { alignItems: 'center', gap: 14 },
+    h('div', { fontSize: P ? 26 : 18, fontWeight: 800, color: C.green }, 'devlensbd.org'),
+    date ? h('div', { width: 2, height: P ? 22 : 16, background: 'rgba(255,255,255,0.35)' }) : null,
+    date ? h('div', { fontSize: P ? 24 : 16, fontWeight: 600, color: '#cfe3db' }, date) : null);
+  const creditEl = credit ? h('div', { fontSize: P ? 18 : 12, fontWeight: 500, color: '#b9d3c9' }, credit) : null;
+  const mat = (w, hh) => h('div', { width: w, height: hh, background: SAND, padding: P ? 16 : 12, flexShrink: 0, boxShadow: '0 12px 30px rgba(0,0,0,0.35)' },
+    photo ? img(photo, { width: w - (P ? 32 : 24), height: hh - (P ? 32 : 24), objectFit: /^graphic/i.test(c.credit || '') ? 'contain' : 'cover' }) : null);
+
+  if (P) {
+    const size = n <= 40 ? 84 : n <= 65 ? 72 : 62;
+    // Estimate how many lines the centred headline takes, so the photo sits just under the rule (or the list).
+    const lines = Math.max(1, Math.ceil((n * size * 0.56) / (Wd - 160)));
+    const textBottom = 64 + 73 + 40 + 40 + 22 + Math.round(lines * size * 1.1) + 30 + 7 + (items.length ? 26 + items.length * 41 : 0);
+    const top = h('div', { flexDirection: 'column', alignItems: 'center', width: Wd, padding: '64px 70px 0', gap: 0 },
+      img(getLogo(), { width: 250, height: 73 }),
+      h('div', { marginTop: 40 }, pill),
+      h('div', { marginTop: 22, width: Wd - 140, justifyContent: 'center' }, headlineWords(headline, c.highlight, size, 'center')),
+      h('div', { marginTop: 30 }, rule),
+      itemList ? h('div', { marginTop: 26 }, itemList) : null);
+    const bottom = h('div', { position: 'absolute', left: 54, right: 54, bottom: 34, justifyContent: 'space-between', alignItems: 'center' }, domain, creditEl);
+    const matTop = Math.min(Math.max(textBottom + 54, 520), 800);
+    return h('div', { position: 'relative', width: Wd, height: Ht, ...bgStyle, fontFamily: 'Manrope', flexDirection: 'column' },
+      top,
+      h('div', { position: 'absolute', left: 54, top: matTop }, mat(Wd - 108, Ht - matTop - 110)),
+      bottom);
+  }
+  const size = n <= 40 ? 50 : n <= 65 ? 42 : 36;
+  const left = h('div', { flexDirection: 'column', width: 640, height: Ht, padding: '44px 48px 36px' },
+    img(getLogo(), { width: 164, height: 48 }),
+    h('div', { marginTop: 26 }, pill),
+    h('div', { marginTop: 14 }, headlineWords(headline, c.highlight, size, 'left')),
+    h('div', { marginTop: 20 }, rule),
+    itemList ? h('div', { marginTop: 18 }, itemList) : null,
+    h('div', { marginTop: 'auto' }, domain));
+  const right = h('div', { flexDirection: 'column', width: Wd - 640, height: Ht, padding: '40px 40px 30px 0', gap: 12 },
+    mat(Wd - 680, Ht - 104), creditEl ? h('div', { justifyContent: 'flex-end' }, creditEl) : null);
+  return h('div', { position: 'relative', width: Wd, height: Ht, ...bgStyle, fontFamily: 'Manrope' }, left, right);
 }
 
 export async function renderCard(post, layout = 'landscape') {
