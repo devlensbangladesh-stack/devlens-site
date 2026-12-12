@@ -58,8 +58,11 @@ const unsuitable = (p) => /\b(rape|raped|murder|killed|suicide)\b/i.test(p.title
 const home = read('src/data/home.json');
 let lead = home.lead?.slug && week.find((p) => p.slug === home.lead.slug);
 if (!lead) lead = week.find((p) => !isFeature(p) && !unsuitable(p));
-const feature = week.find((p) => isFeature(p) && p !== lead);
-const top = week.filter((p) => p !== lead && p !== feature && !isFeature(p) && !unsuitable(p)).slice(0, 6);
+// Devlens Specials published this week get their own section.
+const isSpecial = (p) => (p.categories || []).includes('devlens-special') || /^Devlens Special/i.test(p.title);
+const specials = week.filter((p) => isSpecial(p) && p !== lead);
+const feature = week.find((p) => isFeature(p) && !isSpecial(p) && p !== lead);
+const top = week.filter((p) => p !== lead && p !== feature && !isSpecial(p) && !isFeature(p) && !unsuitable(p)).slice(0, 6);
 
 const jobsData = read('src/data/jobs.json');
 const jobs = (jobsData.jobs || []).filter((j) => j.deadline && j.deadline >= todayISO);
@@ -80,12 +83,26 @@ let n = 0;
 const story = (p) => `<p style="${P}"><strong>${++n}. <a href="${postUrl(p)}" style="${A}">${esc(p.title)}</a></strong><br>${esc(p.excerpt || '')}</p>`;
 const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 
-let html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;background:#ffffff"><div style="max-width:620px;margin:0 auto;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#222">
-<h1 style="font-size:22px;margin:0 0 16px;color:#0e1116">Devlens Brief, ${weekday} ${longDate(todayISO)} ${todayISO.slice(0, 4)}</h1>
+let html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;background:#f4f4ef"><div style="max-width:620px;margin:0 auto;background:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#222">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
+<tr><td style="background:#12b886;height:6px;line-height:6px;font-size:0">&nbsp;</td></tr>
+<tr><td style="padding:20px 24px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="middle"><a href="${SITE}/" style="text-decoration:none"><img src="${SITE}/media/2026/10/devlens-logo.png" width="148" height="40" alt="Devlens Bangladesh" style="display:block;border:0;width:148px;height:40px"></a></td>
+<td valign="middle" align="right" style="font-size:12px;line-height:1.4;color:#6b6f76">${weekday}<br>${longDate(todayISO)} ${todayISO.slice(0, 4)}</td>
+</tr></table></td></tr>
+<tr><td style="background:#0e1116;padding:22px 24px 20px">
+<p style="margin:0 0 6px;font-size:11px;letter-spacing:2px;font-weight:bold;color:#12b886">WEEKLY BRIEF</p>
+<p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:1.2;font-weight:bold;color:#ffffff">The Devlens Brief</p>
+<p style="margin:8px 0 0;font-size:14px;color:#c9ccd1">Development intelligence for Bangladesh</p>
+</td></tr>
+<tr><td style="background:#12b886;height:3px;line-height:3px;font-size:0">&nbsp;</td></tr>
+</table>
+<div style="padding:24px 24px 8px">
 <p style="${P}">Good morning,</p>
 <p style="${P}">This week in Bangladesh's development sector: ${plural(week.length, 'new story', 'new stories')} on Devlens, ${plural(closing.length, 'job', 'jobs')} closing in the next seven days and ${plural(funding.length, 'funding call', 'funding calls')} open now.</p>
 <h2 style="${H2}">LEAD STORY</h2>
 ${story(lead)}`;
+if (specials.length) html += `\n<h2 style="${H2}">DEVLENS SPECIAL</h2>\n${specials.map(story).join('\n')}`;
 if (top.length) html += `\n<h2 style="${H2}">THIS WEEK'S TOP STORIES</h2>\n${top.map(story).join('\n')}`;
 if (feature) html += `\n<h2 style="${H2}">DEVLENS ANALYSIS</h2>\n${story(feature)}`;
 if (closing.length) {
@@ -101,6 +118,8 @@ html += `\n<p style="${P}">See all open calls: <a href="${SITE}/funding/" style=
 <p style="${P}">Have news, research or a vacancy to share? Send it to us: <a href="${SITE}/submit/" style="${A}">devlensbd.org/submit</a></p>
 <p style="${P}">Devlens Bangladesh<br><a href="${SITE}/" style="${A}">devlensbd.org</a> · <a href="${SITE}/how-to-use/" style="${A}">How to use Devlens</a></p>
 <p style="font-size:12px;color:#777;margin-top:30px">You are receiving this because you subscribed to the Devlens Brief. <a href="{$unsubscribe}" style="color:#777">Unsubscribe</a></p>
+</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#12b886;height:4px;line-height:4px;font-size:0">&nbsp;</td></tr></table>
 </div></body></html>`;
 
 const name = `Devlens Brief ${shortDate(todayISO)}`;
@@ -109,7 +128,7 @@ if (subject.length > 140) subject = subject.slice(0, 137) + '...';
 
 writeFileSync('brief.html', html);
 summary(`**${subject}**`);
-summary(`Lead: ${lead.title} | top stories: ${top.length} | analysis: ${feature ? 'yes' : 'no'} | jobs closing: ${closing.length} | funding: ${funding.length}`);
+summary(`Lead: ${lead.title} | top stories: ${top.length} | specials: ${specials.length} | analysis: ${feature ? 'yes' : 'no'} | jobs closing: ${closing.length} | funding: ${funding.length}`);
 if (DRY) { summary('Dry run: nothing sent. See brief.html.'); process.exit(0); }
 
 // ---- MailerLite ----
