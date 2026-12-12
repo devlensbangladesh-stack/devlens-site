@@ -7,7 +7,7 @@ The owner asked for Devlens to be promoted on its own LinkedIn and Facebook page
 2. Cloudflare rebuilds the site. `/social/linkedin.xml` and `/social/facebook.xml` then list the new posts (`src/pages/social/[platform].xml.js`).
 3. Make.com (free plan, owner's Devlens account) watches those two feeds and publishes each new item to the Devlens page on that platform, using the item text as the post and the item link as the link.
 
-Each post in `social.json`: `{"id": "YYYY-MM-DD-linkedin", "date": "YYYY-MM-DD", "platform": "linkedin" or "facebook", "url": "https://devlensbd.org/...", "text": "full post text"}`. Ids: `YYYY-MM-DD-<platform>` for the weekly-rhythm post, `YYYY-MM-DD-lead-<platform>` for the lead story post, `YYYY-MM-DD-news-<platform>` for an important-news post. At most 3 posts per platform per date (one of each kind), except Friday, which also gets a funding post (`YYYY-MM-DD-funding-<platform>`), so up to 4. Never change or reuse an `id` once pushed: Make treats each id as a new post. Keep only the latest 120 posts in the file (delete the oldest). To schedule ahead, give a future `date`; the item appears in the feed on that day's next build.
+Each post in `social.json`: `{"id": "YYYY-MM-DD-linkedin", "date": "YYYY-MM-DD", "platform": "linkedin" or "facebook", "url": "https://devlensbd.org/...", "text": "full post text"}`. Ids: `YYYY-MM-DD-<platform>` for the weekly-rhythm post, `YYYY-MM-DD-lead-<platform>` for the lead story post, `YYYY-MM-DD-news-<platform>` for an important-news post. At most 3 posts per platform per date (one of each kind), except Friday, which also gets a funding post (`YYYY-MM-DD-funding-<platform>`), and Saturday, which also gets a research page post (`YYYY-MM-DD-research-<platform>`), so up to 4 on those days. Never change or reuse an `id` once pushed: Make treats each id as a new post. Keep only the latest 120 posts in the file (delete the oldest). To schedule ahead, give a future `date`; the item appears in the feed on that day's next build.
 
 The run never opens Facebook or LinkedIn and never uses a browser.
 
@@ -39,7 +39,7 @@ Up to three posts per page per day: the weekly-rhythm post (Monday to Saturday),
 | Wednesday | Funding: 2 to 4 open calls from /funding/, link to /funding/ |
 | Thursday | The newest Devlens Analysis, Explainer, Research Summary or Special (else the top story) |
 | Friday | Two posts (owner's instruction, 11 Dec 2026): jobs closing in the next 7 days, link to /jobs/#closing-soon (id `YYYY-MM-DD-<platform>`), and 2 to 5 open funding calls from /funding/, link to /funding/ (id `YYYY-MM-DD-funding-<platform>`) |
-| Saturday | A data or research story (a figure from an official source), else the top story |
+| Saturday | Two posts: a data or research story (a figure from an official source), else the top story (id `YYYY-MM-DD-<platform>`); and the Research & Evidence page (owner's instruction, 12 Dec 2026), link to /research-evidence/ (id `YYYY-MM-DD-research-<platform>`), using the counts and recent additions shown on that page (for example how many reports and studies it covers and how many were added in the last 7 days). Saturday only. |
 | Sunday | No rhythm post (the Devlens Brief newsletter goes out). The lead story and important-news posts below still run. |
 
 ### 2. Lead story (every day)
@@ -73,7 +73,7 @@ Do not post about suicide, self-harm, sexual violence cases, or the deaths of na
 - Post if devlensbd.org is down or the linked page does not load.
 
 ## Log and report
-The queue itself is the log: `src/data/social.json` keeps the latest 60 posts. Before writing, check it so no devlensbd.org URL is shared twice on the same platform within 30 days, whatever the kind of post (the jobs and funding hub pages are the exception: they may be shared every week).
+The queue itself is the log: `src/data/social.json` keeps the latest 60 posts. Before writing, check it so no devlensbd.org URL is shared twice on the same platform within 30 days, whatever the kind of post (the jobs, funding and research hub pages are the exception: they may be shared every week).
 
 After pushing, wait for Cloudflare to publish and open https://devlensbd.org/social/linkedin.xml and /social/facebook.xml to confirm today's items are listed. Report in one push notification: the first line of each post and its link, or why a platform was skipped.
 
