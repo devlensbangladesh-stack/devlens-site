@@ -73,7 +73,7 @@ Fields, in this order: `slug`, `date`, `modified`, `title`, `seoTitle` (only whe
 
 ## Story openings
 - Start the body with the dateline paragraph (e.g. "DHAKA, 27 November 2026: ..."). Do not add a "DEVLENS ANALYSIS/EXPLAINER/SPECIAL · topic · date · byline" line or an italic summary at the top: the page already shows the categories, date, byline and excerpt above the story.
-- Credit stories to "Devlens Bangladesh". Do not write "editorial team", "our editors" or "newsroom": Devlens does not have a team yet.
+- Credit stories to "Devlens Bangladesh". Devlens now has an editorial team (listed on the About page), but bylines stay "Devlens Bangladesh" unless the owner says otherwise.
 
 ## Content quality rules (AdSense "low value content", 8 December 2026)
 Google AdSense turned the site down because most stories were short rewrites of other outlets. Every run follows these rules until the owner says otherwise.
