@@ -9,7 +9,7 @@ export function getStaticPaths() {
   return pages.filter((p) => p.slug !== 'subscribe' && p.slug !== 'submit' && p.slug !== 'events' && p.slug !== 'sectors' && p.slug !== 'funding' && p.slug !== 'research-evidence').map((p) => ({ params: { page: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
-const EYEBROWS = { about: 'About us', advertise: 'Work with us', contact: 'Get in touch', 'editorial-standards': 'How we work', 'privacy-policy': 'Your data', resources: 'Toolkit', data: 'Data and indicators', 'outbreak-tracker': 'Health tracker', 'for-ngos': 'For NGOs' };
+const EYEBROWS = { about: 'About us', advertise: 'Work with us', contact: 'Get in touch', 'editorial-standards': 'How we work', 'privacy-policy': 'Your data', resources: 'Toolkit', data: 'Data and indicators', 'outbreak-tracker': 'Health tracker', 'for-ngos': 'For NGOs', 'mehrab-ul-goni': 'Our team' };
 // Search-friendly titles for the main section pages (the on-page heading stays the same).
 const seoTitles = {
   funding: 'NGO funding opportunities and grants for Bangladesh',
