@@ -18,7 +18,7 @@ const FROM = 'brief@devlensbd.org';
 const FROM_NAME = 'Devlens Bangladesh';
 // Devlens social pages, shown as icons at the foot of the Brief (same links as src/components/SocialLinks.astro).
 const SOCIAL = [
-  ['Facebook', 'https://www.facebook.com/profile.php?id=61596271460489', 'facebook'],
+  ['Facebook', 'https://www.facebook.com/DevLensbd', 'facebook'],
   ['LinkedIn', 'https://www.linkedin.com/company/144052802/', 'linkedin'],
   ['YouTube', 'https://www.youtube.com/@DevLensBangladesh', 'youtube'],
 ];
