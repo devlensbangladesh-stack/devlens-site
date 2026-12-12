@@ -16,6 +16,12 @@ const SITE = 'https://devlensbd.org';
 const GROUP_NAME = 'Devlens Brief';
 const FROM = 'brief@devlensbd.org';
 const FROM_NAME = 'Devlens Bangladesh';
+// Devlens social pages, shown as icons at the foot of the Brief (same links as src/components/SocialLinks.astro).
+const SOCIAL = [
+  ['Facebook', 'https://www.facebook.com/profile.php?id=61596271460489', 'facebook'],
+  ['LinkedIn', 'https://www.linkedin.com/company/144052802/', 'linkedin'],
+  ['YouTube', 'https://www.youtube.com/@DevLensBangladesh', 'youtube'],
+];
 const REPLY_TO = 'devlensbangladesh@gmail.com';
 const API = 'https://connect.mailerlite.com/api';
 const DRY = process.argv.includes('--dry-run');
@@ -117,6 +123,10 @@ if (funding.length) {
 html += `\n<p style="${P}">See all open calls: <a href="${SITE}/funding/" style="${A}">devlensbd.org/funding</a></p>
 <p style="${P}">Have news, research or a vacancy to share? Send it to us: <a href="${SITE}/submit/" style="${A}">devlensbd.org/submit</a></p>
 <p style="${P}">Devlens Bangladesh<br><a href="${SITE}/" style="${A}">devlensbd.org</a> · <a href="${SITE}/how-to-use/" style="${A}">How to use Devlens</a></p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 4px"><tr>
+<td style="font-size:13px;color:#3b4450;padding-right:12px">Follow Devlens</td>
+${SOCIAL.map(([n, u, f]) => `<td style="padding-right:10px"><a href="${u}" style="text-decoration:none"><img src="${SITE}/media/brand/email/${f}.png" width="32" height="32" alt="Devlens on ${n}" style="display:block;border:0;width:32px;height:32px"></a></td>`).join('')}
+</tr></table>
 <p style="font-size:12px;color:#777;margin-top:30px">You are receiving this because you subscribed to the Devlens Brief. <a href="{$unsubscribe}" style="color:#777">Unsubscribe</a></p>
 </div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#12b886" style="background:#12b886;background-color:#12b886;height:4px;line-height:4px;font-size:0">&nbsp;</td></tr></table>
