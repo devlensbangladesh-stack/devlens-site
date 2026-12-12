@@ -1581,3 +1581,60 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
   .events-page .ev-agenda .ev-date .to { font-size: 9px; }
 }
 .events-page .ev-grid .ev.slim .ev-links a { padding: 0; font-size: 14px; }
+
+/* About page: editorial team panel (full content width, dark, matches social banners) */
+.page-about .team-panel { width: min(1192px, calc(100vw - 48px)); box-sizing: border-box; margin: 40px 0 48px; padding: 44px 44px 40px; border-radius: 18px; border-top: 5px solid var(--green); color: #fff; font-size: 16px; line-height: 1.5;
+  background-color: #0e1116; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 40px 40px; }
+.team-panel .tp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; align-items: center; padding-bottom: 36px; margin-bottom: 32px; border-bottom: 1px solid #2a313b; }
+.team-panel .tp-kicker { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--green); }
+.prose .team-panel h2 { margin: 0 0 12px; color: #fff; font-size: 34px; line-height: 1.15; }
+.team-panel .tp-intro { margin: 0; color: #c4cad1; font-size: 17px; max-width: 440px; }
+.prose .team-panel a { color: #fff; text-decoration: none; }
+.team-panel img { border-radius: 50%; object-fit: cover; flex: none; border: 3px solid var(--green); }
+.team-panel .tp-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.team-panel .tp-role { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); line-height: 1.4; }
+.team-panel .tp-name { font-size: 19px; font-weight: 700; line-height: 1.3; }
+.team-panel .tp-sum { color: #b4bcc6; font-size: 14.5px; line-height: 1.5; }
+.team-panel .tp-feature { display: flex; align-items: center; gap: 24px; padding: 24px; border-radius: 14px; background: #161b22; border: 1px solid #2a313b; transition: border-color .15s; }
+.team-panel .tp-feature img { width: 128px; height: 128px; }
+.team-panel .tp-feature .tp-name { font-size: 23px; }
+.team-panel .tp-feature .tp-sum { font-size: 15px; }
+.team-panel .tp-more { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; color: var(--green); font-weight: 700; font-size: 14.5px; }
+.team-panel .tp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.team-panel .tp-member { position: relative; display: flex; align-items: flex-start; gap: 16px; padding: 20px 20px 20px 18px; border-radius: 14px; background: #161b22; border: 1px solid #2a313b; transition: border-color .15s, background-color .15s; }
+.team-panel .tp-member img { width: 72px; height: 72px; border-width: 2px; }
+.team-panel .tp-member .tp-name { font-size: 17px; }
+.team-panel .tp-member .tp-arrow { position: absolute; right: 14px; bottom: 14px; color: #5b6672; transition: color .15s, transform .15s; }
+.team-panel .tp-member .tp-sum { padding-right: 14px; }
+.team-panel .tp-feature:hover, .team-panel .tp-member:hover, .team-panel .tp-feature:focus-visible, .team-panel .tp-member:focus-visible { border-color: var(--green); background-color: #1a2129; }
+.team-panel .tp-member:hover .tp-arrow, .team-panel .tp-member:focus-visible .tp-arrow { color: var(--green); transform: translateX(2px); }
+.team-panel .tp-feature:hover .tp-name, .team-panel .tp-member:hover .tp-name { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1100px) { .team-panel .tp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .team-panel .tp-top { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 640px) {
+  .page-about .team-panel { width: auto; margin: 32px -8px 40px; padding: 28px 18px 22px; border-radius: 14px; }
+  .prose .team-panel h2 { font-size: 28px; }
+  .team-panel .tp-intro { font-size: 16px; }
+  .team-panel .tp-top { padding-bottom: 24px; margin-bottom: 20px; }
+  .team-panel .tp-feature { padding: 18px; gap: 14px; flex-direction: column; align-items: flex-start; }
+  .team-panel .tp-feature img { width: 84px; height: 84px; }
+  .team-panel .tp-feature .tp-name { font-size: 20px; }
+  .team-panel .tp-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .team-panel .tp-member { padding: 14px 14px 14px 12px; gap: 14px; align-items: center; }
+  .team-panel .tp-member img { width: 60px; height: 60px; }
+  .team-panel .tp-member .tp-sum { display: none; }
+  .team-panel .tp-member .tp-arrow { position: static; margin-left: auto; flex: none; align-self: center; }
+}
+
+/* Team profile pages */
+.team-profile { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start; margin: 8px 0 32px; }
+.team-profile > img { width: 240px; height: 240px; object-fit: cover; border-radius: 16px; border-top: 5px solid var(--green); }
+.team-profile .tpf-role { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green-dark); line-height: 1.5; }
+.team-profile .tpf-body p:not(.tpf-role) { margin-top: 0; }
+.prose .expertise-tags { list-style: none; padding: 0; margin: 0 0 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+.prose .expertise-tags li { margin: 0; padding: 7px 14px; border-radius: 999px; background: #e9f7f1; color: #0b5e45; font-size: 15px; font-weight: 600; line-height: 1.3; }
+@media (max-width: 640px) {
+  .team-profile { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .team-profile > img { width: 160px; height: 160px; }
+  .prose .expertise-tags li { border-radius: 10px; font-size: 14px; }
+}
