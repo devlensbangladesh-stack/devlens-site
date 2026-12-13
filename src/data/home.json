@@ -1,16 +1,17 @@
 {
   "lead": {
+    "slug": "devlens-analysis-mics-2025-district-atlas-child-disadvantage-same-districts",
+    "label": "Children · Data",
+    "headline": "Child disadvantage piles up in the same districts, MICS atlas shows",
+    "summary": "A Devlens analysis of the BBS-UNICEF MICS 2025 District Atlas finds Bhola, Cox's Bazar and Sunamganj in the bottom quarter on 10 of 16 child indicators, while social transfers reach fewer households than in 2019."
+  },
+  "alsoToday": {
     "slug": "icimod-ganges-brahmaputra-meghna-floods-every-two-years-2080-jamuna-erosion",
     "label": "Climate · Floods",
     "headline": "Big floods could hit the Ganges-Brahmaputra basin every two years",
-    "summary": "An ICIMOD study finds a once-a-decade flood could come every two years by 2080 under high emissions, with dry-month water shortages before 2050. Jamuna erosion already displaces about 200,000 people a year."
-  },
-  "alsoToday": {
-    "slug": "garment-wage-gazette-draft-tk-17000-tk-2000-rise-14-days-objections",
-    "label": "Labour · Garments",
-    "headline": "Garment wage draft gazetted: Tk 17,000 minimum, Tk 2,000 floor",
-    "summary": "Every worker would get at least Tk 2,000 more under the Minimum Wage Board's draft, and objections are open for 14 days.",
+    "summary": "An ICIMOD study finds a once-a-decade flood could come every two years by 2080 under high emissions, with dry-month water shortages before 2050. Jamuna erosion already displaces about 200,000 people a year.",
     "plus": [
+      "garment-wage-gazette-draft-tk-17000-tk-2000-rise-14-days-objections",
       "devlens-analysis-garment-wage-tk-17000-barely-beats-prices-poverty-line",
       "sundarbans-sharankhola-21000-hectares-sanctuary-status-lifted-fishers",
       "chandpur-jail-three-year-old-girl-dies-children-with-mothers-in-prison",
@@ -266,7 +267,7 @@
   },
   "pills": {
     "fundingOpen": 15,
-    "newReports": 49,
+    "newReports": 50,
     "keyNumbers": 62
   },
   "numbers": [
