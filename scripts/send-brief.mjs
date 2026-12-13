@@ -93,7 +93,7 @@ let html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewpor
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
 <tr><td bgcolor="#12b886" style="background:#12b886;background-color:#12b886;height:6px;line-height:6px;font-size:0">&nbsp;</td></tr>
 <tr><td style="padding:20px 24px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-<td valign="middle"><a href="${SITE}/" style="text-decoration:none"><img src="${SITE}/media/2026/10/devlens-logo.png" width="148" height="40" alt="Devlens Bangladesh" style="display:block;border:0;width:148px;height:40px"></a></td>
+<td valign="middle"><a href="${SITE}/" style="text-decoration:none"><img src="${SITE}/media/2026/12/devlens-logo.png" width="180" height="39" alt="Devlens Bangladesh" style="display:block;border:0;width:180px;height:39px"></a></td>
 <td valign="middle" align="right" style="font-size:12px;line-height:1.4;color:#6b6f76">${weekday}<br>${longDate(todayISO)} ${todayISO.slice(0, 4)}</td>
 </tr></table></td></tr>
 <tr><td bgcolor="#0e1116" style="background:#0e1116;background-color:#0e1116;padding:22px 24px 20px">

@@ -116,7 +116,7 @@ export function cardFor(post) {
 // Brand colours and the white logo shared by both card layouts (see the style note above tree()).
 const DG = '#0b3d2e', GOLD = '#f2c94c';
 let logo;
-const getLogo = () => logo ||= `data:image/png;base64,${fs.readFileSync(path.join(root, 'public/media/2026/10/devlens-logo-white.png')).toString('base64')}`;
+const getLogo = () => logo ||= `data:image/png;base64,${fs.readFileSync(path.join(root, 'public/media/2026/12/devlens-logo-white.png')).toString('base64')}`;
 const KICK = { lead: 'Lead story', news: 'Important', jobs: 'Jobs', funding: 'Funding', story: 'Devlens' };
 const CTA = { jobs: 'See all jobs', funding: 'See all calls' };
 
@@ -173,9 +173,9 @@ function tree(c, layout = 'landscape') {
     const size = n <= 40 ? 84 : n <= 65 ? 72 : 62;
     // Estimate how many lines the centred headline takes, so the photo sits just under the rule (or the list).
     const lines = Math.max(1, Math.ceil((n * size * 0.56) / (Wd - 160)));
-    const textBottom = 64 + 73 + 40 + 40 + 22 + Math.round(lines * size * 1.1) + 30 + 7 + (items.length ? 26 + items.length * 41 : 0);
+    const textBottom = 64 + 74 + 40 + 40 + 22 + Math.round(lines * size * 1.1) + 30 + 7 + (items.length ? 26 + items.length * 41 : 0);
     const top = h('div', { flexDirection: 'column', alignItems: 'center', width: Wd, padding: '64px 70px 0', gap: 0 },
-      img(getLogo(), { width: 250, height: 73 }),
+      img(getLogo(), { width: 340, height: 74 }),
       h('div', { marginTop: 40 }, pill),
       h('div', { marginTop: 22, width: Wd - 140, justifyContent: 'center' }, headlineWords(headline, c.highlight, size, 'center')),
       h('div', { marginTop: 30 }, rule),
@@ -189,7 +189,7 @@ function tree(c, layout = 'landscape') {
   }
   const size = n <= 40 ? 50 : n <= 65 ? 42 : 36;
   const left = h('div', { flexDirection: 'column', width: 640, height: Ht, padding: '44px 48px 36px' },
-    img(getLogo(), { width: 164, height: 48 }),
+    img(getLogo(), { width: 230, height: 50 }),
     h('div', { marginTop: 26 }, pill),
     h('div', { marginTop: 14 }, headlineWords(headline, c.highlight, size, 'left')),
     h('div', { marginTop: 20 }, rule),
