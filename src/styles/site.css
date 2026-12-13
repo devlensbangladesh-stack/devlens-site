@@ -711,7 +711,7 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 
 /* ===== Design refresh (28 Nov 2026): editorial serif headlines, calmer palette ===== */
 :root { --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; }
-.lead h1, .article-head h1, .page-head h1, .section-head h2, .also h2, .jobs-band h2,
+.lead h1, .lead .lead-h, .article-head h1, .page-head h1, .section-head h2, .also h2, .jobs-band h2,
 .special-latest h3, .story h3, .featured h3, .newsletter h2, .prose h2, .prose h3, .spot-title h2, .spotlight h2 {
   font-family: var(--serif); font-weight: 700; letter-spacing: -0.012em;
 }

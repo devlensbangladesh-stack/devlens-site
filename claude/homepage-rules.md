@@ -6,6 +6,11 @@
 - Fields: `slug`, `label` ("Sector · Topic", e.g. "Labour · Garments"), `headline`, `summary` (one or two sentences).
 - When a running story moves on (e.g. a new figure), publish a new story and make it the lead rather than rewriting the old one.
 
+## Lead carousel (owner request, 13 Dec 2026)
+- The homepage hero is a carousel: the lead, then the next 3 stories of the day in home.json order (`alsoToday.slug`, then `plus`). Only stories with a photo go into it; a story without one is skipped and the next is used.
+- Stories in the carousel are not repeated below. The "Also today" section starts from the next story in the same order, and "More from today" lists the 6 after that. No change to home.json is needed: keep filling `lead`, `alsoToday` and `plus` as before, most important first.
+- Every story near the front of `plus` should have a photo, so the carousel always has 4 slides.
+
 ## Lead photo (owner rule, 24 Nov 2026)
 Every lead story must have a photo. Never publish or keep a lead with `"image": null`.
 1. Write `photo-searches.json` with 2 to 4 searches for the lead (e.g. {"lead1": "garment factory Gazipur", "lead2": "sewing machine Bangladesh"}), commit and push it to main. The photos.yml workflow searches Wikimedia Commons and Openverse on GitHub (this works even when the cloud session cannot reach Commons) and pushes contact sheets and JSON to the `photo-candidates` branch.
