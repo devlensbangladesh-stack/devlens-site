@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "events": [
     {
       "id": "16-days-2026",
@@ -1065,6 +1065,32 @@
       "url": "https://www.thedailystar.net/news/bangladesh/news/local-govt-polls-1035-ups-go-polls-first-phase-jan-21-4357901",
       "source": "The Daily Star",
       "coverage": "union-parishad-elections-first-phase-1035-ups-january-21"
+    },
+    {
+      "id": "icimod-waters-third-pole-launch-2026",
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "kind": "Launch",
+      "place": "UN Water Conference",
+      "title": "ICIMOD launches 'Waters of the Third Pole' river basin assessments",
+      "organiser": "International Centre for Integrated Mountain Development (ICIMOD)",
+      "summary": "Assessments of the Indus, Ganges and Brahmaputra basins found a once-a-decade flood in the Ganges-Brahmaputra-Meghna basin could come every two years by 2080 under high emissions, with dry-month shortages before 2050.",
+      "url": "https://www.downtoearth.org.in/climate-change/once-a-decade-floods-could-come-every-two-years-in-the-gangabrahmaputrameghna-system-scientists-warn",
+      "source": "Down To Earth",
+      "coverage": "icimod-ganges-brahmaputra-meghna-floods-every-two-years-2080-jamuna-erosion"
+    },
+    {
+      "id": "family-planning-service-week-2026",
+      "start": "2026-12-13",
+      "end": "2026-12-20",
+      "kind": "Campaign",
+      "place": "Nationwide",
+      "title": "Family Planning Service Week 2026",
+      "organiser": "Directorate General of Family Planning",
+      "summary": "A week of family planning, safe motherhood and reproductive health services alongside the year-long Family Planning Special Campaign that starts on 13 December, the Prime Minister's message said.",
+      "url": "https://thefinancialexpress.com.bd/national/govt-working-to-bring-family-planning-services-to-peoples-doorsteps-pm",
+      "source": "Financial Express (BSS)",
+      "coverage": "family-planning-campaign-fertility-rate-2-4-december-13"
     }
   ]
 }

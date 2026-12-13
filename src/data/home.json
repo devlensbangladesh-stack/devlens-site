@@ -1,16 +1,21 @@
 {
   "lead": {
-    "slug": "ganges-water-treaty-expires-no-talks-dry-season-sundarbans",
-    "label": "Water · Ganges treaty",
-    "headline": "Ganges water treaty expires with no talks before the dry season",
-    "summary": "The 1996 treaty lapses today with no talks scheduled. About 37% of Bangladesh's land depends on the river, and the dry season it covered starts on 1 January."
+    "slug": "icimod-ganges-brahmaputra-meghna-floods-every-two-years-2080-jamuna-erosion",
+    "label": "Climate · Floods",
+    "headline": "Big floods could hit the Ganges-Brahmaputra basin every two years",
+    "summary": "An ICIMOD study finds a once-a-decade flood could come every two years by 2080 under high emissions, with dry-month water shortages before 2050. Jamuna erosion already displaces about 200,000 people a year."
   },
   "alsoToday": {
-    "slug": "foreign-project-aid-cut-tk-35000-crore-revised-adp-aid-halves",
-    "label": "Aid · Development budget",
-    "headline": "Foreign-funded projects face Tk 35,000 crore cut as aid halves",
-    "summary": "ERD proposes cutting project aid in the revised ADP by 31.8% after agencies spent 5.52% in four months, while aid inflows fell 47% and repayments ran at nearly twice that.",
+    "slug": "garment-wage-gazette-draft-tk-17000-tk-2000-rise-14-days-objections",
+    "label": "Labour · Garments",
+    "headline": "Garment wage draft gazetted: Tk 17,000 minimum, Tk 2,000 floor",
+    "summary": "Every worker would get at least Tk 2,000 more under the Minimum Wage Board's draft, and objections are open for 14 days.",
     "plus": [
+      "devlens-analysis-garment-wage-tk-17000-barely-beats-prices-poverty-line",
+      "sundarbans-sharankhola-21000-hectares-sanctuary-status-lifted-fishers",
+      "chandpur-jail-three-year-old-girl-dies-children-with-mothers-in-prison",
+      "ganges-water-treaty-expires-no-talks-dry-season-sundarbans",
+      "foreign-project-aid-cut-tk-35000-crore-revised-adp-aid-halves",
       "un-37-billion-humanitarian-appeal-2027-148-million-aid-cuts",
       "girls-stipends-73-lakh-classes-six-to-twelve-december-30-textbooks",
       "devlens-analysis-remittances-bypass-poorest-districts-5-8-percent",
@@ -260,11 +265,25 @@
     "published": "2026-12-11"
   },
   "pills": {
-    "fundingOpen": 16,
-    "newReports": 48,
-    "keyNumbers": 61
+    "fundingOpen": 15,
+    "newReports": 49,
+    "keyNumbers": 62
   },
   "numbers": [
+    {
+      "topic": "Labour · Garments",
+      "value": "Tk 17,000",
+      "label": "Draft monthly minimum wage for entry-level (grade 4) garment workers, 36% above Tk 12,500 set in 2023, with every worker guaranteed at least Tk 2,000 more",
+      "source": "Minimum Wage Board draft gazette, Dec 2026",
+      "compare": {
+        "beforeLabel": "2023",
+        "before": 12500,
+        "beforeText": "Tk 12,500",
+        "nowLabel": "Draft 2026",
+        "now": 17000,
+        "nowText": "Tk 17,000"
+      }
+    },
     {
       "topic": "Health · Nutrition",
       "value": "43.9%",
@@ -313,12 +332,6 @@
     }
   ],
   "funding": [
-    {
-      "title": "ActionAid GRIP small grants for CSOs and CBOs",
-      "funder": "ActionAid Bangladesh",
-      "deadline": "2026-12-12",
-      "url": "https://www.facebook.com/share/p/1MauBPLLPp/"
-    },
     {
       "title": "ADB Community Resilience Partnership call for solutions",
       "funder": "Asian Development Bank",
