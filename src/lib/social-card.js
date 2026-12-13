@@ -31,8 +31,8 @@ function fallbackPhoto(kind, date = '') {
 }
 
 const W = 1200, H = 628;
-const C = { green: '#12b886', greenDark: '#0b8f68', ink: '#0e1116', ink2: '#3b4450', muted: '#6b6f76', line: '#e7e7e1', sand: '#f4f4ef' };
-const ACCENT = { lead: '#12b886', news: '#c2410c', jobs: '#12b886', funding: '#b45309', research: '#12b886', story: '#12b886' };
+const C = { green: '#10ad6d', greenDark: '#0c7e4f', ink: '#0e1116', ink2: '#3b4450', muted: '#6b6f76', line: '#e7e7e1', sand: '#f4f4ef' };
+const ACCENT = { lead: '#10ad6d', news: '#c2410c', jobs: '#10ad6d', funding: '#b45309', research: '#10ad6d', story: '#10ad6d' };
 const PILL = { lead: 'LEAD STORY', news: 'IMPORTANT', jobs: 'JOBS', funding: 'FUNDING', research: 'RESEARCH', story: 'DEVLENS' };
 
 const root = process.cwd();

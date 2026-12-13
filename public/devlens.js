@@ -12,7 +12,7 @@
     if (n <= 0) return ['CLOSES TODAY', '#c2410c', true];
     if (n === 1) return ['CLOSES TOMORROW', '#c2410c', true];
     if (n <= 7) return ['CLOSES THIS WEEK', '#b45309', true];
-    return ['DEADLINE', '#0b8f68', false];
+    return ['DEADLINE', '#0c7e4f', false];
   };
   var setAll = function (sel, val) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = val; }); };
 

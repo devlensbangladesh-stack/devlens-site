@@ -6,8 +6,8 @@ const fmt = (v, view) => {
   const n = Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
   return `${view.prefix || ''}${n}${view.suffix || ''}`;
 };
-const COLORS = ['#b45309', '#0b8f68'];
-const colorOf = (view, si) => (view.series.length > 1 ? COLORS[si] : '#0b8f68');
+const COLORS = ['#b45309', '#0c7e4f'];
+const colorOf = (view, si) => (view.series.length > 1 ? COLORS[si] : '#0c7e4f');
 const maxOf = (view) => Math.max(...view.series.flatMap((s) => s.values)) || 1;
 const pct = (v, max) => Math.max(v > 0 ? 1.5 : 0, Math.round((v / max) * 1000) / 10);
 ---

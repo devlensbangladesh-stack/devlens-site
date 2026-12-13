@@ -84,24 +84,24 @@ if (!lead) {
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const A = 'color:#0b7a5a';
 const P = 'margin:0 0 14px';
-const H2 = 'font-size:16px;margin:24px 0 10px;color:#0e1116;border-bottom:2px solid #12b886;padding-bottom:4px';
+const H2 = 'font-size:16px;margin:24px 0 10px;color:#0e1116;border-bottom:2px solid #10ad6d;padding-bottom:4px';
 let n = 0;
 const story = (p) => `<p style="${P}"><strong>${++n}. <a href="${postUrl(p)}" style="${A}">${esc(p.title)}</a></strong><br>${esc(p.excerpt || '')}</p>`;
 const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 
 let html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body bgcolor="#f4f4ef" style="margin:0;background:#f4f4ef"><div style="max-width:620px;margin:0 auto;background:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#222">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
-<tr><td bgcolor="#12b886" style="background:#12b886;background-color:#12b886;height:6px;line-height:6px;font-size:0">&nbsp;</td></tr>
+<tr><td bgcolor="#10ad6d" style="background:#10ad6d;background-color:#10ad6d;height:6px;line-height:6px;font-size:0">&nbsp;</td></tr>
 <tr><td style="padding:20px 24px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td valign="middle"><a href="${SITE}/" style="text-decoration:none"><img src="${SITE}/media/2026/12/devlens-logo.png" width="180" height="39" alt="Devlens Bangladesh" style="display:block;border:0;width:180px;height:39px"></a></td>
 <td valign="middle" align="right" style="font-size:12px;line-height:1.4;color:#6b6f76">${weekday}<br>${longDate(todayISO)} ${todayISO.slice(0, 4)}</td>
 </tr></table></td></tr>
 <tr><td bgcolor="#0e1116" style="background:#0e1116;background-color:#0e1116;padding:22px 24px 20px">
-<p style="margin:0 0 6px;font-size:11px;letter-spacing:2px;font-weight:bold;color:#12b886">WEEKLY BRIEF</p>
+<p style="margin:0 0 6px;font-size:11px;letter-spacing:2px;font-weight:bold;color:#10ad6d">WEEKLY BRIEF</p>
 <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:1.2;font-weight:bold;color:#ffffff">The Devlens Brief</p>
 <p style="margin:8px 0 0;font-size:14px;color:#c9ccd1">Development intelligence for Bangladesh</p>
 </td></tr>
-<tr><td bgcolor="#12b886" style="background:#12b886;background-color:#12b886;height:3px;line-height:3px;font-size:0">&nbsp;</td></tr>
+<tr><td bgcolor="#10ad6d" style="background:#10ad6d;background-color:#10ad6d;height:3px;line-height:3px;font-size:0">&nbsp;</td></tr>
 </table>
 <div style="padding:24px 24px 8px">
 <p style="${P}">Good morning,</p>
@@ -129,7 +129,7 @@ ${SOCIAL.map(([n, u, f]) => `<td style="padding-right:10px"><a href="${u}" style
 </tr></table>
 <p style="font-size:12px;color:#777;margin-top:30px">You are receiving this because you subscribed to the Devlens Brief. <a href="{$unsubscribe}" style="color:#777">Unsubscribe</a></p>
 </div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#12b886" style="background:#12b886;background-color:#12b886;height:4px;line-height:4px;font-size:0">&nbsp;</td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#10ad6d" style="background:#10ad6d;background-color:#10ad6d;height:4px;line-height:4px;font-size:0">&nbsp;</td></tr></table>
 </div></body></html>`;
 
 const name = `Devlens Brief ${shortDate(todayISO)}`;

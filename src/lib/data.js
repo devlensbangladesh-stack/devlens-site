@@ -69,7 +69,7 @@ export function jobLabel(deadline, today) {
   if (n <= 0) return { text: 'CLOSES TODAY', color: '#c2410c', soon: true };
   if (n === 1) return { text: 'CLOSES TOMORROW', color: '#c2410c', soon: true };
   if (n <= 7) return { text: 'CLOSES THIS WEEK', color: '#b45309', soon: true };
-  return { text: 'DEADLINE', color: '#0b8f68', soon: false };
+  return { text: 'DEADLINE', color: '#0c7e4f', soon: false };
 }
 export function openJobs(today = dhakaToday()) {
   return jobsData.jobs.filter((j) => !j.deadline || j.deadline >= today);

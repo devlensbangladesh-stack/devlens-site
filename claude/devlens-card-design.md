@@ -15,7 +15,7 @@ Make.com posts the portrait card as the photo, with the post text as the caption
 ## Layout (portrait)
 1. Background: Devlens dark green `#0b3d2e` with a fine grain texture (`public/media/brand/card-grain-*.jpg`).
 2. White Devlens logo, centred, 64 px from the top.
-3. Kind pill: green `#12b886`, ink text, uppercase, letter-spaced (LEAD STORY, the sector, JOBS, FUNDING, RESEARCH).
+3. Kind pill: green `#10ad6d`, ink text, uppercase, letter-spaced (LEAD STORY, the sector, JOBS, FUNDING, RESEARCH).
 4. Headline: Source Serif 4 Bold, white, centred, 62 to 84 px. The first word (or `card.highlight`) is gold `#f2c94c`.
 5. A short green rule (120 x 7 px) under the headline.
 6. Jobs and funding only: up to 3 items with gold bullets. Each item keeps its closing date whole.
