@@ -489,14 +489,14 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
   </script>
   <script is:inline>
     (function () {
-      // Lead carousel (13 Dec 2026): arrows, dots, swipe, keyboard; rotates every 7 s, stops on hover, focus,
+      // Lead carousel (13 Dec 2026, sliding since the same day): arrows, dots, swipe, keyboard; rotates every 7 s, stops on hover, focus,
       // pause or any manual move, and never rotates for readers who prefer reduced motion.
       var box = document.querySelector('[data-carousel]'); if (!box) return;
       var slides = box.querySelectorAll('[data-slide]'); var n = slides.length; if (n < 2) return;
-      var dots = box.querySelectorAll('[data-go]'); var pauseBtn = box.querySelector('[data-pause]');
+      var track = box.querySelector('.lead-track'); var dots = box.querySelectorAll('[data-go]'); var pauseBtn = box.querySelector('[data-pause]');
       var cur = 0, timer = null, stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches, held = false;
       function show(i) {
-        cur = (i + n) % n;
+        cur = (i + n) % n; track.style.transform = 'translateX(' + (-100 * cur) + '%)';
         slides.forEach(function (s, k) {
           var on = k === cur; s.classList.toggle('is-active', on);
           if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
@@ -524,18 +524,19 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
         if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { stop(); show(cur + (dx < 0 ? 1 : -1)); }
       }, { passive: true });
       document.addEventListener('visibilitychange', tick);
+      // Load the other slides' photos once the page is ready, so a slide never arrives without its picture.
+      window.addEventListener('load', function () { box.querySelectorAll('img[loading=lazy]').forEach(function (im) { im.loading = 'eager'; }); });
       box.classList.add('js'); tick();
     })();
   </script>
   <script type="application/json" id="jobs-data" set:html={JSON.stringify(jobsData.jobs.map((j) => ({ s: j.sector, d: j.deadline })))} />
 </Base>
 <style>
-  /* Lead carousel (13 Dec 2026). All slides share one grid cell so the hero keeps the height of the tallest slide. */
+  /* Lead carousel (13 Dec 2026): slides sit side by side in a row and slide left or right; the row takes the height of the tallest slide. */
   .lead-carousel { display: block; padding: 0; }
   .lead-carousel::after { display: none; }
-  .lead-track { display: grid; min-height: inherit; }
-  .lead-slide { grid-area: 1 / 1; position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 640px; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
-  .lead-slide.is-active { opacity: 1; visibility: visible; transition: opacity .6s ease, visibility 0s; z-index: 1; }
+  .lead-track { display: flex; transition: transform .7s cubic-bezier(.4, 0, .2, 1); will-change: transform; }
+  .lead-slide { flex: 0 0 100%; min-width: 100%; position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 640px; }
   .lead-slide::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(14,17,22,.88) 0%, rgba(14,17,22,.55) 45%, rgba(14,17,22,.05) 100%); }
   .lead-slide img.bg { z-index: -1; }
   .lead-carousel .lead-slide .wrap { padding-bottom: 112px; }
@@ -565,7 +566,7 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
   @media (max-width: 700px) {
     .lead-slide::after { background: linear-gradient(0deg, rgba(14,17,22,.94) 0%, rgba(14,17,22,.82) 50%, rgba(14,17,22,.35) 100%); }
   }
-  @media (prefers-reduced-motion: reduce) { .lead-slide, .lead-slide.is-active { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .lead-track { transition: none; } }
   /* Homepage funding band (6 Dec 2026, reworked the same day): heading and actions on top, a filter row,
      the three soonest calls side by side, and the rest in columns (open by default on wide screens). */
   .fund-band { position: relative; overflow: hidden; padding: 64px 0 72px; background: #e8f5ee; color: var(--ink); border-top: 4px solid var(--green-dark); }
