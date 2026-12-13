@@ -131,7 +131,7 @@
       "lede": "Dengue deaths in 2026 have already passed the whole of 2025, while a measles outbreak has killed more than 1,400 people.",
       "kpis": [
         { "value": "546", "label": "dengue deaths this year", "when": "to 11 Dec 2026" },
-        { "value": "1,438", "label": "measles deaths (1,331 suspected, 107 confirmed)", "when": "15 Mar to 10 Dec 2026" },
+        { "value": "1,442", "label": "measles deaths (1,335 suspected, 107 confirmed)", "when": "15 Mar to 11 Dec 2026" },
         { "value": "2,305", "label": "people newly diagnosed with HIV, up 22%", "when": "12 months to Oct 2026" },
         { "value": "43.9%", "label": "of children aged 12 to 59 months are anaemic (65% in Bhola)", "when": "MICS 2025" }
       ],
@@ -145,7 +145,7 @@
         { "name": "The Daily Star, 2025 dengue toll", "url": "https://online92.thedailystar.net/news/bangladesh/news/year-deadly-dengue-outbreak-4070236" },
         { "name": "DGHS HIV bulletin, November 2026", "url": "" },
         { "name": "Daily Sun, 2026 dengue deaths to 11 December (DGHS)", "url": "https://www.daily-sun.com/health/914327" },
-        { "name": "bdnews24.com, measles deaths to 10 December (DGHS)", "url": "https://bdnews24.com/health/1bzpmbbc63" },
+        { "name": "Jago News, measles deaths to 11 December (DGHS)", "url": "https://www.jagonews24.com/en/national/news/99451" },
         { "name": "The Financial Express, suspected measles deaths and cases to 10 December (DGHS)", "url": "https://thefinancialexpress.com.bd/national/two-more-children-die-with-measles-symptoms-15547464221" },
         { "name": "Devlens: MICS 2025 district atlas on child anaemia (BBS and UNICEF)", "url": "/2026/12/12/mics-2025-district-atlas-44-percent-young-children-anaemic-bhola-65/" }
       ]
