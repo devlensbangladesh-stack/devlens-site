@@ -1,0 +1,38 @@
+/* Dark theme: hand-written parts (13 Dec 2026). Most dark colours are generated at build time by
+   integrations/dark-theme.mjs from the light stylesheet; this file holds the base and the places the
+   generator cannot judge. Rules here mention data-theme, so the generator leaves them alone. */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; border: 1.5px solid var(--line); background: none; color: var(--ink); cursor: pointer; padding: 0; flex: none; }
+.theme-toggle:hover { background: var(--ink); color: #fff; }
+.theme-toggle:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.theme-toggle .i-sun, .logo .logo-dark { display: none; }
+
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="dark"] body { background: #0f1215; color: #e3e6ea; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle { border-color: #343b44; color: #e3e6ea; }
+:root[data-theme="dark"] .theme-toggle:hover { background: #e3e6ea; color: #0f1215; }
+:root[data-theme="dark"] .logo .logo-light { display: none; }
+:root[data-theme="dark"] .logo .logo-dark { display: block; }
+/* Black buttons would vanish on a dark page: use the brand green with dark text. */
+:root[data-theme="dark"] .btn-dark { background: #10ad6d; color: #0e1116; border-color: #10ad6d; }
+:root[data-theme="dark"] .search-toggle:hover, :root[data-theme="dark"] .search-toggle[aria-expanded="true"] { background: #e3e6ea; color: #0f1215; }
+/* Photos and charts a little softer so they do not glare. */
+:root[data-theme="dark"] main img:not(.bg) { filter: brightness(.92); }
+
+/* Phones: the extra button must not push "Menu" onto a second line. */
+@media (max-width: 600px) {
+  .theme-toggle, .search-toggle { width: 34px; height: 34px; }
+  .header-actions { gap: 6px; }
+}
+@media (hover: none) {
+  .theme-toggle:hover { background: none; color: var(--ink); }
+  :root[data-theme="dark"] .theme-toggle:hover { background: none; color: #e3e6ea; }
+}
+/* Small phones: no room for a third round button beside the logo, so the switch sits inside the menu. */
+.nav-theme { display: none; }
+@media (max-width: 429px) {
+  .header-actions .theme-toggle { display: none; }
+  .site-nav .nav-theme { display: block; width: 100%; padding: 12px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: none; color: var(--ink); font: 700 15px var(--font); cursor: pointer; }
+  :root[data-theme="dark"] .site-nav .nav-theme { border-color: #343b44; color: #e3e6ea; }
+}

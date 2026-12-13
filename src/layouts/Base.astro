@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import '../styles/dark.css';
 import AdUnit from '../components/AdUnit.astro';
 import { dhakaToday } from '../lib/data.js';
 import homeData from '../data/home.json';
@@ -57,6 +58,16 @@ const nav = [
 <head>
   <meta charset="utf-8" />
   <script is:inline>
+    // Theme (13 Dec 2026): light unless the reader picked dark with the header button. Set before the page draws to avoid a flash.
+    (function () {
+      var t = null; try { t = localStorage.getItem('devlens-theme'); } catch (e) {}
+      if (t === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/dark-inline.css'; l.id = 'dark-inline'; document.head.appendChild(l);
+      }
+    })();
+  </script>
+  <script is:inline>
     // Domain lock: if this page is served from a copied or mirrored site, send the reader to the real Devlens page.
     (function () {
       var h = location.hostname, home = 'https://devlensbd.org';
@@ -105,15 +116,21 @@ const nav = [
   <header class="site-header">
     <div class="wrap header-row">
       <div class="brand">
-        <div class="logo-wrap"><a href="/" class="logo"><img src="/media/2026/12/devlens-logo.png" alt="Devlens Bangladesh" width="180" height="39" /><span class="beta" title="Devlens is in beta">Beta</span></a><p class="header-slogan">Development intelligence for Bangladesh</p></div>
+        <div class="logo-wrap"><a href="/" class="logo"><img class="logo-light" src="/media/2026/12/devlens-logo.png" alt="Devlens Bangladesh" width="180" height="39" /><img class="logo-dark" src="/media/2026/12/devlens-logo-white.png" alt="Devlens Bangladesh" width="180" height="39" loading="lazy" /><span class="beta" title="Devlens is in beta">Beta</span></a><p class="header-slogan">Development intelligence for Bangladesh</p></div>
         <p class="today" id="today-date">{weekday}<br />{longDate}</p>
       </div>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         {nav.map(([label, href]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
         <span class="nav-cta"><a class="btn btn-outline" href="/submit/">Share your work</a><a class="btn btn-dark" href="/subscribe/">Subscribe</a></span>
+        <button type="button" class="nav-theme" aria-pressed="false" data-theme-toggle><span class="sr-only">Dark mode</span><span class="nav-theme-label" aria-hidden="true">Dark mode</span></button>
       </nav>
       <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-pressed="false" title="Dark mode" data-theme-toggle>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+          <span class="sr-only">Dark mode</span>
+        </button>
         <a class="search-toggle" href="/search/" aria-controls="site-search" aria-expanded="false" title="Search Devlens">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           <span class="sr-only">Search</span>

@@ -153,3 +153,30 @@ document.addEventListener('click', function (e) {
   document.addEventListener('click', function (e) { var t = target(e); if (t) { show(t, e.clientX, e.clientY); } else hide(); });
   window.addEventListener('scroll', hide, { passive: true });
 })();
+
+// Dark mode buttons (13 Dec 2026): the header button, and on small phones a button inside the menu.
+// They switch data-theme on <html> and remember the choice in this browser.
+(function () {
+  var btns = document.querySelectorAll('[data-theme-toggle]'); if (!btns.length) return;
+  var root = document.documentElement;
+  function sync() {
+    var on = root.getAttribute('data-theme') === 'dark', label = on ? 'Light mode' : 'Dark mode';
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.title = label;
+      var t = b.querySelector('.sr-only'); if (t) t.textContent = label;
+      var v = b.querySelector('.nav-theme-label'); if (v) v.textContent = label;
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = root.getAttribute('data-theme') !== 'dark';
+      if (on) {
+        root.setAttribute('data-theme', 'dark');
+        if (!document.getElementById('dark-inline')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/dark-inline.css'; l.id = 'dark-inline'; document.head.appendChild(l); }
+      } else root.removeAttribute('data-theme');
+      try { localStorage.setItem('devlens-theme', on ? 'dark' : 'light'); } catch (e) {}
+      sync();
+    });
+  });
+  sync();
+})();
