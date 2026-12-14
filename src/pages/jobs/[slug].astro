@@ -6,7 +6,7 @@
 // All job pages are noindex (15 Dec 2026): their text is the employer's advert, already published elsewhere,
 // so Google counts it as duplicate content. The /jobs/ hub stays indexed.
 import Base from '../../layouts/Base.astro';
-import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, cleanJobHtml, jobPostingLd } from '../../lib/data.js';
+import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, cleanJobHtml, jobPostingLd, jobSource } from '../../lib/data.js';
 
 export function getStaticPaths() {
   const today = dhakaToday();
@@ -59,6 +59,7 @@ const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\.
       <div class="job-key">
         <div><span>Deadline</span><strong data-job-page-deadline={j.deadline || ''} style={`color:${closed ? '#6b6f76' : l.color}`}>{deadline}</strong></div>
         <div><span>Listed on Devlens</span><strong>{fmtShort(j.added)}</strong></div>
+        <div><span>Source</span><strong>{jobSource(j).text}</strong></div>
         {j.ref && <div><span>Reference</span><strong>{j.ref.replace(/^Ref:\s*/i, '')}</strong></div>}
       </div>
       <p class="job-closed" data-job-closed hidden={!closed}>This job has closed. The deadline passed, so the employer is no longer taking applications. See the <a href="/jobs/">open NGO, UN and INGO jobs in Bangladesh</a>, updated every day.</p>

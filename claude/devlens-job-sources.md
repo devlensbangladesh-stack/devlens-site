@@ -2,6 +2,14 @@
 
 Up to 10 new jobs per run. Check a rotating subset of the sources below (not all every run) and note which ones in the run log.
 
+## Source priority (owner request, 15 Dec 2026)
+On 15 Dec 2026, 73 of 82 open jobs linked to dohaj.com, so the jobs page looked like a copy of one job board. From now on:
+1. Start every run with direct sources: the priority employers, the major NGO and INGO portals, and the UN and donor portals below. Fill as many of the 10 slots from them as you can.
+2. Use job boards (Dohaj, Nextjobz, Alokito Jobs, Students.bd, Bdjobs, BDRecruit) only after that, to fill remaining slots. No more than 3 of a run's new jobs may link to one of these boards.
+3. Dohaj comes last of all the boards. Use it only for roles you cannot find anywhere else.
+4. In the run log table, add a line: new jobs linked to the employer's own site vs linked to a job board.
+Each card on the site shows "Source: <employer> official site" or "Source: <board> (job board)", worked out from the `url` (see `jobSource` in `src/lib/data.js`). A new job board you start using must be added to `JOB_BOARDS` there, or its jobs will wrongly show as official.
+
 ## Priority employers (Google Trends, December 2026)
 People in Bangladesh search "<employer> job circular" far more than job titles, and mostly for large national NGOs. Search interest: BRAC far ahead of everyone (about 59), then UN jobs (7), ASA (6), icddr,b (6), BURO Bangladesh (5); UNICEF, Save the Children and Grameen Bank about 1. Rising: ASA, MSF, World Vision, Jagorani Chakra Foundation, job fairs.
 - Check BRAC's own careers page every run, and ASA, BURO Bangladesh and icddr,b in most runs. Also rotate in Jagorani Chakra Foundation, TMSS, Shakti Foundation, Uddipan, SAJIDA Foundation and Grameen Trust when other sources are thin.
@@ -11,7 +19,7 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - Check Padakhep's careers portal every run: https://career.padakhep.org/jobs lists all open posts with deadlines. Each job opens at `career.padakhep.org/jobs/<id>`; link to that page. Use badge `Padakhep`, org "Padakhep Manabik Unnayan Kendra" (added on the owner's request, 14 Dec 2026).
 - Many ASA and BURO circulars are for branch-level microfinance posts with Bangla adverts. They count as development-sector jobs: translate the title into English and keep the original advert link.
 
-## Aggregators (check every run, in this order; they cover most open roles)
+## Aggregators (check after the direct sources; ReliefWeb, UN portals and Impactpool first, as they carry the employer's own advert)
 - ReliefWeb Bangladesh jobs: RSS `https://reliefweb.int/jobs/rss.xml?advanced-search=%28C31%29` (the API returns 403 without an approved appname). Web list: https://reliefweb.int/jobs?list=Bangladesh%20Jobs&advanced-search=%28C31%29
 - UN in Bangladesh joint jobs portal: https://bangladesh.un.org/en/jobs
 - UN Talent, Bangladesh: https://untalent.org/jobs/in-anything/contract-all/bangladesh
@@ -20,9 +28,9 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - Impactpool (IRC, NRC, DRC, UNHCR, IOM, UNOPS, CIMMYT, GiveDirectly, EU Delegation)
 - UNjobs.org Bangladesh (FHI 360, Winrock, Ipas, Heifer, IOM, Fred Hollows)
 - unvacancies.org (UNHCR, UN Women, World Bank)
-- Bangladesh NGO job boards: nextjobz.com.bd, dohaj.com, alokitojobs.com, bdrecruit.net, students.bd, bdjobs.com (NGO/Development category)
+- Bangladesh NGO job boards (gap-fillers only, at most 3 new jobs a run in total; see Source priority): nextjobz.com.bd, alokitojobs.com, bdrecruit.net, students.bd, bdjobs.com (NGO/Development category), and dohaj.com last
 
-## Major NGO and INGO portals (check for roles not yet on the aggregators; added 14 Dec 2026)
+## Major NGO and INGO portals (check before the aggregators; added 14 Dec 2026)
 - BRAC: https://careers.brac.net/
 - Save the Children Bangladesh: https://www.savethechildren.net/bangladesh/bangladesh-jobs
 - ActionAid Bangladesh: https://jobs.actionaidbd.org/

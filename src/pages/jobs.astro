@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
-import { jobsData, dhakaToday, jobLabel, fmtShort, fmtDate, daysBetween, DIVISIONS, divisionsOf, jobPath, hasJobPage, employerGroups, jobHref } from '../lib/data.js';
+import { jobsData, dhakaToday, jobLabel, fmtShort, fmtDate, daysBetween, DIVISIONS, divisionsOf, jobPath, hasJobPage, employerGroups, jobHref, jobSource } from '../lib/data.js';
 
 const today = dhakaToday();
 const jobs = jobsData.jobs.filter((j) => !j.deadline || j.deadline >= today);
@@ -83,6 +83,7 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
                 </p>
                 <p class="contract">{j.contract}</p>
                 <p class="ref">{j.ref}</p>
+                {(() => { const src = jobSource(j); return <p class={`src${src.official ? ' official' : ''}`}>Source: {src.text}</p>; })()}
               </div>
               <div class="side">
                 <p class="lab" data-label style={`color:${l.color}`}>{l.text}</p>

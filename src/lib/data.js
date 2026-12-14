@@ -192,6 +192,21 @@ export function employerGroups(today = dhakaToday()) {
 }
 export const hasJobPage = (j) => typeof j.description === 'string' && j.description.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length >= 60;
 // Where a job title links: our own job page when we have one (full description and safety note), else the advert.
+// Where a job's link goes, shown on each card as "Source: ...". Job boards are named as such;
+// any other link is treated as the employer's own page or official recruitment system.
+const JOB_BOARDS = {
+  'dohaj.com': 'Dohaj', 'nextjobz.com.bd': 'Nextjobz', 'alokitojobs.com': 'Alokito Jobs', 'students.bd': 'Students.bd',
+  'bdjobs.com': 'Bdjobs', 'bdrecruit.net': 'BDRecruit', 'reliefweb.int': 'ReliefWeb', 'impactpool.org': 'Impactpool',
+};
+export function jobSource(j) {
+  let host = '';
+  try { host = new URL(j.url).hostname.replace(/^www\./, ''); } catch { /* no valid url */ }
+  const board = Object.keys(JOB_BOARDS).find((b) => host === b || host.endsWith(`.${b}`));
+  if (board) return { official: false, name: JOB_BOARDS[board], text: `${JOB_BOARDS[board]} (job board)` };
+  const name = j.badge || j.org;
+  return { official: true, name, text: `${name} official site` };
+}
+
 export const jobHref = (j) => (hasJobPage(j) ? jobPath(j) : j.url);
 
 // Keep advert HTML to plain structure: no scripts, styles, images, forms or inline handlers.
