@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "devlens-analysis-mics-2025-district-atlas-child-disadvantage-same-districts",
-    "label": "Children · Data",
-    "headline": "Born in the wrong district: MICS maps where children fall behind",
-    "summary": "A Devlens analysis of the BBS-UNICEF MICS 2025 District Atlas finds Bhola, Cox's Bazar and Sunamganj in the bottom quarter on 10 of 16 child indicators, while social transfers reach fewer households than in 2019."
+    "slug": "child-pneumonia-50018-admissions-november-rsv-maternal-vaccine",
+    "label": "Health · Children",
+    "headline": "50,018 children hospitalised with pneumonia in November",
+    "summary": "DGHS figures show pneumonia admissions in all 64 districts, with Narsingdi worst hit. RSV causes about a third of severe cases, and icddr,b is studying a maternal vaccine."
   },
   "alsoToday": {
-    "slug": "icimod-ganges-brahmaputra-meghna-floods-every-two-years-2080-jamuna-erosion",
-    "label": "Climate · Floods",
-    "headline": "Big floods could hit the Ganges-Brahmaputra basin every two years",
-    "summary": "An ICIMOD study finds a once-a-decade flood could come every two years by 2080 under high emissions, with dry-month water shortages before 2050. Jamuna erosion already displaces about 200,000 people a year.",
+    "slug": "devlens-analysis-minimum-survival-cost-tk-41257-wages-safety-nets",
+    "label": "Poverty · Analysis",
+    "headline": "Tk 41,257 a month to survive: how far wages and safety nets fall short",
+    "summary": "A NAPD-funded study puts a household's minimum budget at Tk 77,276 in Dhaka. The Tk 17,000 garment wage covers two-fifths of the national figure, the Family Card about 6%.",
     "plus": [
+      "gangni-anthrax-712-cases-six-months-icddrb-iedcr-investigation",
+      "malaysia-new-labour-mou-joint-agency-selection-medical-centres-fined",
+      "clean-electrification-tk-26764-crore-fuel-import-savings-rooftop-solar-576mw",
+      "bapa-urges-rethink-sylhet-stone-quarries-107-workers-died-tourism-losses",
+      "mrdi-media-self-regulation-consultations-end-rajshahi-national-dialogue",
+      "devlens-analysis-mics-2025-district-atlas-child-disadvantage-same-districts",
+      "icimod-ganges-brahmaputra-meghna-floods-every-two-years-2080-jamuna-erosion",
       "garment-wage-gazette-draft-tk-17000-tk-2000-rise-14-days-objections",
       "devlens-analysis-garment-wage-tk-17000-barely-beats-prices-poverty-line",
       "sundarbans-sharankhola-21000-hectares-sanctuary-status-lifted-fishers",
@@ -267,10 +274,24 @@
   },
   "pills": {
     "fundingOpen": 15,
-    "newReports": 50,
-    "keyNumbers": 62
+    "newReports": 52,
+    "keyNumbers": 63
   },
   "numbers": [
+    {
+      "topic": "Health · Children",
+      "value": "50,018",
+      "label": "Children admitted to government hospitals with pneumonia in November 2026, down from 58,410 in October as winter cases build.",
+      "source": "DGHS via Prothom Alo, Dec 2026",
+      "compare": {
+        "beforeLabel": "October",
+        "before": 58410,
+        "beforeText": "58,410",
+        "nowLabel": "November",
+        "now": 50018,
+        "nowText": "50,018"
+      }
+    },
     {
       "topic": "Labour · Garments",
       "value": "Tk 17,000",

@@ -1,6 +1,71 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "events": [
+    {
+      "id": "khi-clean-electrification-report-launch-2026",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "kind": "Launch",
+      "place": "Knowledge Hub Institute, Mohammadpur, Dhaka",
+      "title": "KHI study: electrifying transport, irrigation and cooking could save up to Tk 26,764 crore a year",
+      "organiser": "Knowledge Hub Institute (KHI)",
+      "summary": "KHI presented scenarios for shifting 20% to 35% of fossil fuel use in road transport, irrigation pumps and household cooking to electricity, saving Tk 15,294 crore to Tk 26,764 crore a year in imports, and a three-phase plan to 2035.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/clean-electrification-could-save-us-2-billion-year-4360196",
+      "source": "The Daily Star",
+      "coverage": "clean-electrification-tk-26764-crore-fuel-import-savings-rooftop-solar-576mw"
+    },
+    {
+      "id": "cpd-denmark-climate-resilience-conference-2026",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "kind": "Conference",
+      "place": "Dhaka",
+      "title": "CPD and Denmark conference: climate change is now an economic threat",
+      "organiser": "Centre for Policy Dialogue (CPD) and Embassy of Denmark",
+      "summary": "At \"Building a Climate-Resilient and Sustainable Future through Collective Action\", CPD's Fahmida Khatun said climate change now threatens growth, jobs and fiscal stability, and warned warming could reach about 1.8°C even if pledges are met.",
+      "url": "https://bdnews24.com/bangladesh/0imepkw2ga",
+      "source": "bdnews24.com",
+      "coverage": "clean-electrification-tk-26764-crore-fuel-import-savings-rooftop-solar-576mw"
+    },
+    {
+      "id": "mrdi-media-self-regulation-rajshahi-2026",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "kind": "Consultation",
+      "place": "Rajshahi",
+      "title": "MRDI ends divisional consultations on media self-regulation",
+      "organiser": "Media Resources Development Initiative (MRDI), with the Canada Fund for Local Initiatives",
+      "summary": "The sixth and last divisional consultation called for codes of conduct for owners, editors and journalists, ownership transparency and complaint systems. Recommendations go to a national consultation in Dhaka.",
+      "url": "https://www.tbsnews.net/bangladesh/strong-self-regulation-needed-protect-press-freedom-restore-media-trust-mrdi-1632226",
+      "source": "The Business Standard",
+      "coverage": "mrdi-media-self-regulation-consultations-end-rajshahi-national-dialogue"
+    },
+    {
+      "id": "okup-media-fellowship-awards-2026",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "kind": "Meeting",
+      "place": "Dhaka",
+      "title": "OKUP migration media fellowship awards: state minister says agencies resist reform",
+      "organiser": "Ovibashi Karmi Unnayan Program (OKUP), with the Embassy of Switzerland and Helvetas",
+      "summary": "Six journalists were awarded for investigative reports on migration. State Minister Nurul Haque Nur said recruiting agencies were resisting reforms and missions had attested demand letters in bulk.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/recruiting-agencies-hinder-migration-reforms-nur-4360221",
+      "source": "The Daily Star",
+      "coverage": "malaysia-new-labour-mou-joint-agency-selection-medical-centres-fined"
+    },
+    {
+      "id": "malaysia-2021-mou-expiry-2026",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "kind": "Deadline",
+      "place": "Dhaka and Kuala Lumpur",
+      "title": "Bangladesh-Malaysia 2021 labour MoU expires; one-year extension protocol due",
+      "organiser": "Ministry of Expatriates' Welfare and Overseas Employment and Malaysia's Ministry of Human Resources",
+      "summary": "The 2021 MoU on recruiting Bangladeshi workers expires on 18 December. A protocol will extend it by a year while a new MoU, including Bangladesh's call for joint selection of recruiting agencies and medical centres, is negotiated.",
+      "url": "https://bdnews24.com/bangladesh/zw5scuwtcl",
+      "source": "bdnews24.com",
+      "coverage": "malaysia-new-labour-mou-joint-agency-selection-medical-centres-fined"
+    },
     {
       "id": "16-days-2026",
       "start": "2026-11-25",
