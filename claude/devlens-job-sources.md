@@ -11,12 +11,37 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - Check Padakhep's careers portal every run: https://career.padakhep.org/jobs lists all open posts with deadlines. Each job opens at `career.padakhep.org/jobs/<id>`; link to that page. Use badge `Padakhep`, org "Padakhep Manabik Unnayan Kendra" (added on the owner's request, 14 Dec 2026).
 - Many ASA and BURO circulars are for branch-level microfinance posts with Bangla adverts. They count as development-sector jobs: translate the title into English and keep the original advert link.
 
-## Aggregators (check most runs)
-- ReliefWeb Bangladesh jobs: RSS `https://reliefweb.int/jobs/rss.xml?advanced-search=%28C31%29` (the API returns 403 without an approved appname)
+## Aggregators (check every run, in this order; they cover most open roles)
+- ReliefWeb Bangladesh jobs: RSS `https://reliefweb.int/jobs/rss.xml?advanced-search=%28C31%29` (the API returns 403 without an approved appname). Web list: https://reliefweb.int/jobs?list=Bangladesh%20Jobs&advanced-search=%28C31%29
+- UN in Bangladesh joint jobs portal: https://bangladesh.un.org/en/jobs
+- UN Talent, Bangladesh: https://untalent.org/jobs/in-anything/contract-all/bangladesh
+- Bdjobs, NGO/Development category: https://www.bdjobs.com/
+- Nextjobz NGO section: https://nextjobz.com.bd/ngo-jobs
 - Impactpool (IRC, NRC, DRC, UNHCR, IOM, UNOPS, CIMMYT, GiveDirectly, EU Delegation)
 - UNjobs.org Bangladesh (FHI 360, Winrock, Ipas, Heifer, IOM, Fred Hollows)
 - unvacancies.org (UNHCR, UN Women, World Bank)
 - Bangladesh NGO job boards: nextjobz.com.bd, dohaj.com, alokitojobs.com, bdrecruit.net, students.bd, bdjobs.com (NGO/Development category)
+
+## Major NGO and INGO portals (check for roles not yet on the aggregators; added 14 Dec 2026)
+- BRAC: https://careers.brac.net/
+- Save the Children Bangladesh: https://www.savethechildren.net/bangladesh/bangladesh-jobs
+- ActionAid Bangladesh: https://jobs.actionaidbd.org/
+- CARE Bangladesh: https://ca02.carebangladesh.org/careers (older address: https://career.carebangladesh.org/)
+- WaterAid Bangladesh: https://www.wateraid.org/bd/jobs-opportunity
+- icddr,b: https://career.icddrb.org/ (skip posts marked internal)
+- Friendship: https://friendship.ngo/careers
+- Good Neighbors Bangladesh: https://gnbangla.org/jobs/
+- Islamic Relief Bangladesh: https://islamicrelief.org.bd/stay-informed/jobs/
+- Padakhep: https://career.padakhep.org/jobs
+If a link here no longer works, find the current one, use it, update this file and say so in the run log.
+
+## UN and donor portals (filter location to Bangladesh, Dhaka or Cox's Bazar)
+- UNDP Bangladesh: https://www.undp.org/bangladesh/careers
+- UNICEF: https://jobs.unicef.org/
+- WFP: https://www.wfp.org/careers
+- IOM: https://www.iom.int/careers
+- GIZ: https://www.giz.de/en/jobs/
+- World Bank: https://www.worldbank.org/en/about/careers (listings at worldbankgroup.csod.com)
 
 ## Careers pages (rotate)
 - UN: UNICEF (jobs.unicef.org), UNDP, UNFPA, WFP, WHO, UNHCR, IOM, ILO, UN Women, UNOPS
@@ -27,7 +52,12 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 ## Rules
 - Only jobs based in Bangladesh, or regional roles that can be based in Bangladesh.
 - Open the original advert and confirm title, organisation, location and deadline. Link to the employer's own page when it exists.
-- Skip duplicates (check `url` and `ref` in `src/data/jobs.json`).
+- Valid locations include Dhaka, Cox's Bazar, Sylhet, Khulna, Rajshahi, Chattogram, Rangpur, Barishal, Mymensingh, other districts, and remote roles open to people in Bangladesh.
+- Skip duplicates: check `url` and `ref` in `src/data/jobs.json`, and also treat the same organisation plus the same normalised title plus the same deadline as a duplicate.
+- Skip any job whose deadline has already passed. If an advert gives no deadline ("rolling"), leave `deadline` out; the archive script retires it 30 days after `added`.
+- Fetching: wait about 2 seconds between requests to the same site and respect robots.txt. If a site blocks access or times out, note it as skipped in the run log and carry on; never try to get around a block.
+- End every run log with a short table: total found, new published, duplicates skipped, closed jobs archived, and any URLs that failed.
+- Publish by committing `src/data/jobs.json` (after `npm run build` passes) with the message `chore(jobs): update Bangladesh NGO/INGO listings [YYYY-MM-DD]` and pushing to `main`; Cloudflare Pages deploys it.
 - Closed jobs: do not delete them by hand. Run `node scripts/archive-closed-jobs.mjs` on every update. It moves jobs whose `deadline` is before today (and jobs with no deadline 30 days after `added`) from `jobs.json` to `src/data/jobs-closed.json`, where a job with a page keeps its address for 60 days as a "This job has closed" page instead of a 404. Search visitors who land on an old job then see open jobs and get counted in Analytics.
 - A job removed early because the advert is gone (not because its deadline passed): delete it from `jobs.json` as before; do not archive it.
 
