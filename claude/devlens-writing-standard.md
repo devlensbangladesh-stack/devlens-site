@@ -64,7 +64,7 @@ Bylines: news stories show "By the Devlens news desk". Add `"editor": {"name": "
 - Stories the owner supplies from Devlens's own reporting (owner rule, 9 Dec 2026): publish as given after a house-style edit; no outside source check or outside-media `Sources` list is needed.
 - Put the writer line in `author.bio` ("<name> is <role> of <organisation>.", plus any declared interest); the page shows it in an "About the writer" box. Do not repeat it in `content`.
 - Writer photo (only one the writer or owner supplied): a square headshot in `author.photo` (shown round in the byline and writer box) and a 1280x720 crop as `image` with credit "Courtesy of <name>" (used on the homepage, the Viewpoints page and link previews; the article page does not show it as a hero). Strip EXIF when saving.
-- The homepage shows the newest Viewpoint in its own section right after the news block (Also today and More from today), automatically. Each Viewpoint should have at least one representative photo or Devlens graphic in the body as well as the writer photo.
+- The homepage no longer has a Viewpoints section (removed at the owner's request, 15 Dec 2026); Viewpoints appear on /category/viewpoints/ and in the menus. Do not add it back unless the owner asks. Each Viewpoint should have at least one representative photo or Devlens graphic in the body as well as the writer photo.
 
 ## JSON (src/data/posts/<slug>.json)
 Fields, in this order: `slug`, `date`, `modified`, `title`, `seoTitle` (only when needed), `excerpt`, `categories`, `tags`, `image`, `content`.
