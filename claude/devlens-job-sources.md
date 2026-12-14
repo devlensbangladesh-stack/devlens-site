@@ -8,6 +8,7 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - Use the employer's own careers page or official circular (PDF or notice). Record the URL you used in the run log the first time, so later runs can go straight to it.
 - Use the employer's usual short name in `badge` (for example `BRAC`, `ASA`, `BURO Bangladesh`). The badge decides the employer page: any employer with 3 or more open jobs gets its own page at `/jobs/employer/<slug>/` ("BRAC Job Circular 2026"), built automatically. Keep badges consistent so jobs from the same employer group together.
 - Check PKSF's e-Recruitment page every run: https://recruitment.pksf.org.bd/ lists all open circulars with deadlines. Each circular opens at `viewCircular?id=<n>`; link to that page and read the ToR PDF behind "View ToR" for details. Use badge `PKSF`, org "Palli Karma-Sahayak Foundation (PKSF)" (added on the owner's request, 3 Dec 2026).
+- Check Padakhep's careers portal every run: https://career.padakhep.org/jobs lists all open posts with deadlines. Each job opens at `career.padakhep.org/jobs/<id>`; link to that page. Use badge `Padakhep`, org "Padakhep Manabik Unnayan Kendra" (added on the owner's request, 14 Dec 2026).
 - Many ASA and BURO circulars are for branch-level microfinance posts with Bangla adverts. They count as development-sector jobs: translate the title into English and keep the original advert link.
 
 ## Aggregators (check most runs)
@@ -21,7 +22,7 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - UN: UNICEF (jobs.unicef.org), UNDP, UNFPA, WFP, WHO, UNHCR, IOM, ILO, UN Women, UNOPS
 - Lenders and donors: World Bank (worldbankgroup.csod.com), ADB, JICA, EU Delegation, FCDO, GIZ
 - International NGOs: Save the Children, Plan International, ActionAid Bangladesh, IRC, NRC, DRC, CARE, Oxfam, World Vision, HELVETAS, MSF, The Asia Foundation, Winrock, FHI 360
-- National NGOs and institutes: BRAC, icddr,b, Dhaka Ahsania Mission, SAJIDA Foundation, Rupantar, NGO Forum for Public Health, Pulse Bangladesh, Mukti Cox's Bazar, WAVE Foundation, PKSF, TIB, BIDS
+- National NGOs and institutes: BRAC, icddr,b, Dhaka Ahsania Mission, SAJIDA Foundation, Rupantar, NGO Forum for Public Health, Pulse Bangladesh, Mukti Cox's Bazar, WAVE Foundation, PKSF, Padakhep, TIB, BIDS
 
 ## Rules
 - Only jobs based in Bangladesh, or regional roles that can be based in Bangladesh.
