@@ -273,7 +273,7 @@
     "published": "2026-12-11"
   },
   "pills": {
-    "fundingOpen": 15,
+    "fundingOpen": 16,
     "newReports": 52,
     "keyNumbers": 63
   },
@@ -431,6 +431,12 @@
       "funder": "IKI Small Grants (Germany)",
       "deadline": "2027-01-08",
       "url": "https://iki-small-grants.de/funding/"
+    },
+    {
+      "title": "Japan GGHSP grants for community projects",
+      "funder": "Embassy of Japan",
+      "deadline": "2027-03-31",
+      "url": "https://www.bd.emb-japan.go.jp/itpr_ja/11_000001_00181.html"
     }
   ],
   "pinnedSpecials": [
