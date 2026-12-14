@@ -39,7 +39,6 @@ const openOthers = jobsData.jobs
 let similar = openOthers.filter((x) => x.sector === j.sector).slice(0, closed ? 6 : 4);
 // A closed page always offers somewhere to go: top up with other open jobs if the sector has few.
 if (closed && similar.length < 6) similar = similar.concat(openOthers.filter((x) => !similar.includes(x)).slice(0, 6 - similar.length));
-const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\./, ''); } catch { return 'the original advert'; } })();
 ---
 <Base ads={false} noindex searchType={closed ? undefined : 'Job'} searchDate={j.added} title={closed ? `Closed: ${j.title}, ${j.badge || j.org}` : `${j.title}, ${j.badge || j.org}`} description={closed ? `This ${j.title} job at ${j.org} has closed. See open NGO, UN and INGO jobs in Bangladesh on Devlens, updated every day.` : `${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Full job description and how to apply.`}>
   {!closed && j.deadline && <meta name="googlebot" slot="head" content={`unavailable_after: ${j.deadline}T23:59:00+06:00`} />}
@@ -63,7 +62,7 @@ const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\.
         {j.ref && <div><span>Reference</span><strong>{j.ref.replace(/^Ref:\s*/i, '')}</strong></div>}
       </div>
       <p class="job-closed" data-job-closed hidden={!closed}>This job has closed. The deadline passed, so the employer is no longer taking applications. See the <a href="/jobs/">open NGO, UN and INGO jobs in Bangladesh</a>, updated every day.</p>
-      <p class="job-cta" hidden={closed}><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">{j.button || 'View advert'} on {sourceHost} ↗</a></p>
+      {!closed && <p class="job-cta"><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">View advert ↗</a></p>}
     </header>
 
     {closed && similar.length > 0 && (
@@ -81,8 +80,8 @@ const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\.
       {!closed && <p class="lede">{intro}</p>}
       <h2>{closed ? 'Original job description' : 'Job description'}</h2>
       <div class="prose" set:html={cleanJobHtml(j.description)} />
-      <p class="source">Description from the employer's advert on <a href={j.url} rel="noopener" target="_blank">{sourceHost}</a>. Always check eligibility, the deadline and how to apply on the original advert. Devlens does not take applications.</p>
-      <p class="job-cta" hidden={closed}><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">Apply on {sourceHost} ↗</a></p>
+      <p class="source">Description from the employer's original advert{closed ? '' : <>: <a href={j.url} rel="noopener" target="_blank">view advert</a></>}. Always check eligibility, the deadline and how to apply on the original advert. Devlens does not take applications.</p>
+      {!closed && <p class="job-cta"><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">View advert ↗</a></p>}
     </section>
 
     <aside class="job-safety" data-pagefind-ignore>

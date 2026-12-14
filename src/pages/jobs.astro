@@ -88,7 +88,7 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
               <div class="side">
                 <p class="lab" data-label style={`color:${l.color}`}>{l.text}</p>
                 <p class="dl">{j.deadlineText || (j.deadline ? fmtShort(j.deadline) : 'See advert')}</p>
-                <a class="apply" href={j.url} rel="noopener">{j.button} ↗</a>
+                <a class="apply" href={j.url} rel="noopener">View advert ↗</a>
                 {hasJobPage(j) && <a class="details" href={jobPath(j)}>Full details</a>}
               </div>
             </article>

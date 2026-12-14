@@ -6,7 +6,7 @@ Up to 10 new jobs per run. Check a rotating subset of the sources below (not all
 On 15 Dec 2026, 73 of 82 open jobs linked to dohaj.com, so the jobs page looked like a copy of one job board. From now on:
 1. Start every run with direct sources: the priority employers, the major NGO and INGO portals, and the UN and donor portals below. Fill as many of the 10 slots from them as you can.
 2. Use job boards (Dohaj, Nextjobz, Alokito Jobs, Students.bd, Bdjobs, BDRecruit) only after that, to fill remaining slots. No more than 3 of a run's new jobs may link to one of these boards.
-3. Dohaj comes last of all the boards. Use it only for roles you cannot find anywhere else.
+3. Never link to dohaj.com (owner rule, 15 Dec 2026). Use it only to spot jobs, then open the advert it copied (its "Apply by BDJOBS" button) and link that. The same goes for any board that reposts other boards' adverts: link the original.
 4. In the run log table, add a line: new jobs linked to the employer's own site vs linked to a job board.
 Each card on the site shows "Source: <employer> official site" or "Source: <board> (job board)", worked out from the `url` (see `jobSource` in `src/lib/data.js`). A new job board you start using must be added to `JOB_BOARDS` there, or its jobs will wrongly show as official.
 
@@ -29,6 +29,7 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - UNjobs.org Bangladesh (FHI 360, Winrock, Ipas, Heifer, IOM, Fred Hollows)
 - unvacancies.org (UNHCR, UN Women, World Bank)
 - Bangladesh NGO job boards (gap-fillers only, at most 3 new jobs a run in total; see Source priority): nextjobz.com.bd, alokitojobs.com, bdrecruit.net, students.bd, bdjobs.com (NGO/Development category), and dohaj.com last
+- Original source only: never use a reposting board's page (dohaj.com, nextjobz, alokitojobs, bdrecruit, students.bd) as `url` or in `ref`. Link the employer's own careers page or circular, or the employer's Bdjobs advert (`https://jobs.bdjobs.com/jobdetails/?id=<n>`, ref `Ref: Bdjobs <n>`). If no original advert can be found, skip the job.
 
 ## Major NGO and INGO portals (check before the aggregators; added 14 Dec 2026)
 - BRAC: https://careers.brac.net/
@@ -90,6 +91,7 @@ If a link here no longer works, find the current one, use it, update this file a
 }
 ```
 - `sector`: one of the ids in `jobs.json` `sectors`.
+- `button`: always `"View advert"`. Every advert button on the site reads plain "View advert", never "View advert on <site>" or "Apply on <site>".
 
 ## Job pages and Google for Jobs (do this for every new job)
 A job with a `description` gets its own page at `/jobs/<slug>/` with schema.org JobPosting data. Since 15 December 2026 every job page and employer page is `noindex` and left out of the sitemap: the text is the employer's advert, published elsewhere first, and AdSense counted these pages as low-value duplicate content. The pages still help visitors, and the /jobs/ hub stays indexed. Revisit this only once AdSense has approved the site. For every new job, while the advert is open:
