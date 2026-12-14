@@ -30,7 +30,27 @@ export const TAG_INDEX_MIN = 5;
 export const THIN_WORDS = 250;
 export const postWords = (p) => (p.content || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 // Daily-count stories folded into a tracker page (p.tracker) are also kept out of search.
-export const isThin = (p) => !!p.tracker || postWords(p) < THIN_WORDS && !(p.categories || []).some((c) => ['analysis', 'devlens-special', 'research'].includes(c));
+const OWN_WORK = ['analysis', 'devlens-special', 'research'];
+export const isOwnWork = (p) => (p.categories || []).some((c) => OWN_WORK.includes(c));
+// AdSense "low value content" review (15 Dec 2026): Google judges the site by what it indexes, so these stay
+// readable for visitors but are kept out of search, sitemaps and ads:
+// - "Devlens pick" summaries of another outlet's column (p.pick, or the standard pick line in the text);
+// - press releases (p.releasedBy);
+// - news stories built on a single outside source, i.e. a retelling of one outlet's report.
+//   A news story is indexed once it draws on two or more outside sources (other outlets, the original
+//   report or dataset, an official statement), or when it is set to `"indexed": true` after an editor adds original work.
+const IGNORE_HOSTS = /(^|\.)(devlensbd\.org|devlensbd\.pages\.dev|wikimedia\.org|wikipedia\.org|creativecommons\.org|wordpress\.org)$/;
+export const outsideSources = (p) => new Set(((p.content || '').match(/href="https?:\/\/[^"]+"/g) || [])
+  .map((h) => { try { return new URL(h.slice(6, -1)).hostname.replace(/^www\./, ''); } catch { return ''; } })
+  .filter((h) => h && !IGNORE_HOSTS.test(h))).size;
+export const isPick = (p) => !!p.pick || /Devlens pick from/i.test(p.content || '');
+export const isThin = (p) => {
+  if (p.indexed === true) return false;
+  if (p.tracker || isPick(p) || p.releasedBy) return true;
+  if (isOwnWork(p)) return false;
+  if (p.author && !isPick(p)) return postWords(p) < THIN_WORDS; // original viewpoints written for Devlens
+  return postWords(p) < THIN_WORDS || outsideSources(p) < 2;
+};
 // `home.scheduledLead` ({from, slug, label, headline, summary, special}) takes over the lead at the first build after `from`.
 // The previous lead then becomes the main "Also today" item, and the old main item moves to the front of `plus`.
 const sl = home.scheduledLead;

@@ -3,6 +3,8 @@
 // Carries schema.org JobPosting so the role can appear in Google's job search.
 // Closed jobs (past deadline, or kept in jobs-closed.json) keep their address as a "This job has closed" page:
 // no apply button, no JobPosting data, not in site search or the sitemap, with open jobs from the same sector first.
+// All job pages are noindex (15 Dec 2026): their text is the employer's advert, already published elsewhere,
+// so Google counts it as duplicate content. The /jobs/ hub stays indexed.
 import Base from '../../layouts/Base.astro';
 import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, cleanJobHtml, jobPostingLd } from '../../lib/data.js';
 
@@ -39,7 +41,7 @@ let similar = openOthers.filter((x) => x.sector === j.sector).slice(0, closed ? 
 if (closed && similar.length < 6) similar = similar.concat(openOthers.filter((x) => !similar.includes(x)).slice(0, 6 - similar.length));
 const sourceHost = (() => { try { return new URL(j.url).hostname.replace(/^www\./, ''); } catch { return 'the original advert'; } })();
 ---
-<Base ads={false} searchType={closed ? undefined : 'Job'} searchDate={j.added} title={closed ? `Closed: ${j.title}, ${j.badge || j.org}` : `${j.title}, ${j.badge || j.org}`} description={closed ? `This ${j.title} job at ${j.org} has closed. See open NGO, UN and INGO jobs in Bangladesh on Devlens, updated every day.` : `${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Full job description and how to apply.`}>
+<Base ads={false} noindex searchType={closed ? undefined : 'Job'} searchDate={j.added} title={closed ? `Closed: ${j.title}, ${j.badge || j.org}` : `${j.title}, ${j.badge || j.org}`} description={closed ? `This ${j.title} job at ${j.org} has closed. See open NGO, UN and INGO jobs in Bangladesh on Devlens, updated every day.` : `${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Full job description and how to apply.`}>
   {!closed && j.deadline && <meta name="googlebot" slot="head" content={`unavailable_after: ${j.deadline}T23:59:00+06:00`} />}
   {!closed && <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />}
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />

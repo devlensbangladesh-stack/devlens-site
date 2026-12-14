@@ -79,8 +79,9 @@ const nav = [
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="Devlens Bangladesh" />
-  <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1808699527653627"
-     crossorigin="anonymous"></script>
+  {/* AdSense loader only on indexed pages that may carry ads, so Auto ads never run on noindex or no-ad pages. */}
+  {ads && !noindex && <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1808699527653627"
+     crossorigin="anonymous"></script>}
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />

@@ -41,6 +41,15 @@ Google is not indexing stories that read as a rewrite of one newspaper report (D
 - Wording, structure and headline of our own. Do not follow the source story paragraph by paragraph.
 If a story cannot meet this, fold it into a related story or the morning brief instead of publishing it alone.
 
+### What Google indexes (AdSense review, 15 Dec 2026)
+AdSense turned the site down for "low value content". `isThin()` in `src/lib/data.js` now keeps these pages readable but out of search, the sitemaps and ads:
+- News stories with fewer than two outside sources (links to devlensbd.org, Wikimedia and Wikipedia do not count). Meeting the two-source rule above is what gets a story indexed.
+- "Devlens pick" summaries of another outlet's column (`"pick": true`). Never use the outlet's own photo on a pick.
+- Press releases (`releasedBy`).
+- Tracker items and anything under 250 words.
+Analysis, Devlens Specials, Research Summaries and signed Viewpoints written for Devlens stay indexed. A story from Devlens's own reporting that has no outside links can be indexed with `"indexed": true`.
+Bylines: news stories show "By the Devlens news desk". Add `"editor": {"name": "...", "slug": "profile-page-slug"}` only when that person actually edited the story; never add a name to a story they did not work on.
+
 ## Analysis and Research Summary (800 to 1,200 words, morning run)
 - Title starts "Devlens Analysis:" or "Devlens Research Summary:", category `analysis`.
 - Research Summary sections: intro, The source, Where things stand (if useful), Finding 1..n, What it means for the development sector, Limits of the evidence, The bottom line, Sources.

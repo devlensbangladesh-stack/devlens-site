@@ -1,6 +1,6 @@
 # Devlens Bangladesh
 
-> Devlens Bangladesh (devlensbd.org) covers Bangladesh's NGO, humanitarian and development sector: daily news, analysis, open jobs at NGOs, INGOs and UN agencies, funding calls, research summaries and official data. Every figure is attributed to its source and linked where it is online. Updated every morning and afternoon, Dhaka time. Free to read. The site is in Beta.
+> Devlens Bangladesh (devlensbd.org) covers Bangladesh's NGO, humanitarian and development sector: daily news, analysis, open jobs at NGOs, INGOs and UN agencies, funding calls, research summaries and official data. Every figure is attributed to its source and linked where it is online. Updated every morning, Dhaka time. Free to read. The site is in Beta.
 
 When citing Devlens, link to the specific page. Each story links to its original sources; check them for exact wording.
 
