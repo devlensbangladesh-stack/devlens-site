@@ -29,7 +29,7 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - UNjobs.org Bangladesh (FHI 360, Winrock, Ipas, Heifer, IOM, Fred Hollows)
 - unvacancies.org (UNHCR, UN Women, World Bank)
 - Bangladesh NGO job boards (gap-fillers only, at most 3 new jobs a run in total; see Source priority): nextjobz.com.bd, alokitojobs.com, bdrecruit.net, students.bd, bdjobs.com (NGO/Development category), and dohaj.com last
-- Original source only: never use a reposting board's page (dohaj.com, nextjobz, alokitojobs, bdrecruit, students.bd) as `url` or in `ref`. Link the employer's own careers page or circular, or the employer's Bdjobs advert (`https://jobs.bdjobs.com/jobdetails/?id=<n>`, ref `Ref: Bdjobs <n>`). If no original advert can be found, skip the job.
+- Original source only: never use a reposting board's page (dohaj.com, nextjobz, alokitojobs, bdrecruit, students.bd) as `url` or in `ref`. Link the employer's own careers page or circular, or the employer's Bdjobs advert (`https://jobs.bdjobs.com/jobdetails/?id=<n>`, ref `Ref: Bdjobs <n>`). If no original advert can be found, skip the job. Exception: when the employer itself posted the job on a board (an employer account with applications taken on that board, as with Christian Service Society on Nextjobz), that board page is the original advert and may be used. An employer whose careers page only links out to a board (Dhaka Ahsania Mission links to alokitojobs) gets its own careers page as `url`.
 
 ## Major NGO and INGO portals (check before the aggregators; added 14 Dec 2026)
 - BRAC: https://careers.brac.net/
