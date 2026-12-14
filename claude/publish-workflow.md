@@ -39,6 +39,13 @@ The routine is also started by GitHub pull-request webhooks (a `<github-trigger-
 - Do not post to social media. Do not send emails. Send one push notification with the summary when something was published or failed.
 
 ## Funding page (src/data/pages/funding.json)
+- Sources to check for new calls on every run (owner request, 14 Dec 2026, for the first two):
+  - Embassy of Japan, Grant Assistance for Grass-Roots Human Security Projects (GGHSP): https://www.bd.emb-japan.go.jp/itpr_ja/11_000001_00181.html and the Embassy's What's New page https://www.bd.emb-japan.go.jp/itpr_en/ (new manual each December; advised submission date is 31 March each year).
+  - IKI Small Grants (German government, via GIZ): https://iki-small-grants.de/funding/ (new international calls, deadlines and eligibility).
+  - UNDP Bangladesh procurement notices: https://procurement-notices.undp.org/ (country: Bangladesh).
+  - World Bank procurement notices for Bangladesh projects: https://projects.worldbank.org/en/projects-operations/procurement?srce=both&countrycode_exact=BD
+  - UNGM notices for Bangladesh (UNICEF and other UN agencies): https://www.ungm.org/Public/Notice
+  - ADB calls and events, and WFP Innovation Accelerator challenges.
 - Status labels: OPEN, CLOSING SOON (deadline within 7 days), UPCOMING, CLOSED. The page has one section, "Open now"; add an "Upcoming" section only when there is an item for it. There is no "Recently closed" section.
 - Delete items past their deadline (the page also hides them on its own once the deadline passes). Update "Last checked: D Month YYYY."
 - Keep `home.json` `funding` and `pills.fundingOpen` in step.
