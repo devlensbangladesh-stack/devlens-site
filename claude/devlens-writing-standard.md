@@ -13,7 +13,8 @@ Devlens covers Bangladesh's development and NGO sector for people who work in it
 ## Fact checking
 - Read the original article (and the original report or press release when it is online) for every story.
 - Check names, titles, dates, figures, quotations and who said what.
-- Attribute every claim: "the board chairman told reporters", "Prothom Alo reported".
+- Attribute every claim to the person or primary source it comes from: "the board chairman said", "DGHS figures show", "according to the BIDS study".
+- Do not name the newspaper, TV channel or news site that carried the report in the story text (owner rule, 15 Dec 2026). No "Prothom Alo reported", "bdnews24.com reported", "told The Daily Star" or "according to a report in ...". News outlets go only in the `Sources` list at the end, in the present style. Primary sources (ministries, agencies, studies, NGOs, officials) are still named in the text.
 - If a claim comes from one side only (a statement, a protest group, an allegation), say so, and say if Devlens could not verify it.
 - If sources disagree on a figure, use the primary source (official, the speaker on record) and say which you used.
 - Leave out anything that cannot be verified.
