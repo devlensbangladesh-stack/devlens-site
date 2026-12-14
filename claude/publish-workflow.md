@@ -39,13 +39,33 @@ The routine is also started by GitHub pull-request webhooks (a `<github-trigger-
 - Do not post to social media. Do not send emails. Send one push notification with the summary when something was published or failed.
 
 ## Funding page (src/data/pages/funding.json)
-- Sources to check for new calls on every run (owner request, 14 Dec 2026, for the first two):
-  - Embassy of Japan, Grant Assistance for Grass-Roots Human Security Projects (GGHSP): https://www.bd.emb-japan.go.jp/itpr_ja/11_000001_00181.html and the Embassy's What's New page https://www.bd.emb-japan.go.jp/itpr_en/ (new manual each December; advised submission date is 31 March each year).
-  - IKI Small Grants (German government, via GIZ): https://iki-small-grants.de/funding/ (new international calls, deadlines and eligibility).
-  - UNDP Bangladesh procurement notices: https://procurement-notices.undp.org/ (country: Bangladesh).
-  - World Bank procurement notices for Bangladesh projects: https://projects.worldbank.org/en/projects-operations/procurement?srce=both&countrycode_exact=BD
-  - UNGM notices for Bangladesh (UNICEF and other UN agencies): https://www.ungm.org/Public/Notice
-  - ADB calls and events, and WFP Innovation Accelerator challenges.
+- Funding sources (owner request, 14 Dec 2026: follow these regularly and keep the funding page up to date). Add every new open call that organisations working in Bangladesh can apply for, with a link to the funder's own notice. Skip calls that are closed, invitation-only or not open to Bangladesh.
+  - Every run (new notices come most days):
+    - UNDP procurement notices, country Bangladesh: https://procurement-notices.undp.org/
+    - World Bank-financed procurement, Bangladesh: https://projects.worldbank.org/en/projects-operations/procurement?srce=both&countrycode_exact=BD
+    - UNGM notices for Bangladesh (UNICEF and other UN agencies): https://www.ungm.org/Public/Notice
+    - UN Partner Portal calls for expression of interest, Bangladesh (UNHCR, UNICEF, WFP, UNFPA): https://www.unpartnerportal.org
+    - UN Women Bangladesh calls for proposals: https://asiapacific.unwomen.org/en/programme-implementation
+  - Mondays (calls come a few times a year; also check on any run where a news story mentions a new call from one of them):
+    - Embassy of Japan, GGHSP: https://www.bd.emb-japan.go.jp/itpr_ja/11_000001_00181.html and What's New https://www.bd.emb-japan.go.jp/itpr_en/ (new manual each December; advised submission date 31 March each year; accepted all year).
+    - German Embassy Dhaka, Small-Scale Projects: https://dhaka.diplo.de (yearly call; the 2026 call closed 31 March).
+    - High Commission of Canada, Canada Fund for Local Initiatives (Bangladesh): https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/index.aspx?lang=eng
+    - Australian High Commission Dhaka, Direct Aid Program: https://bangladesh.embassy.gov.au
+    - U.S. Embassy Dhaka, Public Diplomacy notices: https://simpler.grants.gov (search "U.S. Mission to Bangladesh"). These fund public diplomacy, not general development work; say so in the note.
+    - EU Delegation to Bangladesh calls: https://www.eeas.europa.eu/delegations/bangladesh and the EU Funding & Tenders portal.
+    - Women's Peace and Humanitarian Fund, Bangladesh: https://wphfund.org/countries/bangladesh/
+    - UN Trust Fund to End Violence against Women: https://untf.unwomen.org/en/grant-giving/call-for-proposals
+    - UN Democracy Fund (yearly window, usually February): https://www.un.org/democracyfund/apply-for-funding
+    - UNDP Bangladesh, GEF Small Grants Programme: https://www.undp.org/bangladesh
+    - Commonwealth Foundation open grants call (yearly, usually September to October; Bangladesh eligible): https://commonwealthfoundation.com
+    - IKI Small Grants: https://iki-small-grants.de/funding/
+    - Start Fund Bangladesh alerts (member NGOs only; list an alert only if non-members can join as partners): https://startnetwork.org
+    - Elrha research and innovation calls: https://elrha.org/funding
+    - Manusher Jonno Foundation partner calls: https://www.manusherjonno.org/join-us/funding-opportunities/
+    - BRAC Climate Bridge Fund calls for concept notes: https://www.brac.net
+    - SAJIDA Foundation Climate Innovation Fund: https://sajida.org/sajidas-approach/catalysing-entrepreneurship/impact-partners/climate-innovation-fund
+    - ADB calls and events, and WFP Innovation Accelerator challenges: https://innovation.wfp.org/wfp-innovation-challenge
+  - If a source page will not load, note it in the run log and move on; do not list a call from an aggregator (fundsforNGOs, DevelopmentAid) until the funder's own page confirms it.
 - Status labels: OPEN, CLOSING SOON (deadline within 7 days), UPCOMING, CLOSED. The page has one section, "Open now"; add an "Upcoming" section only when there is an item for it. There is no "Recently closed" section.
 - Delete items past their deadline (the page also hides them on its own once the deadline passes). Update "Last checked: D Month YYYY."
 - Keep `home.json` `funding` and `pills.fundingOpen` in step.
