@@ -7,27 +7,28 @@ Code: `src/lib/social-card.js`. Posting rules: `claude/devlens-social.md`.
 ## Formats
 | Use | Size | Path |
 |---|---|---|
-| Photo post (Facebook, LinkedIn, Instagram) | 1080 x 1350 (4:5) | `/social/cards/portrait/<id>.png` |
+| Photo post (Facebook, LinkedIn, Instagram) | 1080 x 1080 (1:1, since 15 Dec 2026; was 4:5) | `/social/cards/portrait/<id>.png` (path kept for Make.com) |
 | Link preview (share page /s/<id>/, X) | 1200 x 628 (1.91:1) | `/social/cards/<id>.png` |
 
 Make.com posts the portrait card as the photo, with the post text as the caption.
 
-## Layout (current style, owner's instruction 14 Dec 2026)
-From the owner's "Big floods could hit Ganges-Brahmaputra basin every two years" reference card. Replaces the
+## Layout (current style, owner's instruction 14 Dec 2026, square from 15 Dec 2026)
+From the owner's "Big floods could hit Ganges-Brahmaputra basin every two years" reference card (square). Replaces the
 13 Dec dark green grain style.
 1. White background.
-2. Headline top-left: Manrope ExtraBold, 60 to 84 px portrait (36 to 50 landscape), at most 3 lines. The lines
+2. Headline top-left: Manrope ExtraBold, 54 to 70 px square (36 to 50 landscape), at most 3 lines. The lines
    alternate brand green `#10ad6d` and dark grey `#4a4f57` (line 1 green, line 2 grey, line 3 green). The code breaks
    the lines itself so each line can take its colour.
-3. Body under the headline in a narrow left column: the `card.summary` (story excerpt by default), Manrope 500, ink
+3. Body under the headline in a narrow left column: the `card.summary` (story excerpt by default), Manrope 400, 27 to 31 px
+   (steps down until the whole summary fits; cut on a whole sentence only as a last resort), ink
    `#1f2328`. Key phrases in ExtraBold: mark them with `**...**` in `card.summary`; with no marks, numbers and the
    unit after them are bolded (dates are not). Jobs and funding cards show up to 3 items with green bullets
    instead, each keeping its closing date whole.
-4. The photo in a large circle with a thick green ring, cut off by the right edge, plus a green band down the top
-   of the right edge.
+4. The photo in a large circle (900 px) with a thick green ring, low right, cut off by the right and bottom edges, plus
+   a green bar down the right edge that runs into the ring so the two read as the "d" of the logo.
 5. Bottom-left: the latest full-colour Devlens logo (`public/media/2026/12/devlens-logo.png`), then the date
-   (13 December 2026) and `devlensbd.org` in green.
-6. Photo credit small and grey at the bottom right.
+   (13 December 2026) and `www.devlensbd.org` in green.
+6. Photo credit small at the bottom right: white with a shadow on the photo (square card), grey on landscape.
 
 Landscape (1200x628) keeps the same parts: headline and body on the left, the circle on the right, logo with the
 date and domain in one row at the bottom left.

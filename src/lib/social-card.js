@@ -30,7 +30,7 @@ function fallbackPhoto(kind, date = '') {
   return { image: src, credit: creditLine(creditBySrc[src]) };
 }
 
-const W = 1200, H = 628;
+const W = 1200, H = 628, SQ = 1080;
 const C = { green: '#10ad6d', greenDark: '#0c7e4f', ink: '#0e1116', ink2: '#3b4450', muted: '#6b6f76', line: '#e7e7e1', sand: '#f4f4ef' };
 const ACCENT = { lead: '#10ad6d', news: '#c2410c', jobs: '#10ad6d', funding: '#b45309', research: '#10ad6d', story: '#10ad6d' };
 const PILL = { lead: 'LEAD STORY', news: 'IMPORTANT', jobs: 'JOBS', funding: 'FUNDING', research: 'RESEARCH', story: 'DEVLENS' };
@@ -39,6 +39,7 @@ const root = process.cwd();
 const font = (pkg, file) => fs.readFileSync(path.join(root, 'node_modules', '@fontsource', pkg, 'files', file));
 let fonts;
 const getFonts = () => fonts ||= [
+  { name: 'Manrope', data: font('manrope', 'manrope-latin-400-normal.woff'), weight: 400, style: 'normal' },
   { name: 'Manrope', data: font('manrope', 'manrope-latin-500-normal.woff'), weight: 500, style: 'normal' },
   { name: 'Manrope', data: font('manrope', 'manrope-latin-600-normal.woff'), weight: 600, style: 'normal' },
   { name: 'Manrope', data: font('manrope', 'manrope-latin-700-normal.woff'), weight: 700, style: 'normal' },
@@ -80,6 +81,10 @@ function photoData(src) {
   return `data:image/${ext};base64,${fs.readFileSync(file).toString('base64')}`;
 }
 
+// A hub post's first line can run long on LinkedIn ("..., each checked against the employer's own page"):
+// the card keeps the part before the first comma when the whole line is too long for three lines.
+const hubHeadline = (t) => { const s = t.replace(/\.$/, ''); const m = s.length > 62 && s.match(/,\s+(?=[a-z])/); return m ? s.slice(0, m.index) : s; };
+
 // What the card shows for one social.json post. A `card` object on the post overrides any field.
 export function cardFor(post) {
   const kind = /-lead-/.test(post.id) ? 'lead' : /-news-/.test(post.id) ? 'news'
@@ -102,8 +107,8 @@ export function cardFor(post) {
     // Hub pages: the first line is the headline; listed items (lines with a closing date) go underneath.
     card = {
       label: kind === 'jobs' ? 'NGO, INGO and UN jobs' : kind === 'funding' ? 'Grants and funding calls' : '',
-      headline: (lines[0] || 'Devlens Bangladesh').replace(/\.$/, ''),
-      items: lines.slice(1).filter((l) => /clos|deadline/i.test(l) && !/^https?:/.test(l)).slice(0, 4),
+      headline: hubHeadline(lines[0] || 'Devlens Bangladesh'),
+      items: lines.slice(1).filter((l) => /\b(closes|closing on|deadline)\b/i.test(l) && !/closing soon\s*:?\s*$/i.test(l) && !/^https?:/.test(l)).slice(0, 4),
       date: post.date,
     };
   }
@@ -163,36 +168,68 @@ function bodyWords(text) {
 }
 
 function tree(c, layout = 'landscape') {
-  const P = layout === 'portrait';
-  const Wd = P ? 1080 : W, Ht = P ? 1350 : H;
+  const P = layout === 'portrait'; // the photo-post card: square 1080x1080 since 15 Dec 2026 (route name kept for Make.com)
+  const Wd = P ? SQ : W, Ht = P ? SQ : H;
   const photo = photoData(c.image);
   const headline = cut(clean(c.headline).replace(/[:;,.]+$/, ''), 90);
   const items = (c.items || []).slice(0, 3);
-  const credit = c.credit ? cut(c.credit, P ? 60 : 56) : '';
+  const credit = c.credit ? cut(c.credit, P ? 64 : 56) : '';
   const date = c.date ? longDate(c.date) : '';
   const isGraphic = /^graphic/i.test(c.credit || '');
 
-  // Geometry. Portrait: headline across the top, body in a left column, circle bleeding off the right edge.
-  const pad = P ? 64 : 44;
-  const headW = P ? Wd - pad * 2 : 640;
-  const { size, lines } = fitHeadline(headline, P ? [84, 76, 68, 60] : [50, 44, 40, 36], headW);
-  const lh = Math.round(size * 1.08);
-  const headTop = P ? 70 : 38;
+  // Geometry. Square: headline across the top; short body in a narrow left column; a large ringed photo circle
+  // low right, cut off by the right and bottom edges; a green bar down the right edge meets the ring so the two
+  // read as the "d" of the logo; logo, date and web address bottom left.
+  const pad = P ? 62 : 44;
+  const barW = P ? 92 : 44;
+  const headW = P ? Wd - pad - barW - 28 : 640;
+  const { size, lines } = fitHeadline(headline, P ? [70, 64, 58, 54] : [50, 44, 40, 36], headW);
+  const lh = Math.round(size * 1.12);
+  const headTop = P ? 52 : 38;
   const headBottom = headTop + lines.length * lh;
   const ring = P ? 24 : 16;
-  const circTop = P ? Math.max(headBottom + 44, 300) : 30;
-  const D = P ? Math.min(880, Ht - 110 - circTop) : Ht - 30 - 46;
-  const circLeft = P ? Wd - D + Math.round(D * 0.2) : Wd - D + Math.round(D * 0.14);
-  const bodyTop = headBottom + (P ? 40 : 20);
-  const bodyW = P ? Math.min(circLeft - pad - 24, 440) : Math.min(circLeft - pad - 60, 440);
-  const bodySize = P ? 36 : 22;
-  const logoW = P ? 380 : 210, logoH = Math.round(logoW * 240 / 1108);
-  const footH = logoH + (P ? 16 + 34 + 34 : 0);
+  const D = P ? 900 : Ht - 30 - 46;
+  const circTop = P ? Math.max(headBottom + 46, 300) : 30;
+  const circLeft = P ? 392 : Wd - D + Math.round(D * 0.14);
+  const bodyTop = headBottom + (P ? 44 : 20);
+  const bodyW = P ? circLeft - pad - 26 : Math.min(circLeft - pad - 60, 440);
+  const bodyLh = 1.4;
+  const logoW = P ? 268 : 210, logoH = Math.round(logoW * 240 / 1108);
+  const footBottom = P ? 46 : 26;
+  const footH = P ? logoH + 12 + 30 * 2 : logoH;
+  const bodyAvail = Ht - footBottom - footH - 36 - bodyTop;
+  // Square card: the summary steps down from 31 to 27 px until it fits whole above the logo (estimated with a
+  // generous wrap factor), then is cut on a whole sentence only if it still cannot fit.
+  const rawSummary = clean(c.summary || '');
+  // Count wrapped lines the way satori breaks them: at spaces and after hyphens, regular weight about 0.9 of the
+  // ExtraBold widths used for headlines.
+  const wrapCount = (text, sz) => {
+    let n = 1, x = 0;
+    const space = Math.round(sz * 0.26);
+    for (const word of text.split(/\s+/).filter(Boolean)) {
+      const w = textW(word.replace(/\*/g, ""), sz) * 1.0;
+      if (w > bodyW) {
+        // Satori sets each word as its own box: a word wider than the column breaks at its hyphens on lines of its
+        // own, and the next word starts a fresh line.
+        let lines = 1, lx = 0;
+        for (const part of word.split(/(?<=-)/)) { const pw = textW(part.replace(/\*/g, ""), sz) * 1.0; if (lx > 0 && lx + pw > bodyW) { lines += 1; lx = pw; } else lx += pw; }
+        n += (x > 0 ? 1 : 0) + lines - 1 + 1; x = 0;
+        continue;
+      }
+      if (x > 0 && x + w > bodyW) { n += 1; x = w + space; } else x += w + space;
+    }
+    return x === 0 ? n - 1 : n;
+  };
+  // Widths are measured on the wide side, so the estimate matches or overshoots what satori sets.
+  const fits = (text, sz) => wrapCount(text, sz) * sz * bodyLh <= bodyAvail;
+  const bodySize = !P ? 22 : [31, 29, 27].find((sz) => fits(rawSummary, sz)) || 27;
+  // If it still does not fit at 27 px, drop whole sentences from the end (or, for one long sentence, words).
+  let summary = P ? rawSummary : cutSentence(rawSummary, 170);
+  for (let n = rawSummary.length; P && n > 40 && !fits(summary, bodySize); n -= 10) summary = cutSentence(rawSummary, n);
 
   const headEl = h('div', { position: 'absolute', left: pad, top: headTop, width: headW, flexDirection: 'column' },
-    lines.map((ln, i) => h('div', { color: i % 2 ? GREY : BRAND, fontFamily: 'Manrope', fontWeight: 800, fontSize: size, lineHeight: 1.08, letterSpacing: -0.5 }, ln)));
+    lines.map((ln, i) => h('div', { color: i % 2 ? GREY : BRAND, fontFamily: 'Manrope', fontWeight: 800, fontSize: size, lineHeight: 1.12, letterSpacing: -0.6 }, ln)));
 
-  const summary = cutSentence(clean(c.summary || ''), P ? 200 : 170);
   // A listed item keeps its closing date whole: "Who: what" is shortened, " · Closes 17 Dec" never is.
   const fitItem = (t, max) => {
     const m = clean(t).match(/^(.*?)[.,;]?\s*((?:closes|deadline)[^.]*)\.?$/i);
@@ -201,32 +238,38 @@ function tree(c, layout = 'landscape') {
     return cut(m[1].trim(), Math.max(12, max - tail.length)) + tail;
   };
   const bodyEl = items.length
-    ? h('div', { flexDirection: 'column', gap: P ? 18 : 8 },
-      items.map((t) => h('div', { fontSize: bodySize - (P ? 4 : 3), color: INK, fontWeight: 600, lineHeight: 1.3, gap: 12, alignItems: 'flex-start' },
-        h('div', { width: P ? 12 : 8, height: P ? 12 : 8, borderRadius: 6, background: BRAND, flexShrink: 0, marginTop: P ? 13 : 7 }), fitItem(t, P ? 80 : 84))))
-    : summary ? h('div', { flexWrap: 'wrap', fontSize: bodySize, lineHeight: 1.3, color: INK },
-      bodyWords(summary).map(([w, b]) => h('span', { fontWeight: b ? 800 : 500, marginRight: Math.round(bodySize * 0.26) }, w))) : null;
+    ? h('div', { flexDirection: 'column', gap: P ? 16 : 8 },
+      items.map((t) => h('div', { fontSize: bodySize - (P ? 5 : 3), color: INK, fontWeight: 600, lineHeight: 1.28, gap: 10, alignItems: 'flex-start' },
+        h('div', { width: P ? 11 : 8, height: P ? 11 : 8, borderRadius: 6, background: BRAND, flexShrink: 0, marginTop: P ? 11 : 7 }), fitItem(t, P ? 76 : 84))))
+    : summary ? h('div', { flexWrap: 'wrap', fontSize: bodySize, lineHeight: bodyLh, color: INK },
+      bodyWords(summary).map(([w, b]) => h('span', { fontWeight: b ? 800 : 400, marginRight: Math.round(bodySize * 0.26) }, w))) : null;
 
+  const inner = D - ring * 2;
+  const creditInside = P && credit && !isGraphic;
   const circle = h('div', { position: 'absolute', left: circLeft, top: circTop, width: D, height: D, borderRadius: D / 2, background: BRAND, padding: ring },
-    h('div', { width: D - ring * 2, height: D - ring * 2, borderRadius: (D - ring * 2) / 2, overflow: 'hidden', background: '#dfe7e3' },
-      photo ? img(photo, { width: D - ring * 2, height: D - ring * 2, objectFit: isGraphic ? 'contain' : 'cover' }) : null));
-  // The green band down the top of the right edge, joining the ring as in the reference.
-  const band = h('div', { position: 'absolute', right: 0, top: 0, width: P ? 70 : 44, height: circTop + Math.round(D * 0.3), background: BRAND });
+    h('div', { width: inner, height: inner, borderRadius: inner / 2, overflow: 'hidden', background: '#dfe7e3' },
+      photo ? img(photo, { width: inner, height: inner, objectFit: isGraphic ? 'contain' : 'cover' }) : null));
+  // The bar runs from the top of the right edge into the ring.
+  const band = h('div', { position: 'absolute', right: 0, top: 0, width: barW, height: P ? circTop + 220 : circTop + Math.round(D * 0.3), background: BRAND });
 
-  const foot = h('div', { position: 'absolute', left: pad, bottom: P ? 56 : 26, flexDirection: P ? 'column' : 'row', alignItems: P ? 'flex-start' : 'center', gap: P ? 0 : 18 },
+  const web = P ? 'www.devlensbd.org' : 'devlensbd.org';
+  const foot = h('div', { position: 'absolute', left: pad, bottom: footBottom, flexDirection: P ? 'column' : 'row', alignItems: P ? 'flex-start' : 'center', gap: P ? 0 : 18 },
     img(getLogo(), { width: logoW, height: logoH }),
-    h('div', { flexDirection: 'column', marginTop: P ? 16 : 0 },
-      date ? h('div', { fontSize: P ? 28 : 16, fontWeight: 600, color: GREY }, date) : null,
-      h('div', { fontSize: P ? 28 : 16, fontWeight: 800, color: BRAND }, 'devlensbd.org')));
-  const creditEl = credit ? h('div', { position: 'absolute', right: P ? 40 : 24, bottom: P ? 30 : 10, fontSize: P ? 20 : 12, fontWeight: 500, color: CREDIT }, credit) : null;
+    h('div', { flexDirection: 'column', marginTop: P ? 12 : 0 },
+      date ? h('div', { fontSize: P ? 25 : 16, fontWeight: 600, color: GREY, lineHeight: 1.2 }, date) : null,
+      h('div', { fontSize: P ? 25 : 16, fontWeight: 800, color: BRAND, lineHeight: 1.2 }, web)));
+  // Square card: the credit sits on the photo, bottom right, in small white type with a soft shadow.
+  const creditEl = !credit ? null : creditInside
+    ? h('div', { position: 'absolute', right: 36, bottom: 22, fontSize: 17, fontWeight: 600, color: '#ffffff', textShadow: '0 1px 4px rgba(0,0,0,0.85)' }, credit)
+    : h('div', { position: 'absolute', right: P ? 36 : 24, bottom: P ? 22 : 10, fontSize: P ? 17 : 12, fontWeight: 500, color: CREDIT }, credit);
 
-  const bodyBox = bodyEl ? h('div', { position: 'absolute', left: pad, top: bodyTop, width: bodyW, maxHeight: Ht - bodyTop - footH - (P ? 110 : 50), overflow: 'hidden' }, bodyEl) : null;
+  const bodyBox = bodyEl ? h('div', { position: 'absolute', left: pad, top: bodyTop, width: bodyW, maxHeight: Ht - bodyTop - footH - footBottom - 30, overflow: 'hidden' }, bodyEl) : null;
   return h('div', { position: 'relative', width: Wd, height: Ht, background: '#ffffff', fontFamily: 'Manrope', overflow: 'hidden' },
     band, circle, headEl, bodyBox, foot, creditEl);
 }
 
 export async function renderCard(post, layout = 'landscape') {
-  const [w, hh] = layout === 'portrait' ? [1080, 1350] : [W, H];
+  const [w, hh] = layout === 'portrait' ? [SQ, SQ] : [W, H];
   const svg = await satori(tree(cardFor(post), layout), { width: w, height: hh, fonts: getFonts() });
   return new Resvg(svg, { fitTo: { mode: 'width', value: w } }).render().asPng();
 }

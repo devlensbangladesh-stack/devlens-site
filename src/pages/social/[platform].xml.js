@@ -31,7 +31,11 @@ export function GET({ params, site }) {
       // the card image is also given as the enclosure for modules that post a photo.
       const share = new URL(`/s/${p.id}/`, site).href;
       const card = new URL(`/social/cards/${p.id}.png`, site).href;
-      const text = p.text.split(p.url).join(share);
+      // Facebook (owner's instruction, 15 Dec 2026): no link in the caption; Make.com posts the <link> as the
+      // first comment. LinkedIn keeps the link in the post text.
+      const text = params.platform === 'facebook'
+        ? p.text.split('\n').filter((l) => !l.includes(p.url) && !/^https?:\/\/\S+$/.test(l.trim())).join('\n')
+        : p.text.split(p.url).join(share);
       return `<item><title>${esc(p.text.split('\n')[0].slice(0, 120))}</title><link>${esc(share)}</link><guid isPermaLink="false">${esc(p.id)}</guid><pubDate>${pubDate(p, params.platform).toUTCString()}</pubDate><description>${esc(text)}</description><enclosure url="${esc(card)}" type="image/png" length="0" /><media:content url="${esc(card)}" medium="image" type="image/png" width="1200" height="628" /></item>`;
     })
     .join('');
