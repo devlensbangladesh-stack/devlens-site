@@ -113,44 +113,86 @@ export function cardFor(post) {
   return out;
 }
 
-// Brand colours and the white logo shared by both card layouts (see the style note above tree()).
-const DG = '#0b3d2e', GOLD = '#f2c94c';
+// Card style (owner's instruction, 14 Dec 2026, from the "Big floods could hit Ganges-Brahmaputra basin" reference):
+// a white card; a bold sans headline top-left whose lines alternate green and dark grey; a short body under it with
+// the key phrases in bold; the photo in a large circle with a thick green ring, cut off by the right edge; and the
+// latest full-colour Devlens logo bottom-left with the date and devlensbd.org under it. The photo credit sits small
+// at the bottom right. Portrait 1080x1350 is the photo post; landscape 1200x628 is the link preview.
+const INK = '#1f2328', GREY = '#4a4f57', BRAND = '#10ad6d', CREDIT = '#7a7f86';
 let logo;
-const getLogo = () => logo ||= `data:image/png;base64,${fs.readFileSync(path.join(root, 'public/media/2026/12/devlens-logo-white.png')).toString('base64')}`;
-const KICK = { lead: 'Lead story', news: 'Important', jobs: 'Jobs', funding: 'Funding', story: 'Devlens' };
-const CTA = { jobs: 'See all jobs', funding: 'See all calls' };
+const getLogo = () => logo ||= `data:image/png;base64,${fs.readFileSync(path.join(root, 'public/media/2026/12/devlens-logo.png')).toString('base64')}`;
 
-function headlineWords(text, highlight, size, align = 'left') {
-  const hl = (highlight || text.split(/\s+/)[0] || '').trim();
-  const lead = hl && text.startsWith(hl) ? hl : '';
-  const rest = lead ? text.slice(lead.length).trim() : text;
-  const words = [...(lead ? lead.split(/\s+/).map((w) => [w, GOLD]) : []), ...rest.split(/\s+/).filter(Boolean).map((w) => [w, '#fff'])];
-  return h('div', { flexWrap: 'wrap', justifyContent: align === 'center' ? 'center' : 'flex-start', fontFamily: 'Serif', fontSize: size, lineHeight: 1.1, fontWeight: 700, letterSpacing: -0.5 },
-    words.map(([w, color]) => h('span', { color, marginRight: Math.round(size * 0.21) }, w)));
+// Rough advance widths (in em) for Manrope ExtraBold, used to break the headline into lines so each line can take
+// its own colour. Kept on the wide side; a line that still runs long simply wraps inside its own colour.
+const charW = (ch) => (ch === ' ' ? 0.26 : /[iljI.,:;!'|]/.test(ch) ? 0.3 : /[ftr\-]/.test(ch) ? 0.42 : /[mwMW%]/.test(ch) ? 0.92
+  : /[A-Z]/.test(ch) ? 0.72 : /[0-9]/.test(ch) ? 0.64 : 0.6);
+const textW = (s, size) => [...s].reduce((a, ch) => a + charW(ch), 0) * size;
+function breakLines(text, size, width) {
+  const out = [];
+  for (const w of text.split(/\s+/).filter(Boolean)) {
+    const last = out[out.length - 1];
+    if (last && textW(last + ' ' + w, size) <= width) out[out.length - 1] = last + ' ' + w;
+    else out.push(w);
+  }
+  return out;
+}
+// The biggest size (from the list) that sets the headline in at most 3 lines.
+function fitHeadline(text, sizes, width) {
+  for (const s of sizes) { const lines = breakLines(text, s, width); if (lines.length <= 3) return { size: s, lines }; }
+  const s = sizes[sizes.length - 1];
+  return { size: s, lines: breakLines(text, s, width) };
 }
 
-// Card style (owner's instruction, 13 Dec 2026, from a news-outlet reference card): a dark green grain background,
-// the white Devlens logo centred at the top, the kind pill, a large centred white serif headline (first word or
-// `card.highlight` in gold), a short green rule, the photo set in a light sand mat, and a bottom line with
-// devlensbd.org and the date on the left and the photo credit on the right. No summary on the card: the caption
-// carries the detail. Portrait 1080x1350 is the photo post; landscape 1200x628 is the link preview.
-const SAND = '#f4f1e8';
-const grain = {};
-const getGrain = (k) => grain[k] ||= `data:image/jpeg;base64,${fs.readFileSync(path.join(root, `public/media/brand/card-grain-${k}.jpg`)).toString('base64')}`;
+// Body text: `**bold**` marks key phrases; with no marks, numbers (and the unit after them) are bolded.
+const UNIT = /^(crore|lakh|million|billion|percent|per|years?|months?|days?|people|deaths|doctors|times)\b/i;
+function bodyWords(text) {
+  const marked = /\*\*/.test(text);
+  const words = [];
+  text.split(/(\*\*[^*]+\*\*)/).filter(Boolean).forEach((part) => {
+    const bold = marked && /^\*\*.*\*\*$/.test(part);
+    part.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).forEach((w) => words.push([w, bold]));
+  });
+  if (!marked) words.forEach((wd, i) => {
+    const next = words[i + 1] ? words[i + 1][0] : '';
+    if (/^\d{1,2}$/.test(wd[0]) && /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/.test(next)) return; // dates stay plain
+    if (/\d/.test(wd[0])) wd[1] = true;
+    else if (i && /\d/.test(words[i - 1][0]) && UNIT.test(wd[0])) wd[1] = true;
+    else if (/^Tk$/i.test(wd[0]) && words[i + 1] && /\d/.test(words[i + 1][0])) wd[1] = true;
+  });
+  return words;
+}
 
 function tree(c, layout = 'landscape') {
   const P = layout === 'portrait';
   const Wd = P ? 1080 : W, Ht = P ? 1350 : H;
   const photo = photoData(c.image);
-  const headline = cut(clean(c.headline).replace(/[:;,.]+$/, ''), P ? 100 : 90);
-  const n = headline.length;
+  const headline = cut(clean(c.headline).replace(/[:;,.]+$/, ''), 90);
   const items = (c.items || []).slice(0, 3);
-  const kick = cut(c.label || KICK[c.kind] || 'Devlens', 40);
-  const credit = c.credit ? cut(c.credit, P ? 62 : 58) : '';
+  const credit = c.credit ? cut(c.credit, P ? 60 : 56) : '';
   const date = c.date ? longDate(c.date) : '';
-  const bgStyle = { backgroundColor: '#0b3d2e', backgroundImage: `url(${getGrain(P ? 'portrait' : 'landscape')})`, backgroundSize: `${Wd}px ${Ht}px` };
-  const pill = h('div', { background: C.green, color: C.ink, fontSize: P ? 20 : 14, fontWeight: 800, letterSpacing: 1.6, textTransform: 'uppercase', padding: P ? '8px 18px' : '5px 12px', borderRadius: 999 }, kick);
-  const rule = h('div', { width: P ? 120 : 84, height: P ? 7 : 5, background: C.green, borderRadius: 2 });
+  const isGraphic = /^graphic/i.test(c.credit || '');
+
+  // Geometry. Portrait: headline across the top, body in a left column, circle bleeding off the right edge.
+  const pad = P ? 64 : 44;
+  const headW = P ? Wd - pad * 2 : 640;
+  const { size, lines } = fitHeadline(headline, P ? [84, 76, 68, 60] : [50, 44, 40, 36], headW);
+  const lh = Math.round(size * 1.08);
+  const headTop = P ? 70 : 38;
+  const headBottom = headTop + lines.length * lh;
+  const ring = P ? 24 : 16;
+  const circTop = P ? Math.max(headBottom + 44, 300) : 30;
+  const D = P ? Math.min(880, Ht - 110 - circTop) : Ht - 30 - 46;
+  const circLeft = P ? Wd - D + Math.round(D * 0.2) : Wd - D + Math.round(D * 0.14);
+  const bodyTop = headBottom + (P ? 40 : 20);
+  const bodyW = P ? Math.min(circLeft - pad - 24, 440) : Math.min(circLeft - pad - 60, 440);
+  const bodySize = P ? 36 : 22;
+  const logoW = P ? 380 : 210, logoH = Math.round(logoW * 240 / 1108);
+  const footH = logoH + (P ? 16 + 34 + 34 : 0);
+
+  const headEl = h('div', { position: 'absolute', left: pad, top: headTop, width: headW, flexDirection: 'column' },
+    lines.map((ln, i) => h('div', { color: i % 2 ? GREY : BRAND, fontFamily: 'Manrope', fontWeight: 800, fontSize: size, lineHeight: 1.08, letterSpacing: -0.5 }, ln)));
+
+  const summary = cutSentence(clean(c.summary || ''), P ? 200 : 170);
   // A listed item keeps its closing date whole: "Who: what" is shortened, " · Closes 17 Dec" never is.
   const fitItem = (t, max) => {
     const m = clean(t).match(/^(.*?)[.,;]?\s*((?:closes|deadline)[^.]*)\.?$/i);
@@ -158,46 +200,29 @@ function tree(c, layout = 'landscape') {
     const tail = ' · ' + m[2].trim();
     return cut(m[1].trim(), Math.max(12, max - tail.length)) + tail;
   };
-  const itemList = items.length ? h('div', { flexDirection: 'column', gap: P ? 12 : 7, alignItems: 'flex-start' },
-    items.map((t) => h('div', { fontSize: P ? 24 : 16, color: '#e7f4ef', fontWeight: 600, alignItems: 'center', gap: 12 },
-      h('div', { width: 8, height: 8, borderRadius: 4, background: GOLD, flexShrink: 0 }), fitItem(t, P ? 66 : 52)))) : null;
-  const domain = h('div', { alignItems: 'center', gap: 14 },
-    h('div', { fontSize: P ? 26 : 18, fontWeight: 800, color: C.green }, 'devlensbd.org'),
-    date ? h('div', { width: 2, height: P ? 22 : 16, background: 'rgba(255,255,255,0.35)' }) : null,
-    date ? h('div', { fontSize: P ? 24 : 16, fontWeight: 600, color: '#cfe3db' }, date) : null);
-  const creditEl = credit ? h('div', { fontSize: P ? 18 : 12, fontWeight: 500, color: '#b9d3c9' }, credit) : null;
-  const mat = (w, hh) => h('div', { width: w, height: hh, background: SAND, padding: P ? 16 : 12, flexShrink: 0, boxShadow: '0 12px 30px rgba(0,0,0,0.35)' },
-    photo ? img(photo, { width: w - (P ? 32 : 24), height: hh - (P ? 32 : 24), objectFit: /^graphic/i.test(c.credit || '') ? 'contain' : 'cover' }) : null);
+  const bodyEl = items.length
+    ? h('div', { flexDirection: 'column', gap: P ? 18 : 8 },
+      items.map((t) => h('div', { fontSize: bodySize - (P ? 4 : 3), color: INK, fontWeight: 600, lineHeight: 1.3, gap: 12, alignItems: 'flex-start' },
+        h('div', { width: P ? 12 : 8, height: P ? 12 : 8, borderRadius: 6, background: BRAND, flexShrink: 0, marginTop: P ? 13 : 7 }), fitItem(t, P ? 80 : 84))))
+    : summary ? h('div', { flexWrap: 'wrap', fontSize: bodySize, lineHeight: 1.3, color: INK },
+      bodyWords(summary).map(([w, b]) => h('span', { fontWeight: b ? 800 : 500, marginRight: Math.round(bodySize * 0.26) }, w))) : null;
 
-  if (P) {
-    const size = n <= 40 ? 84 : n <= 65 ? 72 : 62;
-    // Estimate how many lines the centred headline takes, so the photo sits just under the rule (or the list).
-    const lines = Math.max(1, Math.ceil((n * size * 0.56) / (Wd - 160)));
-    const textBottom = 64 + 74 + 40 + 40 + 22 + Math.round(lines * size * 1.1) + 30 + 7 + (items.length ? 26 + items.length * 41 : 0);
-    const top = h('div', { flexDirection: 'column', alignItems: 'center', width: Wd, padding: '64px 70px 0', gap: 0 },
-      img(getLogo(), { width: 340, height: 74 }),
-      h('div', { marginTop: 40 }, pill),
-      h('div', { marginTop: 22, width: Wd - 140, justifyContent: 'center' }, headlineWords(headline, c.highlight, size, 'center')),
-      h('div', { marginTop: 30 }, rule),
-      itemList ? h('div', { marginTop: 26 }, itemList) : null);
-    const bottom = h('div', { position: 'absolute', left: 54, right: 54, bottom: 34, justifyContent: 'space-between', alignItems: 'center' }, domain, creditEl);
-    const matTop = Math.min(Math.max(textBottom + 54, 520), 800);
-    return h('div', { position: 'relative', width: Wd, height: Ht, ...bgStyle, fontFamily: 'Manrope', flexDirection: 'column' },
-      top,
-      h('div', { position: 'absolute', left: 54, top: matTop }, mat(Wd - 108, Ht - matTop - 110)),
-      bottom);
-  }
-  const size = n <= 40 ? 50 : n <= 65 ? 42 : 36;
-  const left = h('div', { flexDirection: 'column', width: 640, height: Ht, padding: '44px 48px 36px' },
-    img(getLogo(), { width: 230, height: 50 }),
-    h('div', { marginTop: 26 }, pill),
-    h('div', { marginTop: 14 }, headlineWords(headline, c.highlight, size, 'left')),
-    h('div', { marginTop: 20 }, rule),
-    itemList ? h('div', { marginTop: 18 }, itemList) : null,
-    h('div', { marginTop: 'auto' }, domain));
-  const right = h('div', { flexDirection: 'column', width: Wd - 640, height: Ht, padding: '40px 40px 30px 0', gap: 12 },
-    mat(Wd - 680, Ht - 104), creditEl ? h('div', { justifyContent: 'flex-end' }, creditEl) : null);
-  return h('div', { position: 'relative', width: Wd, height: Ht, ...bgStyle, fontFamily: 'Manrope' }, left, right);
+  const circle = h('div', { position: 'absolute', left: circLeft, top: circTop, width: D, height: D, borderRadius: D / 2, background: BRAND, padding: ring },
+    h('div', { width: D - ring * 2, height: D - ring * 2, borderRadius: (D - ring * 2) / 2, overflow: 'hidden', background: '#dfe7e3' },
+      photo ? img(photo, { width: D - ring * 2, height: D - ring * 2, objectFit: isGraphic ? 'contain' : 'cover' }) : null));
+  // The green band down the top of the right edge, joining the ring as in the reference.
+  const band = h('div', { position: 'absolute', right: 0, top: 0, width: P ? 70 : 44, height: circTop + Math.round(D * 0.3), background: BRAND });
+
+  const foot = h('div', { position: 'absolute', left: pad, bottom: P ? 56 : 26, flexDirection: P ? 'column' : 'row', alignItems: P ? 'flex-start' : 'center', gap: P ? 0 : 18 },
+    img(getLogo(), { width: logoW, height: logoH }),
+    h('div', { flexDirection: 'column', marginTop: P ? 16 : 0 },
+      date ? h('div', { fontSize: P ? 28 : 16, fontWeight: 600, color: GREY }, date) : null,
+      h('div', { fontSize: P ? 28 : 16, fontWeight: 800, color: BRAND }, 'devlensbd.org')));
+  const creditEl = credit ? h('div', { position: 'absolute', right: P ? 40 : 24, bottom: P ? 30 : 10, fontSize: P ? 20 : 12, fontWeight: 500, color: CREDIT }, credit) : null;
+
+  const bodyBox = bodyEl ? h('div', { position: 'absolute', left: pad, top: bodyTop, width: bodyW, maxHeight: Ht - bodyTop - footH - (P ? 110 : 50), overflow: 'hidden' }, bodyEl) : null;
+  return h('div', { position: 'relative', width: Wd, height: Ht, background: '#ffffff', fontFamily: 'Manrope', overflow: 'hidden' },
+    band, circle, headEl, bodyBox, foot, creditEl);
 }
 
 export async function renderCard(post, layout = 'landscape') {

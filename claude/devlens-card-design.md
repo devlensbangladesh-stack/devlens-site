@@ -12,21 +12,29 @@ Code: `src/lib/social-card.js`. Posting rules: `claude/devlens-social.md`.
 
 Make.com posts the portrait card as the photo, with the post text as the caption.
 
-## Layout (portrait)
-1. Background: Devlens dark green `#0b3d2e` with a fine grain texture (`public/media/brand/card-grain-*.jpg`).
-2. White Devlens logo, centred, 64 px from the top.
-3. Kind pill: green `#10ad6d`, ink text, uppercase, letter-spaced (LEAD STORY, the sector, JOBS, FUNDING, RESEARCH).
-4. Headline: Source Serif 4 Bold, white, centred, 62 to 84 px. The first word (or `card.highlight`) is gold `#f2c94c`.
-5. A short green rule (120 x 7 px) under the headline.
-6. Jobs and funding only: up to 3 items with gold bullets. Each item keeps its closing date whole.
-7. The photo in a light sand mat (`#f4f1e8`, 16 px border, soft shadow), filling the space down to the bottom line.
-8. Bottom line: `devlensbd.org` in green and the date on the left; the photo credit on the right.
+## Layout (current style, owner's instruction 14 Dec 2026)
+From the owner's "Big floods could hit Ganges-Brahmaputra basin every two years" reference card. Replaces the
+13 Dec dark green grain style.
+1. White background.
+2. Headline top-left: Manrope ExtraBold, 60 to 84 px portrait (36 to 50 landscape), at most 3 lines. The lines
+   alternate brand green `#10ad6d` and dark grey `#4a4f57` (line 1 green, line 2 grey, line 3 green). The code breaks
+   the lines itself so each line can take its colour.
+3. Body under the headline in a narrow left column: the `card.summary` (story excerpt by default), Manrope 500, ink
+   `#1f2328`. Key phrases in ExtraBold: mark them with `**...**` in `card.summary`; with no marks, numbers and the
+   unit after them are bolded (dates are not). Jobs and funding cards show up to 3 items with green bullets
+   instead, each keeping its closing date whole.
+4. The photo in a large circle with a thick green ring, cut off by the right edge, plus a green band down the top
+   of the right edge.
+5. Bottom-left: the latest full-colour Devlens logo (`public/media/2026/12/devlens-logo.png`), then the date
+   (13 December 2026) and `devlensbd.org` in green.
+6. Photo credit small and grey at the bottom right.
 
-Landscape keeps the same parts: text column on the left, the framed photo on the right.
+Landscape (1200x628) keeps the same parts: headline and body on the left, the circle on the right, logo with the
+date and domain in one row at the bottom left.
 
 ## Words
-- Headline: one fact, under about 45 characters, sentence case, no full stop, no colon at the end.
-- No summary on the card. The caption carries the detail.
+- Headline: one fact, sentence case, no full stop, no colon at the end. Up to about 65 characters fits in 3 lines.
+- Body: one or two sentences, under about 200 characters. Bold only the 1 to 3 phrases that carry the story.
 - British English, numerals for all numbers, dates as 12 December 2026.
 - Every fact must be on the linked Devlens page. Never add facts from memory.
 
@@ -41,5 +49,5 @@ Landscape keeps the same parts: text column on the left, the framed photo on the
 
 ## Quality check before publishing a change
 - Render at least: a lead story, a short-headline stat card, a three-line headline, a jobs card, a funding card.
-- Nothing overlaps or is cut mid-word; the photo starts below the rule or list; the credit fits on one line.
+- Nothing overlaps or is cut mid-word; the body stays clear of the circle and above the logo; the credit fits on one line.
 - Text is readable on a phone at about 40% size.
