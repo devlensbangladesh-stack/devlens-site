@@ -5,6 +5,15 @@ import social from '../../data/social.json';
 import { dhakaToday } from '../../lib/data.js';
 
 const PLATFORMS = ['linkedin', 'facebook'];
+// Posting slots (owner's instruction, 14 Dec 2026: spread the day's posts, never all at once). Make.com takes one
+// item per run, oldest pubDate first, and runs through the day, so each post gets its own Dhaka time. The order is
+// lead, important news, rhythm post, then the Friday funding or Saturday research post. A post can set `time`
+// ("HH:MM", Dhaka) to choose its own slot. Distinct times also keep Make from treating two items as one.
+const SLOTS = { facebook: ['09:00', '13:00', '17:00', '21:00'], linkedin: ['09:00', '12:00', '15:00', '18:00'] };
+const ORDER = (id) => (/-lead-/.test(id) ? 0 : /-news-/.test(id) ? 1 : /-(funding|research)-/.test(id) ? 3 : 2);
+// Posts up to 14 Dec 2026 keep the old single 10:00 stamp, so Make never sees an already-posted item as newer.
+const slotTime = (p, platform) => (p.date <= '2026-12-14' ? '10:00' : p.time || SLOTS[platform][ORDER(p.id)]);
+const pubDate = (p, platform) => new Date(`${p.date}T${slotTime(p, platform)}:00+06:00`);
 const esc = (s = '') => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export function getStaticPaths() {
@@ -15,7 +24,7 @@ export function GET({ params, site }) {
   const today = dhakaToday();
   const items = (social.posts || [])
     .filter((p) => p.platform === params.platform && p.id && p.text && p.url && p.date <= today)
-    .sort((a, b) => b.date.localeCompare(a.date))
+    .sort((a, b) => pubDate(b, params.platform) - pubDate(a, params.platform))
     .slice(0, 20)
     .map((p) => {
       // Each post links to its share page (/s/<id>/), whose link preview is the post's Devlens card;
@@ -23,7 +32,7 @@ export function GET({ params, site }) {
       const share = new URL(`/s/${p.id}/`, site).href;
       const card = new URL(`/social/cards/${p.id}.png`, site).href;
       const text = p.text.split(p.url).join(share);
-      return `<item><title>${esc(p.text.split('\n')[0].slice(0, 120))}</title><link>${esc(share)}</link><guid isPermaLink="false">${esc(p.id)}</guid><pubDate>${new Date(p.date + 'T10:00:00+06:00').toUTCString()}</pubDate><description>${esc(text)}</description><enclosure url="${esc(card)}" type="image/png" length="0" /><media:content url="${esc(card)}" medium="image" type="image/png" width="1200" height="628" /></item>`;
+      return `<item><title>${esc(p.text.split('\n')[0].slice(0, 120))}</title><link>${esc(share)}</link><guid isPermaLink="false">${esc(p.id)}</guid><pubDate>${pubDate(p, params.platform).toUTCString()}</pubDate><description>${esc(text)}</description><enclosure url="${esc(card)}" type="image/png" length="0" /><media:content url="${esc(card)}" medium="image" type="image/png" width="1200" height="628" /></item>`;
     })
     .join('');
   const self = new URL(`/social/${params.platform}.xml`, site);
