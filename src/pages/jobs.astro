@@ -14,6 +14,8 @@ const weekOut = new Date(Date.parse(today) + 7 * 86400000).toISOString().slice(0
 const divisionList = [...DIVISIONS.map(([id, name]) => ({ id, name })), { id: 'nationwide', name: 'Anywhere in Bangladesh' }]
   .map((d) => ({ ...d, n: jobs.filter((j) => divisionsOf(j.location).includes(d.id)).length }));
 const year = today.slice(0, 4);
+const yesterday = new Date(Date.parse(today) - 86400000).toISOString().slice(0, 10);
+const fresh = jobs.filter((j) => j.added && j.added >= yesterday).sort((a, b) => b.added.localeCompare(a.added) || a.org.localeCompare(b.org));
 const employers = employerGroups(today);
 const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 ---
@@ -29,6 +31,7 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
         <div><strong data-stat="orgs">{orgs}</strong><span>hiring organisations</span></div>
       </div>
       <div class="actions">
+        <a class="btn btn-green" href="#new-jobs">Show new jobs <span data-stat="new">({fresh.length})</span></a>
         <a class="btn btn-green" href="#closing-soon">See what closes soon</a>
         <a class="btn btn-ghost" style="padding:13px 24px;font-size:15px" href="#job-alerts">Get new jobs by email</a>
       </div>
@@ -37,7 +40,7 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
 
     {employers.length > 0 && (
       <section id="by-employer" style="margin-bottom:36px">
-        <h2 style="font-size:22px;font-weight:800">Job circulars by employer</h2>
+        <h2 style="font-size:22px;font-weight:800">Top employers</h2>
         <p style="color:#6b6f76;margin:0 0 12px">Organisations with {employers[employers.length - 1].jobs.length} or more open roles have their own page.</p>
         <p class="chips">{employers.map((g) => <a href={`/jobs/employer/${g.slug}/`} style="border-color:var(--line)">{g.name} job circular <span class="n">{g.jobs.length}</span></a>)}</p>
       </section>
@@ -51,6 +54,16 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
         {divisionList.map((d) => <button type="button" class="loc" data-loc={d.id} aria-pressed="false" hidden={!d.n}>{d.name} <span class="n" data-loc-count={d.id}>{d.n}</span></button>)}
       </p>
       <p class="loc-note" data-loc-note hidden></p>
+    </section>
+
+    <section class="closing new-jobs">
+      <h2 id="new-jobs">🆕 New jobs</h2>
+      <p style="color:#6b6f76;margin:0 0 20px">{fresh.length > 0 ? `${fresh.length} ${fresh.length === 1 ? 'role was' : 'roles were'} added today and yesterday. Newest first.` : 'No new roles in the last two days. Check back tomorrow.'}</p>
+      <div class="grid" id="new-grid">
+        {fresh.map((j) => (
+          <a class="mini" href={jobHref(j)} rel={hasJobPage(j) ? undefined : 'noopener'} data-deadline={j.deadline || ''} style="border-top-color:#10ad6d"><span class="lab" style="color:#10ad6d">{j.added === today ? 'NEW TODAY' : 'ADDED YESTERDAY'}{j.deadline ? ` · closes ${fmtShort(j.deadline)}` : ''}</span><span class="t">{j.title}</span><span class="o">{j.org} · {j.location}</span></a>
+        ))}
+      </div>
     </section>
 
     <section class="closing">

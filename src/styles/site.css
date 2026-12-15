@@ -294,6 +294,7 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .chips a .n { color: var(--faint); }
 .closing { background: #fff7ed; border-radius: 20px; padding: 32px 28px; margin: 0 0 36px; }
 .closing h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 6px; }
+.new-jobs { background: #ecfdf5; }
 .closing .grid { display: flex; flex-wrap: wrap; gap: 12px; }
 .mini { flex: 1 1 280px; display: block; background: #fff; border: 1px solid var(--line); border-top: 4px solid; border-radius: 14px; padding: 16px 18px; text-decoration: none; }
 .mini .lab { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 8px; }

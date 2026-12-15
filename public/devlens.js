@@ -42,6 +42,8 @@
       if (el) { el.textContent = l[0]; el.style.color = l[1]; }
       var nw = c.querySelector('[data-new]'); if (nw) nw.hidden = c.dataset.added !== today;
     });
+    document.querySelectorAll('#new-grid .mini[data-deadline]').forEach(function (m) { var d = m.dataset.deadline; if (d && d < today) m.remove(); });
+    setAll('[data-stat="new"]', '(' + document.querySelectorAll('#new-grid .mini').length + ')');
     var live = Array.prototype.slice.call(document.querySelectorAll('article.job'));
     var bySector = {};
     live.forEach(function (c) { bySector[c.dataset.sector] = (bySector[c.dataset.sector] || 0) + 1; });
