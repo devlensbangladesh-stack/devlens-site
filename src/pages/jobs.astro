@@ -58,36 +58,36 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
       <p class="loc-note" data-loc-note hidden></p>
     </section>
 
-    <section class="closing new-jobs">
-      <h2 id="new-jobs">🆕 New jobs</h2>
-      <p style="color:#6b6f76;margin:0 0 20px">{fresh.length > 0 ? `${fresh.length} ${fresh.length === 1 ? 'role was' : 'roles were'} added today and yesterday. Newest first.` : 'No new roles in the last two days. Check back tomorrow.'}</p>
+    <details class="closing jobgroup new-jobs" id="new-jobs">
+      <summary><div><h2>🆕 New jobs</h2>
+      <p>{fresh.length > 0 ? `${fresh.length} ${fresh.length === 1 ? 'role was' : 'roles were'} added today and yesterday. Newest first.` : 'No new roles in the last two days. Check back tomorrow.'}</p></div><span class="toggle" aria-hidden="true"><span class="show">Show jobs</span><span class="hide">Hide jobs</span></span></summary>
       <div class="grid" id="new-grid">
         {fresh.map((j) => (
           <a class="mini" href={jobHref(j)} rel={hasJobPage(j) ? undefined : 'noopener'} data-deadline={j.deadline || ''} style="border-top-color:#10ad6d"><span class="lab" style="color:#10ad6d">{j.added === today ? 'NEW TODAY' : 'ADDED YESTERDAY'}{j.deadline ? ` · closes ${fmtShort(j.deadline)}` : ''}</span><span class="t">{j.title}</span><span class="o">{j.org} · {j.location}</span></a>
         ))}
       </div>
-    </section>
+    </details>
 
-    <section class="closing">
-      <h2 id="closing-soon">⏰ Closing in the next 7 days</h2>
-      <p style="color:#6b6f76;margin:0 0 20px"><span data-stat="soon">{soon.length}</span> roles have deadlines on or before <span data-week-out>{dayMonth(weekOut)}</span>. Apply now, these go fast.</p>
+    <details class="closing jobgroup" id="closing-soon">
+      <summary><div><h2>⏰ Closing in the next 7 days</h2>
+      <p><span data-stat="soon">{soon.length}</span> roles have deadlines on or before <span data-week-out>{dayMonth(weekOut)}</span>. Apply now, these go fast.</p></div><span class="toggle" aria-hidden="true"><span class="show">Show jobs</span><span class="hide">Hide jobs</span></span></summary>
       <div class="grid" id="soon-grid">
         {soon.map((j) => { const l = jobLabel(j.deadline, today); return (
           <a class="mini" href={jobHref(j)} rel={hasJobPage(j) ? undefined : 'noopener'} style={`border-top-color:${l.color}`}><span class="lab" style={`color:${l.color}`}>{l.text} · {fmtShort(j.deadline)}</span><span class="t">{j.title}</span><span class="o">{j.org} · {j.location}</span></a>
         ); })}
       </div>
-    </section>
+    </details>
 
     {internships.length > 0 && (
-      <section class="closing internships">
-        <h2 id="internships">🎓 Internships</h2>
-        <p style="color:#6b6f76;margin:0 0 20px">{internships.length} {internships.length === 1 ? 'internship is' : 'internships are'} open at NGOs, UN agencies and research bodies. Soonest deadline first.</p>
+      <details class="closing jobgroup internships" id="internships">
+        <summary><div><h2>🎓 Internships</h2>
+        <p>{internships.length} {internships.length === 1 ? 'internship is' : 'internships are'} open at NGOs, UN agencies and research bodies. Soonest deadline first.</p></div><span class="toggle" aria-hidden="true"><span class="show">Show internships</span><span class="hide">Hide internships</span></span></summary>
         <div class="grid" id="intern-grid">
           {internships.map((j) => { const l = jobLabel(j.deadline, today); return (
             <a class="mini" href={jobHref(j)} rel={hasJobPage(j) ? undefined : 'noopener'} data-deadline={j.deadline || ''} style="border-top-color:#5b3a8c"><span class="lab" style="color:#5b3a8c">INTERNSHIP{j.deadline ? ` · closes ${fmtShort(j.deadline)}` : ''}</span><span class="t">{j.title}</span><span class="o">{j.org} · {j.location}</span></a>
           ); })}
         </div>
-      </section>
+      </details>
     )}
 
     {sectors.map((s) => (
