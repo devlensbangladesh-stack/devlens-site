@@ -18,8 +18,11 @@
     var el = document.getElementById('victory-day');
     if (!el) return;
     var preview = /[?&]victory-preview\b/.test(location.search);
-    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-    if (preview || today === '2026-12-16') el.hidden = false;
+    // Shown from 00:00 16 Dec to 00:00 17 Dec 2026, Dhaka time (UTC+6). Re-checked every 30 s so open pages switch at midnight.
+    var start = Date.UTC(2026, 11, 15, 18, 0, 0), end = Date.UTC(2026, 11, 16, 18, 0, 0);
+    function check() { var now = Date.now(); el.hidden = !(preview || (now >= start && now < end)); }
+    check();
+    setInterval(check, 30000);
   })();
 </script>
 <style>
