@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "child-pneumonia-50018-admissions-november-rsv-maternal-vaccine",
-    "label": "Health · Children",
-    "headline": "50,018 children hospitalised with pneumonia in November",
-    "summary": "DGHS figures show pneumonia admissions in all 64 districts, with Narsingdi worst hit. RSV causes about a third of severe cases, and icddr,b is studying a maternal vaccine."
+    "slug": "adp-cut-tk-60000-crore-subsidies-nine-month-fiscal-year",
+    "label": "Aid · Budget",
+    "headline": "Tk 60,000 crore to move from development budget to subsidies",
+    "summary": "After record-low spending of 6.53% in four months, the government plans to cut the ADP to Tk 2.40 lakh crore and put the money into fuel and power subsidies. Safety nets are named as a budget pressure."
   },
   "alsoToday": {
-    "slug": "devlens-analysis-minimum-survival-cost-tk-41257-wages-safety-nets",
-    "label": "Poverty · Analysis",
-    "headline": "Tk 41,257 a month to survive: how far wages and safety nets fall short",
-    "summary": "A NAPD-funded study puts a household's minimum budget at Tk 77,276 in Dhaka. The Tk 17,000 garment wage covers two-fifths of the national figure, the Family Card about 6%.",
+    "slug": "devlens-analysis-heat-stress-garment-workers-pay-51-percent-eti-study",
+    "label": "Labour · Analysis",
+    "headline": "Heat costs garment workers more than factories",
+    "summary": "An ETI Bangladesh study puts the yearly cost of heat illness in garment work at Tk 190 crore, 51% of it borne by workers, and finds climate missing from factory talks.",
     "plus": [
+      "hrw-garment-workers-retaliation-accord-grievance-mechanism-brands-prices",
+      "measles-older-children-five-plus-41-percent-cases-vaccination-age-15",
+      "sundarbans-dhangmari-dolphin-sanctuary-17-resorts-nine-bans-engine-boats",
+      "high-court-one-month-shut-illegal-brick-kilns-doe-january-14",
+      "medicine-prices-1200-drugs-raised-bapi-government-review-essential-list",
+      "child-pneumonia-50018-admissions-november-rsv-maternal-vaccine",
+      "devlens-analysis-minimum-survival-cost-tk-41257-wages-safety-nets",
       "gangni-anthrax-712-cases-six-months-icddrb-iedcr-investigation",
       "malaysia-new-labour-mou-joint-agency-selection-medical-centres-fined",
       "clean-electrification-tk-26764-crore-fuel-import-savings-rooftop-solar-576mw",
@@ -273,11 +280,25 @@
     "published": "2026-12-11"
   },
   "pills": {
-    "fundingOpen": 16,
-    "newReports": 52,
-    "keyNumbers": 63
+    "fundingOpen": 18,
+    "newReports": 53,
+    "keyNumbers": 64
   },
   "numbers": [
+    {
+      "topic": "Health · Measles",
+      "value": "41%",
+      "label": "Share of confirmed measles cases aged five and over in September to November 2026, up from 27% in March to May, as the outbreak moves to older children.",
+      "source": "EPI surveillance via The Daily Star, Dec 2026",
+      "compare": {
+        "beforeLabel": "Mar-May",
+        "before": 27,
+        "beforeText": "27%",
+        "nowLabel": "Sep-Nov",
+        "now": 41,
+        "nowText": "41%"
+      }
+    },
     {
       "topic": "Health · Children",
       "value": "50,018",
@@ -421,10 +442,22 @@
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485162"
     },
     {
+      "title": "UNDP national consultant: VAT recovery",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-27",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52585"
+    },
+    {
       "title": "B-STRONG disaster preparedness: communication consultancy",
       "funder": "LGED (World Bank)",
       "deadline": "2026-12-30",
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485164"
+    },
+    {
+      "title": "UNICEF RFP: adolescent mental health campaign",
+      "funder": "UNICEF Bangladesh",
+      "deadline": "2027-01-06",
+      "url": "https://www.ungm.org/Public/Notice/325333"
     },
     {
       "title": "IKI Small Grants 8th call: nature-based solutions",

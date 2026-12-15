@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -1156,6 +1156,70 @@
       "url": "https://thefinancialexpress.com.bd/national/govt-working-to-bring-family-planning-services-to-peoples-doorsteps-pm",
       "source": "Financial Express (BSS)",
       "coverage": "family-planning-campaign-fertility-rate-2-4-december-13"
+    },
+    {
+      "id": "ecnec-rural-infrastructure-projects-2026-12-15",
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "kind": "Meeting",
+      "place": "Cabinet Division, Secretariat, Dhaka",
+      "title": "ECNEC considers eight rural road projects worth Tk 16,578 crore",
+      "organiser": "Planning Commission (ECNEC)",
+      "summary": "Eight division-wise Local Government Division projects for rural roads, bridges and culverts, fully government-funded to March 2031, go before ECNEC as the government plans a Tk 60,000 crore ADP cut.",
+      "url": "https://www.tbsnews.net/bangladesh/infrastructure/tk16578cr-rural-infrastructure-projects-set-govt-approval-1633446",
+      "source": "The Business Standard",
+      "coverage": "adp-cut-tk-60000-crore-subsidies-nine-month-fiscal-year"
+    },
+    {
+      "id": "eti-bangladesh-climate-risk-rmg-webinar-2026",
+      "start": "2026-12-14",
+      "end": "2026-12-14",
+      "kind": "Launch",
+      "place": "Online",
+      "title": "ETI Bangladesh study: heat and weather illness cost garment sector Tk 190 crore a year",
+      "organiser": "Ethical Trading Initiative Bangladesh, Ethical Trade Norway, NORAD",
+      "summary": "A baseline study of 910 workers in 11 factories found workers bear 51% of the cost of heat stress and that climate is absent from factory social dialogue.",
+      "url": "https://thefinancialexpress.com.bd/trade/climate-stress-costs-bangladesh-rmg-sector-tk-19b-annually-eti-study",
+      "source": "Financial Express",
+      "coverage": "devlens-analysis-heat-stress-garment-workers-pay-51-percent-eti-study"
+    },
+    {
+      "id": "accord-interim-agreement-starts-2027",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "kind": "Deadline",
+      "place": "Bangladesh",
+      "title": "Interim Accord agreement on garment safety takes effect",
+      "organiser": "International Accord (brands, IndustriALL, UNI)",
+      "summary": "The 2023 Bangladesh Safety Agreement expires on 31 December; the interim agreement keeps inspections running to 31 December 2027 while they move to a national regulator and an independent grievance mechanism is set up.",
+      "url": "https://internationalaccord.org/interim-accord-agreement-to-continue-rsc-bangladesh-plan-transition/",
+      "source": "International Accord",
+      "coverage": "hrw-garment-workers-retaliation-accord-grievance-mechanism-brands-prices"
+    },
+    {
+      "id": "high-court-brick-kiln-compliance-2027-01-14",
+      "start": "2027-01-14",
+      "end": "2027-01-14",
+      "kind": "Court ruling",
+      "place": "High Court, Dhaka",
+      "title": "DoE compliance report due on shutting all illegal brick kilns",
+      "organiser": "High Court Division",
+      "summary": "The High Court gave the Department of Environment until 14 January to shut and remove all illegal brick kilns, warning of contempt proceedings if it fails.",
+      "url": "https://www.thedailystar.net/news/environment/news/shut-all-illegal-brick-kilns-within-month-hc-doe-4360701",
+      "source": "The Daily Star",
+      "coverage": "high-court-one-month-shut-illegal-brick-kilns-doe-january-14"
+    },
+    {
+      "id": "unicef-adolescent-mental-health-rfp-deadline-2027",
+      "start": "2027-01-06",
+      "end": "2027-01-06",
+      "kind": "Deadline",
+      "place": "Dhaka",
+      "title": "UNICEF RFP deadline: Helping Adolescents Thrive mental health campaign",
+      "organiser": "UNICEF Bangladesh",
+      "summary": "Organisations can bid to run an adolescent mental health literacy, prevention and social and emotional learning campaign; proposals close at 11:00 Dhaka time.",
+      "url": "https://www.ungm.org/Public/Notice/325333",
+      "source": "UNGM"
     }
   ]
 }
