@@ -1904,6 +1904,48 @@
    "added": "2026-12-15",
    "employmentType": "INTERN",
    "orgUrl": "https://cpd.org.bd/"
+  },
+  {
+   "org": "International Labour Organization (ILO)",
+   "badge": "ILO",
+   "location": "Dhaka",
+   "city": "Dhaka",
+   "nationals": false,
+   "consultancy": false,
+   "button": "View advert",
+   "added": "2026-12-15",
+   "employmentType": "INTERN",
+   "orgUrl": "https://www.ilo.org/",
+   "featured": "UN AGENCY",
+   "title": "Internship on Reintegration for Migrant Workers Project",
+   "sector": "livelihoods-microfinance",
+   "url": "https://jobs.ilo.org/job/Internship-on-Reintegration-for-Migrant-Workers-Project/13979-en_GB",
+   "contract": "Internship · 6 months · ILO Country Office for Bangladesh",
+   "ref": "Ref: ILO Intern/Dhaka/2026/01, job 13979",
+   "deadline": "2026-12-16",
+   "deadlineText": "16 December 2026",
+   "posted": "2026-12-06"
+  },
+  {
+   "org": "International Labour Organization (ILO)",
+   "badge": "ILO",
+   "location": "Dhaka",
+   "city": "Dhaka",
+   "nationals": false,
+   "consultancy": false,
+   "button": "View advert",
+   "added": "2026-12-15",
+   "employmentType": "INTERN",
+   "orgUrl": "https://www.ilo.org/",
+   "featured": "UN AGENCY",
+   "title": "Internship on Labour Law and International Labour Standards (ILS)",
+   "sector": "governance-human-rights",
+   "url": "https://jobs.ilo.org/job/Internship-on-Labour-Law-and-International-Labour-Standards-%28ILS%29/13997-en_GB",
+   "contract": "Internship · 6 months · ILO Country Office for Bangladesh",
+   "ref": "Ref: ILO Intern/Dhaka/2026/02, job 13997",
+   "deadline": "2026-12-19",
+   "deadlineText": "19 December 2026",
+   "posted": "2026-12-07"
   }
  ]
 }
