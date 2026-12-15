@@ -305,3 +305,11 @@ export const storyJobSectors = (p) => {
     .slice(0, 2)
     .map(([id]) => id);
 };
+
+// Internships (owner request, 15 Dec 2026): flagged by `internship: true`,
+// `employmentType: "INTERN"`, or "intern"/"internship" in the title or contract.
+export function isInternship(j) {
+  if (j.internship) return true;
+  if ([].concat(j.employmentType || []).includes('INTERN')) return true;
+  return /\bintern(ship)?s?\b/i.test(`${j.title || ''} ${j.contract || ''}`);
+}

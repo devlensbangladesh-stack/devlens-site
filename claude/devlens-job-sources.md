@@ -56,7 +56,10 @@ If a link here no longer works, find the current one, use it, update this file a
 - UN: UNICEF (jobs.unicef.org), UNDP, UNFPA, WFP, WHO, UNHCR, IOM, ILO, UN Women, UNOPS
 - Lenders and donors: World Bank (worldbankgroup.csod.com), ADB, JICA, EU Delegation, FCDO, GIZ
 - International NGOs: Save the Children, Plan International, ActionAid Bangladesh, IRC, NRC, DRC, CARE, Oxfam, World Vision, HELVETAS, MSF, The Asia Foundation, Winrock, FHI 360
-- National NGOs and institutes: BRAC, icddr,b, Dhaka Ahsania Mission, SAJIDA Foundation, Rupantar, NGO Forum for Public Health, Pulse Bangladesh, Mukti Cox's Bazar, WAVE Foundation, PKSF, Padakhep, TIB, BIDS
+- National NGOs and institutes: BRAC, icddr,b, Dhaka Ahsania Mission, SAJIDA Foundation, Rupantar, NGO Forum for Public Health, Pulse Bangladesh, Mukti Cox's Bazar, WAVE Foundation, PKSF, Padakhep, TIB, BIDS, CPD (https://cpd.org.bd/position-to-be-filled-up-immediately/ and its internship call https://cpd.org.bd/internship-at-cpd/, added on the owner's request, 15 Dec 2026)
+
+## Internships (owner request, 15 Dec 2026)
+Search for internships on every run, alongside jobs: run queries such as "internship Bangladesh NGO", "research internship Dhaka", "UN internship Bangladesh", and check the internship pages of research bodies (CPD, BIGD, BIDS, SANEM, icddr,b), UN agencies (UNDP, UNICEF, UNFPA, UN Women, WFP internship programmes filtered to Bangladesh) and large NGOs (BRAC, Save the Children, BLAST: internship@blast.org.bd). Paid and unpaid internships both count; skip any that charge a fee. Add them to `jobs.json` like any job, with `"employmentType": "INTERN"` and the word "Internship" in `contract`. The site then shows an "Internship" label on the card and lists them in the Internships section of /jobs/ (see `isInternship` in `src/lib/data.js`). Internships do not count towards the 10-new-jobs cap; add up to 5 a run on top.
 
 ## Rules
 - Only jobs based in Bangladesh, or regional roles that can be based in Bangladesh.

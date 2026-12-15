@@ -1885,6 +1885,25 @@
    "deadlineText": "31 December 2026",
    "button": "View advert",
    "added": "2026-11-15"
+  },
+  {
+   "title": "Research Internship",
+   "org": "Centre for Policy Dialogue (CPD)",
+   "badge": "CPD",
+   "sector": "development-cooperation",
+   "url": "https://cpd.org.bd/internship-at-cpd/",
+   "location": "Dhaka",
+   "city": "Dhaka",
+   "nationals": false,
+   "consultancy": false,
+   "contract": "Internship · Research",
+   "ref": "Ref: CPD internship call",
+   "deadline": "2026-12-24",
+   "deadlineText": "24 December 2026",
+   "button": "View advert",
+   "added": "2026-12-15",
+   "employmentType": "INTERN",
+   "orgUrl": "https://cpd.org.bd/"
   }
  ]
 }

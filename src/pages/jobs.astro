@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
-import { jobsData, dhakaToday, jobLabel, fmtShort, fmtDate, daysBetween, DIVISIONS, divisionsOf, jobPath, hasJobPage, employerGroups, jobHref, jobSource } from '../lib/data.js';
+import { jobsData, dhakaToday, jobLabel, fmtShort, fmtDate, daysBetween, DIVISIONS, divisionsOf, jobPath, hasJobPage, employerGroups, jobHref, jobSource, isInternship } from '../lib/data.js';
 
 const today = dhakaToday();
 const jobs = jobsData.jobs.filter((j) => !j.deadline || j.deadline >= today);
@@ -17,6 +17,7 @@ const year = today.slice(0, 4);
 const yesterday = new Date(Date.parse(today) - 86400000).toISOString().slice(0, 10);
 const fresh = jobs.filter((j) => j.added && j.added >= yesterday).sort((a, b) => b.added.localeCompare(a.added) || a.org.localeCompare(b.org));
 const employers = employerGroups(today);
+const internships = jobs.filter(isInternship).sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'));
 const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 ---
 <Base ads={false} title={`NGO Job Circular ${year}: BRAC, UN and INGO jobs in Bangladesh`} description={`NGO job circular ${year}: ${jobs.length} open NGO, INGO, UN and research jobs in Bangladesh, checked every day against the employer's own advert. Browse by employer, division and sector. No fees.`}>
@@ -33,6 +34,7 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
       <div class="actions">
         <a class="btn btn-green" href="#new-jobs">Show new jobs <span data-stat="new">({fresh.length})</span></a>
         <a class="btn btn-green" href="#closing-soon">See what closes soon</a>
+        {internships.length > 0 && <a class="btn btn-green" href="#internships">Internships ({internships.length})</a>}
         <a class="btn btn-ghost" style="padding:13px 24px;font-size:15px" href="#job-alerts">Get new jobs by email</a>
       </div>
       <p class="checked">Last checked: <span data-today-long>{fmtDate(today)}</span>. Bookmark this page and come back tomorrow for new roles.</p>
@@ -76,6 +78,18 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
       </div>
     </section>
 
+    {internships.length > 0 && (
+      <section class="closing internships">
+        <h2 id="internships">🎓 Internships</h2>
+        <p style="color:#6b6f76;margin:0 0 20px">{internships.length} {internships.length === 1 ? 'internship is' : 'internships are'} open at NGOs, UN agencies and research bodies. Soonest deadline first.</p>
+        <div class="grid" id="intern-grid">
+          {internships.map((j) => { const l = jobLabel(j.deadline, today); return (
+            <a class="mini" href={jobHref(j)} rel={hasJobPage(j) ? undefined : 'noopener'} data-deadline={j.deadline || ''} style="border-top-color:#5b3a8c"><span class="lab" style="color:#5b3a8c">INTERNSHIP{j.deadline ? ` · closes ${fmtShort(j.deadline)}` : ''}</span><span class="t">{j.title}</span><span class="o">{j.org} · {j.location}</span></a>
+          ); })}
+        </div>
+      </section>
+    )}
+
     {sectors.map((s) => (
       <details class="sector" id={s.id} data-sector={s.id} style={`--sc:${s.color}`}>
         <summary><h2><span style={`color:${s.color}`}>■</span> {s.name} <span class="n">(<span data-sector-count={s.id}>{s.jobs.length}</span> <span data-sector-word={s.id}>{s.jobs.length === 1 ? 'job' : 'jobs'}</span>)</span></h2><span class="toggle" aria-hidden="true"><span class="show">Show jobs</span><span class="hide">Hide jobs</span></span></summary>
@@ -92,6 +106,7 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
                   <span>📍 {j.location}</span>
                   {j.nationals && <span class="nat">Bangladeshi nationals</span>}
                   {j.consultancy && <span class="cons">Consultancy</span>}
+                  {isInternship(j) && <span class="cons">Internship</span>}
                   <span class="new" data-new hidden={j.added !== today}>NEW TODAY</span>
                 </p>
                 <p class="contract">{j.contract}</p>

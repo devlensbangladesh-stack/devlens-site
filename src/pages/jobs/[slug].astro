@@ -6,7 +6,7 @@
 // All job pages are noindex (15 Dec 2026): their text is the employer's advert, already published elsewhere,
 // so Google counts it as duplicate content. The /jobs/ hub stays indexed.
 import Base from '../../layouts/Base.astro';
-import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, cleanJobHtml, jobPostingLd, jobSource } from '../../lib/data.js';
+import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, cleanJobHtml, jobPostingLd, jobSource, isInternship } from '../../lib/data.js';
 
 export function getStaticPaths() {
   const today = dhakaToday();
@@ -53,6 +53,7 @@ if (closed && similar.length < 6) similar = similar.concat(openOthers.filter((x)
         <span>📍 {j.location}</span>
         {j.nationals && <span class="nat">Bangladeshi nationals</span>}
         {j.consultancy && <span class="cons">Consultancy</span>}
+        {isInternship(j) && <span class="cons">Internship</span>}
       </p>
       {j.contract && <p class="contract">{j.contract}</p>}
       <div class="job-key">
