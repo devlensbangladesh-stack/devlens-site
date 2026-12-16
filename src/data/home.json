@@ -1,16 +1,24 @@
 {
   "lead": {
-    "slug": "adp-cut-tk-60000-crore-subsidies-nine-month-fiscal-year",
-    "label": "Aid · Budget",
-    "headline": "Tk 60,000 crore to move from development budget to subsidies",
-    "summary": "After record-low spending of 6.53% in four months, the government plans to cut the ADP to Tk 2.40 lakh crore and put the money into fuel and power subsidies. Safety nets are named as a budget pressure."
+    "slug": "ecnec-nextgen-education-tk-5742-crore-ai-primary-pupils",
+    "label": "Education · School funding",
+    "headline": "AI to track primary pupils under Tk 5,742 crore NextGen plan",
+    "summary": "ECNEC approved three NextGen education projects, including an AI system to track learning in 513 upazilas, with about 75% foreign financing. The brief does not say how pupil data will be used."
   },
   "alsoToday": {
-    "slug": "devlens-analysis-heat-stress-garment-workers-pay-51-percent-eti-study",
-    "label": "Labour · Analysis",
-    "headline": "Heat costs garment workers more than factories",
-    "summary": "An ETI Bangladesh study puts the yearly cost of heat illness in garment work at Tk 190 crore, 51% of it borne by workers, and finds climate missing from factory talks.",
+    "slug": "devlens-analysis-pprc-survey-12-7-percent-households-skipped-meal-diet-quality",
+    "label": "Food Security · Analysis",
+    "headline": "One household in eight skipped a meal despite good harvests",
+    "summary": "A PPRC phone survey of 2,100 households found 12.7% skipped a meal in the past week and only 37.5% ate vegetables daily: hunger is now about money and diet quality, not rice.",
     "plus": [
+      "cht-prlc-poverty-62-percent-20000-households-eu-mjf",
+      "medical-technologists-1300-midwives-25000-ipas-sida-health-projects",
+      "sims-migrant-families-formal-remittances-41-to-75-percent",
+      "high-court-rule-pesticides-farmers-cancer-health-monitoring-fund",
+      "unseasonal-rain-winter-crops-10500-hectares-mustard-potato-dae",
+      "dhaka-class-one-lottery-seven-applicants-government-seat",
+      "adp-cut-tk-60000-crore-subsidies-nine-month-fiscal-year",
+      "devlens-analysis-heat-stress-garment-workers-pay-51-percent-eti-study",
       "hrw-garment-workers-retaliation-accord-grievance-mechanism-brands-prices",
       "measles-older-children-five-plus-41-percent-cases-vaccination-age-15",
       "uk-transform-five-year-project-financial-sector-reforms-bangladesh-bank",
@@ -282,10 +290,16 @@
   },
   "pills": {
     "fundingOpen": 23,
-    "newReports": 53,
-    "keyNumbers": 64
+    "newReports": 54,
+    "keyNumbers": 65
   },
   "numbers": [
+    {
+      "topic": "Food security",
+      "value": "12.7%",
+      "label": "Share of households that skipped at least one meal in the previous seven days, in a PPRC phone survey of 2,100 households in November 2026.",
+      "source": "PPRC, Dec 2026"
+    },
     {
       "topic": "Health · Measles",
       "value": "41%",

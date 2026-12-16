@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -1163,12 +1163,12 @@
       "end": "2026-12-15",
       "kind": "Meeting",
       "place": "Cabinet Division, Secretariat, Dhaka",
-      "title": "ECNEC considers eight rural road projects worth Tk 16,578 crore",
+      "title": "ECNEC approves 21 projects worth Tk 53,525 crore, including three NextGen education projects",
       "organiser": "Planning Commission (ECNEC)",
-      "summary": "Eight division-wise Local Government Division projects for rural roads, bridges and culverts, fully government-funded to March 2031, go before ECNEC as the government plans a Tk 60,000 crore ADP cut.",
+      "summary": "The meeting approved 21 projects, among them the eight rural road projects and three NextGen education projects worth Tk 5,742 crore, one of which will use AI to monitor primary pupils’ learning in 513 upazilas.",
       "url": "https://www.tbsnews.net/bangladesh/infrastructure/tk16578cr-rural-infrastructure-projects-set-govt-approval-1633446",
       "source": "The Business Standard",
-      "coverage": "adp-cut-tk-60000-crore-subsidies-nine-month-fiscal-year"
+      "coverage": "ecnec-nextgen-education-tk-5742-crore-ai-primary-pupils"
     },
     {
       "id": "eti-bangladesh-climate-risk-rmg-webinar-2026",
@@ -1220,6 +1220,44 @@
       "summary": "Organisations can bid to run an adolescent mental health literacy, prevention and social and emotional learning campaign; proposals close at 11:00 Dhaka time.",
       "url": "https://www.ungm.org/Public/Notice/325333",
       "source": "UNGM"
+    },
+    {
+      "id": "pprc-right-to-food-dialogue-2026-12-15",
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "kind": "Dialogue",
+      "place": "PPRC, Dhanmondi, Dhaka",
+      "title": "PPRC survey: 12.7% of households skipped a meal in the past week",
+      "organiser": "Power and Participation Research Centre (PPRC) and PRAAN",
+      "summary": "A national experts' dialogue on the right to food heard findings from a phone survey of 2,100 households: staples are secure but only 37.5% ate vegetables daily.",
+      "url": "https://www.tbsnews.net/economy/corporates/pprc-survey-finds-127-households-surveyed-skipped-meals-past-week-1634221",
+      "source": "The Business Standard",
+      "coverage": "devlens-analysis-pprc-survey-12-7-percent-households-skipped-meal-diet-quality"
+    },
+    {
+      "id": "annual-results-free-textbook-day-2026",
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "kind": "Campaign",
+      "place": "Nationwide",
+      "title": "Annual exam results and free textbook distribution for 2027",
+      "organiser": "Ministry of Education and NCTB",
+      "summary": "Primary and secondary annual results are published and free textbooks for 2027 are handed out the same day, the start of the new school year for NGO-run and government schools alike.",
+      "url": "https://www.prothomalo.com/bangladesh/ctffug37on",
+      "source": "Prothom Alo",
+      "coverage": "dhaka-class-one-lottery-seven-applicants-government-seat"
+    },
+    {
+      "id": "national-vitamin-a-campaign-round-2-2026",
+      "start": "2026-12-30",
+      "end": "2026-12-30",
+      "kind": "Campaign",
+      "place": "Nationwide",
+      "title": "Second round of the national vitamin A campaign",
+      "organiser": "Institute of Public Health Nutrition (IPHN), Ministry of Health and Family Welfare",
+      "summary": "Eligible children across the country receive vitamin A capsules; health and nutrition NGOs often support mobilisation at community level.",
+      "url": "https://www.tbsnews.net/bangladesh/health/second-round-national-vitamin-campaign-30-december-1630536",
+      "source": "The Business Standard"
     }
   ]
 }
