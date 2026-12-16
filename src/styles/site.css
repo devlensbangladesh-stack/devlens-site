@@ -1656,3 +1656,20 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .jobgroup[open] .toggle .hide { display: inline; }
 .jobgroup > .grid { padding: 0 28px 28px; }
 @media (max-width: 600px) { .jobgroup > summary { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 18px; } .jobgroup > .grid { padding: 0 18px 20px; } .jobgroup h2 { font-size: 24px; } }
+
+/* Photo hover zoom (Daily Star style): image grows slightly inside its frame */
+.also-img, .special-latest .img, .archive-item > a, .nw-img { display: block; overflow: hidden; }
+.also-img, .archive-item > a { border-radius: 14px; }
+.lead-slide { overflow: hidden; }
+.also-img img, .special-latest .img img, .archive-item > a img, .nw-img img, .lead-slide img.bg {
+  transition: transform .6s ease;
+  will-change: transform;
+}
+a.also-img:hover img, a.also-img:focus-visible img,
+.special-latest a.img:hover img, .special-latest a.img:focus-visible img,
+.archive-item > a:hover img, .archive-item > a:focus-visible img,
+a.nw-img:hover img, a.nw-img:focus-visible img,
+.lead-slide:hover img.bg { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+  .also-img img, .special-latest .img img, .archive-item > a img, .nw-img img, .lead-slide img.bg { transition: none; transform: none !important; }
+}
