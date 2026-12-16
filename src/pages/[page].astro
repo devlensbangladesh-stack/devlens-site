@@ -18,8 +18,14 @@ const seoTitles = {
   resources: 'Resources for NGOs in Bangladesh',
   'for-ngos': 'Get your NGO covered on Devlens Bangladesh',
 };
+// Search snippets for pages whose opening text is a table or a list, which reads badly as a description.
+const seoDescriptions = {
+  data: "Key figures and dashboards for Bangladesh's development sector: poverty, climate, health, education, food, gender and aid funding, each with its source.",
+  'for-ngos': 'How NGOs, UN agencies and researchers can send news, research, funding calls, jobs and events to Devlens Bangladesh, and how we review and publish them. Free.',
+  'editorial-standards': 'How Devlens Bangladesh checks facts, chooses what to cover, handles corrections and keeps advertising separate from editorial work.',
+};
 ---
-<Base searchType={p.slug === "data" ? "Data" : "Page"} ads={!["contact", "privacy-policy", "advertise", "submit", "subscribe"].includes(p.slug)} title={seoTitles[p.slug] || p.title} description={p.excerpt} wpBlocks>
+<Base searchType={p.slug === "data" ? "Data" : "Page"} ads={!["contact", "privacy-policy", "advertise", "submit", "subscribe"].includes(p.slug)} title={seoTitles[p.slug] || p.title} description={seoDescriptions[p.slug] || p.excerpt} wpBlocks>
   <PageHead eyebrow={EYEBROWS[p.slug] || p.eyebrow || 'Devlens'} title={p.title} hideTitle={p.slug === 'for-ngos'} />
   {p.hero && <div class="wrap"><figure class="page-hero"><img src={p.hero.src} {...srcsetFor(p.hero.src, SIZES.article)} alt={p.hero.alt} width={p.hero.width} height={p.hero.height} fetchpriority="high" /><figcaption>AI-generated illustration</figcaption></figure></div>}
   {p.slug === 'data' && home.numbers?.length > 0 && (
