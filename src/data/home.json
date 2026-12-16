@@ -281,7 +281,7 @@
     "published": "2026-12-11"
   },
   "pills": {
-    "fundingOpen": 18,
+    "fundingOpen": 23,
     "newReports": 53,
     "keyNumbers": 64
   },
@@ -377,28 +377,34 @@
   ],
   "funding": [
     {
-      "title": "ADB Community Resilience Partnership call for solutions",
-      "funder": "Asian Development Bank",
-      "deadline": "2026-12-15",
-      "url": "https://www.adb.org/news/events/community-resilience-partnership-program-partnership-forum-2027-call-solutions"
-    },
-    {
-      "title": "UNDP national consultant: Climate Fiscal Framework update",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-16",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52343"
-    },
-    {
       "title": "UNDP RFP: final evaluation of climate resilience project",
       "funder": "UNDP Bangladesh",
       "deadline": "2026-12-17",
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52346"
     },
     {
+      "title": "UNDP national consultant: Climate Fiscal Framework update",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-20",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52343"
+    },
+    {
       "title": "UNDP RFP: feasibility study of the SURGE programme",
       "funder": "UNDP Bangladesh",
       "deadline": "2026-12-20",
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52435"
+    },
+    {
+      "title": "UNDP: climate public finance tracking consultant",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-20",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52349"
+    },
+    {
+      "title": "UNDP RFQ: MRF machinery for Chattogram City Corporation",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-20",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52505"
     },
     {
       "title": "World Bank EARN project: online training provider for 25,000 youth",
@@ -411,6 +417,18 @@
       "funder": "UNDP Bangladesh",
       "deadline": "2026-12-21",
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52466"
+    },
+    {
+      "title": "BIWTA Ashuganj Container Terminal feasibility and PPP advice",
+      "funder": "BIWTA (World Bank)",
+      "deadline": "2026-12-21",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484529"
+    },
+    {
+      "title": "BIWTA terminals: private operator transaction advice",
+      "funder": "BIWTA (World Bank)",
+      "deadline": "2026-12-21",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484524"
     },
     {
       "title": "UNDP consultant: endline evaluation, Cox's Bazar landslide project",
@@ -429,6 +447,12 @@
       "funder": "RHD (World Bank)",
       "deadline": "2026-12-22",
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485849"
+    },
+    {
+      "title": "BIWTA nationwide hydrographic survey of Class-1 routes",
+      "funder": "BIWTA (World Bank)",
+      "deadline": "2026-12-22",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484542"
     },
     {
       "title": "BIWTA River Information Services study",
@@ -465,6 +489,18 @@
       "funder": "IKI Small Grants (Germany)",
       "deadline": "2027-01-08",
       "url": "https://iki-small-grants.de/funding/"
+    },
+    {
+      "title": "RHD logistics hub study at National Special Economic Zone",
+      "funder": "RHD (World Bank)",
+      "deadline": "2027-01-12",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487038"
+    },
+    {
+      "title": "BFSA food safety research grants 2026-27",
+      "funder": "Bangladesh Food Safety Authority",
+      "deadline": "2027-01-15",
+      "url": "https://bfsa.gov.bd/pages/static-pages/call-for-research-proposal-2024-25-794ef8-6922deab933eb65569e1c7c2"
     },
     {
       "title": "Japan GGHSP grants for community projects",
