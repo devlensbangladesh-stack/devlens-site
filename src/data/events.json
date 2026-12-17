@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -195,7 +195,9 @@
       "organiser": "United Nations; marked in Bangladesh by the Ministry of Expatriates' Welfare, BMET and migrant rights groups",
       "summary": "Bangladesh observes the day with events across the country on safe migration, recruitment costs and the rights of migrant workers and their families.",
       "url": "https://www.un.org/en/observances/migrants-day",
-      "source": "United Nations"
+      "source": "United Nations",
+      "coverage": "bangladeshi-migrants-europe-romania-greece-serbia-protection-gaps",
+      "coverageLabel": "Europe routes: protection gaps for Bangladeshi workers"
     },
     {
       "id": "dueic-2027",
@@ -1258,6 +1260,54 @@
       "summary": "Eligible children across the country receive vitamin A capsules; health and nutrition NGOs often support mobilisation at community level.",
       "url": "https://www.tbsnews.net/bangladesh/health/second-round-national-vitamin-campaign-30-december-1630536",
       "source": "The Business Standard"
+    },
+    {
+      "id": "world-braille-day-2027",
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "kind": "Observance",
+      "place": "Worldwide",
+      "title": "World Braille Day",
+      "organiser": "United Nations",
+      "summary": "The UN day marks Braille as a means of communication for blind and partially sighted people. Disability organisations in Bangladesh use it to push for accessible textbooks, ballots and public information.",
+      "url": "https://www.un.org/en/observances/braille-day",
+      "source": "United Nations"
+    },
+    {
+      "id": "dhaka-international-trade-fair-2027",
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "kind": "Campaign",
+      "place": "Bangladesh-China Friendship Exhibition Centre, Purbachal, Dhaka",
+      "title": "31st Dhaka International Trade Fair (DITF) 2027",
+      "organiser": "Export Promotion Bureau (EPB) and Ministry of Commerce",
+      "summary": "The month-long trade fair is Bangladesh's biggest showcase for exporters and small businesses, and many NGO-backed women entrepreneurs and artisan groups sell there. The EPB lists 1 to 31 January; the start date is still tentative.",
+      "url": "https://ditf.epb.gov.bd",
+      "source": "Export Promotion Bureau"
+    },
+    {
+      "id": "world-cancer-day-2027",
+      "start": "2027-02-04",
+      "end": "2027-02-04",
+      "kind": "Observance",
+      "place": "Worldwide",
+      "title": "World Cancer Day",
+      "organiser": "Union for International Cancer Control (UICC)",
+      "summary": "The global day on cancer prevention, early detection and treatment, under the campaign theme \"United by Unique\". It is a hook for work on cervical and breast cancer screening, tobacco control and the cost of cancer care in Bangladesh.",
+      "url": "https://www.worldcancerday.org/",
+      "source": "World Cancer Day (UICC)"
+    },
+    {
+      "id": "women-girls-science-day-2027",
+      "start": "2027-02-11",
+      "end": "2027-02-11",
+      "kind": "Observance",
+      "place": "Worldwide",
+      "title": "International Day of Women and Girls in Science",
+      "organiser": "United Nations (UNESCO and UN Women)",
+      "summary": "The UN day calls for equal access for women and girls to science education and careers. In Bangladesh it is a moment to look at girls' enrolment in science streams and at women in STEM jobs.",
+      "url": "https://www.un.org/en/observances/women-and-girls-in-science-day",
+      "source": "United Nations"
     }
   ]
 }

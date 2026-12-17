@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "ecnec-nextgen-education-tk-5742-crore-ai-primary-pupils",
-    "label": "Education · School funding",
-    "headline": "AI to track primary pupils under Tk 5,742 crore NextGen plan",
-    "summary": "ECNEC approved three NextGen education projects, including an AI system to track learning in 513 upazilas, with about 75% foreign financing. The brief does not say how pupil data will be used."
+    "slug": "hrw-bangladesh-prisons-119000-inmates-400-deaths-two-doctors",
+    "label": "Rights · Prisons",
+    "headline": "Bangladesh prisons hold 119,000, nearly triple capacity: HRW",
+    "summary": "More than 400 prisoners died in the first 11 months of 2026 and only 2 of 162 prison doctor posts are filled, Human Rights Watch says. About 85,000 of those held are awaiting trial."
   },
   "alsoToday": {
-    "slug": "devlens-analysis-pprc-survey-12-7-percent-households-skipped-meal-diet-quality",
-    "label": "Food Security · Analysis",
-    "headline": "One household in eight skipped a meal despite good harvests",
-    "summary": "A PPRC phone survey of 2,100 households found 12.7% skipped a meal in the past week and only 37.5% ate vegetables daily: hunger is now about money and diet quality, not rice.",
+    "slug": "devlens-analysis-adb-country-program-5-1-billion-2027-2028",
+    "label": "Aid · Analysis",
+    "headline": "ADB's $5.1bn Bangladesh plan shifts to projects and health",
+    "summary": "ADB's new country programme lists $5.1bn of loans for 2027-28. Budget support falls to about a tenth, health rises to $366m and the Rohingya response gets 1.7%.",
     "plus": [
+      "sundarbans-sanctuary-notification-21300-hectares-removed-east",
+      "cold-wave-tetulia-7-degrees-rangpur-children-wards-full",
+      "bangladeshi-migrants-europe-romania-greece-serbia-protection-gaps",
+      "aafa-fla-letter-release-garment-union-leaders-400-protesters",
+      "bangladesh-bank-green-finance-falls-27-percent-rooftop-solar",
+      "ecnec-nextgen-education-tk-5742-crore-ai-primary-pupils",
+      "devlens-analysis-pprc-survey-12-7-percent-households-skipped-meal-diet-quality",
       "cht-prlc-poverty-62-percent-20000-households-eu-mjf",
       "medical-technologists-1300-midwives-25000-ipas-sida-health-projects",
       "sims-migrant-families-formal-remittances-41-to-75-percent",
@@ -289,11 +296,17 @@
     "published": "2026-12-11"
   },
   "pills": {
-    "fundingOpen": 23,
-    "newReports": 54,
-    "keyNumbers": 65
+    "fundingOpen": 26,
+    "newReports": 55,
+    "keyNumbers": 66
   },
   "numbers": [
+    {
+      "topic": "Aid and funding",
+      "value": "$5.09 billion",
+      "label": "ADB's indicative loans and grants for Bangladesh in 2027-28, across 33 operations; firm 2026 loans total $2.44 billion.",
+      "source": "ADB, Dec 2026"
+    },
     {
       "topic": "Food security",
       "value": "12.7%",
@@ -421,6 +434,12 @@
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52505"
     },
     {
+      "title": "IOM: review of policies for migration mainstreaming",
+      "funder": "IOM Bangladesh",
+      "deadline": "2026-12-20",
+      "url": "https://www.ungm.org/Public/Notice/324896"
+    },
+    {
       "title": "World Bank EARN project: online training provider for 25,000 youth",
       "funder": "Department of Youth Development (World Bank)",
       "deadline": "2026-12-21",
@@ -475,6 +494,12 @@
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484805"
     },
     {
+      "title": "FAO: canal restoration works at Baikka Beel, Sreemangal",
+      "funder": "FAO Bangladesh",
+      "deadline": "2026-12-24",
+      "url": "https://www.ungm.org/Public/Notice/325332"
+    },
+    {
       "title": "B-STRONG disaster preparedness: internal audit consultancy",
       "funder": "LGED (World Bank)",
       "deadline": "2026-12-27",
@@ -491,6 +516,12 @@
       "funder": "LGED (World Bank)",
       "deadline": "2026-12-30",
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485164"
+    },
+    {
+      "title": "ILO evaluators: migrant worker reintegration project",
+      "funder": "ILO",
+      "deadline": "2027-01-05",
+      "url": "https://www.ungm.org/Public/Notice/325701"
     },
     {
       "title": "UNICEF RFP: adolescent mental health campaign",
