@@ -1,5 +1,7 @@
 # Devlens Specials pipeline
 
+> **Scheduled runs (from 18 Dec 2026):** read `claude/daily-run-card.md` first and follow it. This file is reference only: open it just for the section the card names. Do not read it in full at the start of a run.
+
 A Devlens Special is a longer original report on one issue that matters to the NGO sector, for example "Aid cuts are pushing Bangladesh's NGOs from services to lending" (13 November 2026).
 
 ## When

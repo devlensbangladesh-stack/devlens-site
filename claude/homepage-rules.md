@@ -1,5 +1,7 @@
 # Homepage rules (src/data/home.json)
 
+> **Scheduled runs (from 18 Dec 2026):** read `claude/daily-run-card.md` first and follow it. This file is reference only: open it just for the section the card names. Do not read it in full at the start of a run.
+
 ## Lead (`lead`)
 - The site updates once a day at 8:00 am Dhaka (owner decision, 26 Nov 2026). Each run sets a new lead.
 - NGO and development stories always take priority over politics or business.

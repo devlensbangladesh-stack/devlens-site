@@ -1,5 +1,7 @@
 # Devlens writing standard
 
+> **Scheduled runs (from 18 Dec 2026):** read `claude/daily-run-card.md` first and follow it. This file is reference only: open it just for the section the card names. Do not read it in full at the start of a run.
+
 Devlens covers Bangladesh's development and NGO sector for people who work in it: NGO staff, donors, researchers, officials and journalists.
 
 ## Choosing stories

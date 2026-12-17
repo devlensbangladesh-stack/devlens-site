@@ -1,5 +1,7 @@
 # Publish workflow
 
+> **Scheduled runs (from 18 Dec 2026):** read `claude/daily-run-card.md` first and follow it. This file is reference only: open it just for the section the card names. Do not read it in full at the start of a run.
+
 Repository `devlensbangladesh-stack/devlens-site`, branch `main`. Every push to `main` makes Cloudflare Pages rebuild https://devlensbd.org.
 
 ## 0. Check the run should publish (do this before anything else)
@@ -8,6 +10,7 @@ The routine is also started by GitHub pull-request webhooks (a `<github-trigger-
 - **Scheduled fire, but an edition for today is already live** (today's date already in the run log as PUBLISHED, or today's stories on main): still run. Treat it as a top-up: research only what came out after that edition, skip stories already published, publish what is new (no minimum count), and only replace the lead if a new story outranks it under `homepage-rules.md`. Publish the morning Analysis/Research Summary only if today's edition does not have one.
 
 ## 1. Start
+- Follow `claude/daily-run-card.md` (condensed steps, 17 Dec 2026). The steps below are the detailed reference.
 - Append to `claude/devlens-run-log.md`: `- D Mon YYYY, HH:MM Dhaka, daily run, started` (note "fired late" if more than an hour off schedule).
 - Attach the repo with push access (add_repo) if the session offers it; clone; `git fetch origin main` and work on top of `origin/main`.
 - Apply any patches in `claude/pending/` with `git am` (oldest first). Delete them only after the site is live.

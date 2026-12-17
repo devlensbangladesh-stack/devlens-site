@@ -1,5 +1,7 @@
 # Devlens job sources
 
+> **Scheduled runs (from 18 Dec 2026):** read `claude/daily-run-card.md` first and follow it. This file is reference only: open it just for the section the card names. Do not read it in full at the start of a run.
+
 Up to 10 new jobs per run. Check a rotating subset of the sources below (not all every run) and note which ones in the run log.
 
 ## Source priority (owner request, 15 Dec 2026)

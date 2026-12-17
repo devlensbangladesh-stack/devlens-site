@@ -1,5 +1,8 @@
 # Devlens project docs
 
+Scheduled daily runs start with `daily-run-card.md` (condensed steps). The other files are detailed reference.
+
+
 Rules for the one scheduled Devlens news update each morning (the "DEVLENS BANGLADESH AUTOMATED UPDATE" task, 8:00am Dhaka) and for manual updates. There is no afternoon run.
 
 Runs started by a GitHub pull-request webhook, or outside the scheduled windows, must not publish: see section 0 of `publish-workflow.md`.
