@@ -84,6 +84,8 @@ const share = [
           ? <p class="byline byline-author">{post.author.photo && <img class="byline-photo" src={post.author.photo} alt="" width="40" height="40" />}<span>By {post.author.name}{post.author.role && <>, {post.author.role}</>}{post.author.organisation && <>, {post.author.organisation}</>} · Viewpoint · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</span></p>
           : post.releasedBy
           ? <p class="byline">Press release from {post.releasedBy} · Edited by Devlens Bangladesh · Not sponsored · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>
+          : isOpinion
+            ? <p class="byline">By <a href="/about/">Devlens Bangladesh</a> · Viewpoint · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>
           : <p class="byline">By the <a href="/about/">Devlens news desk</a>{post.editor?.name && <> · Edited by {post.editor.slug ? <a href={`/${post.editor.slug}/`}>{post.editor.name}</a> : post.editor.name}</>} · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>}
       </div>
     </header>
@@ -104,7 +106,8 @@ const share = [
             })()}</p>
           </aside>
         )}
-        {isOpinion && <p class="trk-callout">This is an opinion piece. The views are the writer's own and do not necessarily reflect those of Devlens Bangladesh. Edited by Devlens to its editorial standards. <a href="/category/viewpoints/">More Viewpoints</a> · <a href="/submit/">Write for Viewpoints</a></p>}
+        {isOpinion && !post.author && <p class="trk-callout">This is an opinion piece by the Devlens Bangladesh editorial team. It sets out our view, not news reporting. <a href="/category/viewpoints/">More Viewpoints</a> · <a href="/submit/">Write for Viewpoints</a></p>}
+        {isOpinion && post.author && <p class="trk-callout">This is an opinion piece. The views are the writer's own and do not necessarily reflect those of Devlens Bangladesh. Edited by Devlens to its editorial standards. <a href="/category/viewpoints/">More Viewpoints</a> · <a href="/submit/">Write for Viewpoints</a></p>}
         <aside data-pagefind-ignore class="newsroom-box" aria-label="About Devlens Bangladesh">
           <img src="/favicon.svg" alt="" width="44" height="44" />
           <p><strong>Devlens Bangladesh</strong> is an independent news and information platform based in Dhaka, covering the NGO, humanitarian and development sector. Every figure in this story is attributed to its source and linked where it is online. <a href="/editorial-standards/">How we report</a> · <a href="/about/">About us</a></p>
