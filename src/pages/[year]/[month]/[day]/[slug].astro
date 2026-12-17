@@ -81,7 +81,7 @@ const share = [
         <h1>{post.title}</h1>
         {post.excerpt && <p class="standfirst">{post.excerpt}</p>}
         {post.author
-          ? <p class="byline byline-author">{post.author.photo && <img class="byline-photo" src={post.author.photo} alt="" width="40" height="40" />}<span>By {post.author.name}{post.author.role && <>, {post.author.role}</>}{post.author.organisation && <>, {post.author.organisation}</>} · Viewpoint · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</span></p>
+          ? <p class="byline byline-author">{post.author.photo && <img class="byline-photo" src={post.author.photo} alt="" width="40" height="40" />}<span>By {post.author.name}{post.author.role && <>, {post.author.role}</>}{post.author.organisation && <>, {post.author.organisationUrl ? <a href={post.author.organisationUrl} target="_blank" rel="noopener">{post.author.organisation}</a> : post.author.organisation}</>} · Viewpoint · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</span></p>
           : post.releasedBy
           ? <p class="byline">Press release from {post.releasedBy} · Edited by Devlens Bangladesh · Not sponsored · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>
           : isOpinion
