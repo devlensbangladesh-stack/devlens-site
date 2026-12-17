@@ -10,6 +10,35 @@ Devlens covers Bangladesh's development and NGO sector for people who work in it
 - Coverage gaps readers search for (Google Trends, Bangladesh, past 12 months, checked 9 December 2026, education = 100): education first (100, the most-searched sector, but only 14 Devlens sector stories: primary and secondary schooling, dropouts, learning results, TVET, stipends, school meals), then health (77), floods (13), the Sundarbans and other ecologically critical areas (10), mental health (7, still no Devlens stories), digital Bangladesh (6), disability (5), climate change (5), local government (4), cyclones (3), the Rohingya response (3), human rights (3), poverty (3), food safety (2), air pollution (1.5) and food security (1.4). When a qualifying story on one of these appears, prefer it over another story on a topic we already cover heavily.
 - Each run needs at least one story from Bangla media and at least two from sources other than The Daily Star and The Business Standard.
 
+## Development-sector filter (owner feedback, 17 Dec 2026: "Devlens is not a regular newspaper")
+The 17 Dec selection (cold wave temperatures, bank green-lending figures, a prisons release, a business letter on arrests) read like a general newspaper. Every run now applies these rules before writing anything.
+
+### 1. The audience test (every candidate, written down in the run notes)
+Write one line per candidate: "Who in the sector uses this, and for what?" (e.g. "NGOs running WASH in Khulna: new UNICEF tender and DPHE targets"). If the answer is vague ("everyone", "the public", "background"), drop the story. A story qualifies when its core is one of:
+- **Money:** aid commitments, grants, loans, ADP/ECNEC approvals, budget lines for social sectors, funding cuts, calls for proposals.
+- **Programmes:** a project approved, launched, extended, evaluated or closed; who it serves, where, with how much, run by whom (government, NGO, UN).
+- **Policy and regulation that touches NGOs or target groups:** NGO Affairs Bureau rules and approvals, FD forms, foreign-donation rules, laws and circulars on social protection, health, education, labour, migration, gender, disability, climate.
+- **Evidence:** a new study, survey, evaluation, official dataset or report launch (BBS, DGHS, BIDS, CPD, SANEM, BIGD, PPRC, icddr,b, UN agencies, NGOs), with its numbers.
+- **Sector operations:** humanitarian response and access (Rohingya camps, floods, cyclones), NGO staffing, safety and civic space, aid pipeline gaps.
+Weather, crime, courts, party politics, banking and business news qualify only when the programme, policy or evidence angle IS the story (e.g. "WFP cuts rations as pipeline gap hits $X"), not when a "Why it matters" paragraph bolts one on. A temperature reading, a market figure or a protest count on its own is not a Devlens story.
+
+### 2. Research order: primary development sources first, newspapers second
+Scan these BEFORE the newspapers, and aim for at least half of each run's stories to start from one of them (a donor, UN agency, NGO, research institute, or a government programme or data release). Newspapers then supply second sources and stories the primary sources missed. Status from a cloud run on 17 Dec 2026 (curl, plain user agent):
+- **Work:** ERD (erd.gov.bd: loan and grant signings), Planning Division (plandiv.gov.bd: ECNEC approvals), World Bank Bangladesh news (worldbank.org/en/news/all?countrycode_exact=BD), ADB documents and news pages (adb.org, individual pages), WFP, UNFPA and WHO Bangladesh pages, JICA Bangladesh, EU Delegation (eeas.europa.eu/delegations/bangladesh_en), British High Commission (gov.uk), CPD, SANEM, BIGD, icddr,b news, Manusher Jonno Foundation, ASK, PKSF, Bangladesh Bank homepage, The Daily Star NGO tag (thedailystar.net/tags/ngo), UNDP procurement notices and UNGM (for funding stories).
+- **Failed on 17 Dec (try again, note the result in the run log):** NGO Affairs Bureau (no connection), BBS (no connection), UNDP Bangladesh site (403), IOM and UNHCR (403), BIDS (406), ReliefWeb and HDX (202 empty), The New Humanitarian and Devex (403), UN Bangladesh and UNICEF Bangladesh press pages (404 at the old paths: find the current paths and record them here).
+- Also check press releases from the major NGOs and networks (BRAC, Save the Children, Plan, CARE, ActionAid, WaterAid, Oxfam, World Vision, Friendship, Concern, NGO Forum for Public Health, FNB/ADAB, Shujan/TIB) and event announcements (dialogues, launches, consultations) for the next day's stories.
+
+### 3. How to scan newspapers for development stories
+Use the development sections and tags, and search the last 36 hours for sector words rather than reading the front page: NGO, programme, project, donor, grant, ECNEC, ERD, ADP, study, survey, report, launch, dialogue, consultation, evaluation, beneficiaries, safety net, allowance, stipend, UN agency and donor names (World Bank, ADB, JICA, EU, FCDO, USAID, KOICA, AIIB), and in Bangla প্রকল্প, এনজিও, গবেষণা, জরিপ, প্রতিবেদন, অনুদান, ঋণচুক্তি, উপকারভোগী, ভাতা, উপবৃত্তি.
+
+### 4. Lead and headline choice
+- Lead priority: (1) new money or programme decisions affecting NGOs or large numbers of people, (2) new evidence (study, survey, official data), (3) NGO operating environment and civic space, (4) humanitarian response. A rights report qualifies when it reports a system failure with programme implications, framed that way.
+- Headlines lead with the programme, money, people served or the finding, and name the institution, e.g. (pattern only) "[Agency] and [ministry] to bring piped water to [N] people in [district]", not "Water crisis worsens in [district]".
+- When a run cannot find 6 stories that pass the audience test, publish fewer. Do not fill the count with general news; say in the run log how many candidates failed the test.
+
+### 5. Quality check before publishing (run log)
+List each published story with its audience line and its starting source type (primary development source or newspaper). Count how many started from a primary source.
+
 ## Fact checking
 - Read the original article (and the original report or press release when it is online) for every story.
 - Check names, titles, dates, figures, quotations and who said what.
