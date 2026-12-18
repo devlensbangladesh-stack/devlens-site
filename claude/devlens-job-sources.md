@@ -34,7 +34,7 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - Original source only: never use a reposting board's page (dohaj.com, nextjobz, alokitojobs, bdrecruit, students.bd) as `url` or in `ref`. Link the employer's own careers page or circular, or the employer's Bdjobs advert (`https://jobs.bdjobs.com/jobdetails/?id=<n>`, ref `Ref: Bdjobs <n>`). If no original advert can be found, skip the job. Exception: when the employer itself posted the job on a board (an employer account with applications taken on that board, as with Christian Service Society on Nextjobz), that board page is the original advert and may be used. An employer whose careers page only links out to a board (Dhaka Ahsania Mission links to alokitojobs) gets its own careers page as `url`.
 
 ## Major NGO and INGO portals (check before the aggregators; added 14 Dec 2026)
-- BRAC: https://careers.brac.net/
+- BRAC: https://careers.brac.net/ (JSON feed from 18 Dec 2026: https://er-api.brac.net/api/v1/job/public/job-posts/?limit=200; the old /api/v1/jobs route is 404)
 - Save the Children Bangladesh: https://www.savethechildren.net/bangladesh/bangladesh-jobs
 - ActionAid Bangladesh: https://jobs.actionaidbd.org/
 - CARE Bangladesh: https://ca02.carebangladesh.org/careers (older address: https://career.carebangladesh.org/)

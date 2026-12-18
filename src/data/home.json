@@ -1,16 +1,22 @@
 {
   "lead": {
-    "slug": "ecnec-lged-rural-roads-tk-16578-crore-eight-divisions-wash",
-    "label": "Local Government · ECNEC",
-    "headline": "ECNEC clears Tk 16,578 crore LGED rural roads in eight divisions",
-    "summary": "The government will fund Tk 16,578 crore of LGED rural roads across all eight divisions to 2031, with schemes drawn from MPs' lists. The same meeting approved a Tk 2,348 crore DPHE water and sanitation project for eight towns."
+    "slug": "adb-795-million-loans-signed-cluster-towns-water-nextgen-schools",
+    "label": "Aid · ADB loans",
+    "headline": "ADB signs $795m loans: water for 900,000, NextGen schools, crops",
+    "summary": "ERD and ADB signed four loans and a $50 million grant on Thursday. They fund piped water for about 900,000 people in Cumilla and seven towns, the NextGen school programme, 190,000 farmers and new rail carriages."
   },
   "alsoToday": {
-    "slug": "hrw-bangladesh-prisons-119000-inmates-400-deaths-two-doctors",
-    "label": "Rights · Prisons",
-    "headline": "Bangladesh prisons hold 119,000, nearly triple capacity: HRW",
-    "summary": "More than 400 prisoners died in the first 11 months of 2026 and only 2 of 162 prison doctor posts are filled, Human Rights Watch says. About 85,000 of those held are awaiting trial.",
+    "slug": "devlens-analysis-world-malaria-report-2026-bangladesh-target-deaths-funding",
+    "label": "Analysis · Health",
+    "headline": "Bangladesh met its malaria target. Deaths rose",
+    "summary": "WHO says Bangladesh cut malaria by 75% since 2015, but deaths rose to 16 in 2025, the disease is concentrated in the hill districts and regional malaria funding has fallen 76%.",
     "plus": [
+      "ilo-migrant-workers-social-protection-wewb-bmet-gulf-clearances-fall",
+      "tib-beneficial-ownership-law-public-register-companies-act-2026",
+      "ecnec-lged-rural-roads-tk-16578-crore-eight-divisions-wash",
+      "ngo-affairs-bureau-rti-workshop-ngos-2-percent-awareness-disclosure-policy",
+      "rohingya-population-1209811-november-uk-aid-halved-2026-27",
+      "hrw-bangladesh-prisons-119000-inmates-400-deaths-two-doctors",
       "iom-rohingya-camp-20-fire-health-complex-coxs-bazar",
       "saudi-skills-test-122909-failed-okup-maldives-migrants",
       "devlens-analysis-adb-country-program-5-1-billion-2027-2028",
@@ -300,10 +306,16 @@
   },
   "pills": {
     "fundingOpen": 26,
-    "newReports": 55,
-    "keyNumbers": 66
+    "newReports": 57,
+    "keyNumbers": 67
   },
   "numbers": [
+    {
+      "topic": "Humanitarian",
+      "value": "1,209,811",
+      "label": "Rohingya refugees in Bangladesh on 30 November 2026, including 155,869 new arrivals who are not fully registered.",
+      "source": "Government of Bangladesh-UNHCR, Dec 2026"
+    },
     {
       "topic": "Aid and funding",
       "value": "$5.09 billion",
@@ -406,12 +418,6 @@
     }
   ],
   "funding": [
-    {
-      "title": "UNDP RFP: final evaluation of climate resilience project",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-17",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52346"
-    },
     {
       "title": "UNDP national consultant: Climate Fiscal Framework update",
       "funder": "UNDP Bangladesh",
@@ -519,6 +525,12 @@
       "funder": "LGED (World Bank)",
       "deadline": "2026-12-30",
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485164"
+    },
+    {
+      "title": "UNCDF RFP: green investment readiness rating for SMEs",
+      "funder": "UNCDF Bangladesh",
+      "deadline": "2027-01-01",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52670"
     },
     {
       "title": "ILO evaluators: migrant worker reintegration project",
