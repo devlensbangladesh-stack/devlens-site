@@ -18,7 +18,7 @@ const related = posts.filter((p) => p.slug !== post.slug).map((p) => [score(p), 
   .sort((a, b) => b[0] - a[0] || b[1].date.localeCompare(a[1].date)).slice(0, 3).map(([, p]) => p);
 // Lazy-load every image in the story except the first one (and that one too when the story has a hero photo, so only one image gets high priority).
 let imgN = 0;
-const bodyHtml = post.content.replace(/<img(?![^>]*\bloading=)/g, (m) => (imgN++ === 0 && !post.image ? '<img fetchpriority="high"' : '<img loading="lazy" decoding="async"'));
+const bodyHtml = post.content.replace(/<img(?![^>]*\bloading=)/g, (m) => (imgN++ === 0 && (!post.image || post.author?.photo) ? '<img fetchpriority="high"' : '<img loading="lazy" decoding="async"'));
 const words = post.content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 220));
 const url = new URL(postUrl(post), Astro.site).href;
