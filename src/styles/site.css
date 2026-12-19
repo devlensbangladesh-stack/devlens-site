@@ -248,6 +248,12 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .newsletter form { display: flex; gap: 10px; flex-wrap: wrap; }
 .newsletter input[type=email] { border: 1.5px solid var(--line); border-radius: 999px; padding: 12px 18px; font: 500 16px var(--font); min-width: 260px; }
 .newsletter button { border: 0; cursor: pointer; font-family: var(--font); }
+.google-pref { margin-top: 16px; display: flex; align-items: center; gap: 14px; padding: 16px 22px; border: 1.5px solid var(--line); border-radius: 18px; background: #fff; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.google-pref:hover { border-color: #10ad6d; box-shadow: 0 4px 14px rgba(16,173,109,.12); }
+.google-pref span { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.google-pref strong { font-weight: 700; font-size: 16px; }
+.google-pref em { font-style: normal; font-size: 14px; color: var(--muted); }
+.google-pref b { color: #10ad6d; font-size: 20px; }
 
 /* Article */
 .article-head { padding: 56px 0 24px; }
@@ -1673,3 +1679,5 @@ a.nw-img:hover img, a.nw-img:focus-visible img,
 @media (prefers-reduced-motion: reduce) {
   .also-img img, .special-latest .img img, .archive-item > a img, .nw-img img, .lead-slide img.bg { transition: none; transform: none !important; }
 }
+.social-google { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: inherit; opacity: .85; text-decoration: underline; text-underline-offset: 3px; }
+.social-google:hover { opacity: 1; color: #10ad6d; }
