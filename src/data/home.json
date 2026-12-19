@@ -1,16 +1,24 @@
 {
   "lead": {
-    "slug": "adb-795-million-loans-signed-cluster-towns-water-nextgen-schools",
-    "label": "Aid · ADB loans",
-    "headline": "ADB signs $795m loans: water for 900,000, NextGen schools, crops",
-    "summary": "ERD and ADB signed four loans and a $50 million grant on Thursday. They fund piped water for about 900,000 people in Cumilla and seven towns, the NextGen school programme, 190,000 farmers and new rail carriages."
+    "slug": "tottho-apa-tk-998-crore-second-phase-503-upazilas-women-support-centres",
+    "label": "Programmes · Women",
+    "headline": "MoWCA plans Tk 998 crore Tottho Apa second phase in 503 upazilas",
+    "summary": "The women's information programme would get a new name, 3,385 staff and a target of 4.10 crore women and girls. Its 492 centres are open, but staff say they have gone unpaid since July."
   },
   "alsoToday": {
-    "slug": "devlens-analysis-world-malaria-report-2026-bangladesh-target-deaths-funding",
-    "label": "Analysis · Health",
-    "headline": "Bangladesh met its malaria target. Deaths rose",
-    "summary": "WHO says Bangladesh cut malaria by 75% since 2015, but deaths rose to 16 in 2025, the disease is concentrated in the hill districts and regional malaria funding has fallen 76%.",
+    "slug": "devlens-analysis-adb-her-drive-women-electric-vehicle-jobs-bangladesh",
+    "label": "Analysis · Women and work",
+    "headline": "Women are missing from Bangladesh's EV boom",
+    "summary": "An ADB paper finds 6 million battery three-wheelers carry 25 million people a day, yet women are 5% of transport workers and hold under 1% of driving licences.",
     "plus": [
+      "wewb-5019-migrant-worker-deaths-abroad-skilled-share-29-percent",
+      "b-scan-eu-epd-disability-inclusive-local-elections-ground-floor-voting",
+      "tahirpur-sunamganj-declared-fistula-free-unfpa-ciprb-31-women",
+      "measles-deaths-1468-suspected-cases-285000-dghs-december",
+      "bangladesh-bank-remittance-cost-small-transfers-3-44-percent-oman-uae",
+      "natore-grameen-bank-branch-dphe-office-arson-singra",
+      "adb-795-million-loans-signed-cluster-towns-water-nextgen-schools",
+      "devlens-analysis-world-malaria-report-2026-bangladesh-target-deaths-funding",
       "ilo-migrant-workers-social-protection-wewb-bmet-gulf-clearances-fall",
       "tib-beneficial-ownership-law-public-register-companies-act-2026",
       "netherlands-undp-two-year-trade-investment-programme-ldc-graduation-tepp",
@@ -306,11 +314,17 @@
     "published": "2026-12-11"
   },
   "pills": {
-    "fundingOpen": 26,
-    "newReports": 57,
-    "keyNumbers": 67
+    "fundingOpen": 29,
+    "newReports": 58,
+    "keyNumbers": 68
   },
   "numbers": [
+    {
+      "topic": "Migration",
+      "value": "5,019",
+      "label": "Bangladeshi migrant workers who died abroad up to November 2026, against 5,084 in all of 2025.",
+      "source": "Wage Earners' Welfare Board, Dec 2026"
+    },
     {
       "topic": "Humanitarian",
       "value": "1,209,811",
@@ -522,6 +536,12 @@
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52585"
     },
     {
+      "title": "UNDP RFQ: server and data centre hosting provider",
+      "funder": "UNDP Bangladesh",
+      "deadline": "2026-12-27",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52688"
+    },
+    {
       "title": "B-STRONG disaster preparedness: communication consultancy",
       "funder": "LGED (World Bank)",
       "deadline": "2026-12-30",
@@ -562,6 +582,12 @@
       "funder": "Bangladesh Food Safety Authority",
       "deadline": "2027-01-15",
       "url": "https://bfsa.gov.bd/pages/static-pages/call-for-research-proposal-2024-25-794ef8-6922deab933eb65569e1c7c2"
+    },
+    {
+      "title": "RHD multimodal transport and trade logistics masterplan",
+      "funder": "RHD (World Bank)",
+      "deadline": "2027-01-27",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487311"
     },
     {
       "title": "Japan GGHSP grants for community projects",
