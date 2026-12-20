@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -1308,6 +1308,18 @@
       "summary": "The UN day calls for equal access for women and girls to science education and careers. In Bangladesh it is a moment to look at girls' enrolment in science streams and at women in STEM jobs.",
       "url": "https://www.un.org/en/observances/women-and-girls-in-science-day",
       "source": "United Nations"
+    },
+    {
+      "id": "praan-right-to-food-nutrition-congress-2026",
+      "start": "2026-12-28",
+      "end": "2026-12-28",
+      "kind": "Conference",
+      "place": "Bangladesh Military Museum, Dhaka",
+      "title": "National Congress on the Right to Food and Nutrition 2026",
+      "organiser": "PRAAN (Participatory Research & Action Network)",
+      "summary": "Under the theme \"From Public Concern to Policy Action\", farmers, workers, MPs, policymakers, NGOs and researchers meet from 10 am to discuss fair prices for farmers, food affordability, social protection and a Right to Food and Nutrition Act. PRAAN will launch its report The State of the Right to Food and Nutrition in Bangladesh 2026. Registration is through the organiser's online form, linked from the event page.",
+      "url": "https://www.facebook.com/events/1181218674529668/",
+      "source": "PRAAN (Facebook event)"
     }
   ]
 }
