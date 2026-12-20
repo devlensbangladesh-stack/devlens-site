@@ -89,6 +89,7 @@ The site already outputs titles, descriptions, social cards, structured data (Ne
 - `home.json` may carry `scheduledLead` = {`from`, `slug`, `label`, `headline`, `summary`, `special`}. From the first build after `from`, the site shows it as the lead (and as the Devlens Special when `special` is true); the previous lead becomes the main "Also today" item and the old main item moves to the front of `plus`.
 - The workflow `scheduled-publish.yml` rebuilds the site at 08:02 and 08:32 Dhaka when a scheduled time has just passed.
 - The daily run, when it finds a `scheduledLead` whose time has passed: make it the real `lead` in home.json (and `special` if `special` is true), move the previous lead to Also today as above, delete `scheduledLead`, and remove `publishAt` from the post. Do NOT replace that lead in the same run; the run's own top new story goes into Also today. If the time has not yet passed, leave both untouched.
+- 21 Dec 2026: the Devlens Special "Less aid, more need: Bangladesh's development sector in 2026" is scheduled as the lead and Devlens Special from 07:55 (owner request). Keep it as the lead for the whole of 21 December; the morning run's own top story goes into Also today.
 - 27 Nov 2026: the Devlens Explainer "Bad COP, worse COP: what COP31 left Bangladesh" is scheduled as the lead and Devlens Special from 07:55 (owner request). Keep it as the lead for the whole of 27 November.
 
 ## Photos (owner rule, 26 Nov 2026)

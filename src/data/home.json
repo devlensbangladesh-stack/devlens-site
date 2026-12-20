@@ -808,5 +808,13 @@
     "tagline": "25 Nov to 10 Dec · Ensure justice, protect survivors, end impunity",
     "helpLabel": "Need help now?",
     "followLabel": "Follow the campaign"
+  },
+  "scheduledLead": {
+    "from": "2026-12-21T07:55:00",
+    "slug": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
+    "label": "Special report · 2026 in review",
+    "headline": "Less aid, more need: Bangladesh's development sector in 2026",
+    "summary": "Poverty rose to an estimated 22.5%, aid commitments fell 37% and measles killed 1,468. The money that remained went to fewer, larger channels. The year in data, and what to watch in 2027.",
+    "special": true
   }
 }
