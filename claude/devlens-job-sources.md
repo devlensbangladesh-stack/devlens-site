@@ -44,6 +44,7 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - Good Neighbors Bangladesh: https://gnbangla.org/jobs/
 - Islamic Relief Bangladesh: https://islamicrelief.org.bd/stay-informed/jobs/
 - Padakhep: https://career.padakhep.org/jobs
+- Bangladesh Mahila Parishad: https://mahilaparishad.org/ (yearly hiring page, e.g. https://mahilaparishad.org/career-opportunities-2026/; several posts can share one page, so give each its own `ref`; badge `Bangladesh Mahila Parishad`; added on the owner's request, 20 Dec 2026)
 If a link here no longer works, find the current one, use it, update this file and say so in the run log.
 
 ## UN and donor portals (filter location to Bangladesh, Dhaka or Cox's Bazar)
