@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "tottho-apa-tk-998-crore-second-phase-503-upazilas-women-support-centres",
-    "label": "Programmes · Women",
-    "headline": "MoWCA plans Tk 998 crore Tottho Apa second phase in 503 upazilas",
-    "summary": "The women's information programme would get a new name, 3,385 staff and a target of 4.10 crore women and girls. Its 492 centres are open, but staff say they have gone unpaid since July."
+    "slug": "stipends-one-crore-students-all-girls-40-percent-boys-degree-pass-december-30",
+    "label": "Programmes · Education",
+    "headline": "Stipends to reach 1 crore students, with 40% of boys included",
+    "summary": "The Integrated Stipend Programme will cover all girls and 40% of boys from Class 6 to 12 and degree (pass) level. The Prime Minister launches it on 30 December; amounts are not yet public."
   },
   "alsoToday": {
-    "slug": "devlens-analysis-adb-her-drive-women-electric-vehicle-jobs-bangladesh",
-    "label": "Analysis · Women and work",
-    "headline": "Women are missing from Bangladesh's EV boom",
-    "summary": "An ADB paper finds 6 million battery three-wheelers carry 25 million people a day, yet women are 5% of transport workers and hold under 1% of driving licences.",
+    "slug": "devlens-analysis-rohingya-appeal-2026-three-quarters-funded-fts-cpd",
+    "label": "Analysis · Humanitarian",
+    "headline": "Rohingya appeal ends 2026 three-quarters funded",
+    "summary": "UN tracking shows $538m of the $710.5m appeal funded. CPD says the cost to Bangladesh is rising as food aid falls to $12 a person a month.",
     "plus": [
+      "bandarban-ruma-thanchi-rowangchhari-outsiders-visits-discouraged-notice",
+      "cprd-climate-justice-alliance-cop31-adaptation-finance-tripling-no-baseline",
+      "erd-isdb-jeddah-concessional-finance-women-msmes-adb-perform-50-million",
+      "openai-foundation-simprints-18-6-million-ai-child-health-bangladesh",
+      "grameen-bank-branches-kushtia-bhola-arson-daulatpur-lalmohan",
+      "tottho-apa-tk-998-crore-second-phase-503-upazilas-women-support-centres",
+      "devlens-analysis-adb-her-drive-women-electric-vehicle-jobs-bangladesh",
       "wewb-5019-migrant-worker-deaths-abroad-skilled-share-29-percent",
       "b-scan-eu-epd-disability-inclusive-local-elections-ground-floor-voting",
       "tahirpur-sunamganj-declared-fistula-free-unfpa-ciprb-31-women",
@@ -316,9 +323,15 @@
   "pills": {
     "fundingOpen": 29,
     "newReports": 58,
-    "keyNumbers": 68
+    "keyNumbers": 69
   },
   "numbers": [
+    {
+      "topic": "Humanitarian · Funding",
+      "value": "75.7%",
+      "label": "Share of the $710.5 million 2026 Rohingya Joint Response Plan funded by 20 December 2026: $538.1 million recorded.",
+      "source": "UN OCHA Financial Tracking Service, Dec 2026"
+    },
     {
       "topic": "Migration",
       "value": "5,019",
