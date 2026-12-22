@@ -48,6 +48,11 @@ date and domain in one row at the bottom left.
 - No stock photos, no photos from other outlets without a licence, no other organisations' logos or seals.
 - Avoid photos that show identifiable children or people in distress unless the story's own photo does with consent.
 
+- Fit in the frame (owner's instruction, 22 Dec 2026): the photo fills only the part of the circle that shows on the
+  card, with its subject in the middle of it. The subject point comes from `src/data/photo-focus.json` (photo path to
+  `[x, y]`, 0 to 1 from the top left), or `card.focus` on a post to override it. With no entry the centre is used, so
+  add one for every new photo. Never cut a face or leave the subject at the edge of the frame.
+
 ## Quality check before publishing a change
 - Render at least: a lead story, a short-headline stat card, a three-line headline, a jobs card, a funding card.
 - Nothing overlaps or is cut mid-word; the body stays clear of the circle and above the logo; the credit fits on one line.

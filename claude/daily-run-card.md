@@ -38,6 +38,7 @@ Devlens is for NGO staff, donors, researchers and officials, not a general newsp
 - Search: `gh api -X POST repos/devlensbangladesh-stack/devlens-site/actions/workflows/photos.yml/dispatches -f ref=main -f 'inputs[queries]={"k1":"terms",...}'`. About 2 minutes later, `git fetch origin photo-candidates` and read `<key>.json` and the `<key>.jpg` contact sheet.
 - Free licence only (PD, CC0, CC BY, CC BY-SA; no NC or ND), landscape. No identifiable politicians, party posters, children or victims. Never reuse a photo: grep the file name in `src/data` and `photo-queue.json`.
 - Append to `photo-queue.json` (slug, `Special:FilePath/<File>?width=1920` url, new `/media/YYYY/MM/photo-...jpg` path, alt, credit "File photo: Author / Wikimedia Commons, Licence", creditUrl, focusY). Then run `python3 scripts/fetch-photos.py` and look at the saved files.
+- For every new photo, add its subject point to `src/data/photo-focus.json`: `"/media/YYYY/MM/photo-...jpg": [x, y]`, each 0 to 1 from the photo's top left (0.5, 0.5 is the centre). Point at the main person's face and upper body, or the main building or sign. The social card centres that point in the round frame (owner's instruction, 22 Dec 2026). The card shows about half the photo's width, so prefer photos with one clear subject.
 
 ## 6. Homepage (`src/data/home.json`, indent 2)
 - New lead: the top story by audience test (new money or programme decision, then new evidence, then NGO operating environment, then humanitarian response). It must have a photo.

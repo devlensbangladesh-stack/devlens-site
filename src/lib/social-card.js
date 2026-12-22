@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 import tags from '../data/tags.json';
+import photoFocus from '../data/photo-focus.json';
 
 const posts = import.meta.glob('../data/posts/*.json', { eager: true, import: 'default' });
 const bySlug = Object.fromEntries(Object.values(posts).map((p) => [p.slug, p]));
@@ -72,13 +74,26 @@ const labelFrom = (names) => names.filter((n, i) => !names.some((m, j) => j !== 
   .filter((n, i, a) => a.indexOf(n) === i).slice(0, 2)
   .reduce((acc, n) => (!acc ? n : (acc + ' · ' + n).length <= 30 ? acc + ' · ' + n : acc), '');
 
-function photoData(src) {
+function photoFile(src) {
   if (!src || !src.startsWith('/')) return null;
   const file = path.join(root, 'public', src);
-  if (!fs.existsSync(file)) return null;
-  const ext = path.extname(file).slice(1).toLowerCase().replace('jpg', 'jpeg');
-  if (!['jpeg', 'png'].includes(ext)) return null;
-  return `data:image/${ext};base64,${fs.readFileSync(file).toString('base64')}`;
+  return fs.existsSync(file) && /\.(jpe?g|png)$/i.test(file) ? file : null;
+}
+const asData = (buf) => `data:image/jpeg;base64,${buf.toString('base64')}`;
+
+// The photo cut to the part of the circle that shows on the card (w x h), with its subject in the middle of that part.
+// The subject is a [x, y] point, each 0 to 1 from the photo's top left: `card.focus` on the post, else the photo's
+// entry in src/data/photo-focus.json, else the centre. The cut never runs past the edge of the photo.
+const AIM = [0.53, 0.52]; // middle of the visible part of the circle, whose top-left corner is rounded off
+async function photoCrop(file, focus, w, h) {
+  const m = await sharp(file).metadata();
+  const scale = Math.max(w / m.width, h / m.height);
+  const rw = Math.max(w, Math.round(m.width * scale)), rh = Math.max(h, Math.round(m.height * scale));
+  const at = (f, full, view, aim) => Math.round(Math.min(Math.max(f * full - aim * view, 0), full - view));
+  const buf = await sharp(file).resize(rw, rh, { fit: 'fill' })
+    .extract({ left: at(focus[0], rw, w, AIM[0]), top: at(focus[1], rh, h, AIM[1]), width: w, height: h })
+    .flatten({ background: '#ffffff' }).jpeg({ quality: 90 }).toBuffer();
+  return asData(buf);
 }
 
 // A hub post's first line can run long on LinkedIn ("..., each checked against the employer's own page"):
@@ -114,7 +129,7 @@ export function cardFor(post) {
   }
   const out = { kind, accent: ACCENT[kind], pill: PILL[kind], ...card, ...(post.card || {}) };
   if (post.card && post.card.credit) out.credit = creditLine(post.card.credit);
-  if (!photoData(out.image)) Object.assign(out, fallbackPhoto(kind === 'lead' || kind === 'news' ? 'other' : kind, out.date || post.date));
+  if (!photoFile(out.image)) Object.assign(out, fallbackPhoto(kind === 'lead' || kind === 'news' ? 'other' : kind, out.date || post.date));
   return out;
 }
 
@@ -155,7 +170,10 @@ function bodyWords(text) {
   const words = [];
   text.split(/(\*\*[^*]+\*\*)/).filter(Boolean).forEach((part) => {
     const bold = marked && /^\*\*.*\*\*$/.test(part);
-    part.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).forEach((w) => words.push([w, bold]));
+    // Punctuation straight after a bold phrase stays joined to it ("10 districts." not "10 districts .").
+    const lead = !bold && words.length ? part.match(/^[.,;:!?)%]+(?=\s|$)/) : null;
+    if (lead) words[words.length - 1][0] += lead[0];
+    (lead ? part.slice(lead[0].length) : part).replace(/\*\*/g, '').split(/\s+/).filter(Boolean).forEach((w) => words.push([w, bold]));
   });
   if (!marked) words.forEach((wd, i) => {
     const next = words[i + 1] ? words[i + 1][0] : '';
@@ -167,10 +185,9 @@ function bodyWords(text) {
   return words;
 }
 
-function tree(c, layout = 'landscape') {
+async function tree(c, layout = 'landscape') {
   const P = layout === 'portrait'; // the photo-post card: square 1080x1080 since 15 Dec 2026 (route name kept for Make.com)
   const Wd = P ? SQ : W, Ht = P ? SQ : H;
-  const photo = photoData(c.image);
   const headline = cut(clean(c.headline).replace(/[:;,.]+$/, ''), 90);
   const items = (c.items || []).slice(0, 3);
   const credit = c.credit ? cut(c.credit, P ? 64 : 56) : '';
@@ -245,10 +262,22 @@ function tree(c, layout = 'landscape') {
       bodyWords(summary).map(([w, b]) => h('span', { fontWeight: b ? 800 : 400, marginRight: Math.round(bodySize * 0.26) }, w))) : null;
 
   const inner = D - ring * 2;
+  // Only the part of the circle inside the card is seen: the photo fills exactly that part, so nothing is lost off
+  // the edge. A graphic is shown whole instead, inside the widest part of it.
+  const viewW = Math.min(inner, Wd - circLeft - ring), viewH = Math.min(inner, Ht - circTop - ring);
+  const file = photoFile(c.image);
+  let photoEl = null;
+  if (file && isGraphic) {
+    const m = await sharp(file).metadata();
+    const gw = Math.round(viewW - inner * 0.07 - 24), gh = Math.round(gw * m.height / m.width);
+    const g = asData(await sharp(file).resize(gw * 2).flatten({ background: '#ffffff' }).jpeg({ quality: 92 }).toBuffer());
+    photoEl = img(g, { position: 'absolute', left: Math.round(inner * 0.07), top: Math.round((inner - gh) / 2), width: gw, height: gh });
+  } else if (file) {
+    photoEl = img(await photoCrop(file, c.focus || photoFocus[c.image] || [0.5, 0.5], viewW, viewH), { position: 'absolute', left: 0, top: 0, width: viewW, height: viewH });
+  }
   const creditInside = P && credit && !isGraphic;
   const circle = h('div', { position: 'absolute', left: circLeft, top: circTop, width: D, height: D, borderRadius: D / 2, background: BRAND, padding: ring },
-    h('div', { width: inner, height: inner, borderRadius: inner / 2, overflow: 'hidden', background: '#dfe7e3' },
-      photo ? img(photo, { width: inner, height: inner, objectFit: isGraphic ? 'contain' : 'cover' }) : null));
+    h('div', { width: inner, height: inner, borderRadius: inner / 2, position: 'relative', overflow: 'hidden', background: '#dfe7e3' }, photoEl));
   // The bar runs from the top of the right edge into the ring.
   const band = h('div', { position: 'absolute', right: 0, top: 0, width: barW, height: P ? circTop + 220 : circTop + Math.round(D * 0.3), background: BRAND });
 
@@ -270,6 +299,6 @@ function tree(c, layout = 'landscape') {
 
 export async function renderCard(post, layout = 'landscape') {
   const [w, hh] = layout === 'portrait' ? [SQ, SQ] : [W, H];
-  const svg = await satori(tree(cardFor(post), layout), { width: w, height: hh, fonts: getFonts() });
+  const svg = await satori(await tree(cardFor(post), layout), { width: w, height: hh, fonts: getFonts() });
   return new Resvg(svg, { fitTo: { mode: 'width', value: w } }).render().asPng();
 }
