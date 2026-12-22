@@ -42,7 +42,7 @@ Devlens is for NGO staff, donors, researchers and officials, not a general newsp
 ## 6. Homepage (`src/data/home.json`, indent 2)
 - New lead: the top story by audience test (new money or programme decision, then new evidence, then NGO operating environment, then humanitarian response). It must have a photo.
 - The analysis (if any) becomes the `alsoToday` main item. The previous lead and previous main item go to the front of `plus`, after the new stories. No duplicates. The first 3 items of `plus` must have photos.
-- Optional key number (official or named-institute figure) goes at the front of `numbers`: `pills.keyNumbers` +1. `pills.newReports` +1 per report story. Keep `funding` and `pills.fundingOpen` in step with the funding page.
+- Optional key number (official or named-institute figure) goes at the front of `numbers`. Homepage research and figure counts update by themselves; leave `pills.keyNumbers` and `pills.newReports` alone. Keep `funding` and `pills.fundingOpen` in step with the funding page.
 
 ## 7. Build and publish
 - `npm ci` if `node_modules` is missing. `node scripts/archive-closed-jobs.mjs`. Validate the JSON. `npm run build`, then `grep` the lead headline in `dist/index.html`.

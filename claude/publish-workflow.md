@@ -75,7 +75,7 @@ The routine is also started by GitHub pull-request webhooks (a `<github-trigger-
 - `src/pages/funding.astro` reads these tables and shows them as cards with a deadline calendar. Keep the table layout: headings "Open now" and "Upcoming" (optional); columns Opportunity (link, then `<br><small>` note), Funder, Size, Deadline ("30 Nov 2026" or "Rolling"), Status. An optional "Sector" column (a jobs sector name or id from `jobs.json`) sets a call's sector; without it the page guesses the sector from keywords. The page works out status from the deadline, so a call past its deadline drops out of "Open now" on its own.
 
 ## Sectors and data
-- Recount sector numbers in `src/data/pages/sectors.json` from the tags of all posts, and update "N stories published · Counts updated D Month YYYY".
+- Sector counts, the total number of stories and the "Counts updated" date on /sectors/ are worked out at build time (22 Dec 2026). Do not edit them in `sectors.json`.
 - Data pages and key numbers use official figures only.
 
 ## Source access from cloud runs (checked 24 Nov 2026)

@@ -1,14 +1,15 @@
 ---
 import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
-import { pages, posts } from '../lib/data.js';
+import { pages, posts, fmtDate, dhakaToday } from '../lib/data.js';
 
 // The daily update keeps src/data/pages/sectors.json current (cards with an h3 and a list of sub-sectors).
 // This page turns each card into a collapsible bar, like the jobs page.
 const p = pages.find((x) => x.slug === 'sectors');
 const html = p.content;
 const firstCard = html.indexOf('<div class="wp-block-group alignwide');
-const intro = (firstCard > -1 ? html.slice(0, firstCard) : '').replace(/(\d{4})\s*<strong>Reference/, '$1<br /><strong>Reference');
+const intro = (firstCard > -1 ? html.slice(0, firstCard) : '').replace(/(\d{4})\s*<strong>Reference/, '$1<br /><strong>Reference')
+  .replace(/<strong>\d+ stories published<\/strong> · Counts updated \d{1,2} \w+ \d{4}/, `<strong>${posts.length} stories published</strong> · Counts updated ${fmtDate(dhakaToday())}`);
 const strip = (s) => s.replace(/<[^>]+>/g, '').trim();
 // Story counts come from the posts themselves at build time, so they never go stale.
 const tagCount = {};

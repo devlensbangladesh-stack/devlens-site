@@ -36,7 +36,7 @@ If no photo of the event itself is available, use any other publicly available p
 - Three items, newest first: `topic` (short sector label, e.g. "Health" or "Labour · Garments"), `value`, `label` (one sentence), `source` ("Organisation, Mon YYYY").
 - Only official figures or figures from named research institutes, never from opinion pieces.
 - Optional `compare` draws two bars under the figure when the source gives an earlier value: {`beforeLabel`, `before` (number), `beforeText`, `nowLabel`, `now` (number), `nowText`}, e.g. "A year earlier" 46 / "46%" against "Now" 55 / "55%". Use it only when both values come from the same source.
-- When a number is added, `pills.keyNumbers` goes up by one. When a research summary or report story is added, `pills.newReports` goes up by one. `pills.fundingOpen` = open items on the funding page.
+- The homepage counts for research and key figures are worked out at build time (22 Dec 2026): the research total comes from the Research page list, the figures total from the rows of the Data page table. `pills.keyNumbers` and `pills.newReports` are no longer used; do not update them. `pills.fundingOpen` = open items on the funding page.
 
 ## Funding box (`funding`)
 - Items with `title`, `funder`, `deadline` (YYYY-MM-DD), `url`. Remove items past their deadline; keep it in step with the funding page.

@@ -21,6 +21,8 @@ export const posts = Object.values(postModules).map((m) => m.default)
   .map((p) => (p.image ? p : { ...p, image: imgFromContent(p.content) }))
   .sort((a, b) => b.date.localeCompare(a.date));
 export const pages = Object.values(pageModules).map((m) => m.default);
+// Rows in the Data page's indicator table (homepage "Check the numbers" count).
+export const indicatorCount = ((pages.find((p) => p.slug === 'data')?.content || '').match(/<tbody>[\s\S]*?<\/tbody>/i)?.[0].match(/<tr/gi) || []).length;
 export const categories = categoriesData;
 export const tags = Object.values(tagModules)[0]?.default || [];
 // Tag pages with fewer stories than this stay out of Google (noindex) and out of sitemap.xml: thin lists hold back the whole site.
