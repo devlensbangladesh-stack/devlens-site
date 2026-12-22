@@ -12,7 +12,14 @@ The only file a scheduled run must read. It condenses the rule files in `claude/
 - Read only the last 5 lines of the run log and `git log --oneline -10`.
 
 ## 2. Research: development sector only (owner rule, 17 Dec 2026)
-Devlens is for NGO staff, donors, researchers and officials, not a general newspaper. Window: last 36 hours.
+Devlens is for NGO staff, donors, researchers and officials, not a general newspaper. Window: last 36 hours for news, last 7 days for official documents and reports.
+- **Official documents first, every run (owner rule, 22 Dec 2026, after three were missed):** run `python3 scripts/official-docs.py` before any other research. It lists 7 days of Bangladesh Gazette notices, World Bank documents on Bangladesh and WHO global news, and marks what is already on the site.
+  - Judge every "NEW" line. Gazette: policies, laws and rules on social welfare, disability, health, education, labour and wages, women and children, migration, climate, disasters, land, local government or NGOs. A bare SRO number says nothing about its subject: open the PDF when the ministry is relevant. The PDF text layer is garbled, so turn pages into images (`pdftoppm`) and read those.
+  - World Bank: evaluation reviews, completion reports, studies and learning notes qualify. Read the full text, not only the detail page, which is often empty.
+  - WHO and other UN agencies' global reports (UNICEF, UNDP, UNFPA, ILO, FAO, WFP, UNHCR, IOM, UN Women; search the web for launches in the last 7 days): download the full report and search it for "Bangladesh" and "South-East Asia" or "South Asia". Never drop a report because its press release does not mention Bangladesh.
+  - A qualifying document gets a story, or at least a Research & Evidence row if it is a report. If the run is full, add it to "Open leads" below; delete a lead once it is published or rejected.
+  - Any "FAILED" source goes in the run log. Never record it as "nothing new".
+- **Open leads (found 22 Dec 2026):** World Bank evaluation review, Emergency Multi-Sector Rohingya Project (18 Dec, documents.worldbank.org/curated/en/099121826172027416); World Bank evaluation review, Sustainable Coastal and Marine Fisheries (14 Dec, .../099121426123538028); World Bank learning note, Climate and Carbon Finance for Renewable Energy (20 Dec, .../099122126032533925); Gazette SRO 446, EPZ minimum wage board formed (21 Dec, dpp.gov.bd/upload_file/gazettes/63722_34049.pdf).
 - **Audience test:** for every candidate, write one line: "Who in the sector uses this, and for what?" Keep only money (aid, loans, grants, ECNEC/ADP, funding cuts), programmes (approved, launched, evaluated), policy touching NGOs or target groups, new evidence (study, survey, official data), or sector operations (humanitarian response, NGO safety, civic space). Weather, crime, courts, politics, banking and business only when the programme or policy IS the story.
 - **Order:** primary sources first, then newspapers by keyword. Working sources and paths: `devlens-writing-standard.md` [Development-sector filter, section 2].
 - **Newspapers that load:** Daily Star, TBS, bdnews24 (EN and Bangla), Prothom Alo (EN and Bangla, search API), UNB, FE, Daily Waadaa, Dhaka Post RSS. Search by sector keywords, not front pages.
@@ -51,7 +58,7 @@ Devlens is for NGO staff, donors, researchers and officials, not a general newsp
 - Wait about 3 minutes, then check that https://devlensbd.org shows the lead and a new story URL returns 200.
 
 ## 8. Finish
-- One run-log line, 600 characters or fewer: commit, lead, number of stories, analysis title, jobs added/archived, funding change, live check, sources that failed. Keep 60 lines.
+- One run-log line, 600 characters or fewer: official documents checked (new, used, failed sources), commit, lead, number of stories, analysis title, jobs added/archived, funding change, live check, sources that failed. Keep 60 lines.
 - One PushNotification (summary in `<routine_summary>` tags) only when something was published or failed. No social media, no email.
 
 ## Saving limit
