@@ -1741,3 +1741,5 @@ input::placeholder { text-overflow: ellipsis; }
   .page-outbreak-tracker .wp-block-table th, .page-outbreak-tracker .wp-block-table td { padding: 10px 8px; font-size: 14px; }
   .page-outbreak-tracker .wp-block-table tbody td:first-child { white-space: nowrap; }
 }
+/* Full-width bands are 100vw wide, which includes the scrollbar on Windows and caused a small sideways scroll. */
+#main { overflow-x: clip; }
