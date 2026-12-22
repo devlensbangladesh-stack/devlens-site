@@ -108,6 +108,11 @@ let html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewpor
 <p style="${P}">This week in Bangladesh's development sector: ${plural(week.length, 'new story', 'new stories')} on Devlens, ${plural(closing.length, 'job', 'jobs')} closing in the next seven days and ${plural(funding.length, 'funding call', 'funding calls')} open now.</p>
 <h2 style="${H2}">LEAD STORY</h2>
 ${story(lead)}`;
+// Paid sponsor message (always labelled). Runs only between `from` and `until` in src/data/brief-sponsor.json.
+const sponsor = read('src/data/brief-sponsor.json');
+if (sponsor.name && sponsor.text && /^https:\/\//.test(sponsor.url || '') && sponsor.from <= todayISO && sponsor.until >= todayISO) {
+  html += `\n<div style="margin:22px 0;padding:14px 16px;border:1px solid #d9d9d2;background:#f4f4ef"><p style="margin:0 0 6px;font-size:11px;letter-spacing:1px;font-weight:bold;color:#6b6f76">SPONSORED</p><p style="margin:0"><strong>${esc(sponsor.name)}</strong><br>${esc(sponsor.text)} <a href="${esc(sponsor.url)}" rel="sponsored" style="${A}">Read more</a></p></div>`;
+}
 if (specials.length) html += `\n<h2 style="${H2}">DEVLENS SPECIAL</h2>\n${specials.map(story).join('\n')}`;
 if (top.length) html += `\n<h2 style="${H2}">THIS WEEK'S TOP STORIES</h2>\n${top.map(story).join('\n')}`;
 if (feature) html += `\n<h2 style="${H2}">DEVLENS ANALYSIS</h2>\n${story(feature)}`;

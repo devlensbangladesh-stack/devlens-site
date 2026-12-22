@@ -317,7 +317,7 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
               return (
                 <li data-job-deadline={j.deadline || ''}>
                   <a href={jobHref(j)}>
-                    <span class="tag">{j.featured}</span>
+                    <span class="tag">{j.sponsored ? `Sponsored · ${j.featured}` : j.featured}</span>
                     <strong>{j.title}</strong>
                     <span class="org"><b>{j.org}</b> · {j.location}</span>
                     <span class="when">{j.deadline ? `${lab.text === 'CLOSES TODAY' ? 'Closes today, ' : 'Closes '}${fmtDate(j.deadline)}` : 'Deadline: see advert'}</span>

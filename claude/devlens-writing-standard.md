@@ -80,7 +80,7 @@ AdSense turned the site down for "low value content". `isThin()` in `src/lib/dat
 - News stories with fewer than two outside sources (links to devlensbd.org, Wikimedia and Wikipedia do not count). Meeting the two-source rule above is what gets a story indexed.
 - "Devlens pick" summaries of another outlet's column (`"pick": true`). Never use the outlet's own photo on a pick.
 - Press releases (`releasedBy`).
-- Tracker items and anything under 250 words.
+- Tracker items and anything under 300 words, research notes and analysis included (raised from 250 on 22 Dec 2026).
 Analysis, Devlens Specials, Research Summaries and signed Viewpoints written for Devlens stay indexed. A story from Devlens's own reporting that has no outside links can be indexed with `"indexed": true`.
 Bylines: news stories show "By the Devlens news desk". Add `"editor": {"name": "...", "slug": "profile-page-slug"}` only when that person actually edited the story; never add a name to a story they did not work on.
 
@@ -122,7 +122,7 @@ Fields, in this order: `slug`, `date`, `modified`, `title`, `seoTitle` (only whe
 ## Content quality rules (AdSense "low value content", 8 December 2026)
 Google AdSense turned the site down because most stories were short rewrites of other outlets. Every run follows these rules until the owner says otherwise.
 - **No daily-count stories.** Do not publish a new story just because DGHS reported the day's dengue or measles numbers. Instead add the figures to `/outbreak-tracker/`: edit the lists in the generator (`measles`, `mcases`, `ddeaths`, the headline figures and the "Last updated" line), keeping each row's source, then rebuild `src/data/pages/outbreak-tracker.json`. The generator is `scripts/outbreak-tracker.py` (run `python3 scripts/outbreak-tracker.py`). Write a story only when there is something new beyond the count (a new study, a policy change, a record, a new place hit).
-- **Minimum length 300 words for news.** Stories under 250 words are automatically kept out of Google and get no ad (`isThin` in `src/lib/data.js`), so a short story is wasted work.
+- **Minimum length 300 words for news.** Stories under 300 words are automatically kept out of Google and get no ad (`isThin` in `src/lib/data.js`), so a short story is wasted work.
 - **Fewer, deeper stories.** Aim for at most 4 to 6 news stories a day. Prefer one well-built story that brings several reports together, with Devlens's own context, numbers compared over time, and what it means for NGOs, over several short rewrites.
 - **At least two original pieces a week:** a Devlens Analysis, an Explainer, a data story that compares figures over time, or a Devlens Special. Mark them with the `analysis`, `data` or `devlens-special` category.
 - **Add value in every story:** a "Why it matters" section that is specific to Bangladesh's development sector, a comparison with an earlier figure or another district, and links to related Devlens stories. Never copy sentences from the source outlet.

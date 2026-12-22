@@ -6,7 +6,7 @@ Write in plain English. No em dashes, no hype words.
 
 ## Known setup
 - Site: Astro on Cloudflare Pages, project `devlensbd`, built from `main`. www, http and devlensbd.pages.dev redirect to https://devlensbd.org (Cloudflare Bulk Redirect).
-- Google Analytics 4: property p566682568 (account a418060598), stream G-3YHGTJQSVP inside GTM container GTM-WRBKFDLZ. Cross-domain and unwanted-referral settings already cover devlensbd.pages.dev. For user numbers use the saved comparison "Real users (no data-centre bots)".
+- Google Analytics 4: property p566682568 (account a418060598), stream G-3YHGTJQSVP inside GTM container GTM-WRBKFDLZ. On the live site Analytics loads through Cloudflare Zaraz (cookies cfz_google-analytics_v4), so there is no Google tag in the code (checked 22 Dec 2026). Cross-domain and unwanted-referral settings already cover devlensbd.pages.dev. For user numbers use the saved comparison "Real users (no data-centre bots)".
 - Search Console: domain property `sc-domain:devlensbd.org`. Sitemaps: /sitemap.xml and /news-sitemap.xml.
 - robots.txt blocks AI training crawlers, SEO scrapers and site copiers on purpose and allows all search engines. Do not change it.
 - Email: Cloudflare Email Routing. submit@devlensbd.org and a catch-all forward to devlensbangladesh@gmail.com. Do not touch the MX, SPF or DKIM records.

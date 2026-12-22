@@ -27,7 +27,7 @@ export const tags = Object.values(tagModules)[0]?.default || [];
 export const TAG_INDEX_MIN = 5;
 // AdSense "low value content" fix (8 Dec 2026): short rewrites of other outlets' reports stay readable
 // but are kept out of search and sitemaps, and carry no ad unit. Longer or original pieces are unaffected.
-export const THIN_WORDS = 250;
+export const THIN_WORDS = 300; // was 250 until the AdSense audit of 22 Dec 2026
 export const postWords = (p) => (p.content || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 // Daily-count stories folded into a tracker page (p.tracker) are also kept out of search.
 const OWN_WORK = ['analysis', 'devlens-special', 'research'];
@@ -44,9 +44,12 @@ export const outsideSources = (p) => new Set(((p.content || '').match(/href="htt
   .map((h) => { try { return new URL(h.slice(6, -1)).hostname.replace(/^www\./, ''); } catch { return ''; } })
   .filter((h) => h && !IGNORE_HOSTS.test(h))).size;
 export const isPick = (p) => !!p.pick || /Devlens pick from/i.test(p.content || '');
+// Ads stay off stories whose headline is about sexual violence, killing or suicide (AdSense audit, 22 Dec 2026).
+export const isSensitive = (p) => /\b(rapes?|raped|murders?|murdered|suicides?|killed|killing)\b/i.test(p.title || '');
 export const isThin = (p) => {
   if (p.indexed === true) return false;
   if (p.tracker || isPick(p) || p.releasedBy) return true;
+  if (postWords(p) < THIN_WORDS) return true; // short pieces of every kind, research notes included (22 Dec 2026)
   if (isOwnWork(p)) return false;
   if (p.author && !isPick(p)) return postWords(p) < THIN_WORDS; // original viewpoints written for Devlens
   return postWords(p) < THIN_WORDS || outsideSources(p) < 2;

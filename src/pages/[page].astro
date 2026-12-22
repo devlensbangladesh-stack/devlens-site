@@ -25,7 +25,7 @@ const seoDescriptions = {
   'editorial-standards': 'How Devlens Bangladesh checks facts, chooses what to cover, handles corrections and keeps advertising separate from editorial work.',
 };
 ---
-<Base searchType={p.slug === "data" ? "Data" : "Page"} ads={!["contact", "privacy-policy", "advertise", "submit", "subscribe"].includes(p.slug)} title={seoTitles[p.slug] || p.title} description={seoDescriptions[p.slug] || p.excerpt} wpBlocks>
+<Base searchType={p.slug === "data" ? "Data" : "Page"} ads={["data", "resources", "outbreak-tracker"].includes(p.slug)} title={seoTitles[p.slug] || p.title} description={seoDescriptions[p.slug] || p.excerpt} wpBlocks>
   <PageHead eyebrow={EYEBROWS[p.slug] || p.eyebrow || 'Devlens'} title={p.title} hideTitle={p.slug === 'for-ngos'} />
   {p.hero && <div class="wrap"><figure class="page-hero"><img src={p.hero.src} {...srcsetFor(p.hero.src, SIZES.article)} alt={p.hero.alt} width={p.hero.width} height={p.hero.height} fetchpriority="high" /><figcaption>AI-generated illustration</figcaption></figure></div>}
   {p.slug === 'data' && home.numbers?.length > 0 && (
