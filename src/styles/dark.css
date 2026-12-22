@@ -42,3 +42,10 @@
 :root[data-theme="dark"] .fcard.s-soon .fc-left { color: #f5a355; }
 :root[data-theme="dark"] .fcard.s-rolling .fc-left { color: #9dbbe3; }
 :root[data-theme="dark"] .fcard.s-upcoming .fc-left { color: #c3aaf0; }
+
+/* Design audit (22 Dec 2026): dark text on the green, amber and brand-green buttons and bars. */
+:root[data-theme="dark"] .cal-day .bar b { color: #0e1116; }
+:root[data-theme="dark"] .cal-day.today.has:not(.on) .bar b { color: #fff; }
+:root[data-theme="dark"] .prose a.btn-green { color: #0e1116 !important; }
+:root[data-theme="dark"] .page-for-ngos .has-border-color { border-color: #343b44 !important; }
+:root[data-theme="dark"] .fund-band .fund-btn { background: #10ad6d; color: #0e1116; border-color: #10ad6d; }

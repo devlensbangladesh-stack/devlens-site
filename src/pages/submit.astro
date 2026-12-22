@@ -38,7 +38,7 @@ const places = ['Nationwide', 'Dhaka', 'Chattogram', "Cox's Bazar", 'Khulna', 'R
           <h2><span>02</span> The details <small>* required</small></h2>
           <div class="sub-field">
             <div class="sub-label-row"><label for="f-title">Headline or title *</label><span class="sub-count" id="c-title">0 / 140</span></div>
-            <input id="f-title" maxlength="140" placeholder="e.g. New report on climate migration in coastal Khulna" />
+            <input id="f-title" maxlength="140" placeholder="e.g. New climate migration report" />
             <p class="sub-err" id="e-title"></p>
           </div>
           <div class="sub-row">
@@ -161,7 +161,7 @@ const places = ['Nationwide', 'Dhaka', 'Chattogram', "Cox's Bazar", 'Khulna', 'R
   .sub-chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
   .sub-chip input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
   .sub-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-2); cursor: pointer; }
-  .sub-check input { margin-top: 4px; accent-color: var(--green-dark); width: 16px; height: 16px; }
+  .sub-check input { flex: none; margin-top: 3px; accent-color: var(--green-dark); width: 18px; height: 18px; }
   .sub-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
   .sub-actions .btn { cursor: pointer; font-family: var(--font); }
   .sub-done { position: fixed; inset: 0; z-index: 50; background: rgba(14,17,22,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }

@@ -239,10 +239,14 @@ const blocks = [{ pair: false, list: major }, ...(minor.length ? [{ pair: minor.
   .nw-band .nw-card { border-bottom-color: #e2e2da; }
 
   /* Small sections side by side */
-  .nw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+  .nw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-top: 92px; }
+  .nw-pair .nw-sec { margin-top: 0; }
   .nw-pair .nw-grid { grid-template-columns: minmax(0, 1fr); }
   .nw-pair .nw-card.is-feature { grid-row: auto; margin-bottom: 8px; }
   .nw-pair .nw-card.is-feature h3 { font-size: 24px; }
+  .nw-pair .nw-card.is-feature + .nw-card { padding-top: 14px; }
+  /* An odd last press release fills the row instead of leaving half of it empty (22 Dec 2026). */
+  .nw-press-card:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: 300px minmax(0, 1fr); }
 
   @media (max-width: 1000px) {
     .nw-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -251,7 +255,8 @@ const blocks = [{ pair: false, list: major }, ...(minor.length ? [{ pair: minor.
     .nw-card.is-feature { grid-row: auto; margin-bottom: 8px; }
     .nw-card.is-feature + .nw-card { padding-top: 14px; }
     .nw-press-grid, .nw-pair { grid-template-columns: minmax(0, 1fr); }
-    .nw-press-card, .nw-press-card:only-child { grid-template-columns: 220px minmax(0, 1fr); }
+    .nw-pair { row-gap: 56px; }
+    .nw-press-card, .nw-press-card:only-child, .nw-press-card:last-child:nth-child(odd) { grid-template-columns: 220px minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
     .nw-head { padding-top: 20px; }

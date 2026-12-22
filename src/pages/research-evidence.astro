@@ -25,7 +25,7 @@ const toIso = (s) => {
   if (m && MONTHS[m[1].toLowerCase()]) return `${m[2]}-${String(MONTHS[m[1].toLowerCase()]).padStart(2, '0')}`;
   return null;
 };
-const text = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/&#8217;/g, '’').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const text = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const norm = (s) => text(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 // Split the page into sections by its h2 headings.

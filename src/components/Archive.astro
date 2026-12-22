@@ -13,7 +13,7 @@ const { title, intro, list, eyebrow } = Astro.props;
         {p.image ? <a href={postUrl(p)}><img src={p.image.src} {...srcsetFor(p.image.src, SIZES.card)} alt={p.image.alt} loading="lazy" decoding="async" /></a> : <div />}
         <div class="story">
           <span class="meta">{p.categories.map(catName).join(' · ')}</span>
-          <h3 style="font-size:24px"><a href={postUrl(p)}>{p.title}</a></h3>
+          <h2 class="archive-h"><a href={postUrl(p)}>{p.title}</a></h2>
           <p>{p.excerpt}</p>
           <span class="date">{fmtDate(p.date)}</span>
         </div>
