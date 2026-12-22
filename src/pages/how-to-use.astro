@@ -2,11 +2,12 @@
 import PageHead from '../components/PageHead.astro';
 // How to use Devlens: a plain guide for new readers (added 28 Nov 2026 after reader feedback).
 import Base from '../layouts/Base.astro';
-import { home, openJobs, dhakaToday } from '../lib/data.js';
+import { live } from '../lib/funding.js';
+import { openJobs, dhakaToday } from '../lib/data.js';
 
 const today = dhakaToday();
 const jobs = openJobs(today).length;
-const funding = home.pills.fundingOpen;
+const funding = live.length;
 
 const who = [
   ['NGO and INGO staff', 'Stay on top of what donors, the government and other agencies are doing, without reading ten newspapers.'],

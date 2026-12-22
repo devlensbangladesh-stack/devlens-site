@@ -8,7 +8,7 @@
   --ink: #0e1116;
   --ink-2: #3b4450;
   --muted: #6b6f76;
-  --faint: #8a8f96;
+  --faint: #686d74;
   --line: #e7e7e1;
   --paper: #ffffff;
   --sand: #f4f4ef;
@@ -1005,7 +1005,7 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; 
 .fund-rules li::before { content: '✓'; position: absolute; left: 0; top: 0; font-weight: 800; color: var(--green-dark); }
 .fund-cta { background: var(--ink); color: #fff; border-radius: 20px; padding: 28px; }
 .fund-cta p { color: #c9ced6; font-size: 15px; line-height: 1.6; margin: 0 0 16px; }
-.fund-cta p a { color: #7ee2c0; }
+.fund-cta p a:not(.btn) { color: #7ee2c0; }
 .fund-cta .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
 .fund-cta .btns .btn { padding: 11px 20px; font-size: 14px; }
 .fund-credit { font-size: 13px; color: var(--faint); margin: 24px 0 0; }
@@ -1681,3 +1681,10 @@ a.nw-img:hover img, a.nw-img:focus-visible img,
 }
 .social-google { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: inherit; opacity: .85; text-decoration: underline; text-underline-offset: 3px; }
 .social-google:hover { opacity: 1; color: #10ad6d; }
+
+/* Phone fixes (22 Dec 2026): long event links wrap instead of pushing the page sideways; the funding deadline
+   strip scrolls so its day numbers do not overlap. */
+@media (max-width: 700px) {
+  .events-page .ev-grid .ev-links a { max-width: 100%; overflow-wrap: anywhere; }
+  .cal-strip[aria-label="Deadlines by day"] { grid-auto-columns: minmax(20px, 1fr); overflow-x: auto; padding-bottom: 6px; }
+}

@@ -21,7 +21,7 @@ export function GET({ site }) {
   for (const c of cats) {
     if (c === 'news') continue;
     const list = posts.filter((p) => p.categories.includes(c));
-    if (list.length) add(`/category/${c}/`, day(list[0].modified || list[0].date));
+    if (list.length >= TAG_INDEX_MIN) add(`/category/${c}/`, day(list[0].modified || list[0].date));
   }
   const tagCount = {};
   posts.forEach((p) => (p.tags || []).forEach((t) => { (tagCount[t] ||= []).push(p); }));

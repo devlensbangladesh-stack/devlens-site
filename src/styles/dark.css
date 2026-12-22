@@ -36,3 +36,9 @@
   .site-nav .nav-theme { display: block; width: 100%; padding: 12px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: none; color: var(--ink); font: 700 15px var(--font); cursor: pointer; }
   :root[data-theme="dark"] .site-nav .nav-theme { border-color: #343b44; color: #e3e6ea; }
 }
+
+/* Funding cards: "days left" text was too dark to read on a dark card (22 Dec 2026). */
+:root[data-theme="dark"] .fc-left { color: #4fd3a0; }
+:root[data-theme="dark"] .fcard.s-soon .fc-left { color: #f5a355; }
+:root[data-theme="dark"] .fcard.s-rolling .fc-left { color: #9dbbe3; }
+:root[data-theme="dark"] .fcard.s-upcoming .fc-left { color: #c3aaf0; }

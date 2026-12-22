@@ -329,7 +329,7 @@
     "published": "2026-12-21"
   },
   "pills": {
-    "fundingOpen": 24,
+    "fundingOpen": 20,
     "newReports": 60,
     "keyNumbers": 70
   },
@@ -460,30 +460,6 @@
     }
   ],
   "funding": [
-    {
-      "title": "World Bank EARN project: online training provider for 25,000 youth",
-      "funder": "Department of Youth Development (World Bank)",
-      "deadline": "2026-12-21",
-      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479310"
-    },
-    {
-      "title": "UNDP RFP: technical assurance of DLAS pilot readiness",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-21",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52466"
-    },
-    {
-      "title": "BIWTA Ashuganj Container Terminal feasibility and PPP advice",
-      "funder": "BIWTA (World Bank)",
-      "deadline": "2026-12-21",
-      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484529"
-    },
-    {
-      "title": "BIWTA terminals: private operator transaction advice",
-      "funder": "BIWTA (World Bank)",
-      "deadline": "2026-12-21",
-      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484524"
-    },
     {
       "title": "UNDP consultant: endline evaluation, Cox's Bazar landslide project",
       "funder": "UNDP Bangladesh",
