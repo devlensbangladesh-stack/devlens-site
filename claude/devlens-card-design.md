@@ -61,7 +61,7 @@ date and domain in one row at the bottom left.
 ## Year in Review card (owner's instruction, 23 Dec 2026)
 A separate card used only for DevLens Year in Review posts: dark green `#081812`, gold "2026" beside "DevLens Year in
 Review", a full-width photo, a gold label naming the report, the headline in white serif and up to three key figures.
-Set it on the post: `"card": {"theme": "year-review", "sector": "Report 1: Health", "headline": "...",
+Set it on the post: `"card": {"theme": "year-review", "sector": "Health sector", "headline": "...",
 "stats": [["1,484", "deaths with measles symptoms, to 22 December"], ...], "credit": "..."}`.
 Every figure must be on the linked page. Post ids: `YYYY-MM-DD-yearreview-<platform>`. All other posts keep the white card.
 The scheduled runs do not make these posts themselves; the owner asks for them.
