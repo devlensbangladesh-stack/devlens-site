@@ -81,6 +81,14 @@ const fundWhen = (n) => n === null ? 'Rolling' : n <= 0 ? 'Closes today' : n ===
 const fundWeek = fundLive.filter((o) => o.deadline && daysBetween(today, o.deadline) <= 7).length;
 const fundFunders = new Set(fundLive.map((o) => o.funder.replace(/<[^>]+>/g, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+Bangladesh$/i, '').trim())).size;
 const fundTypeShort = { 'Tender or RFQ': 'Tenders', 'Grant or call': 'Grants and calls', 'Consultancy': 'Consultancies', 'Fellowship': 'Fellowships', 'Award or prize': 'Awards and prizes' };
+// DevLens Year in Review (owner request, 23 Dec 2026): works like the 16 Days spotlight, in the gold and green
+// year-end palette. Data is home.json `yearReview`; a part shows as published once its story is live.
+const yr = home.yearReview;
+const yrParts = yr && today >= yr.start && today <= yr.until ? yr.parts.map((x, i) => ({ ...x, n: i + 1, post: x.slug ? bySlug(x.slug) : null })) : [];
+const yrLive = yrParts.filter((x) => x.post);
+const yrTop = yrLive[yrLive.length - 1];
+const yrMore = yrLive.slice(0, -1).reverse();
+const yrOverview = yr ? bySlug(yr.overview) : null;
 const spot = home.spotlight;
 const spotOn = spot && today >= spot.start && today <= spot.until;
 const spotStories = spotOn ? (spot.stories || []).map(bySlug).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date)) : [];
@@ -141,6 +149,54 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
           </div>
         </div>
       )}
+    </section>
+  )}
+
+  {yrTop && (
+    <section id="year-in-review" class="yr" aria-labelledby="yr-h">
+      <div class="wrap">
+        <div class="yr-top">
+          <div>
+            <p class="yr-label">{yr.label}</p>
+            <h2 id="yr-h">{yr.title}</h2>
+            <p class="yr-intro">{yr.intro}</p>
+          </div>
+          <a class="yr-all" href="/category/year-in-review/">All reports →</a>
+        </div>
+        <ol class="yr-parts" aria-label="Reports in this series">
+          {yrParts.map((x) => <li class={x.post ? 'is-live' : undefined}>{x.post ? <a href={postUrl(x.post)}>{x.sector}</a> : <span>{x.sector}<em class="sr-only"> (coming soon)</em></span>}</li>)}
+        </ol>
+        <div class="yr-cols">
+          <article class="yr-feature">
+            {yrTop.post.image && <a class="yr-img" href={postUrl(yrTop.post)} tabindex="-1" aria-hidden="true"><img src={yrTop.post.image.src} {...srcsetFor(yrTop.post.image.src, SIZES.card)} alt="" width="1280" height="720" loading="lazy" /></a>}
+            <div class="yr-text">
+              <p class="yr-kicker">Latest report · {yrTop.sector}</p>
+              <h3><a href={postUrl(yrTop.post)}>{yrTop.post.title}</a></h3>
+              <p>{yrTop.post.excerpt}</p>
+              <a class="yr-btn" href={postUrl(yrTop.post)}>Read the report</a>
+              {(yrMore.length > 0 || yrOverview) && (
+                <ul class="yr-more">
+                  {yrMore.map((x) => <li><b>{x.sector}</b><a href={postUrl(x.post)}>{x.post.title}</a></li>)}
+                  {yrOverview && <li><b>Overview</b><a href={postUrl(yrOverview)}>{yrOverview.title}</a></li>}
+                </ul>
+              )}
+            </div>
+          </article>
+          <div class="yr-issues">
+            <h3 class="yr-kicker">{yr.issuesTitle}</h3>
+            <ul>
+              {yr.issues.filter((d) => bySlug(d.story)).map((d) => (
+                <li>
+                  <p class="yr-topic">{d.topic}</p>
+                  <p class="yr-val">{d.value.replace('-', '−')}</p>
+                  <p class="yr-what">{d.text}.</p>
+                  <p class="yr-src"><a href={postUrl(bySlug(d.story))}>Read more<span class="sr-only"> on {d.topic}</span></a> · Source: {d.url ? <a href={d.url} rel="noopener">{d.source}</a> : d.source}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
   )}
 

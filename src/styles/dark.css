@@ -49,3 +49,12 @@
 :root[data-theme="dark"] .prose a.btn-green { color: #0e1116 !important; }
 :root[data-theme="dark"] .page-for-ngos .has-border-color { border-color: #343b44 !important; }
 :root[data-theme="dark"] .fund-band .fund-btn { background: #10ad6d; color: #0e1116; border-color: #10ad6d; }
+
+/* DevLens Year in Review (23 Dec 2026): the dark green blocks vanish on a dark page without an edge, and the big numbers turn gold. */
+:root[data-theme="dark"] .yr-feature { border: 1px solid #2a4a3b; }
+:root[data-theme="dark"] .yr-issues .yr-val { color: #F2C94C; }
+:root[data-theme="dark"] .yr-article .dv-waffle i.on { background: #0FA968; }
+:root[data-theme="dark"] .yr-article .dv-waffle-key .acc b::before { background: #0FA968; }
+:root[data-theme="dark"] .yr-btn, :root[data-theme="dark"] .yr-article .article-head .pill:first-child { color: #081812; }
+:root[data-theme="dark"] .yr::before, :root[data-theme="dark"] .yr-btn, :root[data-theme="dark"] .yr-article .article-head .pill:first-child, :root[data-theme="dark"] .yr-article .dv-waffle i.part, :root[data-theme="dark"] .yr-article .dv-waffle-key .gold b::before { background: #F2C94C; }
+:root[data-theme="dark"] .yr-article .article-head { border-top-color: #F2C94C; }

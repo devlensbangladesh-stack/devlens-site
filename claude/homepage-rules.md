@@ -64,6 +64,13 @@ The orange spotlight `16days-2026` runs from 25 November to 10 December 2026 (th
 6. Keep the help links (109, 999) in `spotlight.links`. The data panel (`spotlight.data`) replaces "What to watch": every item needs `value`, `label`, `url` (the ORIGINAL source: report PDF, official release or the news report that first published it) and `source` (short name). Update or add items when new official figures appear. Facts only from sources; follow devlens-writing-standard.md.
 7. After 10 December, leave the data in place (the site hides it) and stop these updates.
 
+## DevLens Year in Review (`yearReview`, owner request, 23 Dec 2026)
+- A homepage section below the lead carousel, built like the 16 Days spotlight. It shows between `start` and `until` (15 January 2027), then hides itself. Do not remove or move it before then.
+- `parts` lists the eight sector reports. When a report is published, set its `slug`; the newest one becomes the feature. Reports use category `year-in-review` (first) plus `analysis`, which gives the story page its green and gold colours. Not `devlens-special`, so the homepage does not show the same story twice.
+- `issues` holds six key figures: `topic`, `value`, `text`, `story` (Devlens slug), `source` and optional `url`. Update a figure when a newer official one is published on the site.
+- Colours (owner's palette): #0FA968, #065A38, #081812, #111815, #D4A017, #F2C94C, #F6FBF8, #FFFFFF. No gold text on white. In charts, gold marks the bar to notice.
+- The reports are drafted and approved with the owner. Scheduled runs do not write or publish them.
+
 ## Events page (owner request, 26 Nov 2026): update EVERY run
 The Events page (`/events/`) is built from `src/data/events.json` by `src/pages/events.astro`. The page sorts each event into "Happening now", "Coming up" or "Recent events" by today's Dhaka date, so do not move items by hand. Every run:
 1. Research events for the next 60 days that matter to Bangladesh's development sector: conferences, dialogues, report launches, consultations and comment deadlines, trainings and webinars, donor and UN meetings, campaigns, and international or national days (for example World AIDS Day, Human Rights Day, International Migrants Day, Begum Rokeya Day, International Mother Language Day, International Women's Day, World Health Day, World Environment Day, World Refugee Day). Sources: UN agencies in Bangladesh, ministries and PID, NGO and think-tank sites (CPD, BIDS, SANEM, BIGD, ICCCAD, icddr,b, MJF, TIB, BLAST, ASK and others), university and conference sites, and newspaper reports ("will be held", "to be held", "set to host").

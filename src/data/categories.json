@@ -68,5 +68,10 @@
   "slug": "viewpoints",
   "name": "Viewpoints",
   "description": "Opinion and commentary on Bangladesh's development, humanitarian and NGO sector from practitioners, researchers and other experts. Views are the writers' own, not those of Devlens Bangladesh. Every piece is reviewed against our editorial standards."
+ },
+ {
+  "slug": "year-in-review",
+  "name": "DevLens Year in Review",
+  "description": "Bangladesh's development sector in 2026, sector by sector: what changed, what the money did and what to watch in 2027."
  }
 ]

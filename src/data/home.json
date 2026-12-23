@@ -815,5 +815,95 @@
     "tagline": "25 Nov to 10 Dec · Ensure justice, protect survivors, end impunity",
     "helpLabel": "Need help now?",
     "followLabel": "Follow the campaign"
+  },
+  "yearReview": {
+    "start": "2026-12-23",
+    "until": "2027-01-15",
+    "label": "DevLens Year in Review",
+    "title": "Bangladesh’s development sector in 2026",
+    "intro": "What changed in the sectors NGOs follow most, what the money did, and what to watch in 2027.",
+    "overview": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
+    "parts": [
+      {
+        "sector": "Health",
+        "slug": "health-2026-year-in-review-measles-dengue-budget-bangladesh"
+      },
+      {
+        "sector": "Education",
+        "slug": null
+      },
+      {
+        "sector": "Poverty and jobs",
+        "slug": null
+      },
+      {
+        "sector": "Social protection",
+        "slug": null
+      },
+      {
+        "sector": "Disaster management",
+        "slug": null
+      },
+      {
+        "sector": "Climate change",
+        "slug": null
+      },
+      {
+        "sector": "Women empowerment",
+        "slug": null
+      },
+      {
+        "sector": "Rohingya response",
+        "slug": null
+      }
+    ],
+    "issuesTitle": "The issues that defined the year",
+    "issues": [
+      {
+        "topic": "Measles",
+        "value": "1,484",
+        "text": "people died with measles symptoms by 22 December, after no measles deaths in 2025",
+        "story": "health-2026-year-in-review-measles-dengue-budget-bangladesh",
+        "source": "DGHS",
+        "url": "https://bdnews24.com/health/zeuwx0reuk"
+      },
+      {
+        "topic": "Poverty",
+        "value": "22.5%",
+        "text": "of people live in poverty, up from 18.7% in 2022. The new figure is a model estimate",
+        "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
+        "source": "World Bank, Oct 2026"
+      },
+      {
+        "topic": "Foreign aid",
+        "value": "-37%",
+        "text": "New aid commitments fell to $5.24 billion in FY2025-26, from $8.32 billion",
+        "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
+        "source": "ERD, provisional",
+        "url": "https://unb.com.bd/category/Bangladesh/foreign-aid-commitments-declined-in-2025-26-fiscal/192180"
+      },
+      {
+        "topic": "July floods",
+        "value": "1.28m",
+        "text": "people were affected in seven south-eastern districts by 22 July",
+        "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
+        "source": "UN in Bangladesh",
+        "url": "https://bangladesh.un.org/bn/node/319868"
+      },
+      {
+        "topic": "NGO funding",
+        "value": "1,654",
+        "text": "NGO projects were approved in FY2025-26, down from 2,061 four years earlier",
+        "story": "record-pledges-shrinking-ngos-bangladesh-aid",
+        "source": "BIDS and NGOAB"
+      },
+      {
+        "topic": "Rohingya response",
+        "value": "154,000",
+        "text": "Rohingya children, at least, are out of school because funding ran short",
+        "story": "unicef-109-million-appeal-2027-bangladesh-154000-rohingya-children-out-of-school",
+        "source": "UNICEF, Dec 2026"
+      }
+    ]
   }
 }

@@ -25,6 +25,7 @@ const url = new URL(postUrl(post), Astro.site).href;
 const enc = encodeURIComponent;
 const updated = post.modified && post.modified.slice(0, 10) !== post.date.slice(0, 10) ? post.modified : null;
 const site = Astro.site.href.replace(/\/$/, '');
+const isYearReview = post.categories.includes('year-in-review'); // green and gold year-end colours (23 Dec 2026)
 const isOpinion = post.categories.includes('viewpoints');
 const kind = isOpinion ? 'OpinionNewsArticle' : post.categories.includes('analysis') || /^Devlens (Analysis|Explainer)/.test(post.title) ? 'AnalysisNewsArticle'
   : /^Devlens Research Summary/.test(post.title) ? 'ReportageNewsArticle' : 'NewsArticle';
@@ -71,7 +72,7 @@ const share = [
 <Base title={post.title} seoTitle={post.seoTitle} description={post.excerpt} noindex={isThin(post)} ads={!isSensitive(post)} image={post.image?.src} imageAlt={post.image?.alt} type="article" published={post.date} modified={post.modified || post.date} section={sectionName} tags={(post.tags || []).map((t) => t.replace(/-/g, ' '))} searchType={isOpinion ? 'Viewpoint' : (post.categories || []).includes('analysis') ? 'Analysis' : 'News'} searchDate={post.date} wpBlocks>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
-  <article>
+  <article class={isYearReview ? 'yr-article' : undefined}>
     <header class="article-head">
       <div class="wrap">
         <p class="meta">
@@ -91,7 +92,7 @@ const share = [
     </header>
     <div class="article-body">
       <div class="wrap">
-        {post.image && !post.author?.photo && !firstImage(post.content) && (
+        {post.image && !post.author?.photo && (isYearReview || !firstImage(post.content)) && (
           <figure style="margin:0 0 1.5em"><img src={post.image.src} {...srcsetFor(post.image.src, SIZES.article)} alt={post.image.alt} width={post.image.width} height={post.image.height} fetchpriority="high" style="border-radius:16px" />{post.image.credit ? <figcaption class="img-credit">Photo: {post.image.creditUrl ? <a href={post.image.creditUrl} rel="noopener">{post.image.credit}</a> : post.image.credit}</figcaption> : /AI-generated/i.test(post.image.alt || '') && <figcaption class="img-credit">AI-generated illustration</figcaption>}</figure>
         )}
         {post.tracker && <p class="trk-callout">This daily update is part of the <a href={`/${post.tracker}/`}>Devlens measles and dengue tracker</a>, which shows every day's figures and the trend in one place.</p>}
