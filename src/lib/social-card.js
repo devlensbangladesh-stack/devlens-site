@@ -185,7 +185,43 @@ function bodyWords(text) {
   return words;
 }
 
+// DevLens Year in Review card (owner's instruction, 23 Dec 2026): used only for that series, set with
+// `card.theme: "year-review"`. Dark green ground, gold "2026", a full-width photo and up to three key figures
+// (`card.stats`: [["1,484", "deaths ..."], ...]); `card.sector` names the report. Never use it for other posts.
+const YR = { dark: '#081812', deep: '#065A38', green: '#0FA968', gold: '#F2C94C', mist: '#F6FBF8' };
+let logoDark;
+const getLogoDark = () => logoDark ||= `data:image/png;base64,${fs.readFileSync(path.join(root, 'public/media/2026/12/devlens-logo-on-dark.png')).toString('base64')}`;
+async function yearReviewTree(c, layout) {
+  const P = layout === 'portrait';
+  const Wd = P ? SQ : W, Ht = P ? SQ : H, pad = P ? 60 : 44;
+  const box = P ? { left: 0, top: 342, width: Wd, height: 330 } : { left: 700, top: 0, width: 500, height: Ht };
+  const file = photoFile(c.image);
+  const photo = file && img(await photoCrop(file, c.focus || photoFocus[c.image] || [0.5, 0.5], box.width, box.height), { position: 'absolute', ...box });
+  const credit = c.credit ? cut(c.credit, 100) : '';
+  const abs = (style, ...kids) => h('div', { position: 'absolute', ...style }, ...kids);
+  const t = (size, color, weight, text, extra = {}) => h('div', { fontSize: size, color, fontWeight: weight, lineHeight: 1.1, ...extra }, text);
+  const lockup = abs({ left: pad - (P ? 8 : 4), top: P ? 128 : 116, alignItems: 'center' },
+    t(P ? 212 : 132, YR.gold, 800, '2026', { lineHeight: 0.9, letterSpacing: P ? -10 : -6 }),
+    h('div', { flexDirection: 'column', marginLeft: P ? 40 : 26, paddingLeft: P ? 32 : 22, borderLeft: `${P ? 6 : 4}px solid ${YR.green}` },
+      ['DevLens', 'Year in', 'Review'].map((x) => t(P ? 58 : 37, YR.mist, 700, x, { fontFamily: 'Serif', lineHeight: 1.08 }))));
+  const sector = c.sector ? abs(P ? { left: pad, top: box.top + box.height - 34 } : { left: pad, top: 278 },
+    h('div', { background: YR.gold, color: YR.dark, fontSize: P ? 30 : 20, fontWeight: 800, padding: P ? '14px 26px' : '8px 16px', borderRadius: 8, lineHeight: 1.1 }, c.sector)) : null;
+  const headline = abs({ left: pad, top: P ? 734 : 334, width: P ? Wd - pad * 2 : 610 },
+    t(P ? 47 : 34, '#FFFFFF', 700, c.headline, { fontFamily: 'Serif', lineHeight: 1.16, letterSpacing: -0.4 }));
+  const stats = abs({ left: pad, top: P ? 868 : 440, width: P ? Wd - pad * 2 : 610, gap: P ? 30 : 18 },
+    (c.stats || []).slice(0, 3).map(([v, l]) => h('div', { flexDirection: 'column', flex: 1, borderTop: `${P ? 4 : 3}px solid ${YR.green}`, paddingTop: P ? 12 : 8 },
+      t(P ? 50 : 32, YR.gold, 800, v, { letterSpacing: -1 }), t(P ? 22 : 15, YR.mist, 500, l, { lineHeight: 1.3, marginTop: 4 }))));
+  return h('div', { position: 'relative', width: Wd, height: Ht, background: YR.dark, fontFamily: 'Manrope', overflow: 'hidden' },
+    photo, P ? null : abs({ left: 700, top: 0, width: 8, height: Ht, background: YR.gold }),
+    P ? abs({ left: 0, top: 0, width: Wd, height: 14, background: YR.gold }) : null,
+    abs({ left: pad, top: P ? 46 : 36 }, img(getLogoDark(), P ? { width: 254, height: 60 } : { width: 203, height: 48 })),
+    P ? abs({ right: pad, top: 60 }, t(26, YR.mist, 700, 'www.devlensbd.org')) : null,
+    lockup, sector, headline, stats,
+    abs({ left: pad, bottom: P ? 24 : 18 }, t(P ? 17 : 12, '#a9beb3', 500, [P ? '' : 'devlensbd.org', credit].filter(Boolean).join('  |  '))));
+}
+
 async function tree(c, layout = 'landscape') {
+  if (c.theme === 'year-review') return yearReviewTree(c, layout);
   const P = layout === 'portrait'; // the photo-post card: square 1080x1080 since 15 Dec 2026 (route name kept for Make.com)
   const Wd = P ? SQ : W, Ht = P ? SQ : H;
   const headline = cut(clean(c.headline).replace(/[:;,.]+$/, ''), 90);
