@@ -21,6 +21,12 @@ People in Bangladesh search "<employer> job circular" far more than job titles, 
 - Check Padakhep's careers portal every run: https://career.padakhep.org/jobs lists all open posts with deadlines. Each job opens at `career.padakhep.org/jobs/<id>`; link to that page. Use badge `Padakhep`, org "Padakhep Manabik Unnayan Kendra" (added on the owner's request, 14 Dec 2026).
 - Many ASA and BURO circulars are for branch-level microfinance posts with Bangla adverts. They count as development-sector jobs: translate the title into English and keep the original advert link.
 
+## Check on every run (owner request, 23 Dec 2026)
+On 23 Dec 2026 the owner found an open UN Volunteers post that runs had missed: the UNV portal was not in this file and NRC was only in the rotating list. These two are not part of the rotation:
+- UN Volunteers, Bangladesh: https://app.unv.org/?country=BGD (needs a browser; the list loads with JavaScript). Link `https://app.unv.org/opportunities/<id>`, badge `UN Volunteers`, `employmentType` `VOLUNTEER`. A closing time of 00:00 means the day before is the last day to apply.
+- NRC Bangladesh: https://ekum.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2019/jobs (search Bangladesh). Badge `NRC`. Skip posts whose text says "only open to internal NRC employees".
+Then read the newest listings on https://www.impactpool.org/countries/Bangladesh and UN Talent, and compare them with `jobs.json`. If more than 10 good jobs are open, add those closing soonest first and name the rest in the run log so the next run adds them.
+
 ## Aggregators (check after the direct sources; ReliefWeb, UN portals and Impactpool first, as they carry the employer's own advert)
 - ReliefWeb Bangladesh jobs: RSS `https://reliefweb.int/jobs/rss.xml?advanced-search=%28C31%29` (the API returns 403 without an approved appname). Web list: https://reliefweb.int/jobs?list=Bangladesh%20Jobs&advanced-search=%28C31%29
 - UN in Bangladesh joint jobs portal: https://bangladesh.un.org/en/jobs

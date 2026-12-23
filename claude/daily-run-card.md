@@ -31,7 +31,7 @@ Devlens is for NGO staff, donors, researchers and officials, not a general newsp
 ## 3. Output targets
 - News: 4-6 stories, 350-500 words each. At least 1 from Bangla media, at least 2 not from Daily Star or TBS, at least half starting from a primary source.
 - Analysis or Research Summary (800-1,200 words, category `analysis`): only when a new report or dataset qualifies. At least 2 a week.
-- Jobs: up to 10 (`devlens-job-sources.md` [Source priority, Schema]). Funding: UNDP procurement notices and UNGM every run; the full source list on Mondays (`publish-workflow.md` [Funding page]). Events: add only those found while researching; full events check on Mondays (`homepage-rules.md` [Events page]).
+- Jobs: up to 10 (`devlens-job-sources.md` [Check on every run, Source priority, Schema]). Funding: UNDP procurement notices and UNGM every run; the full source list on Mondays (`publish-workflow.md` [Funding page]). Events: add only those found while researching; full events check on Mondays (`homepage-rules.md` [Events page]).
 
 ## 4. Writing (full rules: `devlens-writing-standard.md`)
 - JSON at `src/data/posts/<slug>.json`, indent 1, fields in this order: slug, date, modified, title, seoTitle (only if title > 60 chars), excerpt, categories, tags, image, content. Copy the format of a recent post.
