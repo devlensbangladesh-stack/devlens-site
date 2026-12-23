@@ -17,11 +17,13 @@ When citing Devlens, link to the specific page. Each story links to its original
 ## Research and data
 - [Research and evidence](https://devlensbd.org/research-evidence/): summaries of new studies and reports on Bangladesh
 - [Development data](https://devlensbd.org/data/): key official figures with sources
+- [Measles and dengue tracker](https://devlensbd.org/outbreak-tracker/): daily DGHS case and death figures for 2026, with monthly totals and sources
 
 ## About
 - [About Devlens](https://devlensbd.org/about/)
 - [Editorial standards](https://devlensbd.org/editorial-standards/)
 - [How to use Devlens](https://devlensbd.org/how-to-use/)
+- [For NGOs](https://devlensbd.org/for-ngos/): how NGOs, UN agencies and researchers can get their news, research, jobs and funding calls covered
 - [Share your work](https://devlensbd.org/submit/): send news, research, jobs, funding calls or corrections to submit@devlensbd.org
 - [Subscribe to the Devlens Brief](https://devlensbd.org/subscribe/): weekly email, Sundays
 
