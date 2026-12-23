@@ -62,3 +62,4 @@
 - 22 Dec 2026, 08:57 Dhaka, owner request: cyber alert story moved to second lead (alsoToday main); CPD Research Summary to front of plus. Lead unchanged.
 - 22 Dec 2026, 11:00 Dhaka, owner request from chat: 3 stories added from supplied sources (gazetted disability service centre policy; IEG review of $750m World Bank credits; WHO first global food safety report), front of homepage plus list, lead unchanged. Research page +2 rows. All 3 written from the original documents, each with a new photo.
 - 22 Dec 2026, 11:15 Dhaka, owner request: search rules fixed after 3 official documents were missed. New scripts/official-docs.py (Gazette, World Bank archive, WHO; 7 days back) now runs first in every daily run; 4 open leads added to the run card.
+- 23 Dec 2026, 08:10 Dhaka, daily run, started

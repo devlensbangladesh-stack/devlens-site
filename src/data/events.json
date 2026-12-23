@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -1251,15 +1251,15 @@
     },
     {
       "id": "national-vitamin-a-campaign-round-2-2026",
-      "start": "2026-12-30",
-      "end": "2026-12-30",
+      "start": "2026-12-29",
+      "end": "2026-12-29",
       "kind": "Campaign",
       "place": "Nationwide",
       "title": "Second round of the national vitamin A campaign",
       "organiser": "Institute of Public Health Nutrition (IPHN), Ministry of Health and Family Welfare",
-      "summary": "Eligible children across the country receive vitamin A capsules; health and nutrition NGOs often support mobilisation at community level.",
-      "url": "https://www.tbsnews.net/bangladesh/health/second-round-national-vitamin-campaign-30-december-1630536",
-      "source": "The Business Standard"
+      "summary": "Aims to give vitamin A capsules to 2.27 crore children aged 6 months to 5 years at about 120,000 centres and 500 mobile centres, 8am to 4pm. Children who miss out will be covered over the next four days.",
+      "url": "https://www.thedailystar.net/health/news/vitamin-plus-campaign-december-29-targeting-227cr-children-4366016",
+      "source": "The Daily Star"
     },
     {
       "id": "world-braille-day-2027",
@@ -1322,6 +1322,19 @@
       "source": "PRAAN (Facebook event)",
       "coverage": "devlens-analysis-pprc-survey-12-7-percent-households-skipped-meal-diet-quality",
       "coverageLabel": "Devlens Analysis: PPRC and PRAAN food survey"
+    },
+    {
+      "id": "iedcr-nipah-prevention-meeting-2026",
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "kind": "Meeting",
+      "place": "IEDCR, Mohakhali, Dhaka",
+      "title": "IEDCR: Bangladesh has 348 of 758 Nipah cases recorded worldwide",
+      "organiser": "Institute of Epidemiology, Disease Control and Research (IEDCR)",
+      "summary": "IEDCR briefed journalists and other groups before the Nipah season and urged people not to drink raw date palm sap. It has counted 250 deaths in Bangladesh since 2001.",
+      "url": "https://www.thedailystar.net/health/news/bangladesh-accounts-nearly-half-worlds-nipah-cases-iedcr-4366001",
+      "source": "The Daily Star",
+      "coverage": "nipah-virus-bangladesh-348-cases-250-deaths-iedcr-date-palm-sap-winter"
     }
   ]
 }

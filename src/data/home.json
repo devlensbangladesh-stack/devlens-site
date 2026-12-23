@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "bbs-wfp-survey-53-percent-eligible-poor-miss-vulnerable-women-benefit",
-    "label": "Evidence · Social protection",
-    "headline": "BBS-WFP: 53% of eligible poor miss out on women’s benefit",
-    "summary": "A joint survey finds 38% of eligible poor households also left out of the mother and child benefit, and 57% of its urban recipient households ineligible."
+    "slug": "unicef-109-million-appeal-2027-bangladesh-154000-rohingya-children-out-of-school",
+    "label": "Funding · Children",
+    "headline": "UNICEF seeks $109.2m for Bangladesh children in 2027",
+    "summary": "The new appeal aims to reach 1.5 million people and says funding gaps have left at least 154,000 Rohingya children out of school."
   },
   "alsoToday": {
-    "slug": "cyber-alert-25-banks-curb-digital-services-mobile-wallet-links-cut-ekyc",
-    "label": "News · Digital finance",
-    "headline": "Cyber alert: 25 banks curb services, mobile wallet links cut",
-    "summary": "Bangladesh Bank also orders a halt to accounts with incomplete ID records, which could affect cash transfers and remittances.",
+    "slug": "devlens-research-summary-kurigram-nutrition-survey-acute-malnutrition-10-5-percent",
+    "label": "Research Summary · Nutrition",
+    "headline": "Research Summary: One in ten Kurigram children is wasted",
+    "summary": "An Action Against Hunger survey finds 10.5% acute malnutrition, and arm-tape screening alone would miss most of the affected children.",
     "plus": [
+      "world-bank-ieg-review-247-million-rohingya-project-camp-assets-funding-2028",
+      "ecnec-14-projects-tk-14032-crore-jamuna-river-erosion-adb-khulna-roads",
+      "goats-52000-plainland-ethnic-minority-families-ecnec-livestock-project",
+      "epz-minimum-wage-board-gazette-561458-workers-tk-12800",
+      "nipah-virus-bangladesh-348-cases-250-deaths-iedcr-date-palm-sap-winter",
+      "bbs-wfp-survey-53-percent-eligible-poor-miss-vulnerable-women-benefit",
+      "cyber-alert-25-banks-curb-digital-services-mobile-wallet-links-cut-ekyc",
       "disability-service-centres-policy-2026-gazette-12-staff-free-therapy-committees",
       "world-bank-ieg-review-750-million-recovery-resilience-credits-bangladesh-rating",
       "who-first-global-food-safety-report-bangladesh-restaurant-grading-south-east-asia",
@@ -340,11 +347,31 @@
     "published": "2026-12-21"
   },
   "pills": {
-    "fundingOpen": 20,
+    "fundingOpen": 17,
     "newReports": 60,
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Humanitarian · Children",
+      "value": "$109.2 million",
+      "label": "UNICEF appeal for Bangladesh in 2027, to reach 1.5 million people, including 833,838 children.",
+      "source": "UNICEF, Dec 2026",
+      "compare": {
+        "beforeLabel": "2026 appeal",
+        "before": 108,
+        "beforeText": "$108m",
+        "nowLabel": "2027 appeal",
+        "now": 109.2,
+        "nowText": "$109.2m"
+      }
+    },
+    {
+      "topic": "Nutrition",
+      "value": "10.5%",
+      "label": "Children aged 6 to 59 months in Kurigram who are acutely malnourished, a level classed as high.",
+      "source": "Action Against Hunger SMART survey, May 2026"
+    },
     {
       "topic": "Social protection",
       "value": "53%",
@@ -492,30 +519,6 @@
   ],
   "funding": [
     {
-      "title": "UNDP consultant: endline evaluation, Cox's Bazar landslide project",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-22",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52497"
-    },
-    {
-      "title": "UNICEF RFP: Khulna sanitation and FSM capacity programme",
-      "funder": "UNICEF Bangladesh",
-      "deadline": "2026-12-22",
-      "url": "https://www.ungm.org/Public/Notice/324055"
-    },
-    {
-      "title": "Road Safety Project: fiduciary review of BRTC driver training",
-      "funder": "RHD (World Bank)",
-      "deadline": "2026-12-22",
-      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485849"
-    },
-    {
-      "title": "BIWTA nationwide hydrographic survey of Class-1 routes",
-      "funder": "BIWTA (World Bank)",
-      "deadline": "2026-12-22",
-      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484542"
-    },
-    {
       "title": "BIWTA River Information Services study",
       "funder": "BIWTA (World Bank)",
       "deadline": "2026-12-23",
@@ -568,6 +571,12 @@
       "funder": "UNICEF Bangladesh",
       "deadline": "2027-01-06",
       "url": "https://www.ungm.org/Public/Notice/325333"
+    },
+    {
+      "title": "UNCDF RFP: impact verification matrix for SMEs and start-ups",
+      "funder": "UNCDF Bangladesh",
+      "deadline": "2027-01-06",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52735"
     },
     {
       "title": "IKI Small Grants 8th call: nature-based solutions",
