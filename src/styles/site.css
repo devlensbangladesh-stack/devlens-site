@@ -1755,11 +1755,7 @@ input::placeholder { text-overflow: ellipsis; }
 .yr-intro { margin: 8px 0 0; color: #3b4450; max-width: 640px; }
 .yr-all { flex: none; color: #065A38; font-weight: 800; text-decoration: none; }
 .yr-all:hover { text-decoration: underline; }
-.yr-parts { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 0 0 22px; padding: 0; }
-.yr-parts li { border-top: 5px solid #cfe3d8; padding-top: 8px; font-size: 13px; line-height: 1.3; color: #55605a; }
-.yr-parts li.is-live { border-top-color: #D4A017; font-weight: 800; }
-.yr-parts a { color: #065A38; }
-.yr-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: stretch; }
+.yr-cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px; align-items: stretch; }
 .yr-feature { background: #081812; color: #F6FBF8; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
 .yr-img { display: block; flex: 1 1 220px; min-height: 220px; overflow: hidden; }
 .yr-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -1776,22 +1772,65 @@ input::placeholder { text-overflow: ellipsis; }
 .yr-more li { padding: 4px 0; font-size: 15px; line-height: 1.4; }
 .yr-more b { display: block; font-size: 13px; color: #F2C94C; }
 .yr-more a { color: #F6FBF8; }
-.yr-issues { background: #fff; border: 1px solid #d9eae1; border-radius: 14px; padding: 20px 24px 8px; }
-.yr-issues ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
-.yr-issues li { border-top: 1px solid #d9eae1; padding: 14px 0 16px; }
-.yr-issues li p { margin: 0; }
-.yr-issues .yr-topic { font-size: 14px; font-weight: 700; color: #111815; }
-.yr-issues .yr-val { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; color: #065A38; }
-.yr-issues .yr-what { font-size: 15px; line-height: 1.45; color: #3b4450; margin: 4px 0 6px; }
-.yr-issues .yr-src { font-size: 13px; color: #5d6861; }
-.yr-issues .yr-src a { color: #065A38; font-weight: 700; }
+/* The numbered reports, in the order of the editorial calendar (24 Dec 2026) */
+.yr-cal { list-style: none; margin: 0; padding: 4px 24px; background: #fff; border: 1px solid #d9eae1; border-radius: 14px; }
+.yr-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 230px); gap: 4px 18px; padding: 13px 0; border-top: 1px solid #d9eae1; }
+.yr-row:first-child { border-top: 0; }
+.yr-cal p, .yr-cal .yr-q { margin: 0; }
+.yr-num { width: 34px; height: 34px; border-radius: 8px; background: #e3efe8; color: #065A38; font-size: 17px; font-weight: 800; line-height: 34px; text-align: center; }
+.is-live > .yr-num { background: #F2C94C; color: #081812; }
+.yr-topic { font-size: 14px; font-weight: 800; color: #065A38; }
+.yr-soon { margin-left: 10px; font-weight: 600; font-size: 13px; color: #5d6861; }
+.yr-cal .yr-q { margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: #081812; }
+.yr-q a { color: inherit; }
+.yr-row { grid-template-columns: 34px minmax(0, 5fr) minmax(0, 6fr); }
+.yr-cal:not(.yr-cal-full) .yr-fig { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; align-items: baseline; }
+.yr-cal:not(.yr-cal-full) .yr-src { grid-column: 2; }
+.yr-cal:not(.yr-cal-full) .yr-what { margin-top: 0; }
+.yr-val { font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #065A38; }
+.yr-cal .yr-what { font-size: 14px; line-height: 1.4; color: #3b4450; margin: 4px 0; }
+.yr-src { font-size: 13px; line-height: 1.4; color: #5d6861; }
+.yr-src a { color: #065A38; font-weight: 700; }
 .yr a:focus-visible { outline: 3px solid #D4A017; outline-offset: 2px; }
-@media (max-width: 1000px) { .yr-cols { grid-template-columns: minmax(0, 1fr); } .yr-parts { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 12px; } .yr-img { flex: none; aspect-ratio: 16 / 9; min-height: 0; } }
+/* Section page */
+.yr-head { background: #081812; border-top: 6px solid #F2C94C; padding: 52px 0 40px; }
+.yr-head h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; color: #fff; }
+.yr-head-intro { margin: 14px 0 0; max-width: 640px; font-size: 18px; color: #d5e2db; }
+.yr-count { margin: 18px 0 0; font-weight: 800; color: #F2C94C; }
+.yr-page { padding: 32px 0 44px; }
+.yr-page::before { display: none; }
+.yr-cal-full { padding: 8px 32px; }
+.yr-cal-full .yr-row { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 300px); gap: 8px 28px; padding: 26px 0; }
+.yr-cal-full .yr-num { width: 44px; height: 44px; line-height: 44px; font-size: 21px; }
+.yr-cal-full .yr-q { font-size: 25px; }
+.yr-cal-full .yr-val { font-size: 36px; }
+.yr-cal-full .yr-what { font-size: 15px; }
+.yr-cal-full .is-live { margin: 0 -32px; padding: 32px; background: #081812; border-top: 0; }
+.yr-cal-full .is-live .yr-q { font-size: 30px; color: #fff; }
+.yr-cal-full .is-live .yr-topic, .yr-cal-full .is-live .yr-val { color: #F2C94C; }
+.yr-cal-full .is-live .yr-what, .yr-cal-full .is-live .yr-ex { color: #d5e2db; }
+.yr-cal-full .is-live .yr-src { color: #b9cbc1; }
+.yr-cal-full .is-live .yr-src a { color: #F6FBF8; }
+.yr-cal-full .is-live + .yr-row { border-top: 0; }
+.yr-cal-full .is-live:first-child { border-radius: 14px 14px 0 0; margin-top: -8px; }
+.yr-cal-full .is-live:last-child { border-radius: 0 0 14px 14px; margin-bottom: -8px; }
+.yr-cal .yr-ex { margin: 10px 0 18px; font-size: 16px; }
+.yr-pic { grid-column: 3; display: block; margin-top: 10px; border-radius: 12px; overflow: hidden; }
+.yr-pic img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.yr-cal-full .is-live .yr-main { grid-row: span 2; }
+.yr-also-h { font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; letter-spacing: -0.012em; margin: 44px 0 20px; }
+@media (max-width: 1000px) { .yr-cols { grid-template-columns: minmax(0, 1fr); } .yr-img { flex: none; aspect-ratio: 16 / 9; min-height: 0; } }
 @media (max-width: 640px) {
-  .yr-parts { column-gap: 10px; } .yr-parts li { font-size: 12px; letter-spacing: -0.01em; }
   .yr-top { display: block; padding: 26px 0 16px; } .yr h2 { font-size: 28px; } .yr-all { display: inline-block; margin-top: 12px; }
   .yr-text { padding: 18px 18px 20px; } .yr-feature h3 { font-size: 23px; }
-  .yr-issues { padding: 18px 18px 4px; } .yr-issues ul { column-gap: 18px; } .yr-issues .yr-val { font-size: 28px; } .yr-issues .yr-what { font-size: 14px; }
+  .yr-cal { padding: 2px 18px; }
+  .yr-row, .yr-cal-full .yr-row { grid-template-columns: 34px minmax(0, 1fr); gap: 8px 14px; padding: 18px 0; }
+  .yr-cal-full .yr-num { width: 34px; height: 34px; line-height: 34px; font-size: 17px; }
+  .yr-fig { grid-column: 2; } .yr-cal-full .is-live .yr-main { grid-row: auto; }
+  .yr-pic { grid-column: 1 / -1; order: -1; margin: 0 0 8px; }
+  .yr-head { padding: 34px 0 28px; }
+  .yr-cal-full .yr-q { font-size: 21px; } .yr-cal-full .is-live .yr-q { font-size: 24px; } .yr-cal-full .yr-val { font-size: 28px; }
+  .yr-cal-full .is-live { margin: 0 -18px; padding: 18px; }
 }
 /* Stories in the series */
 .yr-article .article-head { background: #081812; border-top: 6px solid #F2C94C; padding-bottom: 28px; margin-bottom: 28px; }

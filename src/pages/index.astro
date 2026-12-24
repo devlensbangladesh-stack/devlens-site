@@ -2,6 +2,7 @@
 import { srcsetFor, SIZES } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
+import YearReviewCalendar from '../components/YearReviewCalendar.astro';
 import { live as fundLive, typeCounts as fundTypes, typeOf as fundTypeOf } from '../lib/funding.js';
 import { researchCount } from '../lib/research.js';
 import { indicatorCount, posts, home, jobsData, bySlug, postUrl, catName, fmtDate, dhakaToday, openJobs, jobLabel, daysBetween, jobHref } from '../lib/data.js';
@@ -86,9 +87,8 @@ const fundTypeShort = { 'Tender or RFQ': 'Tenders', 'Grant or call': 'Grants and
 const yr = home.yearReview;
 const yrParts = yr && today >= yr.start && today <= yr.until ? yr.parts.map((x, i) => ({ ...x, n: i + 1, post: x.slug ? bySlug(x.slug) : null })) : [];
 const yrLive = yrParts.filter((x) => x.post);
-const yrTop = yrLive[yrLive.length - 1];
-const yrMore = yrLive.slice(0, -1).reverse();
-const yrOverview = yr ? bySlug(yr.overview) : null;
+const yrTop = [...yrLive].sort((a, b) => (a.post.date < b.post.date ? 1 : -1))[0]; // newest report is the feature
+const yrMore = yr ? [...yrLive.filter((x) => x !== yrTop).map((x) => ({ label: x.sector, post: x.post })), ...(yr.extras || []).map((x) => ({ label: x.label, post: bySlug(x.slug) })).filter((x) => x.post)] : [];
 const spot = home.spotlight;
 const spotOn = spot && today >= spot.start && today <= spot.until;
 const spotStories = spotOn ? (spot.stories || []).map(bySlug).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date)) : [];
@@ -163,38 +163,22 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
           </div>
           <a class="yr-all" href="/category/year-in-review/">All reports →</a>
         </div>
-        <ol class="yr-parts" aria-label="Reports in this series">
-          {yrParts.map((x) => <li class={x.post ? 'is-live' : undefined}>{x.post ? <a href={postUrl(x.post)}>{x.sector}</a> : <span>{x.sector}<em class="sr-only"> (coming soon)</em></span>}</li>)}
-        </ol>
         <div class="yr-cols">
           <article class="yr-feature">
             {yrTop.post.image && <a class="yr-img" href={postUrl(yrTop.post)} tabindex="-1" aria-hidden="true"><img src={yrTop.post.image.src} {...srcsetFor(yrTop.post.image.src, SIZES.card)} alt="" width="1280" height="720" loading="lazy" /></a>}
             <div class="yr-text">
-              <p class="yr-kicker">Latest report · {yrTop.sector}</p>
+              <p class="yr-kicker">Latest report: {yrTop.sector}</p>
               <h3><a href={postUrl(yrTop.post)}>{yrTop.post.title}</a></h3>
               <p>{yrTop.post.excerpt}</p>
               <a class="yr-btn" href={postUrl(yrTop.post)}>Read the report</a>
-              {(yrMore.length > 0 || yrOverview) && (
+              {yrMore.length > 0 && (
                 <ul class="yr-more">
-                  {yrMore.map((x) => <li><b>{x.sector}</b><a href={postUrl(x.post)}>{x.post.title}</a></li>)}
-                  {yrOverview && <li><b>Overview</b><a href={postUrl(yrOverview)}>{yrOverview.title}</a></li>}
+                  {yrMore.map((x) => <li><b>{x.label}</b><a href={postUrl(x.post)}>{x.post.title}</a></li>)}
                 </ul>
               )}
             </div>
           </article>
-          <div class="yr-issues">
-            <h3 class="yr-kicker">{yr.issuesTitle}</h3>
-            <ul>
-              {yr.issues.filter((d) => bySlug(d.story)).map((d) => (
-                <li>
-                  <p class="yr-topic">{d.topic}</p>
-                  <p class="yr-val">{d.value.replace('-', '−')}</p>
-                  <p class="yr-what">{d.text}.</p>
-                  <p class="yr-src"><a href={postUrl(bySlug(d.story))}>Read more<span class="sr-only"> on {d.topic}</span></a> · Source: {d.url ? <a href={d.url} rel="noopener">{d.source}</a> : d.source}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <YearReviewCalendar parts={yr.parts} />
         </div>
       </div>
     </section>

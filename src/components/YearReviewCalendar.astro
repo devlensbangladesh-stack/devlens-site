@@ -1,0 +1,28 @@
+---
+// DevLens Year in Review: the reports in the order of the editorial calendar (24 Dec 2026).
+// Used on the homepage and, with `full`, on /category/year-in-review/. Data is home.json `yearReview.parts`.
+import { srcsetFor, SIZES } from '../lib/img.js';
+import { bySlug, postUrl } from '../lib/data.js';
+const { parts, full = false } = Astro.props;
+const rows = parts.map((x, i) => ({ ...x, n: i + 1, post: x.slug ? bySlug(x.slug) : null, bg: x.story ? bySlug(x.story) : null }));
+const H = full ? 'h2' : 'h3';
+---
+<ol class={full ? 'yr-cal yr-cal-full' : 'yr-cal'}>
+  {rows.map((x) => (
+    <li class={x.post ? 'yr-row is-live' : 'yr-row'}>
+      <span class="yr-num" aria-hidden="true">{x.n}</span>
+      <div class="yr-main">
+        <p class="yr-topic">{x.sector}{!x.post && <span class="yr-soon">In preparation</span>}</p>
+        <H class="yr-q">{x.post ? <a href={postUrl(x.post)}>{full ? x.post.title : x.question}</a> : x.question}</H>
+        {full && x.post && <p class="yr-ex">{x.post.excerpt}</p>}
+        {full && x.post && <a class="yr-btn" href={postUrl(x.post)}>Read the report</a>}
+      </div>
+      <div class="yr-fig">
+        <p class="yr-val">{x.value.replace('-', '−')}</p>
+        <p class="yr-what">{x.text}.</p>
+        <p class="yr-src">{!x.post && x.bg && <><a href={postUrl(x.bg)}>Read the background<span class="sr-only"> on {x.sector}</span></a> · </>}Source: {x.url ? <a href={x.url} rel="noopener">{x.source}</a> : x.source}</p>
+      </div>
+      {full && x.post?.image && <a class="yr-pic" href={postUrl(x.post)} tabindex="-1" aria-hidden="true"><img src={x.post.image.src} {...srcsetFor(x.post.image.src, SIZES.card)} alt="" width="1280" height="720" decoding="async" /></a>}
+    </li>
+  ))}
+</ol>
