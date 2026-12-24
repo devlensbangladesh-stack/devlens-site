@@ -1860,3 +1860,23 @@ input::placeholder { text-overflow: ellipsis; }
 .yr-kpis span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.45; color: #F6FBF8; }
 .yr-article .wp-block-image img { border-radius: 14px; }
 @media (max-width: 520px) { .yr-kpis { grid-template-columns: 1fr; } }
+
+/* Year in Review: readability pass after a phone and desktop review (24 Dec 2026) */
+.yr-intro, .yr-head-intro { text-wrap: balance; }
+.yr-intro { max-width: 720px; }
+.yr-cal .yr-what { font-size: 15px; }
+.yr-cal .yr-src, .yr-soon { font-size: 14px; }
+.yr-cal:not(.yr-cal-full) .yr-fig { align-items: start; }
+.yr-cal:not(.yr-cal-full) .yr-what { padding-top: 3px; }
+@media (max-width: 640px) {
+  .yr-cal:not(.yr-cal-full) .yr-fig { display: block; }
+  .yr-cal .yr-what { font-size: 16px; line-height: 1.45; }
+  .yr-cal .yr-src { line-height: 1.7; }
+  .yr-topic { font-size: 15px; }
+  .yr-more li { font-size: 16px; padding: 6px 0; }
+  .yr-cal-full .is-live .yr-fig { margin-top: 12px; }
+}
+
+/* Header: keep one row on phones narrower than 384px (24 Dec 2026) */
+@media (max-width: 383px) { .site-header .header-slogan { display: none; } .site-header .logo img { width: 150px; height: auto; } .site-header .header-row { flex-wrap: nowrap; gap: 8px; } }
+@media (max-width: 355px) { .site-header .logo img { width: 100px; } }
