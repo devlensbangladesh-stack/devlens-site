@@ -66,7 +66,7 @@ The orange spotlight `16days-2026` runs from 25 November to 10 December 2026 (th
 
 ## DevLens Year in Review (`yearReview`, owner request, 23 Dec 2026)
 - A homepage section below the lead carousel, built like the 16 Days spotlight. It shows between `start` and `until` (15 January 2027), then hides itself. Do not remove or move it before then.
-- `parts` lists the eight sector reports. When a report is published, set its `slug`; the newest one becomes the feature. Reports use category `year-in-review` (first) plus `analysis`, which gives the story page its green and gold colours. Not `devlens-special`, so the homepage does not show the same story twice.
+- `parts` lists the reports in the order of the owner's editorial calendar (owner request, 24 Dec 2026): Health, Aid financing, Climate adaptation, Rohingya response, Localisation, LDC transition, Social inclusion, AI in development. Do not go back to the old sector list. When a report is published, set its `slug`; the last published report in the list becomes the feature. The same list shows at the top of /category/year-in-review/. Reports use category `year-in-review` (first) plus `analysis`, which gives the story page its green and gold colours. Not `devlens-special`, so the homepage does not show the same story twice.
 - `issues` holds six key figures: `topic`, `value`, `text`, `story` (Devlens slug), `source` and optional `url`. Update a figure when a newer official one is published on the site.
 - Colours (owner's palette): #0FA968, #065A38, #081812, #111815, #D4A017, #F2C94C, #F6FBF8, #FFFFFF. No gold text on white. In charts, gold marks the bar to notice.
 - The reports are drafted and approved with the owner. Scheduled runs do not write or publish them.
