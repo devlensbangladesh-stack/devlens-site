@@ -580,7 +580,7 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
   .ln-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.55); background: rgba(14,17,22,.35); color: #fff; font: 700 20px/1 var(--font); cursor: pointer; display: grid; place-items: center; padding: 0; }
   .ln-btn:hover { background: rgba(255,255,255,.18); border-color: #fff; }
   /* Pause and play icons are drawn, because the pause character shows as a solid square on Windows. */
-  .ln-pause { font-size: 0; margin-left: 6px; }
+  .ln-pause { font-size: 0; margin-left: 6px; align-content: center; }
   .ln-pause::before { content: ''; width: 11px; height: 12px; background: linear-gradient(90deg, #fff 4px, transparent 4px 7px, #fff 7px); }
   .ln-pause[aria-pressed="true"]::before { background: #fff; clip-path: polygon(10% 0, 100% 50%, 10% 100%); }
   .ln-dots { display: flex; gap: 2px; }
