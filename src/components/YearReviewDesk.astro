@@ -1,0 +1,40 @@
+---
+// /category/year-in-review/: the numbered reports first, then every other story in the section (24 Dec 2026).
+import { srcsetFor, SIZES } from '../lib/img.js';
+import { bySlug, postUrl, catName, fmtDate } from '../lib/data.js';
+import YearReviewCalendar from './YearReviewCalendar.astro';
+const { title, intro, list, parts } = Astro.props;
+const live = parts.filter((x) => x.slug && bySlug(x.slug));
+const inSeries = new Set(live.map((x) => x.slug));
+const rest = list.filter((p) => !inSeries.has(p.slug));
+---
+<header class="yr-head">
+  <div class="wrap">
+    <h1>{title}</h1>
+    {intro && <p class="yr-head-intro">{intro}</p>}
+    <p class="yr-count">{live.length} of {parts.length} reports published</p>
+  </div>
+</header>
+<div class="yr yr-page">
+  <div class="wrap">
+    <YearReviewCalendar parts={parts} full />
+  </div>
+</div>
+{rest.length > 0 && (
+  <div class="wrap page-body">
+    <h2 class="yr-also-h">Also in Year in Review</h2>
+    <div class="archive-list">
+      {rest.map((p) => (
+        <article class="archive-item">
+          {p.image ? <a href={postUrl(p)}><img src={p.image.src} {...srcsetFor(p.image.src, SIZES.card)} alt={p.image.alt} loading="lazy" decoding="async" /></a> : <div />}
+          <div class="story">
+            <span class="meta">{p.categories.map(catName).join(' · ')}</span>
+            <h3 class="archive-h"><a href={postUrl(p)}>{p.title}</a></h3>
+            <p>{p.excerpt}</p>
+            <span class="date">{fmtDate(p.date)}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+)}
