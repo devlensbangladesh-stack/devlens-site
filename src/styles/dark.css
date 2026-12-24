@@ -60,3 +60,7 @@
 :root[data-theme="dark"] .yr-btn, :root[data-theme="dark"] .yr-article .article-head .pill:first-child { color: #081812; }
 :root[data-theme="dark"] .yr::before, :root[data-theme="dark"] .yr-btn, :root[data-theme="dark"] .yr-article .article-head .pill:first-child, :root[data-theme="dark"] .yr-article .dv-waffle i.part, :root[data-theme="dark"] .yr-article .dv-waffle-key .gold b::before { background: #F2C94C; }
 :root[data-theme="dark"] .yr-article .article-head { border-top-color: #F2C94C; }
+
+/* Homepage design review (24 Dec 2026): outline buttons on photos and dark bands keep a visible edge; the active jobs tab stands out. */
+:root[data-theme="dark"] .btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; }
+:root[data-theme="dark"] .jobs-tabs button[aria-selected="true"] { background: #e3e6ea; color: #0f1215; }

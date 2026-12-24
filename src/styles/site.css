@@ -1880,3 +1880,34 @@ input::placeholder { text-overflow: ellipsis; }
 /* Header: keep one row on phones narrower than 384px (24 Dec 2026) */
 @media (max-width: 383px) { .site-header .header-slogan { display: none; } .site-header .logo img { width: 150px; height: auto; } .site-header .header-row { flex-wrap: nowrap; gap: 8px; } }
 @media (max-width: 355px) { .site-header .logo img { width: 100px; } }
+
+/* Homepage design review (24 Dec 2026) */
+/* Year in Review list: wider text column so figures and sources take fewer lines; folded on phones. */
+.yr-list { display: grid; min-width: 0; }
+.yr-intro { text-wrap: pretty; }
+.yr-unfold { display: none; }
+@media (min-width: 641px) {
+  .yr-cal:not(.yr-cal-full) .yr-row { grid-template-columns: 34px minmax(0, 9fr) minmax(0, 14fr); }
+}
+@media (max-width: 640px) {
+  .yr-list.is-folded .yr-row:nth-child(n+4):not(.is-live) { display: none; }
+  .yr-unfold:not([hidden]) { display: block; width: 100%; margin-top: 12px; padding: 13px 20px; border: 1.5px solid #065A38; border-radius: 999px; background: #fff; color: #065A38; font: 800 15px/1.3 var(--font); cursor: pointer; }
+}
+/* Jobs and funding are twin bands: same heading size. Small labels no smaller than 12px. */
+.jobs-band h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; }
+.also-more .meta, .jobs-featured .tag { font-size: 12px; }
+.special-latest .eyebrow { color: #0c7e4f; }
+.also-more-head a, .runway-head a { padding: 4px 0; }
+/* Newsletter box: text beside the form on wide screens, full-width button on phones. */
+@media (min-width: 1000px) {
+  .newsletter { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; }
+}
+@media (max-width: 640px) {
+  .uses, .section.special, .section:has(> .wrap > .newsletter) { padding: 48px 0; }
+  .section.special .section-head { margin-bottom: 18px; gap: 8px 16px; }
+  .section.special .section-head h2, .newsletter h2 { font-size: 28px; }
+  .newsletter { padding: 28px 22px; }
+  .newsletter .signup button { width: 100%; }
+}
+/* One orange for urgent items on the homepage (jobs and funding deadlines). The old coral badge was too pale under white text. */
+.soon-list .date-badge { background: var(--orange); }

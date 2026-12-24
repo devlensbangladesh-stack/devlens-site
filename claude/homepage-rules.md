@@ -47,8 +47,10 @@ If no photo of the event itself is available, use any other publicly available p
 - When the lead is itself the newest Special, the homepage Special box shows the previous Special so the same photo doesn't appear twice.
 
 ## Design (28 Nov 2026)
-- Headlines use Source Serif 4; body and labels use Manrope. Green is the only brand colour; orange is for urgent items (deadlines, helplines, campaigns).
+- Headlines use Source Serif 4; body and labels use Manrope. Green is the only brand colour; orange is for urgent items (deadlines, helplines, campaigns). Use one orange, `--orange` (#c2410c), for deadline badges and dates in both the jobs and funding bands (24 Dec 2026).
 - The homepage no longer has Latest stories or a separate Closing soon section (owner requests, 28 Nov 2026; the jobs section now has Closing soon and Featured tabs, jobs only), Fresh evidence, Sector toolkit or the Share-your-work box; stories beyond "More from today" are reached through News and the category pages; Research and Resources are reached from the menu and footer.
+
+- On phones the Year in Review list shows the first three topics plus any published report, with a "Show all topics" button (24 Dec 2026).
 
 ## Spotlight (`spotlight`)
 - For time-limited events (e.g. COP31). It shows between `start` and `until`. Update `today` during the event.
