@@ -838,6 +838,12 @@
     "helpLabel": "Need help now?",
     "followLabel": "Follow the campaign"
   },
+  "christmas": {
+    "start": "2026-12-25",
+    "until": "2026-12-25",
+    "bangla": "শুভ বড়দিন",
+    "greeting": "Merry Christmas to all our readers"
+  },
   "yearReview": {
     "start": "2026-12-23",
     "until": "2027-01-15",

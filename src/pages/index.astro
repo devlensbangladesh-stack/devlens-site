@@ -1,6 +1,7 @@
 ---
 import { srcsetFor, SIZES } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
+import Christmas from '../components/Christmas.astro';
 import SignupForm from '../components/SignupForm.astro';
 import YearReviewCalendar from '../components/YearReviewCalendar.astro';
 import { live as fundLive, typeCounts as fundTypes, typeOf as fundTypeOf } from '../lib/funding.js';
@@ -109,6 +110,7 @@ const srcList = (arr) => (arr || []).filter((s) => s && s.url);
 const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
 ---
 <Base description="Daily news, jobs, funding calls, research and data for Bangladesh's NGO, humanitarian and development sector. Updated every morning.">
+  <Christmas part="banner" />
   {slides.length > 0 && (
     <section class="lead lead-carousel" aria-roledescription="carousel" aria-label="Top stories today" data-carousel>
       <div class="lead-track">
@@ -133,6 +135,7 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
           </article>
         ))}
       </div>
+      <Christmas part="snow" />
       {slides.length > 1 && (
         <div class="lead-nav">
           <div class="wrap">

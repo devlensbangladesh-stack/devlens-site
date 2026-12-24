@@ -1,0 +1,67 @@
+---
+// Christmas Day dressing (owner request, 25 Dec 2026). Runs only between home.json `christmas.start` and `until`
+// (Dhaka dates); the inline script removes it in the reader's browser once the day is over, without a rebuild.
+//   part="header": fairy lights under the header (every page except the homepage)
+//   part="banner": greeting band above the homepage carousel
+//   part="snow":   lights and snowfall inside the homepage carousel
+// Class names start with "lead-xmas" so the dark theme generator leaves the colours alone.
+import home from '../data/home.json';
+import { dhakaToday } from '../lib/data.js';
+const { part } = Astro.props;
+const x = home.christmas;
+const today = dhakaToday();
+const on = x && today >= x.start && today <= x.until;
+// Fixed pseudo-random spread, so every build gives the same snow.
+const r = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+const flakes = Array.from({ length: 72 }, (_, i) => {
+  const t = 9 + r(i, 2) * 9;
+  return `left:${(r(i, 1) * 100).toFixed(1)}%;--s:${(3.5 + r(i, 3) * 5.5).toFixed(1)}px;--o:${(0.45 + r(i, 4) * 0.5).toFixed(2)};--d:${(r(i, 5) * 70 - 35).toFixed(0)}px;animation-duration:${t.toFixed(1)}s;animation-delay:-${(r(i, 6) * t).toFixed(1)}s`;
+});
+const guard = `(function(){var t=new Date(Date.now()+216e5).toISOString().slice(0,10);document.querySelectorAll('[data-xmas-until]').forEach(function(e){if(t>e.dataset.xmasUntil)e.remove();});})();`;
+---
+{on && part === 'header' && <div class="lead-xmas-head" data-xmas-until={x.until} aria-hidden="true"><div class="lead-xmas-lights"></div></div>}
+{on && part === 'banner' && (
+  <div class="lead-xmas-band" data-xmas-until={x.until}>
+    <div class="wrap">
+      <p class="lead-xmas-hi"><span lang="bn">{x.bangla}</span> {x.greeting}</p>
+    </div>
+  </div>
+)}
+{on && part === 'snow' && (
+  <div class="lead-xmas-scene" data-xmas-until={x.until} aria-hidden="true">
+    <div class="lead-xmas-snow">{flakes.map((s) => <i style={s}></i>)}</div>
+    <div class="lead-xmas-lights"></div>
+  </div>
+)}
+{on && <script is:inline set:html={guard} />}
+<style is:global>
+  .lead-xmas-lights { position: absolute; left: 0; right: 0; top: 0; height: 54px; background: url(/media/2026/12/christmas-garland.svg) 0 0 / 240px 54px repeat-x; }
+  .lead-xmas-lights::before, .lead-xmas-lights::after { content: ''; position: absolute; inset: 0; background: url(/media/2026/12/christmas-glow-a.svg) 0 0 / 240px 54px repeat-x; }
+  .lead-xmas-lights::after { background-image: url(/media/2026/12/christmas-glow-b.svg); opacity: .35; }
+  .lead-xmas-head { position: relative; z-index: 5; height: 0; pointer-events: none; }
+  .lead-xmas-band { background: #065A38; color: #F6FBF8; }
+  .lead-xmas-band .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 28px; padding-top: 14px; padding-bottom: 14px; }
+  .lead-xmas-hi { margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+  .lead-xmas-hi span { color: #F2C94C; margin-right: 8px; letter-spacing: 0; }
+  .lead-xmas-scene { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  /* Snow stays off the headline: right side on wide screens, top on phones. */
+  .lead-xmas-snow { position: absolute; inset: 0; container-type: size; -webkit-mask-image: linear-gradient(90deg, transparent 42%, #000 66%); mask-image: linear-gradient(90deg, transparent 42%, #000 66%); }
+  .lead-xmas-snow i { position: absolute; top: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: var(--o); animation: xmas-fall 12s linear infinite; }
+  @keyframes xmas-fall { to { transform: translate3d(var(--d), calc(100cqh + 20px), 0); } }
+  @keyframes xmas-glow { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+  .lead-xmas-scene .lead-xmas-lights::before { animation: xmas-glow 4s ease-in-out infinite; }
+  .lead-xmas-scene .lead-xmas-lights::after { animation: xmas-glow 4s ease-in-out -2s infinite; opacity: 1; }
+  /* The carousel's own pause button stops the snow and lights too. */
+  .lead:has([data-pause][aria-pressed="true"]) .lead-xmas-snow i { animation-play-state: paused; }
+  .lead:has([data-pause][aria-pressed="true"]) .lead-xmas-lights::before, .lead:has([data-pause][aria-pressed="true"]) .lead-xmas-lights::after { animation-play-state: paused; }
+  @media (max-width: 900px) {
+    .lead-xmas-band .wrap { display: block; padding-top: 12px; padding-bottom: 12px; }
+    .lead-xmas-hi { font-size: 20px; text-wrap: balance; }
+    .lead-xmas-snow { -webkit-mask-image: linear-gradient(180deg, #000 15%, transparent 38%); mask-image: linear-gradient(180deg, #000 15%, transparent 38%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lead-xmas-snow { display: none; }
+    .lead-xmas-lights::before, .lead-xmas-lights::after { animation: none !important; }
+  }
+  @media print { .lead-xmas-head, .lead-xmas-band, .lead-xmas-scene { display: none; } }
+</style>

@@ -5,6 +5,7 @@ import AdUnit from '../components/AdUnit.astro';
 import { dhakaToday } from '../lib/data.js';
 import homeData from '../data/home.json';
 import SocialLinks from '../components/SocialLinks.astro';
+import Christmas from '../components/Christmas.astro';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 // Version tag for /devlens.js so a new deploy is picked up at once despite browser caching.
@@ -148,6 +149,7 @@ const nav = [
       </form>
     </div>
   </header>
+  {Astro.url.pathname !== '/' && <Christmas part="header" />}
   {strip && (
     <div class={`spot-strip theme-${strip.theme || 'green'}`} data-strip-start={strip.start} data-strip-until={strip.until} data-strip-days={strip.days}>
       <div class="wrap">
