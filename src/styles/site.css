@@ -1755,7 +1755,7 @@ input::placeholder { text-overflow: ellipsis; }
 .yr-intro { margin: 8px 0 0; color: #3b4450; max-width: 640px; }
 .yr-all { flex: none; color: #065A38; font-weight: 800; text-decoration: none; }
 .yr-all:hover { text-decoration: underline; }
-.yr-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: stretch; }
+.yr-cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px; align-items: stretch; }
 .yr-feature { background: #081812; color: #F6FBF8; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
 .yr-img { display: block; flex: 1 1 220px; min-height: 220px; overflow: hidden; }
 .yr-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -1774,7 +1774,7 @@ input::placeholder { text-overflow: ellipsis; }
 .yr-more a { color: #F6FBF8; }
 /* The numbered reports, in the order of the editorial calendar (24 Dec 2026) */
 .yr-cal { list-style: none; margin: 0; padding: 4px 24px; background: #fff; border: 1px solid #d9eae1; border-radius: 14px; }
-.yr-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 230px); gap: 4px 18px; padding: 16px 0; border-top: 1px solid #d9eae1; }
+.yr-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 230px); gap: 4px 18px; padding: 13px 0; border-top: 1px solid #d9eae1; }
 .yr-row:first-child { border-top: 0; }
 .yr-cal p, .yr-cal .yr-q { margin: 0; }
 .yr-num { width: 34px; height: 34px; border-radius: 8px; background: #e3efe8; color: #065A38; font-size: 17px; font-weight: 800; line-height: 34px; text-align: center; }
@@ -1783,6 +1783,10 @@ input::placeholder { text-overflow: ellipsis; }
 .yr-soon { margin-left: 10px; font-weight: 600; font-size: 13px; color: #5d6861; }
 .yr-cal .yr-q { margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: #081812; }
 .yr-q a { color: inherit; }
+.yr-row { grid-template-columns: 34px minmax(0, 5fr) minmax(0, 6fr); }
+.yr-cal:not(.yr-cal-full) .yr-fig { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; align-items: baseline; }
+.yr-cal:not(.yr-cal-full) .yr-src { grid-column: 2; }
+.yr-cal:not(.yr-cal-full) .yr-what { margin-top: 0; }
 .yr-val { font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #065A38; }
 .yr-cal .yr-what { font-size: 14px; line-height: 1.4; color: #3b4450; margin: 4px 0; }
 .yr-src { font-size: 13px; line-height: 1.4; color: #5d6861; }
@@ -1811,8 +1815,9 @@ input::placeholder { text-overflow: ellipsis; }
 .yr-cal-full .is-live:first-child { border-radius: 14px 14px 0 0; margin-top: -8px; }
 .yr-cal-full .is-live:last-child { border-radius: 0 0 14px 14px; margin-bottom: -8px; }
 .yr-cal .yr-ex { margin: 10px 0 18px; font-size: 16px; }
-.yr-pic { grid-column: 2 / -1; display: block; margin-top: 16px; border-radius: 12px; overflow: hidden; }
-.yr-pic img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+.yr-pic { grid-column: 3; display: block; margin-top: 10px; border-radius: 12px; overflow: hidden; }
+.yr-pic img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.yr-cal-full .is-live .yr-main { grid-row: span 2; }
 .yr-also-h { font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; letter-spacing: -0.012em; margin: 44px 0 20px; }
 @media (max-width: 1000px) { .yr-cols { grid-template-columns: minmax(0, 1fr); } .yr-img { flex: none; aspect-ratio: 16 / 9; min-height: 0; } }
 @media (max-width: 640px) {
@@ -1821,8 +1826,8 @@ input::placeholder { text-overflow: ellipsis; }
   .yr-cal { padding: 2px 18px; }
   .yr-row, .yr-cal-full .yr-row { grid-template-columns: 34px minmax(0, 1fr); gap: 8px 14px; padding: 18px 0; }
   .yr-cal-full .yr-num { width: 34px; height: 34px; line-height: 34px; font-size: 17px; }
-  .yr-fig { grid-column: 2; }
-  .yr-pic { grid-column: 1 / -1; order: -1; margin: 0 0 8px; } .yr-pic img { aspect-ratio: 16 / 9; }
+  .yr-fig { grid-column: 2; } .yr-cal-full .is-live .yr-main { grid-row: auto; }
+  .yr-pic { grid-column: 1 / -1; order: -1; margin: 0 0 8px; }
   .yr-head { padding: 34px 0 28px; }
   .yr-cal-full .yr-q { font-size: 21px; } .yr-cal-full .is-live .yr-q { font-size: 24px; } .yr-cal-full .yr-val { font-size: 28px; }
   .yr-cal-full .is-live { margin: 0 -18px; padding: 18px; }
