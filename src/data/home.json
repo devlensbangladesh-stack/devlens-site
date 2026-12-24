@@ -846,16 +846,6 @@
     "intro": "Seven reports, one issue at a time: what changed, who paid and what to watch in 2027.",
     "parts": [
       {
-        "sector": "Aid financing",
-        "question": "Who pays the price when development funding shrinks?",
-        "slug": null,
-        "value": "-37%",
-        "text": "New aid commitments fell to $5.24 billion in FY2025-26, from $8.32 billion",
-        "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
-        "source": "ERD, provisional",
-        "url": "https://unb.com.bd/category/Bangladesh/foreign-aid-commitments-declined-in-2025-26-fiscal/192180"
-      },
-      {
         "sector": "Climate adaptation",
         "question": "Where did adaptation spending deliver results?",
         "slug": "climate-adaptation-2026-year-in-review-resilience-spending-bangladesh",
@@ -885,7 +875,7 @@
       {
         "sector": "LDC transition",
         "question": "Who is prepared, and who risks being left behind?",
-        "slug": null,
+        "slug": "bangladesh-ldc-transition-who-is-prepared-2026",
         "value": "2029",
         "text": "New date for leaving the least developed country group, moved from November 2026",
         "story": "bangladesh-ldc-extension-three-more-years-reforms",
@@ -909,6 +899,16 @@
         "story": "unesco-assessment-sets-out-15-recommendations-on-ai-readiness-in-bangladesh",
         "source": "UNESCO, Oct 2026",
         "url": "https://www.unesco.org/en/articles/bangladesh-artificial-intelligence-readiness-assessment-report"
+      },
+      {
+        "sector": "Aid financing",
+        "question": "Who pays the price when development funding shrinks?",
+        "slug": null,
+        "value": "-37%",
+        "text": "New aid commitments fell to $5.24 billion in FY2025-26, from $8.32 billion",
+        "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
+        "source": "ERD, provisional",
+        "url": "https://unb.com.bd/category/Bangladesh/foreign-aid-commitments-declined-in-2025-26-fiscal/192180"
       }
     ],
     "extras": [
