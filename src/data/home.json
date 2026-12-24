@@ -843,45 +843,45 @@
     "until": "2027-01-15",
     "label": "DevLens Year in Review",
     "title": "Bangladesh’s development sector in 2026",
-    "intro": "What changed in the sectors NGOs follow most, what the money did, and what to watch in 2027.",
+    "intro": "What changed on the issues NGOs follow most, what the money did, and what to watch in 2027.",
     "overview": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
     "parts": [
-      {
-        "sector": "Health",
-        "slug": "health-2026-year-in-review-measles-dengue-budget-bangladesh"
-      },
-      {
-        "sector": "Education",
-        "slug": null
-      },
-      {
-        "sector": "Poverty and jobs",
-        "slug": null
-      },
-      {
-        "sector": "Social protection",
-        "slug": null
-      },
-      {
-        "sector": "Disaster management",
-        "slug": null
-      },
-      {
-        "sector": "Climate change",
-        "slug": null
-      },
-      {
-        "sector": "Women empowerment",
-        "slug": null
-      },
-      {
-        "sector": "Rohingya response",
-        "slug": null
-      }
-    ],
-    "issuesTitle": "The issues that defined the year",
+   {
+    "sector": "Health",
+    "slug": "health-2026-year-in-review-measles-dengue-budget-bangladesh"
+   },
+   {
+    "sector": "Aid financing",
+    "slug": null
+   },
+   {
+    "sector": "Climate adaptation",
+    "slug": "climate-adaptation-2026-year-in-review-resilience-spending-bangladesh"
+   },
+   {
+    "sector": "Rohingya response",
+    "slug": null
+   },
+   {
+    "sector": "Localisation",
+    "slug": null
+   },
+   {
+    "sector": "LDC transition",
+    "slug": null
+   },
+   {
+    "sector": "Social inclusion",
+    "slug": null
+   },
+   {
+    "sector": "AI in development",
+    "slug": null
+   }
+  ],
+  "issuesTitle": "The issues that defined the year",
     "issues": [
-      {
+   {
         "topic": "Measles",
         "value": "1,484",
         "text": "people died with measles symptoms by 22 December, after no measles deaths in 2025",
@@ -889,14 +889,7 @@
         "source": "DGHS",
         "url": "https://bdnews24.com/health/zeuwx0reuk"
       },
-      {
-        "topic": "Poverty",
-        "value": "22.5%",
-        "text": "of people live in poverty, up from 18.7% in 2022. The new figure is a model estimate",
-        "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
-        "source": "World Bank, Oct 2026"
-      },
-      {
+   {
         "topic": "Foreign aid",
         "value": "-37%",
         "text": "New aid commitments fell to $5.24 billion in FY2025-26, from $8.32 billion",
@@ -904,28 +897,35 @@
         "source": "ERD, provisional",
         "url": "https://unb.com.bd/category/Bangladesh/foreign-aid-commitments-declined-in-2025-26-fiscal/192180"
       },
-      {
-        "topic": "July floods",
-        "value": "1.28m",
-        "text": "people were affected in seven south-eastern districts by 22 July",
-        "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
-        "source": "UN in Bangladesh",
-        "url": "https://bangladesh.un.org/bn/node/319868"
+   {
+    "topic": "Climate adaptation",
+    "value": "+26%",
+    "text": "The climate budget rose to Tk 51,746 crore in FY2026-27. We found no published total for what it achieved",
+    "story": "climate-adaptation-2026-year-in-review-resilience-spending-bangladesh",
+    "source": "Climate budget, FY2026-27",
+    "url": "https://www.tbsnews.net/economy/budget/climate-budget-rises-26-where-will-money-be-spent-1461546"
+   },
+   {
+        "topic": "Rohingya response",
+        "value": "154,000",
+        "text": "Rohingya children, at least, are out of school because funding ran short",
+        "story": "unicef-109-million-appeal-2027-bangladesh-154000-rohingya-children-out-of-school",
+        "source": "UNICEF, Dec 2026"
       },
-      {
+   {
         "topic": "NGO funding",
         "value": "1,654",
         "text": "NGO projects were approved in FY2025-26, down from 2,061 four years earlier",
         "story": "record-pledges-shrinking-ngos-bangladesh-aid",
         "source": "BIDS and NGOAB"
       },
-      {
-        "topic": "Rohingya response",
-        "value": "154,000",
-        "text": "Rohingya children, at least, are out of school because funding ran short",
-        "story": "unicef-109-million-appeal-2027-bangladesh-154000-rohingya-children-out-of-school",
-        "source": "UNICEF, Dec 2026"
+   {
+        "topic": "Poverty",
+        "value": "22.5%",
+        "text": "of people live in poverty, up from 18.7% in 2022. The new figure is a model estimate",
+        "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
+        "source": "World Bank, Oct 2026"
       }
-    ]
+  ]
   }
 }
