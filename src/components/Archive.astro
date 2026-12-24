@@ -2,10 +2,15 @@
 import { srcsetFor, SIZES } from '../lib/img.js';
 import { postUrl, catName, fmtDate } from '../lib/data.js';
 import PageHead from './PageHead.astro';
-const { title, intro, list, eyebrow } = Astro.props;
+const { title, intro, list, eyebrow, series } = Astro.props;
 ---
 <PageHead eyebrow={eyebrow} title={title} intro={intro} />
 <div class="wrap page-body">
+  {series?.length > 0 && (
+    <ol class="yr-parts" aria-label="Reports in this series">
+      {series.map((x) => <li class={x.post ? 'is-live' : undefined}>{x.post ? <a href={postUrl(x.post)}>{x.sector}</a> : <span>{x.sector}<br /><small>Coming soon</small></span>}</li>)}
+    </ol>
+  )}
   {list.length === 0 && <p>No stories here yet.</p>}
   <div class="archive-list">
     {list.map((p) => (
