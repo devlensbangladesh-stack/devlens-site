@@ -1136,6 +1136,10 @@
       "card": {
         "theme": "year-review",
         "sector": "LDC transition",
+        "focus": [
+          0.5,
+          0.85
+        ],
         "headline": "Leaving LDC status: who is prepared, and who risks being left behind?",
         "stats": [
           [
@@ -1164,6 +1168,10 @@
       "card": {
         "theme": "year-review",
         "sector": "LDC transition",
+        "focus": [
+          0.5,
+          0.85
+        ],
         "headline": "Leaving LDC status: who is prepared, and who risks being left behind?",
         "stats": [
           [
