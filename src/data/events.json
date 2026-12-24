@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -1335,6 +1335,44 @@
       "url": "https://www.thedailystar.net/health/news/bangladesh-accounts-nearly-half-worlds-nipah-cases-iedcr-4366001",
       "source": "The Daily Star",
       "coverage": "nipah-virus-bangladesh-348-cases-250-deaths-iedcr-date-palm-sap-winter"
+    },
+    {
+      "id": "rmmru-migration-review-2026",
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "kind": "Launch",
+      "place": "National Press Club, Dhaka",
+      "title": "RMMRU annual review of labour migration 2026",
+      "organiser": "Refugee and Migratory Movements Research Unit (RMMRU)",
+      "summary": "RMMRU reported 716,221 departures by 22 December, 35% fewer on trend than in 2025, and asked for 1% of the national budget for migration.",
+      "url": "https://bdnews24.com/bangladesh/lc19avnd1z",
+      "source": "bdnews24.com",
+      "coverage": "rmmru-2026-migration-review-departures-fall-35-percent-workers-abroad-costs"
+    },
+    {
+      "id": "surf-it-tidal-surge-seminar-2026",
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "kind": "Launch",
+      "place": "Dhaka",
+      "title": "SURF-IT tidal surge forecasting dashboard shown",
+      "organiser": "Action Against Hunger, Uttaran and North South University",
+      "summary": "Researchers showed an AI dashboard for tidal surge forecasts on the south-west coast. Government forecasters asked for its accuracy to be tested first.",
+      "url": "https://www.thedailystar.net/news/news/ai-powered-dashboard-developed-forecast-tidal-surges-4366766",
+      "source": "The Daily Star",
+      "coverage": "surf-it-ai-tidal-surge-forecast-dashboard-action-against-hunger-uttaran-nsu"
+    },
+    {
+      "id": "marginalised-women-roundtable-2026",
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "kind": "Dialogue",
+      "place": "bdnews24.com conference room, Mohakhali, Dhaka",
+      "title": "Roundtable on rights and inclusion of marginalised women",
+      "organiser": "Nagorik Uddyog and bdnews24.com",
+      "summary": "A 3pm discussion on discrimination facing Dalit, indigenous and tea-worker women, with rights groups, UN Women and the State Minister for Social Welfare.",
+      "url": "https://bdnews24.com/bangladesh/tcqfxfv41a",
+      "source": "bdnews24.com"
     }
   ]
 }

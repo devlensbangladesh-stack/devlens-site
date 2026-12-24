@@ -1,16 +1,24 @@
 {
   "lead": {
-    "slug": "unicef-109-million-appeal-2027-bangladesh-154000-rohingya-children-out-of-school",
-    "label": "Funding · Children",
-    "headline": "UNICEF seeks $109.2m for Bangladesh children in 2027",
-    "summary": "The new appeal aims to reach 1.5 million people and says funding gaps have left at least 154,000 Rohingya children out of school."
+    "slug": "world-bank-378-million-one-health-dstar-bangladesh-100-upazilas-broadband",
+    "label": "Aid · Health",
+    "headline": "World Bank approves $378m for outbreak control, digital services",
+    "summary": "A $218m One Health project will cover 100 upazilas, and $160m will go to broadband and digital public services."
   },
   "alsoToday": {
-    "slug": "devlens-research-summary-kurigram-nutrition-survey-acute-malnutrition-10-5-percent",
-    "label": "Research Summary · Nutrition",
-    "headline": "Research Summary: One in ten Kurigram children is wasted",
-    "summary": "An Action Against Hunger survey finds 10.5% acute malnutrition, and arm-tape screening alone would miss most of the affected children.",
+    "slug": "devlens-research-summary-world-bank-ieg-coastal-marine-fisheries-83-million-cancelled",
+    "label": "Research Summary · Fisheries",
+    "headline": "Research Summary: What a $240m fisheries loan left behind",
+    "summary": "World Bank evaluators find 44,487 coastal households gained other work, but $83.34m was cancelled and upkeep money is not secured.",
     "plus": [
+      "rmmru-2026-migration-review-departures-fall-35-percent-workers-abroad-costs",
+      "world-bank-rural-wash-project-closes-5-46-million-sanitation-5-million-cancelled",
+      "bangladesh-bank-garment-wage-loans-two-months-7-percent-paid-direct-workers",
+      "lama-bandarban-mro-village-measles-symptoms-two-children-die-21-hospital",
+      "surf-it-ai-tidal-surge-forecast-dashboard-action-against-hunger-uttaran-nsu",
+      "japan-482-million-yen-grant-methane-leak-detection-petrobangla-gas-network",
+      "unicef-109-million-appeal-2027-bangladesh-154000-rohingya-children-out-of-school",
+      "devlens-research-summary-kurigram-nutrition-survey-acute-malnutrition-10-5-percent",
       "world-bank-ieg-review-247-million-rohingya-project-camp-assets-funding-2028",
       "ecnec-14-projects-tk-14032-crore-jamuna-river-erosion-adb-khulna-roads",
       "goats-52000-plainland-ethnic-minority-families-ecnec-livestock-project",
@@ -347,11 +355,31 @@
     "published": "2026-12-21"
   },
   "pills": {
-    "fundingOpen": 17,
+    "fundingOpen": 16,
     "newReports": 60,
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Aid · Health",
+      "value": "$378 million",
+      "label": "World Bank loans approved on 22 December 2026: $218 million for the One Health project and $160 million for digital services.",
+      "source": "World Bank, Dec 2026"
+    },
+    {
+      "topic": "Migration",
+      "value": "716,221",
+      "label": "Workers who left Bangladesh for jobs abroad by 22 December 2026. The full-year estimate is 734,328, down 35.15% from 2025.",
+      "source": "RMMRU, Dec 2026",
+      "compare": {
+        "beforeLabel": "2025",
+        "before": 1132359,
+        "beforeText": "1,132,359",
+        "nowLabel": "2026 (est.)",
+        "now": 734328,
+        "nowText": "734,328"
+      }
+    },
     {
       "topic": "Humanitarian · Children",
       "value": "$109.2 million",
@@ -518,12 +546,6 @@
     }
   ],
   "funding": [
-    {
-      "title": "BIWTA River Information Services study",
-      "funder": "BIWTA (World Bank)",
-      "deadline": "2026-12-23",
-      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484805"
-    },
     {
       "title": "FAO: canal restoration works at Baikka Beel, Sreemangal",
       "funder": "FAO Bangladesh",
