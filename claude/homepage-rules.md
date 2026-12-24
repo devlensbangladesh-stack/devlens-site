@@ -67,7 +67,7 @@ The orange spotlight `16days-2026` runs from 25 November to 10 December 2026 (th
 7. After 10 December, leave the data in place (the site hides it) and stop these updates.
 
 ## Christmas Day (`christmas`, owner request, 25 Dec 2026)
-- Greeting band, lights and snow for 25 December only (`src/components/Christmas.astro`). It removes itself after `until` (Dhaka date). For another year, change `start` and `until`; scheduled runs leave it alone.
+- Greeting strip above the header on every page (same layout as the 16 December Victory Day banner), lights and snow for 25 December only (`src/components/Christmas.astro`). It removes itself after `until` (Dhaka date). For another year, change `start` and `until`; scheduled runs leave it alone.
 
 ## DevLens Year in Review (`yearReview`, owner request, 23 Dec 2026)
 - A homepage section below the lead carousel, built like the 16 Days spotlight. It shows between `start` and `until` (15 January 2027), then hides itself. Do not remove or move it before then.
