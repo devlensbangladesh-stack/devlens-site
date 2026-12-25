@@ -58,3 +58,4 @@
 - 23 Dec 2026, ~15:45 Dhaka, owner request (chat): Jobs +5 (2 OHCHR UN Volunteers, 2 NRC, 1 BRAC), all original adverts. UNV and NRC portals added as every-run checks in devlens-job-sources.md. AIIB Social Development Consultant (closes 28 Dec, Impactpool 1254657) needs the AIIB advert.
 - 24 Dec 2026, 08:09 Dhaka, daily run, started
 - 24 Dec 2026, ~08:30 Dhaka, daily run, PUBLISHED to main e592a94 (+ photos a4ab07e): 7 news + 1 Research Summary (IEG coastal fisheries, $83.34m cancelled). Lead: World Bank $378m, One Health + DSTAR. Others: RMMRU -35%, rural WASH close, BB wage loans, Lama measles, SURF-IT, Japan methane. Primary-start 3/8. Official docs: 3 sources OK, WASH paper used, 1 lead left. Jobs +8, 1 reopened, -10. Funding 0 new/-1, open 16. Live OK, all 8 have photos. Failed: UNGM (not checked), TNH, DT, New Age, BSS, Samakal, KK, Jugantor, Ittefaq, Desh Rupantor 403; PID, BBS, NGOAB no connect; Commons 429.
+- 25 Dec 2026, 08:11 Dhaka, daily run, started

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -1373,6 +1373,32 @@
       "summary": "A 3pm discussion on discrimination facing Dalit, indigenous and tea-worker women, with rights groups, UN Women and the State Minister for Social Welfare.",
       "url": "https://bdnews24.com/bangladesh/tcqfxfv41a",
       "source": "bdnews24.com"
+    },
+    {
+      "id": "public-procurement-rules-2026-start",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "kind": "Deadline",
+      "place": "Nationwide",
+      "title": "Public Procurement Rules 2026 take effect",
+      "organiser": "IMED, Ministry of Planning",
+      "summary": "New rules reserve at least 25% of operating-budget procurement for small, new, women-owned and deprived bidders, and score open tenders 80% on technical quality.",
+      "url": "https://www.dpp.gov.bd/upload_file/gazettes/63757_49361.pdf",
+      "source": "Bangladesh Gazette",
+      "coverage": "public-procurement-rules-2026-effective-27-december-25-percent-small-firms-women"
+    },
+    {
+      "id": "cyber-security-amendment-proposals-deadline-2026",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "kind": "Deadline",
+      "place": "Dhaka",
+      "title": "Last day for written proposals on the draft cyber security law",
+      "organiser": "Ministry of Law",
+      "summary": "The law minister asked rights groups and other stakeholders for specific written recommendations on the draft Cyber Security (Amendment) Act 2026.",
+      "url": "https://thefinancialexpress.com.bd/national/law-minister-seeks-specific-proposals-on-cyber-security-law-by-dec-31",
+      "source": "The Financial Express",
+      "coverage": "cyber-security-amendment-draft-law-minister-proposals-31-december-tib-blast"
     }
   ]
 }

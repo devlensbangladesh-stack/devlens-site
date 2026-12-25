@@ -1,16 +1,22 @@
 {
   "lead": {
-    "slug": "world-bank-378-million-one-health-dstar-bangladesh-100-upazilas-broadband",
-    "label": "Aid · Health",
-    "headline": "World Bank approves $378m for outbreak control, digital services",
-    "summary": "A $218m One Health project will cover 100 upazilas, and $160m will go to broadband and digital public services."
+    "slug": "rohingya-camp-fires-310-shelters-destroyed-kutupalong-camp-16-unhcr",
+    "label": "Rohingya · Camp fires",
+    "headline": "UNHCR: two camp fires destroy 310 Rohingya structures",
+    "summary": "About 300 more were damaged in the Kutupalong registered camp and Camp 16 on 24 December. NGO education and health centres were also hit."
   },
   "alsoToday": {
-    "slug": "devlens-research-summary-world-bank-ieg-coastal-marine-fisheries-83-million-cancelled",
-    "label": "Research Summary · Fisheries",
-    "headline": "Research Summary: What a $240m fisheries loan left behind",
-    "summary": "World Bank evaluators find 44,487 coastal households gained other work, but $83.34m was cancelled and upkeep money is not secured.",
+    "slug": "devlens-research-summary-world-bank-informal-workers-58-million-84-percent",
+    "label": "Research Summary · Jobs",
+    "headline": "Research Summary: Why 58 million workers stay informal",
+    "summary": "A World Bank report finds 84% of workers are informal, including 9.9 million whose employers already meet a formal test.",
     "plus": [
+      "public-procurement-rules-2026-effective-27-december-25-percent-small-firms-women",
+      "world-bank-ieg-rural-bridges-lged-425-million-loan-targets-cut-2024-floods",
+      "barcik-study-banned-pesticides-carbofuran-four-districts-salad-vegetables",
+      "cyber-security-amendment-draft-law-minister-proposals-31-december-tib-blast",
+      "world-bank-378-million-one-health-dstar-bangladesh-100-upazilas-broadband",
+      "devlens-research-summary-world-bank-ieg-coastal-marine-fisheries-83-million-cancelled",
       "rmmru-2026-migration-review-departures-fall-35-percent-workers-abroad-costs",
       "world-bank-rural-wash-project-closes-5-46-million-sanitation-5-million-cancelled",
       "bangladesh-bank-garment-wage-loans-two-months-7-percent-paid-direct-workers",
@@ -355,11 +361,17 @@
     "published": "2026-12-21"
   },
   "pills": {
-    "fundingOpen": 16,
+    "fundingOpen": 15,
     "newReports": 60,
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Jobs · Informal work",
+      "value": "84%",
+      "label": "Share of workers in informal jobs, about 58 million people, based on the Labour Force Survey 2024.",
+      "source": "World Bank, Dec 2026"
+    },
     {
       "topic": "Aid · Health",
       "value": "$378 million",
@@ -546,12 +558,6 @@
     }
   ],
   "funding": [
-    {
-      "title": "FAO: canal restoration works at Baikka Beel, Sreemangal",
-      "funder": "FAO Bangladesh",
-      "deadline": "2026-12-24",
-      "url": "https://www.ungm.org/Public/Notice/325332"
-    },
     {
       "title": "B-STRONG disaster preparedness: internal audit consultancy",
       "funder": "LGED (World Bank)",
@@ -918,8 +924,14 @@
       }
     ],
     "extras": [
-      { "label": "Health", "slug": "health-2026-year-in-review-measles-dengue-budget-bangladesh" },
-      { "label": "Overview", "slug": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos" }
+      {
+        "label": "Health",
+        "slug": "health-2026-year-in-review-measles-dengue-budget-bangladesh"
+      },
+      {
+        "label": "Overview",
+        "slug": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos"
+      }
     ]
   }
 }
