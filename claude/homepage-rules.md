@@ -75,7 +75,7 @@ The orange spotlight `16days-2026` runs from 25 November to 10 December 2026 (th
 - `extras` holds section stories outside the calendar (Health and the overview), listed under the feature. Update a figure in `parts` when a newer official one is published on the site.
 - Colours (owner's palette): #0FA968, #065A38, #081812, #111815, #D4A017, #F2C94C, #F6FBF8, #FFFFFF. No gold text on white. In charts, gold marks the bar to notice.
 - The reports are drafted and approved with the owner. Scheduled runs do not write or publish them.
-- Owner's schedule (agreed 26 Dec 2026): one report a day at 11:00 Dhaka, set with `publishAt`: 27 Dec Rohingya response, 28 Dec Localisation, 29 Dec Social inclusion, 30 Dec AI in development, 31 Dec Aid financing. The owner sees each draft the evening before; it publishes on time unless the owner asks for changes. The daily run leaves these posts and their `publishAt` alone.
+- Owner's schedule (agreed 26 Dec 2026): Rohingya response published 26 Dec at the owner's request; the rest at 11:00 Dhaka, set with `publishAt`: 28 Dec Localisation, 29 Dec Social inclusion, 30 Dec AI in development, 31 Dec Aid financing. The owner sees each draft the evening before; it publishes on time unless the owner asks for changes. The daily run leaves these posts and their `publishAt` alone.
 - Data rule (owner, 26 Dec 2026): build these reports on real sector data from the original publishers (UN tracking, agency reports, surveys, government and donor documents), not only on stories DevLens has already published. Open and cite the original; link DevLens stories as background.
 
 ## Events page (owner request, 26 Nov 2026): update EVERY run
