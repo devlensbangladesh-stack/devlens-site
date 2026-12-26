@@ -1,0 +1,20 @@
+---
+// Small Year in Review cards: published stories with a photo, reports still to come with their date (26 Dec 2026).
+// `items`: { sector, question, n, post, due }. Used on the homepage and on /category/year-in-review/.
+import { srcsetFor, SIZES } from '../lib/img.js';
+import { postUrl } from '../lib/data.js';
+const { items } = Astro.props;
+const day = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+<ul class="yr-grid">
+  {items.map((x) => (
+    <li class={x.post ? 'yr-card' : 'yr-card is-next'}>
+      {x.post?.image && <span class={/^graphic/i.test(x.post.image.credit || '') ? 'yr-thumb is-graphic' : 'yr-thumb'}><img src={x.post.image.src} {...srcsetFor(x.post.image.src, SIZES.card)} alt="" width="1280" height="720" loading="lazy" decoding="async" /></span>}
+      <div class="yr-card-text">
+        <p class="yr-topic">{x.sector}</p>
+        <h3>{x.post ? <a href={postUrl(x.post)}>{x.question || x.post.title}</a> : x.question}</h3>
+        {!x.post && <p class="yr-due">{x.due ? `Coming ${day(x.due)}` : 'In preparation'}</p>}
+      </div>
+    </li>
+  ))}
+</ul>

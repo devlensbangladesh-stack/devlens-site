@@ -883,10 +883,11 @@
         "sector": "Rohingya response",
         "question": "Who bears the cost of a long humanitarian crisis?",
         "slug": "rohingya-response-2026-year-in-review-who-bears-the-cost",
-        "value": "154,000",
-        "text": "Rohingya children, at least, are out of school because funding ran short",
+        "value": "$446",
+        "text": "Received per refugee in 2026, down from $765 in 2018",
         "story": "unicef-109-million-appeal-2027-bangladesh-154000-rohingya-children-out-of-school",
-        "source": "UNICEF, Dec 2026"
+        "source": "UN and UNHCR data, DevLens calculation",
+        "url": "https://fts.unocha.org/plans/1524/summary"
       },
       {
         "sector": "Localisation",
@@ -896,7 +897,8 @@
         "text": "Share of the 2026 UN pooled fund for Bangladesh paid directly to national NGOs. UN agencies got 89%",
         "story": "record-pledges-shrinking-ngos-bangladesh-aid",
         "source": "UN OCHA, Dec 2026",
-        "url": "https://cbpf.data.unocha.org/"
+        "url": "https://cbpf.data.unocha.org/",
+        "due": "2026-12-28"
       },
       {
         "sector": "LDC transition",
@@ -911,30 +913,34 @@
         "sector": "Social inclusion",
         "question": "Is the sector delivering real inclusion?",
         "slug": "social-inclusion-2026-year-in-review-promises-reach-bangladesh",
-        "value": "55%",
-        "text": "of people with disabilities aged three and above have had no formal education",
+        "value": "53%",
+        "text": "Share of eligible poor households that miss the main benefit for vulnerable women",
         "story": "mjf-disability-rights-act-enforcement-55-percent-no-schooling-16-days",
-        "source": "BBS, cited by MJF"
+        "source": "BBS-WFP survey, Dec 2026",
+        "url": "https://www.tbsnews.net/bangladesh/53-eligible-poor-families-miss-out-social-safety-net-benefits-survey-1638871",
+        "due": "2026-12-29"
       },
       {
         "sector": "AI in development",
         "question": "Is AI being adopted faster than it can be made safe?",
         "slug": "ai-in-development-2026-year-in-review-adopted-faster-than-safe-bangladesh",
-        "value": "15",
-        "text": "Recommendations in UNESCO's review of how ready Bangladesh is to use AI responsibly",
+        "value": "32%",
+        "text": "Share of the poorest families that phone-data AI found in a Cox’s Bazar pilot. A household survey found 52%",
         "story": "unesco-assessment-sets-out-15-recommendations-on-ai-readiness-in-bangladesh",
-        "source": "UNESCO, Oct 2026",
-        "url": "https://www.unesco.org/en/articles/bangladesh-artificial-intelligence-readiness-assessment-report"
+        "source": "Yale, June 2025",
+        "url": "https://egc.yale.edu/sites/default/files/2025-06/Scalable%20Targeting%20of%20Social%20Protection_%20When%20Do%20Algorithms%20Out-P.pdf",
+        "due": "2026-12-30"
       },
       {
         "sector": "Aid financing",
         "question": "Who pays the price when development funding shrinks?",
         "slug": "aid-financing-2026-year-in-review-who-pays-when-funding-shrinks",
-        "value": "-37%",
-        "text": "New aid commitments fell to $5.24 billion in FY2025-26, from $8.32 billion",
+        "value": "$1.86",
+        "text": "Paid in debt service for every $1 of aid and loans received, July to October 2026",
         "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
         "source": "ERD, provisional",
-        "url": "https://unb.com.bd/category/Bangladesh/foreign-aid-commitments-declined-in-2025-26-fiscal/192180"
+        "url": "https://erd.gov.bd/pages/static-pages/694032b735ce18e1c056119d",
+        "due": "2026-12-31"
       }
     ],
     "extras": [

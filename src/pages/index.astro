@@ -3,7 +3,8 @@ import { srcsetFor, SIZES } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
 import Christmas from '../components/Christmas.astro';
 import SignupForm from '../components/SignupForm.astro';
-import YearReviewCalendar from '../components/YearReviewCalendar.astro';
+import YearReviewCards from '../components/YearReviewCards.astro';
+import YearReviewProgress from '../components/YearReviewProgress.astro';
 import { live as fundLive, typeCounts as fundTypes, typeOf as fundTypeOf } from '../lib/funding.js';
 import { researchCount } from '../lib/research.js';
 import { indicatorCount, posts, home, jobsData, bySlug, postUrl, catName, fmtDate, dhakaToday, openJobs, jobLabel, daysBetween, jobHref } from '../lib/data.js';
@@ -89,7 +90,8 @@ const yr = home.yearReview;
 const yrParts = yr && today >= yr.start && today <= yr.until ? yr.parts.map((x, i) => ({ ...x, n: i + 1, post: x.slug ? bySlug(x.slug) : null })) : [];
 const yrLive = yrParts.filter((x) => x.post);
 const yrTop = [...yrLive].sort((a, b) => (a.post.date < b.post.date ? 1 : -1))[0]; // newest report is the feature
-const yrMore = yr ? [...yrLive.filter((x) => x !== yrTop).map((x) => ({ label: x.sector, post: x.post })), ...(yr.extras || []).map((x) => ({ label: x.label, post: bySlug(x.slug) })).filter((x) => x.post)] : [];
+// Cards under the feature: other published reports, then the extras, then reports still to come (26 Dec 2026).
+const yrCards = yr ? [...yrLive.filter((x) => x !== yrTop), ...(yr.extras || []).map((x) => ({ sector: x.label, post: bySlug(x.slug) })).filter((x) => x.post), ...yrParts.filter((x) => !x.post)] : [];
 const spot = home.spotlight;
 const spotOn = spot && today >= spot.start && today <= spot.until;
 const spotStories = spotOn ? (spot.stories || []).map(bySlug).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date)) : [];
@@ -163,41 +165,22 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
             <h2 id="yr-h">{yr.title}</h2>
             <p class="yr-intro">{yr.intro}</p>
           </div>
-          <a class="yr-all" href="/category/year-in-review/">All reports →</a>
-        </div>
-        <div class="yr-cols">
-          <article class="yr-feature">
-            {yrTop.post.image && <a class="yr-img" href={postUrl(yrTop.post)} tabindex="-1" aria-hidden="true"><img src={yrTop.post.image.src} {...srcsetFor(yrTop.post.image.src, SIZES.card)} alt="" width="1280" height="720" loading="lazy" /></a>}
-            <div class="yr-text">
-              <p class="yr-kicker">Latest report: {yrTop.sector}</p>
-              <h3><a href={postUrl(yrTop.post)}>{yrTop.post.title}</a></h3>
-              <p>{yrTop.post.excerpt}</p>
-              <a class="yr-btn" href={postUrl(yrTop.post)}>Read the report</a>
-              {yrMore.length > 0 && (
-                <ul class="yr-more">
-                  {yrMore.map((x) => <li><b>{x.label}</b><a href={postUrl(x.post)}>{x.post.title}</a></li>)}
-                </ul>
-              )}
-            </div>
-          </article>
-          <div class="yr-list">
-            <YearReviewCalendar parts={yr.parts} />
-            {yrParts.length > 4 && <button type="button" class="yr-unfold" aria-expanded="false" hidden>Show all {yrParts.length} topics</button>}
-            <script is:inline>
-              (function () {
-                // Phones: show the first three rows and any published report, with a button for the rest (24 Dec 2026).
-                // Without JavaScript the full list shows.
-                var box = document.querySelector('.yr-list'), b = box && box.querySelector('.yr-unfold'); if (!b) return;
-                box.classList.add('is-folded'); b.hidden = false;
-                b.addEventListener('click', function () {
-                  var first = box.querySelector('.yr-row:nth-child(n+4):not(.is-live)');
-                  box.classList.remove('is-folded'); b.remove();
-                  if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
-                });
-              })();
-            </script>
+          <div class="yr-side">
+            <YearReviewProgress done={yrLive.length} total={yrParts.length} />
+            <a class="yr-all" href="/category/year-in-review/">All reports →</a>
           </div>
         </div>
+        <article class="yr-feature">
+          {yrTop.post.image && <a class="yr-img" href={postUrl(yrTop.post)} tabindex="-1" aria-hidden="true"><img src={yrTop.post.image.src} {...srcsetFor(yrTop.post.image.src, '(max-width: 640px) calc(100vw - 48px), 660px')} alt="" width="1280" height="720" loading="lazy" /></a>}
+          <div class="yr-text">
+            <p class="yr-kicker">Latest report: {yrTop.sector}</p>
+            <h3><a href={postUrl(yrTop.post)}>{yrTop.post.title}</a></h3>
+            <p class="yr-ex">{yrTop.post.excerpt}</p>
+            <p class="yr-keyfig"><b>{yrTop.value.replace('-', '−')}</b><span>{yrTop.text}.<small>Source: {yrTop.source}</small></span></p>
+            <a class="yr-btn" href={postUrl(yrTop.post)}>Read the report</a>
+          </div>
+        </article>
+        <YearReviewCards items={yrCards} />
       </div>
     </section>
   )}

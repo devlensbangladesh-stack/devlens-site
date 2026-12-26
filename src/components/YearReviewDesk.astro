@@ -1,23 +1,46 @@
 ---
-// /category/year-in-review/: the numbered reports first, then every other story in the section (24 Dec 2026).
+// /category/year-in-review/: published reports in calendar order, then those still to come, then other stories (26 Dec 2026).
 import { srcsetFor, SIZES } from '../lib/img.js';
 import { bySlug, postUrl, catName, fmtDate } from '../lib/data.js';
-import YearReviewCalendar from './YearReviewCalendar.astro';
+import YearReviewCards from './YearReviewCards.astro';
+import YearReviewProgress from './YearReviewProgress.astro';
 const { title, intro, list, parts } = Astro.props;
-const live = parts.filter((x) => x.slug && bySlug(x.slug));
+const all = parts.map((x) => ({ ...x, post: x.slug ? bySlug(x.slug) : null }));
+const live = all.filter((x) => x.post);
+const next = all.filter((x) => !x.post);
 const inSeries = new Set(live.map((x) => x.slug));
 const rest = list.filter((p) => !inSeries.has(p.slug));
 ---
 <header class="yr-head">
   <div class="wrap">
-    <h1>{title}</h1>
-    {intro && <p class="yr-head-intro">{intro}</p>}
-    <p class="yr-count">{live.length} of {parts.length} reports published</p>
+    <div>
+      <h1>{title}</h1>
+      {intro && <p class="yr-head-intro">{intro}</p>}
+    </div>
+    <div class="yr-side"><YearReviewProgress done={live.length} total={parts.length} /></div>
   </div>
 </header>
 <div class="yr yr-page">
   <div class="wrap">
-    <YearReviewCalendar parts={parts} full />
+    <ul class="yr-reports">
+      {live.map((x) => (
+        <li class="yr-report">
+          <span class="yr-img">{x.post.image && <img src={x.post.image.src} {...srcsetFor(x.post.image.src, SIZES.card)} alt="" width="1280" height="720" />}</span>
+          <div class="yr-main">
+            <p class="yr-topic">{x.sector}</p>
+            <h2><a href={postUrl(x.post)}>{x.post.title}</a></h2>
+            <p class="yr-ex">{x.post.excerpt}</p>
+            <p class="yr-date">{fmtDate(x.post.date)}</p>
+          </div>
+          <div class="yr-fig">
+            <p class="yr-val">{x.value.replace('-', '−')}</p>
+            <p class="yr-what">{x.text}.</p>
+            <p class="yr-src">Source: {x.url ? <a href={x.url} rel="noopener">{x.source}</a> : x.source}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    {next.length > 0 && <><h2 class="yr-next-h">Coming next</h2><YearReviewCards items={next} /></>}
   </div>
 </div>
 {rest.length > 0 && (

@@ -53,8 +53,12 @@
 /* DevLens Year in Review (23 Dec 2026): the dark green blocks vanish on a dark page without an edge, and the big numbers turn gold. */
 :root[data-theme="dark"] .yr-feature { border: 1px solid #2a4a3b; }
 :root[data-theme="dark"] .yr-val { color: #F2C94C; }
-:root[data-theme="dark"] .yr .is-live > .yr-num { background: #F2C94C; color: #081812; }
 :root[data-theme="dark"] .yr-head { border-top-color: #F2C94C; }
+:root[data-theme="dark"] .yr-keyfig b, :root[data-theme="dark"] .yr-kicker, :root[data-theme="dark"] .yr-head .yr-prog p { color: #F2C94C; }
+:root[data-theme="dark"] .yr-steps i { background: #2a4a3b; }
+:root[data-theme="dark"] .yr-steps i.on { background: #0FA968; }
+:root[data-theme="dark"] .yr-head .yr-steps i.on { background: #F2C94C; }
+:root[data-theme="dark"] .yr-card.is-next { background: transparent; border-color: #3d6551; }
 :root[data-theme="dark"] .yr-article .dv-waffle i.on { background: #0FA968; }
 :root[data-theme="dark"] .yr-article .dv-waffle-key .acc b::before { background: #0FA968; }
 :root[data-theme="dark"] .yr-btn, :root[data-theme="dark"] .yr-article .article-head .pill:first-child { color: #081812; }

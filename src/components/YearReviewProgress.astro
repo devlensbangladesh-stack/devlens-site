@@ -1,0 +1,8 @@
+---
+// "3 of 7 reports published" with one block for each report. Data is home.json `yearReview.parts`.
+const { done, total } = Astro.props;
+---
+<div class="yr-prog">
+  <p>{done} of {total} reports published</p>
+  <div class="yr-steps" aria-hidden="true">{Array.from({ length: total }, (_, i) => <i class={i < done ? 'on' : ''}></i>)}</div>
+</div>
