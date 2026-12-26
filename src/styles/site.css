@@ -1779,7 +1779,7 @@ input::placeholder { text-overflow: ellipsis; }
 .yr-btn { display: inline-block; background: #F2C94C; color: #081812; font-weight: 800; font-size: 15px; border-radius: 999px; padding: 12px 24px; text-decoration: none; }
 .yr-btn:hover { background: #D4A017; }
 /* The other reports: photo cards when published, plain cards with a date when not */
-.yr-grid { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.yr-grid { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .yr-card { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid #d9eae1; border-radius: 14px; overflow: hidden; }
 .yr-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .yr-thumb.is-graphic img { object-position: 100% 50%; }
@@ -1819,7 +1819,7 @@ input::placeholder { text-overflow: ellipsis; }
 .yr-page .yr-next-h { margin: 40px 0 0; font-size: 26px; }
 .yr-also-h { font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; letter-spacing: -0.012em; margin: 44px 0 20px; }
 @media (max-width: 1000px) {
-  .yr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yr-grid { gap: 14px; }
   .yr-text { padding: 24px 26px; } .yr-feature h3 { font-size: 26px; }
   .yr-report { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); }
   .yr-report .yr-img { grid-row: span 2; }

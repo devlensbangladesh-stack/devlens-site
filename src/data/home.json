@@ -868,7 +868,7 @@
     "until": "2027-01-15",
     "label": "DevLens Year in Review",
     "title": "Bangladesh’s development sector in 2026",
-    "intro": "Seven reports, one issue at a time: what changed, who paid and what to watch in 2027.",
+    "intro": "Eight reports, one issue at a time: what changed, who paid and what to watch in 2027.",
     "parts": [
       {
         "sector": "Climate adaptation",
@@ -932,6 +932,17 @@
         "due": "2026-12-29"
       },
       {
+        "sector": "Human rights",
+        "question": "Are people safer from the state, and from each other?",
+        "slug": "human-rights-2026-year-in-review-bangladesh",
+        "value": "215",
+        "text": "People killed by mobs, January to November 2026, up from 184. Deaths involving law enforcement fell from 37 to 20",
+        "story": "hrss-111-people-faced-action-expressing-views-january-october-2026",
+        "source": "Ain o Salish Kendra, Dec 2026",
+        "url": "https://www.askbd.org/ask/statistics-on-human-rights-violations/",
+        "due": "2026-12-30"
+      },
+      {
         "sector": "Aid financing",
         "question": "Who pays the price when development funding shrinks?",
         "slug": "aid-financing-2026-year-in-review-who-pays-when-funding-shrinks",
@@ -940,7 +951,7 @@
         "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
         "source": "ERD, provisional",
         "url": "https://erd.gov.bd/pages/static-pages/694032b735ce18e1c056119d",
-        "due": "2026-12-30"
+        "due": "2026-12-31"
       }
     ],
     "extras": [
