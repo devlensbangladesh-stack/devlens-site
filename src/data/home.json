@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "rohingya-camp-fires-310-shelters-destroyed-kutupalong-camp-16-unhcr",
-    "label": "Rohingya · Camp fires",
-    "headline": "UNHCR: two camp fires destroy 310 Rohingya structures",
-    "summary": "About 300 more were damaged in the Kutupalong registered camp and Camp 16 on 24 December. NGO education and health centres were also hit."
+    "slug": "world-bank-best-environment-project-early-closure-250-million-green-guarantee-refund",
+    "label": "Environment · Aid",
+    "headline": "World Bank: $250m environment project faces early closure",
+    "summary": "The bank sees “no credible implementation path” for BEST. One of 17 targets was met, and a green loan guarantee fund must be refunded."
   },
   "alsoToday": {
-    "slug": "devlens-research-summary-world-bank-informal-workers-58-million-84-percent",
-    "label": "Research Summary · Jobs",
-    "headline": "Research Summary: Why 58 million workers stay informal",
-    "summary": "A World Bank report finds 84% of workers are informal, including 9.9 million whose employers already meet a formal test.",
+    "slug": "devlens-research-summary-adb-dhaka-groundwater-pumping-halve-recharge-aquifer-2035",
+    "label": "Research Summary · Water",
+    "headline": "Research Summary: Dhaka must pump less groundwater",
+    "summary": "An ADB-backed study finds that refilling the aquifer barely helps. Only halving extraction by 2031 lets water levels recover.",
     "plus": [
+      "world-bank-urban-health-project-25-million-cancelled-mosquito-lab-staff-dhaka",
+      "pksf-doubles-jobs-allocation-tk-22000-crore-sopan-microenterprise-bids-monitoring",
+      "bmet-4881-clearances-high-risk-countries-russia-ukraine-serbia-ministry-approval",
+      "world-bank-wecare-western-corridor-closing-jashore-jhenaidah-highway-unfinished-compensation",
+      "blast-study-sexual-violence-laws-gaps-four-age-limits-marital-rape-online-abuse",
+      "rohingya-camp-fires-310-shelters-destroyed-kutupalong-camp-16-unhcr",
+      "devlens-research-summary-world-bank-informal-workers-58-million-84-percent",
       "public-procurement-rules-2026-effective-27-december-25-percent-small-firms-women",
       "world-bank-ieg-rural-bridges-lged-425-million-loan-targets-cut-2024-floods",
       "barcik-study-banned-pesticides-carbofuran-four-districts-salad-vegetables",
@@ -366,6 +373,12 @@
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Aid · Environment",
+      "value": "1 of 17",
+      "label": "Interim targets fully met by the $250 million BEST environment project, which the World Bank says will need to close early.",
+      "source": "World Bank, Dec 2026"
+    },
     {
       "topic": "Jobs · Informal work",
       "value": "84%",
