@@ -222,15 +222,15 @@
     {
       "id": "localisation",
       "name": "Localisation",
-      "lede": "UN agencies hold nearly nine in ten dollars of the 2026 Rohingya plan, and local NGOs get 2.5% of camp funding.",
+      "lede": "UN agencies account for nearly nine in ten dollars requested in the 2026 Rohingya plan, and local NGOs get 2.5% of NGO camp projects by value.",
       "kpis": [
-        { "value": "87.96%", "label": "of 2026 Joint Response Plan funding held by UN agencies", "when": "2026" },
-        { "value": "4.26%", "label": "held by national NGOs; local NGOs hold none as appealing partners", "when": "2026" },
+        { "value": "87.96%", "label": "of money requested in the 2026 Joint Response Plan is for UN agencies", "when": "2026" },
+        { "value": "4.26%", "label": "requested by national organisations; none by local NGOs as appealing partners", "when": "2026" },
         { "value": "2.5%", "label": "of camp funding goes to local NGOs", "when": "2026" },
         { "value": "722", "label": "NGO registrations cancelled", "when": "2009 to 2024" }
       ],
       "views": [
-        { "label": "Whole plan", "title": "Who holds 2026 Joint Response Plan funding, %", "kind": "hbar", "labels": ["UN agencies", "International NGOs", "National NGOs", "Local NGOs"], "series": [{ "name": "Share", "values": [87.96, 7.78, 4.26, 0] }], "suffix": "%" },
+        { "label": "Whole plan", "title": "Money requested in the 2026 Joint Response Plan, %", "kind": "hbar", "labels": ["UN agencies", "International NGOs", "National NGOs", "Local NGOs"], "series": [{ "name": "Share", "values": [87.96, 7.78, 4.26, 0] }], "suffix": "%" },
         { "label": "Camp funding", "title": "Who receives funding allocated for the camps, %", "kind": "hbar", "labels": ["International NGOs", "National NGOs", "Local NGOs"], "series": [{ "name": "Share", "values": [63.6, 33.9, 2.5] }], "suffix": "%" }
       ],
       "sources": [

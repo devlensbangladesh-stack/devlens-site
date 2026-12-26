@@ -891,11 +891,12 @@
       {
         "sector": "Localisation",
         "question": "Are Bangladeshi NGOs gaining money and authority, or only more work?",
-        "slug": null,
-        "value": "4.26%",
-        "text": "Share of 2026 Rohingya response plan funding held by national NGOs. UN agencies held 87.96%",
+        "slug": "localisation-2026-year-in-review-bangladeshi-ngos-money-authority",
+        "value": "1.6%",
+        "text": "Share of the 2026 UN pooled fund for Bangladesh paid directly to national NGOs. UN agencies got 89%",
         "story": "record-pledges-shrinking-ngos-bangladesh-aid",
-        "source": "COAST Foundation, Aug 2026"
+        "source": "UN OCHA, Dec 2026",
+        "url": "https://cbpf.data.unocha.org/"
       },
       {
         "sector": "LDC transition",
@@ -909,7 +910,7 @@
       {
         "sector": "Social inclusion",
         "question": "Is the sector delivering real inclusion?",
-        "slug": null,
+        "slug": "social-inclusion-2026-year-in-review-promises-reach-bangladesh",
         "value": "55%",
         "text": "of people with disabilities aged three and above have had no formal education",
         "story": "mjf-disability-rights-act-enforcement-55-percent-no-schooling-16-days",
@@ -918,7 +919,7 @@
       {
         "sector": "AI in development",
         "question": "Is AI being adopted faster than it can be made safe?",
-        "slug": null,
+        "slug": "ai-in-development-2026-year-in-review-adopted-faster-than-safe-bangladesh",
         "value": "15",
         "text": "Recommendations in UNESCO's review of how ready Bangladesh is to use AI responsibly",
         "story": "unesco-assessment-sets-out-15-recommendations-on-ai-readiness-in-bangladesh",
@@ -928,7 +929,7 @@
       {
         "sector": "Aid financing",
         "question": "Who pays the price when development funding shrinks?",
-        "slug": null,
+        "slug": "aid-financing-2026-year-in-review-who-pays-when-funding-shrinks",
         "value": "-37%",
         "text": "New aid commitments fell to $5.24 billion in FY2025-26, from $8.32 billion",
         "story": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
