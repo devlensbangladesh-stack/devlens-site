@@ -1,16 +1,22 @@
 {
   "lead": {
-    "slug": "world-bank-best-environment-project-early-closure-250-million-green-guarantee-refund",
-    "label": "Environment · Aid",
-    "headline": "World Bank: $250m environment project faces early closure",
-    "summary": "The bank sees “no credible implementation path” for BEST. One of 17 targets was met, and a green loan guarantee fund must be refunded."
+    "slug": "retired-non-government-teachers-tk-2040-crore-retirement-welfare-benefits-second-payout",
+    "label": "Education · Social protection",
+    "headline": "Tk 2,040 crore paid to retired non-government teachers",
+    "summary": "A second payout covers benefits frozen since 2022. How many people were paid, and how many still wait, has not been said."
   },
   "alsoToday": {
-    "slug": "devlens-research-summary-adb-dhaka-groundwater-pumping-halve-recharge-aquifer-2035",
-    "label": "Research Summary · Water",
-    "headline": "Research Summary: Dhaka must pump less groundwater",
-    "summary": "An ADB-backed study finds that refilling the aquifer barely helps. Only halving extraction by 2031 lets water levels recover.",
+    "slug": "devlens-research-summary-who-score-2025-bangladesh-births-54-percent-deaths-49-percent-registered",
+    "label": "Research Summary · Health data",
+    "headline": "Half of deaths in Bangladesh go unregistered",
+    "summary": "WHO finds 54% of births and 49% of deaths registered, behind India and Nepal. The records are rarely analysed.",
     "plus": [
+      "dowry-injury-mandatory-mediation-before-case-section-11-legal-aid-1274-complaints",
+      "national-youth-policy-2026-gazette-ngo-database-youth-council-climate-grants-costed-plan",
+      "world-bank-regional-connectivity-land-ports-19-76-million-cancelled-ramgarh-closed-compensation",
+      "west-bengal-prisons-532-bangladeshis-32-rohingya-sentences-over-calcutta-high-court-holding-centres",
+      "world-bank-best-environment-project-early-closure-250-million-green-guarantee-refund",
+      "devlens-research-summary-adb-dhaka-groundwater-pumping-halve-recharge-aquifer-2035",
       "world-bank-urban-health-project-25-million-cancelled-mosquito-lab-staff-dhaka",
       "pksf-doubles-jobs-allocation-tk-22000-crore-sopan-microenterprise-bids-monitoring",
       "bmet-4881-clearances-high-risk-countries-russia-ukraine-serbia-ministry-approval",
@@ -373,6 +379,12 @@
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Health · Data",
+      "value": "49%",
+      "label": "Share of deaths registered in Bangladesh. For births it is 54%.",
+      "source": "WHO SCORE 2025, updated Oct 2026"
+    },
     {
       "topic": "Aid · Environment",
       "value": "1 of 17",
