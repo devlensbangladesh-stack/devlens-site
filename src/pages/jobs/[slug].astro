@@ -3,10 +3,12 @@
 // Carries schema.org JobPosting so the role can appear in Google's job search.
 // Closed jobs (past deadline, or kept in jobs-closed.json) keep their address as a "This job has closed" page:
 // no apply button, no JobPosting data, not in site search or the sitemap, with open jobs from the same sector first.
-// All job pages are noindex (15 Dec 2026): their text is the employer's advert, already published elsewhere,
-// so Google counts it as duplicate content. The /jobs/ hub stays indexed.
+// Since 27 Dec 2026 the page shows Devlens's own summary and the key facts, and sends readers to the employer for the
+// full advert: AdSense does not allow sites that republish other sites' text. The `description` in jobs.json is kept
+// as our reference copy and is never printed here. No JobPosting data either (Google wants the full text on the page).
+// All job pages stay noindex. The /jobs/ hub stays indexed.
 import Base from '../../layouts/Base.astro';
-import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, cleanJobHtml, jobPostingLd, jobSource, isInternship } from '../../lib/data.js';
+import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, jobSource, isInternship } from '../../lib/data.js';
 
 export function getStaticPaths() {
   const today = dhakaToday();
@@ -22,7 +24,11 @@ const { job: j, closed } = Astro.props;
 const today = dhakaToday();
 const l = jobLabel(j.deadline, today);
 const sector = jobsData.sectors.find((s) => s.id === j.sector);
-const ld = jobPostingLd(j, Astro.site);
+const sal = j.salary && (j.salary.min || j.salary.max) ? (() => {
+  const n = (v) => v.toLocaleString('en-US'), { min, max, currency, unit } = j.salary;
+  const per = { MONTH: 'a month', YEAR: 'a year', DAY: 'a day', HOUR: 'an hour', WEEK: 'a week' }[unit || 'MONTH'] || '';
+  return `${currency} ${min && max && min !== max ? `${n(min)} to ${n(max)}` : n(max || min)} ${per}`.trim();
+})() : '';
 const crumbs = {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: [
@@ -40,9 +46,8 @@ let similar = openOthers.filter((x) => x.sector === j.sector).slice(0, closed ? 
 // A closed page always offers somewhere to go: top up with other open jobs if the sector has few.
 if (closed && similar.length < 6) similar = similar.concat(openOthers.filter((x) => !similar.includes(x)).slice(0, 6 - similar.length));
 ---
-<Base ads={false} noindex searchType={closed ? undefined : 'Job'} searchDate={j.added} title={closed ? `Closed: ${j.title}, ${j.badge || j.org}` : `${j.title}, ${j.badge || j.org}`} description={closed ? `This ${j.title} job at ${j.org} has closed. See open NGO, UN and INGO jobs in Bangladesh on Devlens, updated every day.` : `${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Full job description and how to apply.`}>
+<Base ads={false} noindex searchType={closed ? undefined : 'Job'} searchDate={j.added} title={closed ? `Closed: ${j.title}, ${j.badge || j.org}` : `${j.title}, ${j.badge || j.org}`} description={closed ? `This ${j.title} job at ${j.org} has closed. See open NGO, UN and INGO jobs in Bangladesh on Devlens, updated every day.` : `${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Key facts and a link to the employer's advert.`}>
   {!closed && j.deadline && <meta name="googlebot" slot="head" content={`unavailable_after: ${j.deadline}T23:59:00+06:00`} />}
-  {!closed && <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />}
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <div class="wrap job-page">
     <p class="crumbs" data-pagefind-ignore><a href="/">Home</a> › <a href="/jobs/">Jobs</a>{sector && <> › <a href={`/jobs/#${sector.id}`}>{sector.name}</a></>}</p>
@@ -62,6 +67,7 @@ if (closed && similar.length < 6) similar = similar.concat(openOthers.filter((x)
         <div><span>Source</span><strong>{jobSource(j).text}</strong></div>
         {j.ref && <div><span>Reference</span><strong>{j.ref.replace(/^Ref:\s*/i, '')}</strong></div>}
       </div>
+      {j.badge === 'FCDO' && <p>New to this employer? Read our guide to <a href="/british-high-commission-dhaka-jobs/">British High Commission Dhaka jobs</a>.</p>}
       <p class="job-closed" data-job-closed hidden={!closed}>This job has closed. The deadline passed, so the employer is no longer taking applications. See the <a href="/jobs/">open NGO, UN and INGO jobs in Bangladesh</a>, updated every day.</p>
       {!closed && <p class="job-cta"><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">View advert ↗</a></p>}
     </header>
@@ -79,9 +85,20 @@ if (closed && similar.length < 6) similar = similar.concat(openOthers.filter((x)
     )}
     <section class="job-desc">
       {!closed && <p class="lede">{intro}</p>}
-      <h2>{closed ? 'Original job description' : 'Job description'}</h2>
-      <div class="prose" set:html={cleanJobHtml(j.description)} />
-      <p class="source">Description from the employer's original advert{closed ? '' : <>: <a href={j.url} rel="noopener" target="_blank">view advert</a></>}. Always check eligibility, the deadline and how to apply on the original advert. Devlens does not take applications.</p>
+      <h2>{closed ? 'About this job' : 'Key facts'}</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Employer:</strong> {j.orgUrl ? <a href={j.orgUrl} rel="noopener" target="_blank">{j.org}</a> : j.org}</li>
+          <li><strong>Where:</strong> {j.location}</li>
+          {j.contract && <li><strong>Contract:</strong> {j.contract}</li>}
+          {sal && <li><strong>Pay stated in the advert:</strong> {sal}</li>}
+          {j.nationals && <li><strong>Who can apply:</strong> Bangladeshi nationals</li>}
+          {sector && <li><strong>Field:</strong> {sector.name}</li>}
+          <li><strong>{closed ? 'Closed on' : 'Apply by'}:</strong> {deadline}</li>
+        </ul>
+        {!closed && <h3>Before you apply</h3>}
+        {!closed && <p>The full duties, requirements and application steps are in the employer's advert. Read it to the end, check the deadline there, and apply only the way it tells you to. Devlens does not take applications.</p>}
+      </div>
       {!closed && <p class="job-cta"><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">View advert ↗</a></p>}
     </section>
 

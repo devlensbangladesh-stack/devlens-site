@@ -1,0 +1,32 @@
+---
+// Every news-desk story of one month, newest first, linked from the foot of the News page (27 Dec 2026).
+// A plain list for readers, so it is noindex with no ads; the stories themselves are in the sitemap.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { posts, postUrl, fmtDate } from '../../../lib/data.js';
+export function getStaticPaths() {
+  const labels = ['news', 'press-release', 'policy', 'research', 'analysis', 'data', 'funding', 'events-learning', 'organisations'];
+  const list = posts.filter((p) => p.categories.some((c) => labels.includes(c)));
+  const months = [...new Set(list.map((p) => p.date.slice(0, 7)))].sort().reverse();
+  return months.map((m) => ({ params: { month: m }, props: { list: list.filter((p) => p.date.startsWith(m)), months } }));
+}
+const { month } = Astro.params;
+const { list, months } = Astro.props;
+const label = (m) => new Date(m + '-15T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const days = [...new Set(list.map((p) => p.date.slice(0, 10)))];
+---
+<Base noindex ads={false} title={`News from ${label(month)}`} description={`Every Devlens Bangladesh story from ${label(month)}, listed by day: ${list.length} stories on NGOs, aid, health, climate, rights and policy in Bangladesh.`}>
+  <PageHead eyebrow="Story archive" title={`News from ${label(month)}`} intro={`${list.length} stories, newest first.`} />
+  <div class="wrap page-body month-list">
+    {days.map((d) => (
+      <section><h2>{fmtDate(d)}</h2><ul>{list.filter((p) => p.date.startsWith(d)).map((p) => <li><a href={postUrl(p)}>{p.title}</a></li>)}</ul></section>
+    ))}
+    <p class="ml-nav"><a href="/category/news/">Latest news</a>{months.filter((m) => m !== month).map((m) => <> · <a href={`/category/news/${m}/`}>{label(m)}</a></>)}</p>
+  </div>
+</Base>
+<style>
+  .month-list h2 { font-size: 20px; margin: 28px 0 8px; }
+  .month-list ul { margin: 0; padding-left: 20px; }
+  .month-list li { margin: 8px 0; line-height: 1.45; }
+  .ml-nav { margin-top: 40px; }
+</style>

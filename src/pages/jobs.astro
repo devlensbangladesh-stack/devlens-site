@@ -45,6 +45,7 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
         <h2 style="font-size:22px;font-weight:800">Top employers</h2>
         <p style="color:#6b6f76;margin:0 0 12px">Organisations with {employers[employers.length - 1].jobs.length} or more open roles have their own page.</p>
         <p class="chips">{employers.map((g) => <a href={`/jobs/employer/${g.slug}/`} style="border-color:var(--line)">{g.name} job circular <span class="n">{g.jobs.length}</span></a>)}</p>
+        <p style="margin:12px 0 0">Job guide: <a href="/british-high-commission-dhaka-jobs/">how to find and apply for British High Commission Dhaka jobs</a></p>
       </section>
     )}
 

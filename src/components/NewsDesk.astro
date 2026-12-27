@@ -19,6 +19,9 @@ const LABELS = [
 ];
 const PRIORITY = ['press-release', 'analysis', 'research', 'policy', 'data', 'funding', 'events-learning', 'organisations', 'news'];
 const SHOW = 5;
+// The page carries the newest stories of each section only; older ones are on the monthly pages (27 Dec 2026: the page had grown to 450 stories).
+const MAX = 20;
+const months = [...new Set(list.map((p) => p.date.slice(0, 7)))].sort().reverse().map((m) => ({ m, name: new Date(m + '-15T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }), n: list.filter((p) => p.date.startsWith(m)).length }));
 // Small sections sit side by side at the end of the page.
 const MINOR = ['events-learning', 'organisations'];
 
@@ -42,11 +45,11 @@ const latest = rest.filter((c) => c.group !== 'press-release').slice(0, 6);
 const press = rest.filter((c) => c.group === 'press-release');
 // Stories already in the Latest rail are not repeated further down.
 const inLatest = new Set(latest.map((c) => c.p.slug));
-const sections = LABELS.map(([slug, name]) => ({ slug, name, items: rest.filter((c) => c.group === slug && !inLatest.has(c.p.slug)) })).filter((s) => s.items.length);
+const sections = LABELS.map(([slug, name]) => ({ slug, name, items: rest.filter((c) => c.group === slug && !inLatest.has(c.p.slug)).slice(0, MAX) })).filter((s) => s.items.length);
 
 // Sectors that have stories, for the filter.
 const count = {};
-for (const c of [...(lead ? [lead] : []), ...rest]) for (const s of c.sectors) count[s] = (count[s] || 0) + 1;
+for (const c of [...(lead ? [lead] : []), ...latest, ...press, ...sections.flatMap((s) => s.items)]) for (const s of c.sectors) count[s] = (count[s] || 0) + 1;
 const sectorOptions = sectorList.filter((s) => count[s.slug]).sort((a, b) => count[b.slug] - count[a.slug]);
 const major = sections.filter((s) => !MINOR.includes(s.slug)).map((s, i) => ({ s, band: i % 2 === 1 }));
 const minor = sections.filter((s) => MINOR.includes(s.slug)).map((s) => ({ s, band: false }));
@@ -131,7 +134,7 @@ const blocks = [{ pair: false, list: major }, ...(minor.length ? [{ pair: minor.
         <section class={`nw-sec${band ? ' nw-band' : ''}`} id={s.slug} data-section={s.slug} aria-labelledby={`h-${s.slug}`}>
           <div class="nw-sec-head">
             <h2 id={`h-${s.slug}`}>{s.name}</h2>
-            {s.items.length > SHOW && <button type="button" class="nw-more" data-more={s.slug}>Show all {s.items.length} <span aria-hidden="true">↓</span></button>}
+            {s.items.length > SHOW && <button type="button" class="nw-more" data-more={s.slug}>Show {s.items.length - SHOW} more <span aria-hidden="true">↓</span></button>}
           </div>
           <div class="nw-grid">
             {s.items.map((c, i) => (
@@ -150,6 +153,11 @@ const blocks = [{ pair: false, list: major }, ...(minor.length ? [{ pair: minor.
       ))}
     </div>
   ))}
+
+  <nav class="nw-months" id="by-month" aria-labelledby="nw-months-h">
+    <h2 id="nw-months-h">All stories by month</h2>
+    <p>{months.map((x) => <a href={`/category/news/${x.m}/`}>{x.name} <span>({x.n})</span></a>)}</p>
+  </nav>
 </div>
 
 <style>
@@ -196,6 +204,12 @@ const blocks = [{ pair: false, list: major }, ...(minor.length ? [{ pair: minor.
   .nw-latest li > a { font-weight: 800; font-size: 16.5px; line-height: 1.32; text-decoration: none; }
   .nw-latest li > a:hover { text-decoration: underline; }
   .nw-latest .nw-date { margin-top: 4px; font-size: 12.5px; }
+
+  .nw-months { margin-top: 72px; border-top: 3px solid var(--ink); padding-top: 14px; }
+  .nw-months h2 { font-size: 24px; margin: 0 0 12px; }
+  .nw-months p { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+  .nw-months a { font-weight: 700; text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 16px; }
+  .nw-months a:hover { border-color: var(--ink); }
 
   /* Section heads */
   .nw-sec, .nw-press { margin-top: 56px; scroll-margin-top: 16px; }
