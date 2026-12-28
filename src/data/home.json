@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "retired-non-government-teachers-tk-2040-crore-retirement-welfare-benefits-second-payout",
-    "label": "Education · Social protection",
-    "headline": "Tk 2,040 crore paid to retired non-government teachers",
-    "summary": "A second payout covers benefits frozen since 2022. How many people were paid, and how many still wait, has not been said."
+    "slug": "sanem-ifpri-old-age-allowance-tk-700-worth-tk-453-inflation-indexing-family-card-errors",
+    "label": "Social protection · Older people",
+    "headline": "Old age allowance has lost 35% of its value",
+    "summary": "Tk 700 a month now buys what Tk 453 did in 2021-22, a SANEM and IFPRI dialogue heard. SANEM’s chairman wants yearly rises tied to inflation."
   },
   "alsoToday": {
-    "slug": "devlens-research-summary-who-score-2025-bangladesh-births-54-percent-deaths-49-percent-registered",
-    "label": "Research Summary · Health data",
-    "headline": "Half of deaths in Bangladesh go unregistered",
-    "summary": "WHO finds 54% of births and 49% of deaths registered, behind India and Nepal. The records are rarely analysed.",
+    "slug": "devlens-research-summary-un-multi-hazard-risk-24-districts-jamalpur-sunamganj-climate-disasters",
+    "label": "Research Summary · Disasters",
+    "headline": "24 districts at highest disaster risk",
+    "summary": "A UN-led study ranks all 64 districts. Jamalpur and Sunamganj come top, and Rohingya camps are not counted.",
     "plus": [
+      "khi-study-71-lakh-poor-households-nutritious-food-gap-tk-68376-crore-family-card",
+      "speedy-trial-tribunal-ordinance-2026-rape-cases-dropped-fast-track-transfer-cabinet-bill",
+      "grameen-bank-offices-attacked-chitalmari-mymensingh-27-december-army-jashore-field-work",
+      "plos-one-study-reproductive-coercion-one-in-11-married-women-bangladesh-survey-2024",
+      "matarbari-midi-master-plan-jica-green-groups-demand-cancellation-116000-displaced",
+      "retired-non-government-teachers-tk-2040-crore-retirement-welfare-benefits-second-payout",
+      "devlens-research-summary-who-score-2025-bangladesh-births-54-percent-deaths-49-percent-registered",
       "dowry-injury-mandatory-mediation-before-case-section-11-legal-aid-1274-complaints",
       "national-youth-policy-2026-gazette-ngo-database-youth-council-climate-grants-costed-plan",
       "world-bank-regional-connectivity-land-ports-19-76-million-cancelled-ramgarh-closed-compensation",
@@ -374,11 +381,17 @@
     "published": "2026-12-21"
   },
   "pills": {
-    "fundingOpen": 15,
+    "fundingOpen": 14,
     "newReports": 60,
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Social protection",
+      "value": "Tk 453",
+      "label": "What the Tk 700 monthly old age allowance is worth in 2021-22 prices, a 35% fall in real value.",
+      "source": "SANEM and IFPRI dialogue, Dec 2026"
+    },
     {
       "topic": "Health · Data",
       "value": "49%",
@@ -584,21 +597,15 @@
   ],
   "funding": [
     {
-      "title": "B-STRONG disaster preparedness: internal audit consultancy",
-      "funder": "LGED (World Bank)",
-      "deadline": "2026-12-27",
-      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485162"
-    },
-    {
       "title": "UNDP national consultant: VAT recovery",
       "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-27",
+      "deadline": "2026-12-29",
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52585"
     },
     {
       "title": "UNDP RFQ: server and data centre hosting provider",
       "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-27",
+      "deadline": "2026-12-29",
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52688"
     },
     {

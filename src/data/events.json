@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -1399,6 +1399,19 @@
       "url": "https://thefinancialexpress.com.bd/national/law-minister-seeks-specific-proposals-on-cyber-security-law-by-dec-31",
       "source": "The Financial Express",
       "coverage": "cyber-security-amendment-draft-law-minister-proposals-31-december-tib-blast"
+    },
+    {
+      "id": "sanem-ifpri-social-protection-dialogue-2026",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "kind": "Dialogue",
+      "place": "BRAC Centre Inn, Dhaka",
+      "title": "SANEM and IFPRI dialogue on social protection",
+      "organiser": "SANEM and IFPRI",
+      "summary": "Speakers said the Tk 700 old age allowance is worth Tk 453 in 2021-22 prices, and proposed yearly increases linked to inflation.",
+      "url": "https://unb.com.bd/category/Bangladesh/inflation-cuts-old-age-allowances-real-value-by-35-tk-700-now-worth-tk-453-sanem/203727",
+      "source": "UNB",
+      "coverage": "sanem-ifpri-old-age-allowance-tk-700-worth-tk-453-inflation-indexing-family-card-errors"
     }
   ]
 }
