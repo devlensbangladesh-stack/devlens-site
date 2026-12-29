@@ -100,6 +100,7 @@ Bylines: news stories show "By the Devlens news desk". Add `"editor": {"name": "
 - Optional `author.url` (the writer's LinkedIn or profile page): links the writer's name in the byline and the "About the writer" box (added 18 Dec 2026).
 - Put the writer line in `author.bio` ("<name> is <role> of <organisation>.", plus any declared interest); the page shows it in an "About the writer" box. Do not repeat it in `content`.
 - Writer photo (only one the writer or owner supplied): a square headshot in `author.photo` (shown round in the byline and writer box) and a 1280x720 crop as `image` with credit "Courtesy of <name>" (used on the homepage, the Viewpoints page and link previews; the article page does not show it as a hero). Strip EXIF when saving.
+- Viewpoints page layout (redesigned at the owner's request, 29 Dec 2026): newest piece as a feature, earlier ones as cards showing `image`, `excerpt` and the writer. Give every Viewpoint a 16:9 `image` and an excerpt of about 165 characters or fewer so the card shows it in full. Writers without `author.photo` show initials.
 - The homepage no longer has a Viewpoints section (removed at the owner's request, 15 Dec 2026); Viewpoints appear on /category/viewpoints/ and in the menus. Do not add it back unless the owner asks. Each Viewpoint should have at least one representative photo or Devlens graphic in the body as well as the writer photo.
 
 ## JSON (src/data/posts/<slug>.json)
