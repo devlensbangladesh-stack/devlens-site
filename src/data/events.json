@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -1259,7 +1259,8 @@
       "organiser": "Institute of Public Health Nutrition (IPHN), Ministry of Health and Family Welfare",
       "summary": "Aims to give vitamin A capsules to 2.27 crore children aged 6 months to 5 years at about 120,000 centres and 500 mobile centres, 8am to 4pm. Children who miss out will be covered over the next four days.",
       "url": "https://www.thedailystar.net/health/news/vitamin-plus-campaign-december-29-targeting-227cr-children-4366016",
-      "source": "The Daily Star"
+      "source": "The Daily Star",
+      "coverage": "vitamin-a-campaign-december-2026-2-27-crore-children-june-target-gap"
     },
     {
       "id": "world-braille-day-2027",
@@ -1317,9 +1318,9 @@
       "place": "Bangladesh Military Museum, Dhaka",
       "title": "National Congress on the Right to Food and Nutrition 2026",
       "organiser": "PRAAN (Participatory Research & Action Network)",
-      "summary": "Under the theme \"From Public Concern to Policy Action\", farmers, workers, MPs, policymakers, NGOs and researchers meet from 10 am to discuss fair prices for farmers, food affordability, social protection and a Right to Food and Nutrition Act. PRAAN will launch its report The State of the Right to Food and Nutrition in Bangladesh 2026. Registration is through the organiser's online form, linked from the event page.",
-      "url": "https://www.facebook.com/events/1181218674529668/",
-      "source": "PRAAN (Facebook event)",
+      "summary": "More than 350 researchers, farmers, workers and civil society representatives attended. PPRC presented its survey of 2,100 households, in which 34% said they were eating less. Speakers called for a separate law on the right to food.",
+      "url": "https://dailywaadaa.com/bangladesh/2026/12/28/341-of-households-cutting-food-consumption-amid-rising-costs",
+      "source": "Daily Waadaa",
       "coverage": "devlens-analysis-pprc-survey-12-7-percent-households-skipped-meal-diet-quality",
       "coverageLabel": "Devlens Analysis: PPRC and PRAAN food survey"
     },
@@ -1412,6 +1413,19 @@
       "url": "https://unb.com.bd/category/Bangladesh/inflation-cuts-old-age-allowances-real-value-by-35-tk-700-now-worth-tk-453-sanem/203727",
       "source": "UNB",
       "coverage": "sanem-ifpri-old-age-allowance-tk-700-worth-tk-453-inflation-indexing-family-card-errors"
+    },
+    {
+      "id": "brac-anti-trafficking-law-dialogue-2026",
+      "start": "2026-12-28",
+      "end": "2026-12-28",
+      "kind": "Dialogue",
+      "place": "BRAC Centre, Dhaka",
+      "title": "National dialogue: A New Law, A New Action Plan, A New Hope",
+      "organiser": "BRAC Migration Programme",
+      "summary": "Officials, UNODC and NGOs discussed how to enforce the 2026 anti-trafficking law. The home ministry expects to publish three sets of rules by January or February.",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/powerful-backing-protects-traffickers-4372156",
+      "source": "The Daily Star",
+      "coverage": "brac-anti-trafficking-law-2026-three-rules-january-february-home-ministry"
     }
   ]
 }

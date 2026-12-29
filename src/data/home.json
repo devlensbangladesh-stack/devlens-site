@@ -1,16 +1,22 @@
 {
   "lead": {
-    "slug": "sanem-ifpri-old-age-allowance-tk-700-worth-tk-453-inflation-indexing-family-card-errors",
-    "label": "Social protection · Older people",
-    "headline": "Old age allowance has lost 35% of its value",
-    "summary": "Tk 700 a month now buys what Tk 453 did in 2021-22, a SANEM and IFPRI dialogue heard. SANEM’s chairman wants yearly rises tied to inflation."
+    "slug": "brac-anti-trafficking-law-2026-three-rules-january-february-home-ministry",
+    "label": "Migration · Trafficking",
+    "headline": "Anti-trafficking law: three sets of rules due by February",
+    "summary": "A home ministry official told a BRAC dialogue the rules should be out by January or February. Speakers said weak investigations and protected networks still hold back justice."
   },
   "alsoToday": {
-    "slug": "devlens-research-summary-un-multi-hazard-risk-24-districts-jamalpur-sunamganj-climate-disasters",
-    "label": "Research Summary · Disasters",
-    "headline": "24 districts at highest disaster risk",
-    "summary": "A UN-led study ranks all 64 districts. Jamalpur and Sunamganj come top, and Rohingya camps are not counted.",
+    "slug": "devlens-research-summary-bbs-land-rights-survey-2026-women-14-percent-farmland",
+    "label": "Research Summary · Land",
+    "headline": "Women hold 14% of farmland rights",
+    "summary": "A new BBS survey of 7,680 landed households finds the gap lies in who gets land, more than in who has papers for it.",
     "plus": [
+      "vitamin-a-campaign-december-2026-2-27-crore-children-june-target-gap",
+      "mahila-parishad-study-rape-survivors-justice-8-percent-verdict-evidence-not-kept",
+      "sonadia-island-navy-remove-24-km-illegal-embankments-sida-project",
+      "high-court-halts-school-session-charges-regular-students-2027-admission-policy",
+      "sanem-ifpri-old-age-allowance-tk-700-worth-tk-453-inflation-indexing-family-card-errors",
+      "devlens-research-summary-un-multi-hazard-risk-24-districts-jamalpur-sunamganj-climate-disasters",
       "khi-study-71-lakh-poor-households-nutritious-food-gap-tk-68376-crore-family-card",
       "speedy-trial-tribunal-ordinance-2026-rape-cases-dropped-fast-track-transfer-cabinet-bill",
       "grameen-bank-offices-attacked-chitalmari-mymensingh-27-december-army-jashore-field-work",
@@ -381,11 +387,17 @@
     "published": "2026-12-21"
   },
   "pills": {
-    "fundingOpen": 14,
+    "fundingOpen": 15,
     "newReports": 60,
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Land · Women",
+      "value": "14.35%",
+      "label": "Women’s share of people who own or hold secure rights over farmland in Bangladesh.",
+      "source": "BBS land survey, Dec 2026"
+    },
     {
       "topic": "Social protection",
       "value": "Tk 453",
@@ -625,6 +637,12 @@
       "funder": "ILO",
       "deadline": "2027-01-05",
       "url": "https://www.ungm.org/Public/Notice/325701"
+    },
+    {
+      "title": "British Asian Trust: Zakat fund grant for Bangladesh NGOs",
+      "funder": "British Asian Trust",
+      "deadline": "2027-01-05",
+      "url": "https://www.britishasiantrust.org/latest-updates/news-events/call-for-proposals-zakat-fund-support-for-bangladesh/"
     },
     {
       "title": "UNICEF RFP: adolescent mental health campaign",
