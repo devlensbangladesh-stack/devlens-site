@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "brac-anti-trafficking-law-2026-three-rules-january-february-home-ministry",
-    "label": "Migration · Trafficking",
-    "headline": "Anti-trafficking law: three sets of rules due by February",
-    "summary": "A home ministry official told a BRAC dialogue the rules should be out by January or February. Speakers said weak investigations and protected networks still hold back justice."
+    "slug": "garment-minimum-wage-final-gazette-tk-17000-effective-1-december-2026-grades-contractors",
+    "label": "Labour · Garments",
+    "headline": "Garment wage now law: Tk 17,000 minimum",
+    "summary": "The final gazette counts from 1 December. Every worker must get at least Tk 2,000 more, and factory owners must pay if a contractor does not."
   },
   "alsoToday": {
-    "slug": "devlens-research-summary-bbs-land-rights-survey-2026-women-14-percent-farmland",
-    "label": "Research Summary · Land",
-    "headline": "Women hold 14% of farmland rights",
-    "summary": "A new BBS survey of 7,680 landed households finds the gap lies in who gets land, more than in who has papers for it.",
+    "slug": "devlens-research-summary-bbs-population-projection-2022-2072-ageing-youth-peak-2037",
+    "label": "Research Summary · Population",
+    "headline": "Ten years of youth growth left",
+    "summary": "BBS expects the number of young people to peak in 2037. People over 60 will make up about 70% of population growth to 2072.",
     "plus": [
+      "jago-nari-study-disasters-antenatal-care-79-7-percent-pregnant-women-six-districts-shelters",
+      "bils-shipbreaking-2026-84-accidents-14-workers-killed-highest-seven-years-sitakunda",
+      "bils-dtda-study-automation-five-sectors-garment-helpers-jobs-women-just-transition",
+      "national-human-rights-commission-chairperson-four-commissioners-applications-25-january-2027",
+      "eye-care-500-upazilas-tk-2500-crore-project-ten-international-ngos-69-million-muhit",
+      "brac-anti-trafficking-law-2026-three-rules-january-february-home-ministry",
+      "devlens-research-summary-bbs-land-rights-survey-2026-women-14-percent-farmland",
       "vitamin-a-campaign-december-2026-2-27-crore-children-june-target-gap",
       "mahila-parishad-study-rape-survivors-justice-8-percent-verdict-evidence-not-kept",
       "sonadia-island-navy-remove-24-km-illegal-embankments-sida-project",
@@ -387,11 +394,23 @@
     "published": "2026-12-21"
   },
   "pills": {
-    "fundingOpen": 15,
+    "fundingOpen": 13,
     "newReports": 60,
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Population · Ageing",
+      "value": "26.8%",
+      "label": "Share of people in Bangladesh who will be aged 60 or over in 2072, up from 9.5% in 2022.",
+      "source": "BBS projection, Dec 2026"
+    },
+    {
+      "topic": "Labour · Safety",
+      "value": "14",
+      "label": "Shipbreaking workers killed in accidents in 2026 (to 20 December), the most in seven years.",
+      "source": "BILS, Dec 2026"
+    },
     {
       "topic": "Land · Women",
       "value": "14.35%",
@@ -609,28 +628,10 @@
   ],
   "funding": [
     {
-      "title": "UNDP national consultant: VAT recovery",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-29",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52585"
-    },
-    {
-      "title": "UNDP RFQ: server and data centre hosting provider",
-      "funder": "UNDP Bangladesh",
-      "deadline": "2026-12-29",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52688"
-    },
-    {
       "title": "B-STRONG disaster preparedness: communication consultancy",
       "funder": "LGED (World Bank)",
       "deadline": "2026-12-30",
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485164"
-    },
-    {
-      "title": "UNCDF RFP: green investment readiness rating for SMEs",
-      "funder": "UNCDF Bangladesh",
-      "deadline": "2027-01-01",
-      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52670"
     },
     {
       "title": "ILO evaluators: migrant worker reintegration project",
@@ -661,6 +662,12 @@
       "funder": "IKI Small Grants (Germany)",
       "deadline": "2027-01-08",
       "url": "https://iki-small-grants.de/funding/"
+    },
+    {
+      "title": "UNCDF RFP: green investment readiness rating for SMEs",
+      "funder": "UNCDF Bangladesh",
+      "deadline": "2027-01-11",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52670"
     },
     {
       "title": "RHD logistics hub study at National Special Economic Zone",
