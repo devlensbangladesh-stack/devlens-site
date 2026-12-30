@@ -2,34 +2,6 @@
   "about": "Queue of Devlens social posts. The daily social run adds, per platform per day, a weekly-rhythm post, the homepage lead story and, when there is one, an important-news post (see claude/devlens-social.md). Make.com reads /social/linkedin.xml and /social/facebook.xml and publishes each new item to the Devlens pages. Never edit or reuse an id once published.",
   "posts": [
     {
-      "id": "2026-12-07-linkedin",
-      "date": "2026-12-07",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/jobs/",
-      "text": "💼 85 open NGO, INGO and UN jobs in Bangladesh this week, each checked against the employer's own advert.\n\nA few closing soon:\nUNDP: Project Analyst (Gender), Dhaka. Closes 8 Dec\nBRAC International: Manager, Budget and Reporting, Dhaka. Closes 8 Dec\nBRAC: Programme Manager, Health and Nutrition, Cox's Bazar. Closes 9 Dec\nFriendship: Programme Officer, Health, Dhaka. Closes 9 Dec\nBRAC: Specialist, Agriculture and Food Security. Closes 10 Dec\n\nAll roles by sector and division: https://devlensbd.org/jobs/\n\n#Bangladesh #NGO #Jobs"
-    },
-    {
-      "id": "2026-12-07-facebook",
-      "date": "2026-12-07",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/jobs/",
-      "text": "💼 85 open NGO, INGO and UN jobs in Bangladesh this week.\n\nUNDP: Project Analyst (Gender), Dhaka. Closes 8 Dec\nBRAC: Programme Manager, Health and Nutrition, Cox's Bazar. Closes 9 Dec\nFriendship: Programme Officer, Health, Dhaka. Closes 9 Dec\nBRAC: Specialist, Agriculture and Food Security. Closes 10 Dec\n\nSee all jobs: https://devlensbd.org/jobs/\nNever pay to apply for any job.\n\n#NGOJobs #Bangladesh"
-    },
-    {
-      "id": "2026-12-07-lead-linkedin",
-      "date": "2026-12-07",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/2026/12/07/mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert/",
-      "text": "Bangladesh has confirmed its first mpox case, in a man who returned from Saudi Arabia. IEDCR confirmed the result on 6 December.\n\nHis contacts have been traced and tested, with no other infection found so far. All airports, land ports and sea ports are on alert.\n\nThe case comes as DGHS counts 1,422 measles-related deaths this year, adding pressure on health and migration programmes.\n\nRead more: https://devlensbd.org/2026/12/07/mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert/\n\n#Bangladesh #PublicHealth #Humanitarian"
-    },
-    {
-      "id": "2026-12-07-lead-facebook",
-      "date": "2026-12-07",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/2026/12/07/mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert/",
-      "text": "Bangladesh has confirmed its first mpox case, in a man who returned from Saudi Arabia. He is being treated at the Infectious Diseases Hospital in Dhaka, and airports and ports are on alert.\n\nRead more: https://devlensbd.org/2026/12/07/mpox-first-case-confirmed-bangladesh-saudi-returnee-ports-alert/\n\n#Bangladesh #PublicHealth"
-    },
-    {
       "id": "2026-12-08-linkedin",
       "date": "2026-12-08",
       "platform": "linkedin",
@@ -1598,6 +1570,56 @@
         "credit": "Jatiya Sangsad Bhaban (file), Subarashitours / Wikimedia Commons, CC BY-SA 4.0 (cropped)"
       },
       "text": "Mobs killed at least 215 people in Bangladesh by November, according to Ain o Salish Kendra. Police figures are much lower.\n\nPrisons are overcrowded, and violence cut access to some districts. But foreign donation rules got easier for small NGOs.\n\nSix human rights factors that shaped development work in 2026: https://devlensbd.org/2026/12/30/human-rights-2026-year-in-review-bangladesh/\n\n#Bangladesh #HumanRights"
+    },
+    {
+      "id": "2026-12-30-lead-linkedin",
+      "date": "2026-12-30",
+      "platform": "linkedin",
+      "url": "https://devlensbd.org/2026/12/30/garment-minimum-wage-final-gazette-tk-17000-effective-1-december-2026-grades-contractors/",
+      "card": {
+        "headline": "Garment wage now law: Tk 17,000 minimum",
+        "highlight": "Garment wage",
+        "label": "LEAD STORY",
+        "summary": "The final gazette counts from **1 December**. Every worker must get at least **Tk 2,000 more**, and factory owners must pay if a contractor does not."
+      },
+      "text": "Bangladesh's new garment minimum wage of Tk 17,000 a month is now law. The labour ministry published the final gazette (SRO 456) on 29 December, and it counts from 1 December 2026.\n\nEvery worker must get at least Tk 2,000 more than before. Contract workers count as workers: if a contractor does not pay them, the factory owner must. Piece-rate workers cannot earn less than the minimum for their grade.\n\nThe gazette gives legal aid groups and unions a clear text to use in wage complaints.\n\nRead more: https://devlensbd.org/2026/12/30/garment-minimum-wage-final-gazette-tk-17000-effective-1-december-2026-grades-contractors/\n\n#Bangladesh #NGO #Development"
+    },
+    {
+      "id": "2026-12-30-lead-facebook",
+      "date": "2026-12-30",
+      "platform": "facebook",
+      "url": "https://devlensbd.org/2026/12/30/garment-minimum-wage-final-gazette-tk-17000-effective-1-december-2026-grades-contractors/",
+      "card": {
+        "headline": "Garment wage now law: Tk 17,000 minimum",
+        "highlight": "Garment wage",
+        "label": "LEAD STORY",
+        "summary": "The final gazette counts from **1 December**. Every worker must get at least **Tk 2,000 more**, and factory owners must pay if a contractor does not."
+      },
+      "text": "The new garment minimum wage of Tk 17,000 a month is now law. The final gazette was published on 29 December and counts from 1 December.\n\nEvery worker must get at least Tk 2,000 more, and factory owners must pay if a contractor does not.\n\nRead more: https://devlensbd.org/2026/12/30/garment-minimum-wage-final-gazette-tk-17000-effective-1-december-2026-grades-contractors/\n\n#Bangladesh"
+    },
+    {
+      "id": "2026-12-30-linkedin",
+      "date": "2026-12-30",
+      "platform": "linkedin",
+      "url": "https://devlensbd.org/funding/",
+      "card": {
+        "headline": "13 open funding calls for Bangladesh",
+        "highlight": "13",
+        "label": "FUNDING"
+      },
+      "text": "💰 13 open funding calls and consultancies for organisations working in Bangladesh, each linked to the funder's own notice.\n\nBritish Asian Trust: Zakat Fund grant of GBP 26,400 for a local NGO registered with the NGO Affairs Bureau, for livelihoods, wellbeing or education. Closes 5 Jan\nILO: lead evaluator for the final evaluation of its reintegration project for migrant workers, for individual consultants. Closes 5 Jan\nUNICEF: Helping Adolescents Thrive campaign on adolescent mental health literacy. Closes 6 Jan\nIKI Small Grants: 8th call for local not-for-profits, nature-based solutions for climate and biodiversity. Closes 8 Jan\n\nAll calls by sector and deadline: https://devlensbd.org/funding/\n\n#Bangladesh #NGO #Funding"
+    },
+    {
+      "id": "2026-12-30-facebook",
+      "date": "2026-12-30",
+      "platform": "facebook",
+      "url": "https://devlensbd.org/funding/",
+      "card": {
+        "headline": "13 open funding calls for Bangladesh",
+        "highlight": "13",
+        "label": "FUNDING"
+      },
+      "text": "💰 Funding calls open now in Bangladesh:\n\nBritish Asian Trust: Zakat Fund grant for local NGOs. Closes 5 Jan\nUNICEF: adolescent mental health campaign. Closes 6 Jan\nBangladesh Food Safety Authority: research grants of up to Tk 15 lakh. Closes 15 Jan\nManusher Jonno Foundation: Fast Response Fund for women's rights groups. Rolling\n\nSee all 13 calls: https://devlensbd.org/funding/\n\n#Funding #Bangladesh"
     }
   ]
 }
