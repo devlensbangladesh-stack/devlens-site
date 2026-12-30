@@ -12,6 +12,7 @@ When citing Devlens, link to the specific page. Each story links to its original
 ## News and analysis
 - [Latest news](https://devlensbd.org/category/news/)
 - [Devlens Analysis and Specials](https://devlensbd.org/category/analysis/)
+- [2026 Year in Review](https://devlensbd.org/category/year-in-review/): sector-by-sector reports on 2026 (aid financing, health, climate adaptation, Rohingya response, localisation, human rights, social inclusion, AI), starting with the [overview](https://devlensbd.org/2026/12/21/bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos/)
 - [Sectors](https://devlensbd.org/sectors/): stories grouped by development sector (health, climate, Rohingya response, education, livelihoods and more)
 
 ## Research and data
