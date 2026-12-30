@@ -1,9 +1,11 @@
 ---
 import { srcsetFor, SIZES } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
-import { pages } from '../lib/data.js';
+import { pages, indicatorCount } from '../lib/data.js';
 import home from '../data/home.json';
 import Dashboards from '../components/Dashboards.astro';
+import LatestFigures from '../components/LatestFigures.astro';
+import dashboards from '../data/dashboards.json';
 import PageHead from '../components/PageHead.astro';
 export function getStaticPaths() {
   return pages.filter((p) => p.slug !== 'subscribe' && p.slug !== 'submit' && p.slug !== 'events' && p.slug !== 'sectors' && p.slug !== 'funding' && p.slug !== 'research-evidence').map((p) => ({ params: { page: p.slug }, props: { p } }));
@@ -24,37 +26,39 @@ const seoDescriptions = {
   'for-ngos': 'How NGOs, UN agencies and researchers can send news, research, funding calls, jobs and events to Devlens Bangladesh, and how we review and publish them. Free.',
   'editorial-standards': 'How Devlens Bangladesh checks facts, chooses what to cover, handles corrections and keeps advertising separate from editorial work.',
 };
+// Data page: lay out the stored content without editing it. The table gets a heading, the main figure in each
+// Value cell stands out from its detail, and the graphics sit side by side under their own heading.
+let body = p.content;
+let graphics = [];
+if (p.slug === 'data') {
+  graphics = body.match(/<figure class="wp-block-image[\s\S]*?<\/figure>/g) || [];
+  graphics.forEach((g) => { body = body.replace(g, () => ''); });
+  body = body.replace(/(<tr><td>[\s\S]*?<\/td><td>)([^<]*)(<\/td>)/g, (m, open, value, close) => {
+    // Cut at the first detail: a bracket that ends its clause, a semicolon or a comma (not one inside a number or entity).
+    const at = value.search(/ \([^)]*\)(?=[;,]|\s*$)|(?<!&#?\w+); |, /);
+    const cut = at < 0 ? value.length : at;
+    if (cut > 44) return m; // a sentence, not a figure
+    if (at < 0) return `${open}<strong>${value}</strong>${close}`;
+    return `${open}<strong>${value.slice(0, cut)}</strong><span class="dt-detail">${value.slice(cut).replace(/^[;,]? /, '')}</span>${close}`;
+  });
+  const shown = graphics.length ? `<h2 id="graphics">Graphics</h2><div class="data-graphics">${graphics.join('')}</div>` : '';
+  body = '<h2 id="indicators">All indicators</h2>' + body.replace(/(<\/table><\/figure>)/, (m) => m + shown);
+}
 ---
 <Base searchType={p.slug === "data" ? "Data" : "Page"} ads={["data", "resources", "outbreak-tracker"].includes(p.slug)} title={seoTitles[p.slug] || p.title} description={seoDescriptions[p.slug] || p.excerpt} wpBlocks>
-  <PageHead eyebrow={EYEBROWS[p.slug] || p.eyebrow || 'Devlens'} title={p.title} hideTitle={p.slug === 'for-ngos'} />
+  <PageHead eyebrow={EYEBROWS[p.slug] || p.eyebrow || 'Devlens'} title={p.title} intro={p.slug === 'data' ? 'Key numbers on poverty, climate, health, aid and more in Bangladesh, with the source of each one.' : undefined} hideTitle={p.slug === 'for-ngos'} />
   {p.hero && <div class="wrap"><figure class="page-hero"><img src={p.hero.src} {...srcsetFor(p.hero.src, SIZES.article)} alt={p.hero.alt} width={p.hero.width} height={p.hero.height} fetchpriority="high" /><figcaption>AI-generated illustration</figcaption></figure></div>}
-  {p.slug === 'data' && home.numbers?.length > 0 && (
-    <section class="wrap latest-figures" aria-labelledby="latest-figures-h">
-      <div class="lf-head"><h2 id="latest-figures-h">Latest figures</h2><p>The newest official numbers we have reported. The full indicator table follows below.</p></div>
-      <div class="grid-3">
-        {home.numbers.map((n) => {
-          const c = n.compare;
-          const max = c ? Math.max(c.before, c.now) : 0;
-          return (
-            <div class="number">
-              {n.topic && <p class="num-topic">{n.topic}</p>}
-              <strong>{n.value}</strong>
-              <span>{n.label}</span>
-              {c && (
-                <div class="num-chart" role="img" aria-label={`${c.beforeLabel}: ${c.beforeText || c.before}; ${c.nowLabel}: ${c.nowText || c.now}`}>
-                  <div class="num-row"><em>{c.beforeLabel}</em><i style={`width:${Math.round((c.before / max) * 100)}%`}></i><b>{c.beforeText || c.before}</b></div>
-                  <div class="num-row now"><em>{c.nowLabel}</em><i style={`width:${Math.round((c.now / max) * 100)}%`}></i><b>{c.nowText || c.now}</b></div>
-                </div>
-              )}
-              <small>{n.source}</small>
-            </div>
-          );
-        })}
-      </div>
-    </section>
+  {p.slug === 'data' && (
+    <nav class="wrap data-nav" aria-label="On this page">
+      <a href="#latest-figures">Latest figures <span>{home.numbers.length}</span></a>
+      <a href="#dashboards">Dashboards <span>{dashboards.topics.length}</span></a>
+      <a href="#indicators">All indicators <span>{indicatorCount}</span></a>
+      {graphics.length > 0 && <a href="#graphics">Graphics <span>{graphics.length}</span></a>}
+    </nav>
   )}
+  {p.slug === 'data' && <LatestFigures />}
   {p.slug === 'data' && <Dashboards />}
-  <div class={`wrap page-body page-${p.slug}`}><div class="prose wp-content" set:html={p.content} /></div>
+  <div class={`wrap page-body page-${p.slug}`}><div class="prose wp-content" set:html={body} /></div>
   {p.slug === 'data' && (
     <script is:inline>
       (function () {

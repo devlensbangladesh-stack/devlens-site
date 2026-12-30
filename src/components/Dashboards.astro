@@ -14,8 +14,9 @@ const pct = (v, max) => Math.max(v > 0 ? 1.5 : 0, Math.round((v / max) * 1000) /
 <section class="wrap dash" id="dashboards" aria-labelledby="dash-h">
   <div class="lf-head">
     <h2 id="dash-h">Dashboards</h2>
-    <p>Eleven topics, each with the latest figures, a chart and the sources. Hover over or tap a bar for its value. Figures checked {data.updated}.</p>
+    <p>{data.topics.length} topics, each with the latest figures, a chart and the sources. Hover over or tap a bar for its value. Figures checked {data.updated}.</p>
   </div>
+  <div class="dash-layout">
   <div class="dash-tabs" role="tablist" aria-label="Dashboard topics">
     {data.topics.map((t, i) => (
       <button type="button" role="tab" id={`dt-${t.id}`} aria-controls={`dp-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-dash={t.id}>{t.name}</button>
@@ -54,7 +55,7 @@ const pct = (v, max) => Math.max(v > 0 ? 1.5 : 0, Math.round((v / max) * 1000) /
                   ))}
                 </div>
               ) : (
-                <div class={`dash-bars${v.series.length > 1 ? ' grouped' : ''}${v.labels.length * v.series.length * Math.max(...v.series.flatMap((x) => x.values.map((y) => fmt(y, v).length))) > 42 ? ' many' : ''}`} style={`--n:${v.labels.length}`}>
+                <div class={`dash-bars${v.series.length > 1 ? ' grouped' : ''}${v.labels.length * v.series.length * Math.max(...v.series.flatMap((x) => x.values.map((y) => fmt(y, v).length))) > 42 ? ' many' : ''}${v.labels.some((l) => l.length > 20) ? ' long-x' : ''}`} style={`--n:${v.labels.length}`}>
                   {v.labels.map((l, li) => (
                     <div class={`dash-col${v.highlight === li ? ' hl' : ''}`}>
                       <div class="dash-stack">
@@ -88,6 +89,7 @@ const pct = (v, max) => Math.max(v > 0 ? 1.5 : 0, Math.round((v / max) * 1000) /
       </div>
     </div>
   ))}
+  </div>
   <div class="dash-tip" role="status" aria-live="polite" hidden></div>
 </section>
 
@@ -111,7 +113,7 @@ const pct = (v, max) => Math.max(v > 0 ? 1.5 : 0, Math.round((v / max) * 1000) /
         try { history.replaceState(null, '', '#' + b.getAttribute('data-dash')); } catch (e) {}
       });
       b.addEventListener('keydown', function (e) {
-        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
         e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; show(n.getAttribute('data-dash'), true);
       });
     });

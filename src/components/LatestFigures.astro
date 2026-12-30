@@ -1,0 +1,54 @@
+---
+// Data page, "Latest figures". Data: `numbers` in src/data/home.json, newest first.
+// The three figures with the largest relative change between their two `compare` values lead as "Then and now";
+// the next six show as a compact list and the rest stay folded, so new items never push the dashboards down the page.
+import home from '../data/home.json';
+const SHOWN = 6;
+const all = home.numbers || [];
+const change = (n) => Math.abs(n.compare.now - n.compare.before) / (n.compare.before || 1);
+const movers = all.filter((n) => n.compare).sort((a, b) => change(b) - change(a)).slice(0, 3);
+const rest = all.filter((n) => !movers.includes(n));
+const groups = [rest.slice(0, SHOWN), rest.slice(SHOWN)];
+const stop = (s) => (/[.!?]$/.test(s) ? s : `${s}.`);
+const width = (v, c) => `width:${Math.max(1, Math.round((v / Math.max(c.before, c.now)) * 100))}%`;
+---
+<section class="wrap lf" id="latest-figures" aria-labelledby="latest-figures-h">
+  <div class="lf-head"><h2 id="latest-figures-h">Latest figures</h2><p>The newest numbers we have reported, each with its source.</p></div>
+  {movers.length > 0 && (
+    <div class="lf-movers">
+      <h3>Then and now</h3>
+      <div class="lf-movers-grid">
+        {movers.map((n) => (
+          <div class="lf-mover">
+            <p class="lf-topic">{n.topic}</p>
+            <strong>{n.value}</strong>
+            <div class="lf-bars">
+              <div><em>{n.compare.beforeLabel}</em><span><i style={width(n.compare.before, n.compare)}></i></span><b>{n.compare.beforeText || n.compare.before}</b></div>
+              <div class="now"><em>{n.compare.nowLabel}</em><span><i style={width(n.compare.now, n.compare)}></i></span><b>{n.compare.nowText || n.compare.now}</b></div>
+            </div>
+            <p class="lf-text">{stop(n.label)}</p>
+            <small>{n.source}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+  {groups.map((g, gi) => {
+    const list = (
+      <ul class="lf-list">
+        {g.map((n) => (
+          <li>
+            <p class="lf-topic">{n.topic}</p>
+            <strong>{n.value}</strong>
+            <p class="lf-text">{stop(n.label)}</p>
+            <small>{n.source}</small>
+          </li>
+        ))}
+      </ul>
+    );
+    if (!g.length) return null;
+    return gi === 0 ? list : (
+      <details class="lf-more"><summary><span class="when-closed">Show {g.length} more figures</span><span class="when-open">Show fewer figures</span></summary>{list}</details>
+    );
+  })}
+</section>

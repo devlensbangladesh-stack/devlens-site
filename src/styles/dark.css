@@ -68,3 +68,6 @@
 /* Homepage design review (24 Dec 2026): outline buttons on photos and dark bands keep a visible edge; the active jobs tab stands out. */
 :root[data-theme="dark"] .btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; }
 :root[data-theme="dark"] .jobs-tabs button[aria-selected="true"] { background: #e3e6ea; color: #0f1215; }
+
+/* Data page: the selected dashboard topic is ink on white in the light theme, so invert it here. */
+:root[data-theme="dark"] .dash-tabs button[aria-selected="true"] { background: #e6e9ed; border-color: #e6e9ed; color: #0e1116; }
