@@ -1,0 +1,11 @@
+---
+// Source line for a "Latest figures" item: the source name links to the original, then the Devlens story.
+import { posts } from '../lib/data.js';
+const { n } = Astro.props;
+const post = n.story && posts.find((p) => p.slug === n.story);
+const story = post && `/${post.date.slice(0, 10).replaceAll('-', '/')}/${post.slug}/`;
+---
+<p class="lf-links">
+  {n.url ? <a class="src" href={n.url} target="_blank" rel="noopener">{n.source}<span class="sr-only"> (source for {n.value}, opens in a new tab)</span></a> : <span>{n.source}</span>}
+  {story && <a class="read" href={story}>Read the story<span class="sr-only">: {post.title}</span></a>}
+</p>

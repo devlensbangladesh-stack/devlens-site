@@ -8,13 +8,16 @@ const fmt = (v, view) => {
 };
 const COLORS = ['#b45309', '#0c7e4f'];
 const colorOf = (view, si) => (view.series.length > 1 ? COLORS[si] : '#0c7e4f');
+// In a single series with a highlighted (latest) bar, earlier bars are paler so the latest one stands out.
+const barColor = (view, si, li) => (view.series.length === 1 && view.highlight !== undefined && view.highlight !== li ? '#8cc5ab' : colorOf(view, si));
 const maxOf = (view) => Math.max(...view.series.flatMap((s) => s.values)) || 1;
 const pct = (v, max) => Math.max(v > 0 ? 1.5 : 0, Math.round((v / max) * 1000) / 10);
 ---
+<div class="data-band">
 <section class="wrap dash" id="dashboards" aria-labelledby="dash-h">
   <div class="lf-head">
     <h2 id="dash-h">Dashboards</h2>
-    <p>{data.topics.length} topics, each with the latest figures, a chart and the sources. Hover over or tap a bar for its value. Figures checked {data.updated}.</p>
+    <p>{data.topics.length} topics, each with the latest figures, a chart and the sources. Last updated {data.updated}.</p>
   </div>
   <div class="dash-layout">
   <div class="dash-tabs" role="tablist" aria-label="Dashboard topics">
@@ -27,7 +30,7 @@ const pct = (v, max) => Math.max(v > 0 ? 1.5 : 0, Math.round((v / max) * 1000) /
       <p class="dash-lede">{t.lede}</p>
       <div class="dash-kpis">
         {t.kpis.map((k) => (
-          <div class="dash-kpi"><strong>{k.value}</strong><span>{k.label}</span><small>{k.when}</small></div>
+          <div class="dash-kpi"><strong>{k.value}</strong><span>{k.label}</span><small>{k.when}{k.url && <a href={k.url} {...(k.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>Source<span class="sr-only"> for {k.value} {k.label}</span></a>}</small></div>
         ))}
       </div>
       <div class="dash-chart">
@@ -62,7 +65,7 @@ const pct = (v, max) => Math.max(v > 0 ? 1.5 : 0, Math.round((v / max) * 1000) /
                         {v.series.map((s, si) => (
                           <div class="dash-bar" tabindex="0" data-tip={`${l}${v.series.length > 1 ? ` (${s.name})` : ''}: ${fmt(s.values[li], v)}`}>
                             <b>{fmt(s.values[li], v)}</b>
-                            <i style={`height:${pct(s.values[li], max)}%;background:${colorOf(v, si)}`}></i>
+                            <i style={`height:${pct(s.values[li], max)}%;background:${barColor(v, si, li)}`}></i>
                           </div>
                         ))}
                       </div>
@@ -92,6 +95,7 @@ const pct = (v, max) => Math.max(v > 0 ? 1.5 : 0, Math.round((v / max) * 1000) /
   </div>
   <div class="dash-tip" role="status" aria-live="polite" hidden></div>
 </section>
+</div>
 
 <script is:inline>
   (function () {

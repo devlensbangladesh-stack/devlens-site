@@ -2,6 +2,7 @@
 // Data page, "Latest figures". Data: `numbers` in src/data/home.json, newest first.
 // The three figures with the largest relative change between their two `compare` values lead as "Then and now";
 // the next six show as a compact list and the rest stay folded, so new items never push the dashboards down the page.
+import FigureLinks from './FigureLinks.astro';
 import home from '../data/home.json';
 const SHOWN = 6;
 const all = home.numbers || [];
@@ -13,7 +14,7 @@ const stop = (s) => (/[.!?]$/.test(s) ? s : `${s}.`);
 const width = (v, c) => `width:${Math.max(1, Math.round((v / Math.max(c.before, c.now)) * 100))}%`;
 ---
 <section class="wrap lf" id="latest-figures" aria-labelledby="latest-figures-h">
-  <div class="lf-head"><h2 id="latest-figures-h">Latest figures</h2><p>The newest numbers we have reported, each with its source.</p></div>
+  <div class="lf-head"><h2 id="latest-figures-h">Latest figures</h2><p>The newest numbers we have reported. Follow the source link under each one to check it.</p></div>
   {movers.length > 0 && (
     <div class="lf-movers">
       <h3>Then and now</h3>
@@ -27,7 +28,7 @@ const width = (v, c) => `width:${Math.max(1, Math.round((v / Math.max(c.before, 
               <div class="now"><em>{n.compare.nowLabel}</em><span><i style={width(n.compare.now, n.compare)}></i></span><b>{n.compare.nowText || n.compare.now}</b></div>
             </div>
             <p class="lf-text">{stop(n.label)}</p>
-            <small>{n.source}</small>
+            <FigureLinks n={n} />
           </div>
         ))}
       </div>
@@ -41,7 +42,13 @@ const width = (v, c) => `width:${Math.max(1, Math.round((v / Math.max(c.before, 
             <p class="lf-topic">{n.topic}</p>
             <strong>{n.value}</strong>
             <p class="lf-text">{stop(n.label)}</p>
-            <small>{n.source}</small>
+            {n.compare && (
+              <div class="lf-bars small">
+                <div><em>{n.compare.beforeLabel}</em><span><i style={width(n.compare.before, n.compare)}></i></span><b>{n.compare.beforeText || n.compare.before}</b></div>
+                <div class="now"><em>{n.compare.nowLabel}</em><span><i style={width(n.compare.now, n.compare)}></i></span><b>{n.compare.nowText || n.compare.now}</b></div>
+              </div>
+            )}
+            <FigureLinks n={n} />
           </li>
         ))}
       </ul>

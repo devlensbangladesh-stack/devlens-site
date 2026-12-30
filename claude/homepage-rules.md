@@ -33,7 +33,8 @@ If no photo of the event itself is available, use any other publicly available p
 
 ## Key numbers (`numbers`) and pills
 - These no longer show on the homepage (owner request, 28 Nov 2026). They appear as "Latest figures" at the top of the Data page (/data/), above the dashboards and the indicator table. Since 30 Dec 2026 the page leads with the three items whose `compare` values changed most, shows the next six and folds the rest (`src/components/LatestFigures.astro`).
-- Three items, newest first: `topic` (short sector label, e.g. "Health" or "Labour · Garments"), `value`, `label` (one sentence), `source` ("Organisation, Mon YYYY").
+- Three items, newest first: `topic` (short sector label, e.g. "Health" or "Labour · Garments"), `value`, `label` (one sentence), `source` ("Organisation, Mon YYYY", or "Organisation, via Outlet, Mon YYYY"), `url` (required: the original report, or the outlet named in `source`) and `story` (the slug of the Devlens story, if there is one). The Data page shows both as links under the figure (owner request, 30 Dec 2026).
+- The same rule holds for the Data page table (every Source cell is a link) and for dashboard headline figures (`url` in each `kpis` item in `src/data/dashboards.json`).
 - Only official figures or figures from named research institutes, never from opinion pieces.
 - Optional `compare` draws two bars under the figure when the source gives an earlier value: {`beforeLabel`, `before` (number), `beforeText`, `nowLabel`, `now` (number), `nowText`}, e.g. "A year earlier" 46 / "46%" against "Now" 55 / "55%". Use it only when both values come from the same source.
 - The homepage counts for research and key figures are worked out at build time (22 Dec 2026): the research total comes from the Research page list, the figures total from the rows of the Data page table. `pills.keyNumbers` and `pills.newReports` are no longer used; do not update them. `pills.fundingOpen` = open items on the funding page.

@@ -41,8 +41,9 @@ if (p.slug === 'data') {
     if (at < 0) return `${open}<strong>${value}</strong>${close}`;
     return `${open}<strong>${value.slice(0, cut)}</strong><span class="dt-detail">${value.slice(cut).replace(/^[;,]? /, '')}</span>${close}`;
   });
+  body = body.replace(/<a href="(https?:[^"]+)">/g, '<a href="$1" target="_blank" rel="noopener">');
   const shown = graphics.length ? `<h2 id="graphics">Graphics</h2><div class="data-graphics">${graphics.join('')}</div>` : '';
-  body = '<h2 id="indicators">All indicators</h2>' + body.replace(/(<\/table><\/figure>)/, (m) => m + shown);
+  body = '<div class="dt-head"><h2 id="indicators">All indicators</h2><a class="dt-csv" href="/data/indicators.csv" download="devlens-bangladesh-indicators.csv">Download as a spreadsheet (CSV)</a></div>' + body.replace(/(<\/table><\/figure>)/, (m) => m + shown);
 }
 ---
 <Base searchType={p.slug === "data" ? "Data" : "Page"} ads={["data", "resources", "outbreak-tracker"].includes(p.slug)} title={seoTitles[p.slug] || p.title} description={seoDescriptions[p.slug] || p.excerpt} wpBlocks>
@@ -73,7 +74,7 @@ if (p.slug === 'data') {
         fig.parentNode.insertBefore(more, fig.nextSibling);
         var input = bar.querySelector('input'), count = bar.querySelector('.dt-count'), sel = bar.querySelector('select');
         // The organisation behind each figure: the first part of the Source cell, before "via" or a report title.
-        var tidy = { 'Finance Minister in Parliament': 'Ministry of Finance', 'Home Minister in Parliament': 'Ministry of Home Affairs', 'BDHS 2022 (NIPORT)': 'NIPORT', 'BRAC University C3ER study': 'BRAC University C3ER', 'DSHE school health study': 'DSHE', 'Nutrition SMART Survey 2026': 'Nutrition SMART Survey', 'Joint Response Plan 2026 update': 'Joint Response Plan (Rohingya)', 'The Business Standard; The Daily Star': 'The Business Standard' };
+        var tidy = { 'Finance Minister in Parliament': 'Ministry of Finance', 'Home Minister in Parliament': 'Ministry of Home Affairs', 'UN OCHA Financial Tracking Service': 'UN OCHA', 'UNHCR and Government of Bangladesh': 'UNHCR', 'BDHS 2022 (NIPORT)': 'NIPORT', 'BRAC University C3ER study': 'BRAC University C3ER', 'DSHE school health study': 'DSHE', 'Nutrition SMART Survey 2026': 'Nutrition SMART Survey', 'Joint Response Plan 2026 update': 'Joint Response Plan (Rohingya)', 'The Business Standard; The Daily Star': 'The Business Standard' };
         var orgOf = function (r) {
           var c = r.cells[r.cells.length - 1]; var t = (c ? c.textContent : '').split(/,|\bvia\b|\bciting\b|;/)[0].trim();
           return tidy[t] || t || 'Other';

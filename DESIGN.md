@@ -25,8 +25,9 @@ The dark theme is generated at build time (`integrations/dark-theme.mjs`), so wr
 - Radius 20px for panels, 999px for buttons, 4px for chart bars. No shadows on cards.
 
 ## Data page
-- Order: latest figures, dashboards, all indicators, graphics.
-- Do not put every figure in its own box. Three "Then and now" figures share one sand panel, six follow in a ruled list, the rest are folded.
+- Order: latest figures, dashboards (on a full-width sand band), all indicators, then graphics if there are any.
+- Every figure links to its source. Use the original report first, then the outlet that reported it.
+- Do not put every figure in its own box. Three "Then and now" figures share one dark (`--ink`) panel, six follow in a ruled list, the rest are folded.
 - `src/components/LatestFigures.astro` picks the lead three from items in `numbers` that have `compare`, by size of change.
 - In the table, the text before the first bracket, comma or semicolon in a Value cell is shown in bold. Put the main number first.
-- Bars start at zero, show their values, and use at most two colours.
+- Bars start at zero, show their values, and use at most two colours. The latest bar is full green, earlier ones pale green.

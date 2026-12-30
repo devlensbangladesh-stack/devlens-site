@@ -71,3 +71,6 @@
 
 /* Data page: the selected dashboard topic is ink on white in the light theme, so invert it here. */
 :root[data-theme="dark"] .dash-tabs button[aria-selected="true"] { background: #e6e9ed; border-color: #e6e9ed; color: #0e1116; }
+/* Data page: the lead panel is ink in the light theme, the same as the dark page, so lift it here. */
+:root[data-theme="dark"] .lf-movers { background: #1b2129; }
+:root[data-theme="dark"] .lf-mover + .lf-mover { border-color: #343b45; }
