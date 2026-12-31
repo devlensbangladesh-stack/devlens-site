@@ -1078,6 +1078,10 @@
     ],
     "extras": [
       {
+        "label": "People of the Year",
+        "slug": "devlens-people-of-the-year-2026"
+      },
+      {
         "label": "Health",
         "slug": "health-2026-year-in-review-measles-dengue-budget-bangladesh"
       },

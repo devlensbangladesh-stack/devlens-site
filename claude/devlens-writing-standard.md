@@ -120,6 +120,7 @@ Fields, in this order: `slug`, `date`, `modified`, `title`, `seoTitle` (only whe
 
 ## Story openings
 - Start the body with the dateline paragraph (e.g. "DHAKA, 27 November 2026: ..."). Do not add a "DEVLENS ANALYSIS/EXPLAINER/SPECIAL · topic · date · byline" line or an italic summary at the top: the page already shows the categories, date, byline and excerpt above the story.
+- Optional `byline` (e.g. "Devlens Editorial Team") on a post replaces "Devlens news desk" in the byline. Use it only when the owner asks (added 31 Dec 2026 for People of the Year).
 - Credit stories to "Devlens Bangladesh". Devlens now has an editorial team (listed on the About page), but bylines stay "Devlens Bangladesh" unless the owner says otherwise.
 
 ## Content quality rules (AdSense "low value content", 8 December 2026)

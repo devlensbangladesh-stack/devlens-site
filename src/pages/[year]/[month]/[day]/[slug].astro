@@ -85,6 +85,8 @@ const share = [
           ? <p class="byline byline-author">{post.author.photo && <img class="byline-photo" src={post.author.photo} alt="" width="40" height="40" />}<span>By {post.author.url ? <a href={post.author.url} target="_blank" rel="noopener">{post.author.name}</a> : post.author.name}{post.author.role && <>, {post.author.role}</>}{post.author.organisation && <>, {post.author.organisationUrl ? <a href={post.author.organisationUrl} target="_blank" rel="noopener">{post.author.organisation}</a> : post.author.organisation}</>} · Viewpoint · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</span></p>
           : post.releasedBy
           ? <p class="byline">Press release from {post.releasedBy} · Edited by Devlens Bangladesh · Not sponsored · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>
+          : post.byline
+            ? <p class="byline">By the <a href="/about/">{post.byline}</a> · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>
           : isOpinion
             ? <p class="byline">By <a href="/about/">Devlens Bangladesh</a> · Viewpoint · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>
           : <p class="byline">By the <a href="/about/">Devlens news desk</a>{post.editor?.name && <> · Edited by {post.editor.slug ? <a href={`/${post.editor.slug}/`}>{post.editor.name}</a> : post.editor.name}</>} · {minutes} min read{updated && <> · Updated {fmtDate(updated)}</>}</p>}
@@ -93,7 +95,7 @@ const share = [
     <div class="article-body">
       <div class="wrap">
         {post.image && !post.author?.photo && (isYearReview || !firstImage(post.content)) && (
-          <figure style="margin:0 0 1.5em"><img src={post.image.src} {...srcsetFor(post.image.src, SIZES.article)} alt={post.image.alt} width={post.image.width} height={post.image.height} fetchpriority="high" style="border-radius:16px" />{post.image.credit ? <figcaption class="img-credit">Photo: {post.image.creditUrl ? <a href={post.image.creditUrl} rel="noopener">{post.image.credit}</a> : post.image.credit}</figcaption> : /AI-generated/i.test(post.image.alt || '') && <figcaption class="img-credit">AI-generated illustration</figcaption>}</figure>
+          <figure style="margin:0 0 1.5em"><img src={post.image.src} {...srcsetFor(post.image.src, SIZES.article)} alt={post.image.alt} width={post.image.width} height={post.image.height} fetchpriority="high" style="border-radius:16px" />{post.image.credit ? <figcaption class="img-credit">{/^(graphic|illustration|chart)\b/i.test(post.image.credit) ? '' : 'Photo: '}{post.image.creditUrl ? <a href={post.image.creditUrl} rel="noopener">{post.image.credit}</a> : post.image.credit}</figcaption> : /AI-generated/i.test(post.image.alt || '') && <figcaption class="img-credit">AI-generated illustration</figcaption>}</figure>
         )}
         {post.tracker && <p class="trk-callout">This daily update is part of the <a href={`/${post.tracker}/`}>Devlens measles and dengue tracker</a>, which shows every day's figures and the trend in one place.</p>}
         <div class="prose wp-content" set:html={bodyHtml} />
