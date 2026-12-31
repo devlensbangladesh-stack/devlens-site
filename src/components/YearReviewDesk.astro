@@ -4,12 +4,16 @@ import { srcsetFor, SIZES } from '../lib/img.js';
 import { bySlug, postUrl, catName, fmtDate } from '../lib/data.js';
 import YearReviewCards from './YearReviewCards.astro';
 import YearReviewProgress from './YearReviewProgress.astro';
+import home from '../data/home.json';
 const { title, intro, list, parts } = Astro.props;
+// Pinned lead: home.json `yearReview.lead` (owner request, 31 Dec 2026).
+const lead = home.yearReview?.lead;
+const leadPost = lead ? bySlug(lead.slug) : null;
 const all = parts.map((x) => ({ ...x, post: x.slug ? bySlug(x.slug) : null }));
 const live = all.filter((x) => x.post);
 const next = all.filter((x) => !x.post);
 const inSeries = new Set(live.map((x) => x.slug));
-const rest = list.filter((p) => !inSeries.has(p.slug));
+const rest = list.filter((p) => !inSeries.has(p.slug) && p.slug !== leadPost?.slug);
 ---
 <header class="yr-head">
   <div class="wrap">
@@ -22,6 +26,17 @@ const rest = list.filter((p) => !inSeries.has(p.slug));
 </header>
 <div class="yr yr-page">
   <div class="wrap">
+    {leadPost && (
+      <article class="yr-feature" style="margin-bottom:20px">
+        {leadPost.image && <a class="yr-img" href={postUrl(leadPost)} tabindex="-1" aria-hidden="true"><img src={leadPost.image.src} {...srcsetFor(leadPost.image.src, '(max-width: 640px) calc(100vw - 48px), 660px')} alt="" width="1280" height="720" /></a>}
+        <div class="yr-text">
+          <p class="yr-kicker">{lead.label}</p>
+          <h2><a href={postUrl(leadPost)}>{leadPost.title}</a></h2>
+          <p class="yr-ex">{leadPost.excerpt}</p>
+          <a class="yr-btn" href={postUrl(leadPost)}>{lead.button}</a>
+        </div>
+      </article>
+    )}
     <ul class="yr-reports">
       {live.map((x) => (
         <li class="yr-report">

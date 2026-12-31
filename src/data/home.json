@@ -991,6 +991,11 @@
     "label": "DevLens Year in Review",
     "title": "Bangladesh’s development sector in 2026",
     "intro": "Eight reports, one issue at a time: what changed, who paid and what to watch in 2027.",
+    "lead": {
+      "slug": "devlens-people-of-the-year-2026",
+      "label": "People of the Year",
+      "button": "Meet the ten people"
+    },
     "parts": [
       {
         "sector": "Climate adaptation",
@@ -1077,10 +1082,6 @@
       }
     ],
     "extras": [
-      {
-        "label": "People of the Year",
-        "slug": "devlens-people-of-the-year-2026"
-      },
       {
         "label": "Health",
         "slug": "health-2026-year-in-review-measles-dengue-budget-bangladesh"
