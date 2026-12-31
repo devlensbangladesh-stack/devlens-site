@@ -1,16 +1,23 @@
 {
   "lead": {
-    "slug": "garment-minimum-wage-final-gazette-tk-17000-effective-1-december-2026-grades-contractors",
-    "label": "Labour · Garments",
-    "headline": "Garment wage now law: Tk 17,000 minimum",
-    "summary": "The final gazette counts from 1 December. Every worker must get at least Tk 2,000 more, and factory owners must pay if a contractor does not."
+    "slug": "stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust",
+    "label": "Education · Social protection",
+    "headline": "Tk 1,149 crore in stipends begins",
+    "summary": "About 62.75 lakh students from Class 6 to degree level are paid first, 63% of them girls. Around 40 lakh more wait until early 2027."
   },
   "alsoToday": {
-    "slug": "devlens-research-summary-bbs-population-projection-2022-2072-ageing-youth-peak-2037",
-    "label": "Research Summary · Population",
-    "headline": "Ten years of youth growth left",
-    "summary": "BBS expects the number of young people to peak in 2037. People over 60 will make up about 70% of population growth to 2072.",
+    "slug": "devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care",
+    "label": "Research Summary · Older people",
+    "headline": "Old, unwell and often without an allowance",
+    "summary": "A BBS survey of 22,165 people over 60 finds 79% have an illness and 56% show signs of depression. Three in four of those in their sixties get no state allowance.",
     "plus": [
+      "unhcr-november-2026-teknaf-camps-water-12-litres-biometric-registration-january-fires",
+      "unfpa-midwives-7996-posts-2557-filled-4000-maternal-deaths-bangladesh",
+      "pprc-cigarette-tax-proposal-fy2027-28-tk-100-minimum-pack-tk-11573-crore-revenue",
+      "first-sukuk-tk-5000-crore-repaid-37335-primary-classrooms-8431-schools",
+      "oshe-foundation-2026-workplace-accidents-991-workers-killed-informal-sector-84-percent",
+      "garment-minimum-wage-final-gazette-tk-17000-effective-1-december-2026-grades-contractors",
+      "devlens-research-summary-bbs-population-projection-2022-2072-ageing-youth-peak-2037",
       "jago-nari-study-disasters-antenatal-care-79-7-percent-pregnant-women-six-districts-shelters",
       "bils-shipbreaking-2026-84-accidents-14-workers-killed-highest-seven-years-sitakunda",
       "bils-dtda-study-automation-five-sectors-garment-helpers-jobs-women-just-transition",
@@ -394,11 +401,35 @@
     "published": "2026-12-21"
   },
   "pills": {
-    "fundingOpen": 13,
+    "fundingOpen": 12,
     "newReports": 60,
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Education · Stipends",
+      "value": "62.75 lakh",
+      "label": "Students paid a government stipend in the first round, from Class 6 to degree level. Girls are 63%.",
+      "source": "Prime Minister’s Office, via bdnews24.com, Dec 2026",
+      "url": "https://bangla.bdnews24.com/bangladesh/64fbg7bsv7",
+      "story": "stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust"
+    },
+    {
+      "topic": "Older people · Support",
+      "value": "76%",
+      "label": "People aged 60 to 69 who get no government social safety net allowance.",
+      "source": "BBS survey, via Bonik Barta, Dec 2026",
+      "url": "https://bonikbarta.com/bangladesh/x69AMDa5iyIF30Zc/",
+      "story": "devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care"
+    },
+    {
+      "topic": "Health · Midwives",
+      "value": "2,557",
+      "label": "Midwives in post in Bangladesh, against 7,996 approved posts.",
+      "source": "UNFPA event, via Bonik Barta, Dec 2026",
+      "url": "https://bonikbarta.com/bangladesh/K4PQ6JoDgjTx8JnF/",
+      "story": "unfpa-midwives-7996-posts-2557-filled-4000-maternal-deaths-bangladesh"
+    },
     {
       "topic": "Population · Ageing",
       "value": "26.8%",
@@ -680,12 +711,6 @@
     }
   ],
   "funding": [
-    {
-      "title": "B-STRONG disaster preparedness: communication consultancy",
-      "funder": "LGED (World Bank)",
-      "deadline": "2026-12-30",
-      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485164"
-    },
     {
       "title": "ILO evaluators: migrant worker reintegration project",
       "funder": "ILO",
