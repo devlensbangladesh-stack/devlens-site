@@ -2,62 +2,6 @@
   "about": "Queue of Devlens social posts. The daily social run adds, per platform per day, a weekly-rhythm post, the homepage lead story and, when there is one, an important-news post (see claude/devlens-social.md). Make.com reads /social/linkedin.xml and /social/facebook.xml and publishes each new item to the Devlens pages. Never edit or reuse an id once published.",
   "posts": [
     {
-      "id": "2026-12-08-linkedin",
-      "date": "2026-12-08",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/2026/12/07/family-card-rapid-study-1-06-crore-out-of-poverty-24-6-percent/",
-      "text": "Extending the Family Card to all 84 lakh poor households could lift about 1.06 crore people out of poverty, a RAPID study finds.\nRAPID estimates poverty rose from 18.7% in 2022 to 24.6% in 2026. Full coverage could bring it down to 18.2%.\nThe study says nearly half of extreme-poor households get no social protection, and suggests merging overlapping schemes to free Tk 12,081 crore a year.\nhttps://devlensbd.org/2026/12/07/family-card-rapid-study-1-06-crore-out-of-poverty-24-6-percent/\n#Bangladesh #Development #NGO"
-    },
-    {
-      "id": "2026-12-08-facebook",
-      "date": "2026-12-08",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/2026/12/07/family-card-rapid-study-1-06-crore-out-of-poverty-24-6-percent/",
-      "text": "A Family Card for all 84 lakh poor households could lift about 1.06 crore people out of poverty, says a new RAPID study.\nIt estimates poverty has risen to 24.6% since 2022.\nhttps://devlensbd.org/2026/12/07/family-card-rapid-study-1-06-crore-out-of-poverty-24-6-percent/\n#Bangladesh"
-    },
-    {
-      "id": "2026-12-08-lead-linkedin",
-      "date": "2026-12-08",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/2026/12/08/un-rights-council-resolution-myanmar-comply-icj-rohingya-genocide-ruling/",
-      "text": "The UN Human Rights Council adopted a resolution without a vote on 7 December urging Myanmar to comply with the ICJ judgment on genocide against the Rohingya.\nIt is the first resolution by a UN intergovernmental body on justice for the Rohingya since the 19 November ruling.\nThe text also calls for sustained humanitarian aid and responsibility-sharing for Rohingya refugees and host communities in Bangladesh.\nhttps://devlensbd.org/2026/12/08/un-rights-council-resolution-myanmar-comply-icj-rohingya-genocide-ruling/\n#Rohingya #Humanitarian #Bangladesh"
-    },
-    {
-      "id": "2026-12-08-lead-facebook",
-      "date": "2026-12-08",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/2026/12/08/un-rights-council-resolution-myanmar-comply-icj-rohingya-genocide-ruling/",
-      "text": "The UN Human Rights Council has told Myanmar to comply with the ICJ genocide ruling on the Rohingya.\nThe resolution, adopted on 7 December, also calls for continued aid to Rohingya refugees and host communities in Bangladesh.\nhttps://devlensbd.org/2026/12/08/un-rights-council-resolution-myanmar-comply-icj-rohingya-genocide-ruling/\n#Rohingya"
-    },
-    {
-      "id": "2026-12-09-linkedin",
-      "date": "2026-12-09",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/funding/",
-      "text": "💰 Open funding calls and consultancies for organisations working in Bangladesh, each linked to the funder's own notice.\n\nActionAid Bangladesh: GRIP small grants for CSOs and CBOs. Closes 12 Dec\nADB: Community Resilience Partnership call for solutions. Closes 15 Dec\nUNDP Bangladesh: National Consultant, Climate Fiscal Framework update. Closes 16 Dec\nWorld Bank EARN: online training provider for 25,000 youth. Closes 21 Dec\n\nAll calls by sector and deadline: https://devlensbd.org/funding/\n\n#Bangladesh #NGO #Funding"
-    },
-    {
-      "id": "2026-12-09-facebook",
-      "date": "2026-12-09",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/funding/",
-      "text": "💰 Funding calls open now in Bangladesh:\n\nActionAid Bangladesh: GRIP small grants for CSOs and CBOs. Closes 12 Dec\nADB: Community Resilience Partnership call for solutions. Closes 15 Dec\nUNDP: National Consultant, Climate Fiscal Framework. Closes 16 Dec\nWorld Bank EARN: online youth training provider. Closes 21 Dec\n\nSee all calls: https://devlensbd.org/funding/\n\n#Funding #Bangladesh"
-    },
-    {
-      "id": "2026-12-09-lead-linkedin",
-      "date": "2026-12-09",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/2026/12/09/ecnec-approves-tk-61671-crore-health-projects-upazila-union-ward/",
-      "text": "ECNEC approved three health projects worth Tk 61,671 crore on 8 December to rebuild upazila, union and ward health facilities and fight TB, HIV and malaria.\nHealth took about 85% of the day's approvals, and the two largest projects are fully government-funded.\nThe planning state minister said about 25,000 doctors are ready to be appointed within one to two months, a key question for primary health programmes.\nhttps://devlensbd.org/2026/12/09/ecnec-approves-tk-61671-crore-health-projects-upazila-union-ward/\n#Bangladesh #PublicHealth #Development"
-    },
-    {
-      "id": "2026-12-09-lead-facebook",
-      "date": "2026-12-09",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/2026/12/09/ecnec-approves-tk-61671-crore-health-projects-upazila-union-ward/",
-      "text": "ECNEC has approved Tk 61,671 crore for three health projects to rebuild upazila, union and ward health facilities and fight TB, HIV and malaria.\nThe government says about 25,000 doctors are ready to be appointed within one to two months.\nhttps://devlensbd.org/2026/12/09/ecnec-approves-tk-61671-crore-health-projects-upazila-union-ward/\n#PublicHealth"
-    },
-    {
       "id": "2026-12-10-linkedin",
       "date": "2026-12-10",
       "platform": "linkedin",
@@ -1684,6 +1628,88 @@
         "credit": "Community clinic (file), Tms masum / Wikimedia Commons, CC BY-SA 4.0 (cropped)"
       },
       "text": "Who pays the price when development funding shrinks?\n\nBangladesh received 47% less in foreign aid and loans from July to October than a year earlier. TB cases found fell by a quarter in early 2026, though lost aid may not be the only cause.\n\nOur last Year in Review report looks at who is paying: https://devlensbd.org/2026/12/31/aid-financing-2026-year-in-review-who-pays-when-funding-shrinks/\n\n#Bangladesh #AidFinancing"
+    },
+    {
+      "id": "2026-12-31-lead-linkedin",
+      "date": "2026-12-31",
+      "platform": "linkedin",
+      "url": "https://devlensbd.org/2026/12/31/stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust/",
+      "card": {
+        "headline": "Tk 1,149 crore in stipends begins",
+        "highlight": "Tk 1,149 crore",
+        "label": "LEAD STORY",
+        "summary": "About **62.75 lakh students** from Class 6 to degree level are paid first, **63% of them girls**. Around 40 lakh more wait until early 2027."
+      },
+      "text": "The government has begun paying Tk 1,149.21 crore in stipends to 62.75 lakh students from Class 6 to degree (pass) and fazil level. Girls are 63% of those paid in this first round.\n\nAbout 1.03 crore students are due a stipend, so roughly 40 lakh are still waiting, with payment promised early in 2027.\n\nNGOs working on dropout, child marriage and child labour can check which of their students are on the unpaid list and help families fix wrong mobile account details before the next round.\n\nRead more: https://devlensbd.org/2026/12/31/stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust/\n\n#Bangladesh #NGO #Development"
+    },
+    {
+      "id": "2026-12-31-lead-facebook",
+      "date": "2026-12-31",
+      "platform": "facebook",
+      "url": "https://devlensbd.org/2026/12/31/stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust/",
+      "card": {
+        "headline": "Tk 1,149 crore in stipends begins",
+        "highlight": "Tk 1,149 crore",
+        "label": "LEAD STORY",
+        "summary": "About **62.75 lakh students** from Class 6 to degree level are paid first, **63% of them girls**. Around 40 lakh more wait until early 2027."
+      },
+      "text": "Stipend payments of Tk 1,149 crore have started for 62.75 lakh students from Class 6 to degree level. 63% of them are girls.\n\nAbout 40 lakh more students are due a stipend and should be paid early in 2027.\n\nRead more: https://devlensbd.org/2026/12/31/stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust/\n\n#Bangladesh"
+    },
+    {
+      "id": "2026-12-31-news-linkedin",
+      "date": "2026-12-31",
+      "platform": "linkedin",
+      "time": "15:00",
+      "url": "https://devlensbd.org/2026/12/31/unhcr-november-2026-teknaf-camps-water-12-litres-biometric-registration-january-fires/",
+      "card": {
+        "headline": "Teknaf camps cut water to 12 litres a day",
+        "highlight": "12 litres",
+        "label": "ROHINGYA RESPONSE",
+        "summary": "Five camps have been on **12 litres a person a day** since 24 November, below the **15-litre minimum**, after weak rains."
+      },
+      "text": "Rohingya refugees in five Teknaf camps have been living on 12 litres of water a day each since 24 November, down from 20 and below the 15-litre minimum, UNHCR's November update shows.\n\nWeak late rains left surface reserves at 51% of capacity. Agencies are building 16 temporary dams, nine finished so far, to avoid trucking water in. Cholera and acute watery diarrhoea were still spreading in the camps in November.\n\nBiometric registration of new arrivals, paused since 15 September, could resume in early January.\n\nRead more: https://devlensbd.org/2026/12/31/unhcr-november-2026-teknaf-camps-water-12-litres-biometric-registration-january-fires/\n\n#Rohingya #Humanitarian #Bangladesh"
+    },
+    {
+      "id": "2026-12-31-news-facebook",
+      "date": "2026-12-31",
+      "platform": "facebook",
+      "time": "17:00",
+      "url": "https://devlensbd.org/2026/12/31/unhcr-november-2026-teknaf-camps-water-12-litres-biometric-registration-january-fires/",
+      "card": {
+        "headline": "Teknaf camps cut water to 12 litres a day",
+        "highlight": "12 litres",
+        "label": "ROHINGYA RESPONSE",
+        "summary": "Five camps have been on **12 litres a person a day** since 24 November, below the **15-litre minimum**, after weak rains."
+      },
+      "text": "Refugees in five Rohingya camps in Teknaf have been getting 12 litres of water a day each since 24 November, down from 20. The recommended minimum is 15 litres.\n\nThe late monsoon brought little rain, and the driest months are still ahead.\n\nRead more: https://devlensbd.org/2026/12/31/unhcr-november-2026-teknaf-camps-water-12-litres-biometric-registration-january-fires/\n\n#Rohingya"
+    },
+    {
+      "id": "2026-12-31-linkedin",
+      "date": "2026-12-31",
+      "platform": "linkedin",
+      "time": "18:00",
+      "url": "https://devlensbd.org/2026/12/31/devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care/",
+      "card": {
+        "headline": "Old, unwell and often without an allowance",
+        "highlight": "Old, unwell",
+        "label": "RESEARCH SUMMARY",
+        "summary": "A BBS survey of 22,165 people over 60 finds **79% have an illness** and **56% show signs of depression**. Three in four in their sixties get no allowance."
+      },
+      "text": "Nearly eight in ten older people in Bangladesh live with at least one illness, and 56% show signs of depression, according to the BBS Elderly Population Survey 2025 of 22,165 people aged 60 and over.\n\nState support comes late: 24% of people in their sixties get a safety net allowance, against 68% of those over 80. Care falls on families, with in-law caregivers spending about seven hours a day.\n\nFor social protection and health programmes, the gaps are in who is reached before old age turns into need.\n\nNew Devlens Research Summary: https://devlensbd.org/2026/12/31/devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care/\n\n#Bangladesh #PublicHealth #Development"
+    },
+    {
+      "id": "2026-12-31-facebook",
+      "date": "2026-12-31",
+      "platform": "facebook",
+      "time": "21:00",
+      "url": "https://devlensbd.org/2026/12/31/devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care/",
+      "card": {
+        "headline": "Old, unwell and often without an allowance",
+        "highlight": "Old, unwell",
+        "label": "RESEARCH SUMMARY",
+        "summary": "A BBS survey of 22,165 people over 60 finds **79% have an illness** and **56% show signs of depression**. Three in four in their sixties get no allowance."
+      },
+      "text": "A BBS survey of 22,165 people over 60 finds that 79% have at least one illness and 56% show signs of depression.\n\nThree in four people in their sixties get no state allowance.\n\nRead more: https://devlensbd.org/2026/12/31/devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care/\n\n#Bangladesh"
     }
   ]
 }
