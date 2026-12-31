@@ -1569,7 +1569,7 @@
       "id": "2026-12-31-yearreview-aid-linkedin",
       "date": "2026-12-31",
       "platform": "linkedin",
-      "time": "12:00",
+      "time": "09:00",
       "url": "https://devlensbd.org/2026/12/31/aid-financing-2026-year-in-review-who-pays-when-funding-shrinks/",
       "card": {
         "theme": "year-review",
@@ -1601,7 +1601,7 @@
       "id": "2026-12-31-yearreview-aid-facebook",
       "date": "2026-12-31",
       "platform": "facebook",
-      "time": "13:00",
+      "time": "09:00",
       "url": "https://devlensbd.org/2026/12/31/aid-financing-2026-year-in-review-who-pays-when-funding-shrinks/",
       "card": {
         "theme": "year-review",
@@ -1633,6 +1633,7 @@
       "id": "2026-12-31-lead-linkedin",
       "date": "2026-12-31",
       "platform": "linkedin",
+      "time": "12:00",
       "url": "https://devlensbd.org/2026/12/31/stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust/",
       "card": {
         "headline": "Tk 1,149 crore in stipends begins",
@@ -1646,6 +1647,7 @@
       "id": "2026-12-31-lead-facebook",
       "date": "2026-12-31",
       "platform": "facebook",
+      "time": "13:00",
       "url": "https://devlensbd.org/2026/12/31/stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust/",
       "card": {
         "headline": "Tk 1,149 crore in stipends begins",
