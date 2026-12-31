@@ -2,32 +2,6 @@
   "about": "Queue of Devlens social posts. The daily social run adds, per platform per day, a weekly-rhythm post, the homepage lead story and, when there is one, an important-news post (see claude/devlens-social.md). Make.com reads /social/linkedin.xml and /social/facebook.xml and publishes each new item to the Devlens pages. Never edit or reuse an id once published.",
   "posts": [
     {
-      "id": "2026-12-10-linkedin",
-      "date": "2026-12-10",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/2026/12/10/devlens-analysis-adb-cuts-growth-forecast-3-5-percent-inflation-9-5-percent/",
-      "card": {
-        "headline": "ADB cuts growth to 3.5% as prices stay high",
-        "highlight": "ADB",
-        "label": "ANALYSIS",
-        "summary": "ADB expects 3.5% growth and 9.5% inflation this fiscal year. What a slow, costly year means for NGOs."
-      },
-      "text": "Devlens Analysis: ADB now expects Bangladesh to grow by just 3.5% in 2026-27, down from 4.0%, with inflation at 9.5%.\nA November business survey shows all four sectors shrinking, and wage growth still trails prices.\nFor NGOs and donors, the message is to plan for a long period of weak incomes: more demand for cash support, repayment stress in microfinance and pressure on school attendance and clinics.\nhttps://devlensbd.org/2026/12/10/devlens-analysis-adb-cuts-growth-forecast-3-5-percent-inflation-9-5-percent/\n#Bangladesh #Development #NGO"
-    },
-    {
-      "id": "2026-12-10-facebook",
-      "date": "2026-12-10",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/2026/12/10/devlens-analysis-adb-cuts-growth-forecast-3-5-percent-inflation-9-5-percent/",
-      "card": {
-        "headline": "ADB cuts growth to 3.5% as prices stay high",
-        "highlight": "ADB",
-        "label": "ANALYSIS",
-        "summary": "ADB expects 3.5% growth and 9.5% inflation this fiscal year. What a slow, costly year means for NGOs."
-      },
-      "text": "ADB has cut its growth forecast for Bangladesh this fiscal year to 3.5%, and expects inflation of 9.5%.\nDevlens looks at what a slow, costly year means for the people NGOs work with.\nhttps://devlensbd.org/2026/12/10/devlens-analysis-adb-cuts-growth-forecast-3-5-percent-inflation-9-5-percent/\n#Bangladesh"
-    },
-    {
       "id": "2026-12-10-lead-linkedin",
       "date": "2026-12-10",
       "platform": "linkedin",
@@ -1630,10 +1604,25 @@
       "text": "Who pays the price when development funding shrinks?\n\nBangladesh received 47% less in foreign aid and loans from July to October than a year earlier. TB cases found fell by a quarter in early 2026, though lost aid may not be the only cause.\n\nOur last Year in Review report looks at who is paying: https://devlensbd.org/2026/12/31/aid-financing-2026-year-in-review-who-pays-when-funding-shrinks/\n\n#Bangladesh #AidFinancing"
     },
     {
-      "id": "2026-12-31-lead-linkedin",
+      "id": "2026-12-31-people-linkedin",
       "date": "2026-12-31",
       "platform": "linkedin",
       "time": "12:00",
+      "url": "https://devlensbd.org/2026/12/31/devlens-people-of-the-year-2026/",
+      "card": {
+        "headline": "Devlens People of the Year 2026",
+        "highlight": "People",
+        "label": "PEOPLE OF THE YEAR",
+        "summary": "**Ten people** in Bangladesh whose work stood out this year.",
+        "file": "/media/2026/12/social-people-of-the-year-2026.png"
+      },
+      "text": "Ten people in Bangladesh whose work stood out in 2026, from floating hospitals and vaccine science to a restored forest and girls' sport in Jhenaidah.\n\nSome are well known. Others deserve to be.\n\nMeet the Devlens People of the Year: https://devlensbd.org/2026/12/31/devlens-people-of-the-year-2026/\n\n#Bangladesh #NGO #Development"
+    },
+    {
+      "id": "2026-12-31-lead-linkedin",
+      "date": "2026-12-31",
+      "platform": "linkedin",
+      "time": "15:00",
       "url": "https://devlensbd.org/2026/12/31/stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust/",
       "card": {
         "headline": "Tk 1,149 crore in stipends begins",
@@ -1644,10 +1633,25 @@
       "text": "The government has begun paying Tk 1,149.21 crore in stipends to 62.75 lakh students from Class 6 to degree (pass) and fazil level. Girls are 63% of those paid in this first round.\n\nAbout 1.03 crore students are due a stipend, so roughly 40 lakh are still waiting, with payment promised early in 2027.\n\nNGOs working on dropout, child marriage and child labour can check which of their students are on the unpaid list and help families fix wrong mobile account details before the next round.\n\nRead more: https://devlensbd.org/2026/12/31/stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust/\n\n#Bangladesh #NGO #Development"
     },
     {
-      "id": "2026-12-31-lead-facebook",
+      "id": "2026-12-31-people-facebook",
       "date": "2026-12-31",
       "platform": "facebook",
       "time": "13:00",
+      "url": "https://devlensbd.org/2026/12/31/devlens-people-of-the-year-2026/",
+      "card": {
+        "headline": "Devlens People of the Year 2026",
+        "highlight": "People",
+        "label": "PEOPLE OF THE YEAR",
+        "summary": "**Ten people** in Bangladesh whose work stood out this year.",
+        "file": "/media/2026/12/social-people-of-the-year-2026.png"
+      },
+      "text": "Ten people in Bangladesh whose work stood out in 2026, from floating hospitals to girls' sport in Jhenaidah.\n\nSome are well known. Others deserve to be.\n\nMeet the Devlens People of the Year: https://devlensbd.org/2026/12/31/devlens-people-of-the-year-2026/\n\n#Bangladesh"
+    },
+    {
+      "id": "2026-12-31-lead-facebook",
+      "date": "2026-12-31",
+      "platform": "facebook",
+      "time": "17:00",
       "url": "https://devlensbd.org/2026/12/31/stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust/",
       "card": {
         "headline": "Tk 1,149 crore in stipends begins",
@@ -1661,7 +1665,7 @@
       "id": "2026-12-31-news-linkedin",
       "date": "2026-12-31",
       "platform": "linkedin",
-      "time": "15:00",
+      "time": "18:00",
       "url": "https://devlensbd.org/2026/12/31/unhcr-november-2026-teknaf-camps-water-12-litres-biometric-registration-january-fires/",
       "card": {
         "headline": "Teknaf camps cut water to 12 litres a day",
@@ -1675,7 +1679,7 @@
       "id": "2026-12-31-news-facebook",
       "date": "2026-12-31",
       "platform": "facebook",
-      "time": "17:00",
+      "time": "21:00",
       "url": "https://devlensbd.org/2026/12/31/unhcr-november-2026-teknaf-camps-water-12-litres-biometric-registration-january-fires/",
       "card": {
         "headline": "Teknaf camps cut water to 12 litres a day",
@@ -1687,9 +1691,9 @@
     },
     {
       "id": "2026-12-31-linkedin",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "platform": "linkedin",
-      "time": "18:00",
+      "time": "12:00",
       "url": "https://devlensbd.org/2026/12/31/devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care/",
       "card": {
         "headline": "Old, unwell and often without an allowance",
@@ -1701,9 +1705,9 @@
     },
     {
       "id": "2026-12-31-facebook",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "platform": "facebook",
-      "time": "21:00",
+      "time": "13:00",
       "url": "https://devlensbd.org/2026/12/31/devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care/",
       "card": {
         "headline": "Old, unwell and often without an allowance",

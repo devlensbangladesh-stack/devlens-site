@@ -23,7 +23,8 @@ Every post goes out with the Devlens photo card in the current style set out in 
 - Every card carries a photo (owner's instruction, 13 Dec 2026). A post with no story photo (jobs, funding, research, or a story with `image` null) gets a fallback from the FALLBACK list in `src/lib/social-card.js`: only photos Devlens has already published with a credit, picked by date. To choose one for a post, set `card.image` (a /media/ path already on the site) and `card.credit`. Never add stock photos or photos from elsewhere.
 - Make.com posts the PORTRAIT card (`/social/cards/portrait/<id>.png`, square 1080x1080 since 15 Dec 2026) as a photo post on both Facebook and LinkedIn, with the post text as the caption.
 - No link in Facebook comments (owner's instruction, 20 Dec 2026, replacing the 15 Dec first-comment rule): the Facebook feed keeps the link line in the caption, as LinkedIn does, with the /s/<id>/ share page in place of the story URL. The Make.com Facebook scenario must not post a comment. Never add a link, or anything else, as a comment on Facebook. The landscape card stays the link preview on the /s/<id>/ share page. Do not put other organisations' logos or seals on a card.
-- Hand-made cards for one-off posts follow the same style.
+- Hand-made cards for one-off posts follow the same style. Save the PNG under `public/media/` and set `card.file` to its path: the photo post then uses it as it is (31 Dec 2026).
+- On 1 January 2027 the BBS older people post (ids `2026-12-31-linkedin` and `-facebook`) takes the 12:00 LinkedIn and 13:00 Facebook slots, moved from 31 December: do not add an important-news post that day (4-post limit).
 
 ## The only two places to post
 - Facebook Page "DevLens Bangladesh": https://www.facebook.com/61596271460489
