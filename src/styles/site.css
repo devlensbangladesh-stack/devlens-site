@@ -2049,3 +2049,11 @@ input::placeholder { text-overflow: ellipsis; }
 .lf-links { flex-direction: column; align-items: flex-start; }
 .dash-kpi small { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
 .dash-kpi small a { color: var(--green-dark); font-weight: 700; }
+
+/* People of the Year (owner request, 31 Dec 2026): a portrait beside each person's text; stacked on phones. */
+.prose .poy-person { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 26px; align-items: start; margin: 0 0 30px; }
+.prose .poy-person figure { margin: 5px 0 0; }
+.prose .poy-person img { display: block; width: 100%; height: auto; margin: 0; border-radius: 14px; }
+.prose .poy-person figcaption { margin: 6px 0 0; font-size: 12px; line-height: 1.35; text-align: left; }
+.prose .poy-person p { margin: 0; }
+@media (max-width: 640px) { .prose .poy-person { grid-template-columns: 1fr; gap: 14px; margin-bottom: 36px; } .prose .poy-person figure { max-width: 280px; } }
