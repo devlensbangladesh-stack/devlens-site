@@ -985,6 +985,12 @@
     "bangla": "শুভ বড়দিন",
     "greeting": "Merry Christmas to all our readers"
   },
+  "newYear": {
+    "start": "2027-01-01",
+    "until": "2027-01-01",
+    "bangla": "শুভ নববর্ষ ২০২৭",
+    "greeting": "Happy New Year to all our readers"
+  },
   "yearReview": {
     "start": "2026-12-23",
     "until": "2027-01-15",

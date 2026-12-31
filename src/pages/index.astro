@@ -2,6 +2,7 @@
 import { srcsetFor, SIZES } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
 import Christmas from '../components/Christmas.astro';
+import NewYear from '../components/NewYear.astro';
 import SignupForm from '../components/SignupForm.astro';
 import YearReviewCards from '../components/YearReviewCards.astro';
 import YearReviewProgress from '../components/YearReviewProgress.astro';
@@ -139,6 +140,7 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
         ))}
       </div>
       <Christmas part="snow" />
+      <NewYear part="fireworks" />
       {slides.length > 1 && (
         <div class="lead-nav">
           <div class="wrap">

@@ -1,0 +1,102 @@
+---
+// New Year's Day dressing (owner request, 1 Jan 2027), the companion of Christmas.astro. Runs only between home.json
+// `newYear.start` and `until` (Dhaka dates); the inline script removes it in the reader's browser once the day is over.
+//   part="banner":    greeting strip above the header on every page
+//   part="header":    festoon lights under the header (every page except the homepage)
+//   part="fireworks": lights, fireworks and confetti inside the homepage carousel
+// Class names start with "lead-" so the dark theme generator leaves the colours alone.
+import home from '../data/home.json';
+import { dhakaToday } from '../lib/data.js';
+import { burst } from '../lib/fireworks.js';
+const { part } = Astro.props;
+const x = home.newYear;
+const today = dhakaToday();
+const on = x && today >= x.start && today <= x.until;
+// Fixed pseudo-random spread, so every build gives the same picture.
+const r = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+const C = ['#F2C94C', '#ffffff', '#f42a41', '#3fd394'];
+const bits = Array.from({ length: 48 }, (_, i) => {
+  const t = 9 + r(i, 2) * 8;
+  return `left:${(r(i, 1) * 100).toFixed(1)}%;--w:${(4 + r(i, 3) * 4).toFixed(1)}px;--h:${(7 + r(i, 4) * 6).toFixed(1)}px;--d:${(r(i, 5) * 80 - 40).toFixed(0)}px;--r:${(360 + r(i, 7) * 540).toFixed(0)}deg;background:${C[i % 4]};animation-duration:${t.toFixed(1)}s;animation-delay:-${(r(i, 6) * t).toFixed(1)}s`;
+});
+// [x, y, radius, main colour, second colour, delay, length of one cycle]
+const stripBursts = [[300, 34, 30, C[0], C[1], 0, 6], [392, 52, 21, C[2], C[0], -2.2, 5.4], [470, 28, 25, C[3], C[1], -4, 6.4], [566, 42, 34, C[0], C[2], -1.2, 5.8]];
+const heroBursts = [['71%', '24%', 180, C[0], C[1], 0, 6.5], ['83%', '30%', 250, C[2], C[0], -2.4, 7.2], ['93%', '54%', 190, C[3], C[1], -4.6, 6.8], ['76%', '64%', 150, C[1], C[0], -3.4, 6.2]];
+const guard = `(function(){function c(){var t=new Date(Date.now()+216e5).toISOString().slice(0,10);document.querySelectorAll('[data-ny-until]').forEach(function(e){if(t>e.dataset.nyUntil)e.remove();});}c();setInterval(c,30000);})();`;
+---
+{on && part === 'header' && <div class="lead-ny-head" data-ny-until={x.until} aria-hidden="true"><div class="lead-ny-lights"></div></div>}
+{on && part === 'banner' && (
+  <div class:list={['lead-ny-band', { 'is-home': Astro.url.pathname === '/' }]} role="region" aria-label="New Year greeting" data-ny-until={x.until}>
+    <svg class="lead-ny-sky" viewBox="0 0 640 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+      {stripBursts.map(([cx, cy, rad, a, b, d, t]) => <g transform={`translate(${cx} ${cy}) scale(${rad / 50})`}><g class="lead-ny-burst" style={`animation-delay:${d}s;animation-duration:${t}s`} set:html={burst(a, b)}></g></g>)}
+    </svg>
+    <div class="wrap lead-ny-row">
+      <svg class="lead-ny-star" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49" fill="#f42a41" /><g transform="scale(.86)" set:html={burst('#F2C94C', '#ffffff')}></g></svg>
+      <div class="lead-ny-text">
+        <p class="lead-ny-bn" lang="bn">{x.bangla}</p>
+        <p class="lead-ny-en">{x.greeting}</p>
+      </div>
+      <p class="lead-ny-date"><span>1</span> January</p>
+    </div>
+  </div>
+)}
+{on && part === 'fireworks' && (
+  <div class="lead-ny-scene" data-ny-until={x.until} aria-hidden="true">
+    {heroBursts.map(([l, t, size, a, b, d, s]) => <svg class="lead-ny-fw" viewBox="-50 -50 100 100" style={`left:${l};top:${t};--z:${size}px`}><g class="lead-ny-burst" style={`animation-delay:${d}s;animation-duration:${s}s`} set:html={burst(a, b)}></g></svg>)}
+    <div class="lead-ny-confetti">{bits.map((s) => <i style={s}></i>)}</div>
+    <div class="lead-ny-lights"></div>
+  </div>
+)}
+{on && <script is:inline set:html={guard} />}
+<style is:global>
+  @font-face { font-family: 'Noto Sans Bengali'; src: url('/fonts/noto-sans-bengali-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  .lead-ny-lights { position: absolute; left: 0; right: 0; top: 0; height: 54px; background: url(/media/2027/01/newyear-lights.svg) 0 0 / 240px 54px repeat-x; }
+  .lead-ny-lights::before, .lead-ny-lights::after { content: ''; position: absolute; inset: 0; background: url(/media/2027/01/newyear-glow-a.svg) 0 0 / 240px 54px repeat-x; }
+  .lead-ny-lights::after { background-image: url(/media/2027/01/newyear-glow-b.svg); opacity: .35; }
+  .lead-ny-head { position: relative; z-index: 5; height: 0; pointer-events: none; }
+  .lead-ny-band { position: relative; overflow: hidden; background: #081812 linear-gradient(90deg, #065A38, #081812 75%); color: #fff; border-bottom: 4px solid #F2C94C; }
+  .lead-ny-sky { position: absolute; right: max(130px, calc(50% - 470px)); bottom: 0; height: 100%; width: auto; pointer-events: none; }
+  .lead-ny-row { position: relative; display: flex; align-items: center; gap: 22px; min-height: 94px; }
+  .lead-ny-star { flex: 0 0 auto; width: 66px; height: 66px; }
+  .lead-ny-text { flex: 1 1 auto; min-width: 0; }
+  .lead-ny-bn { margin: 0; font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.3; }
+  .lead-ny-en { margin: 2px 0 0; font-family: Manrope, system-ui, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.45; }
+  .lead-ny-date { margin: 0; flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; font-family: Manrope, system-ui, sans-serif; font-weight: 800; font-size: 14px; line-height: 1.2; letter-spacing: .04em; }
+  .lead-ny-date span { font-size: 30px; line-height: 1; letter-spacing: 0; }
+  .lead-ny-burst { fill: none; }
+  /* Movement on the homepage only, where the carousel's pause button can stop it. Other pages show the fireworks still. */
+  .is-home .lead-ny-burst, .lead-ny-scene .lead-ny-burst { animation: ny-burst 6s ease-out infinite; }
+  @keyframes ny-burst { 0% { transform: scale(.08); opacity: 0; } 8% { opacity: 1; } 45% { transform: scale(1); opacity: 1; } 75%, 100% { transform: scale(1.08); opacity: 0; } }
+  .lead-ny-scene { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  .lead-ny-fw { position: absolute; width: var(--z); height: var(--z); margin: calc(var(--z) / -2) 0 0 calc(var(--z) / -2); overflow: visible; opacity: .9; }
+  /* Confetti stays off the headline: right side on wide screens, top on phones. */
+  .lead-ny-confetti { position: absolute; inset: 0; container-type: size; -webkit-mask-image: linear-gradient(90deg, transparent 46%, #000 68%); mask-image: linear-gradient(90deg, transparent 46%, #000 68%); }
+  .lead-ny-confetti i { position: absolute; top: -16px; width: var(--w); height: var(--h); border-radius: 1px; opacity: .85; animation: ny-fall 12s linear infinite; }
+  @keyframes ny-fall { to { transform: translate3d(var(--d), calc(100cqh + 32px), 0) rotate(var(--r)); } }
+  @keyframes ny-glow { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+  .lead-ny-scene .lead-ny-lights::before { animation: ny-glow 4s ease-in-out infinite; }
+  .lead-ny-scene .lead-ny-lights::after { animation: ny-glow 4s ease-in-out -2s infinite; opacity: 1; }
+  /* The carousel's own pause button stops everything. */
+  body:has(.lead [data-pause][aria-pressed="true"]) :is(.lead-ny-burst, .lead-ny-confetti i) { animation-play-state: paused; }
+  body:has(.lead [data-pause][aria-pressed="true"]) .lead-ny-lights::before, body:has(.lead [data-pause][aria-pressed="true"]) .lead-ny-lights::after { animation-play-state: paused; }
+  @media (min-width: 901px) and (max-width: 1200px) { .lead-ny-fw { --z: 130px !important; } .lead-ny-fw:nth-child(1), .lead-ny-fw:nth-child(4) { display: none; } }
+  @media (max-width: 900px) {
+    .lead-ny-row { gap: 14px; min-height: 76px; }
+    .lead-ny-star { width: 48px; height: 48px; }
+    .lead-ny-bn { font-size: 22px; }
+    .lead-ny-en { font-size: 14.5px; }
+    .lead-ny-date { display: none; }
+    .lead-ny-sky { right: -10px; height: 70%; bottom: auto; top: 0; opacity: .5; -webkit-mask-image: linear-gradient(90deg, transparent 55%, #000 80%); mask-image: linear-gradient(90deg, transparent 55%, #000 80%); }
+    .lead-ny-fw { top: 15% !important; --z: 84px !important; }
+    .lead-ny-fw:nth-child(1) { left: 20% !important; }
+    .lead-ny-fw:nth-child(4) { left: 50% !important; }
+    .lead-ny-fw:nth-child(3) { display: none; }
+    .lead-ny-confetti { -webkit-mask-image: linear-gradient(180deg, #000 15%, transparent 38%); mask-image: linear-gradient(180deg, #000 15%, transparent 38%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lead-ny-confetti, .lead-ny-fw { display: none; }
+    .lead-ny-burst { animation: none !important; }
+    .lead-ny-lights::before, .lead-ny-lights::after { animation: none !important; }
+  }
+  @media print { .lead-ny-head, .lead-ny-band, .lead-ny-scene { display: none; } }
+</style>
