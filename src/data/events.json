@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -1426,6 +1426,19 @@
       "url": "https://www.thedailystar.net/news/bangladesh/news/powerful-backing-protects-traffickers-4372156",
       "source": "The Daily Star",
       "coverage": "brac-anti-trafficking-law-2026-three-rules-january-february-home-ministry"
+    },
+    {
+      "id": "stipend-data-entry-deadline-january-2027",
+      "start": "2027-01-15",
+      "end": "2027-01-17",
+      "kind": "Deadline",
+      "place": "Online (HSP-MIS)",
+      "title": "Stipend data entry closes for students who missed the December deadline",
+      "organiser": "Prime Minister’s Education Assistance Trust",
+      "summary": "Schools, colleges and madrasas should enter and send data by 15 January; the system shuts at 10pm on 17 January. NGOs can help schools find girls who have never had a stipend.",
+      "url": "https://www.dhakapost.com/national/509564",
+      "source": "Dhaka Post",
+      "coverage": "stipend-data-entry-reopens-1-17-january-2027-missed-students-education-assistance-trust"
     }
   ]
 }

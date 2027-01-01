@@ -1,16 +1,22 @@
 {
   "lead": {
-    "slug": "stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust",
-    "label": "Education · Social protection",
-    "headline": "Tk 1,149 crore in stipends begins",
-    "summary": "About 62.75 lakh students from Class 6 to degree level are paid first, 63% of them girls. Around 40 lakh more wait until early 2027."
+    "slug": "foreign-aid-july-november-fy27-disbursement-1-35-billion-debt-repayment-2-02-billion",
+    "label": "Aid financing · Foreign debt",
+    "headline": "Bangladesh repays $150 for every $100 of foreign aid it receives",
+    "summary": "Aid paid out fell 32% to $1.35 billion in five months, while debt repayments reached $2.02 billion. New pledges rose 49%."
   },
   "alsoToday": {
-    "slug": "devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care",
-    "label": "Research Summary · Older people",
-    "headline": "Old, unwell and often without an allowance",
-    "summary": "A BBS survey of 22,165 people over 60 finds 79% have an illness and 56% show signs of depression. Three in four of those in their sixties get no state allowance.",
+    "slug": "devlens-research-summary-ask-human-rights-2026-full-year-rape-killings-boys-jail-deaths",
+    "label": "Research Summary · Human rights",
+    "headline": "Fewer reported rapes, more killings",
+    "summary": "Ain o Salish Kendra’s full-year count: 638 rapes, down 15%, but 52 victims killed, up from 36. Reported rapes of boys almost doubled, and jail deaths rose.",
     "plus": [
+      "unhcr-820-dead-missing-sea-2026-rohingya-krabi-thailand-protection-interviews-january",
+      "stipend-data-entry-reopens-1-17-january-2027-missed-students-education-assistance-trust",
+      "bangladesh-bank-reviews-farm-loans-through-ngos-high-interest-policy-rate-9-percent",
+      "shitalakshya-river-oxygen-1-55-mg-warpo-nongor-trust-water-tests-dhaka-supply",
+      "stipends-62-74-lakh-students-tk-1149-crore-first-phase-education-assistance-trust",
+      "devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care",
       "unhcr-november-2026-teknaf-camps-water-12-litres-biometric-registration-january-fires",
       "unfpa-midwives-7996-posts-2557-filled-4000-maternal-deaths-bangladesh",
       "pprc-cigarette-tax-proposal-fy2027-28-tk-100-minimum-pack-tk-11573-crore-revenue",
@@ -401,11 +407,27 @@
     "published": "2026-12-21"
   },
   "pills": {
-    "fundingOpen": 12,
+    "fundingOpen": 13,
     "newReports": 60,
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Aid and debt",
+      "value": "$1.35 billion",
+      "label": "Foreign loans and grants paid out in July to November. Bangladesh repaid $2.02 billion on old loans over the same months.",
+      "source": "ERD, via The Business Standard, Dec 2026",
+      "url": "https://www.tbsnews.net/economy/bangladesh-repays-150-every-100-foreign-loan-disbursements-july-november-1648181",
+      "story": "foreign-aid-july-november-fy27-disbursement-1-35-billion-debt-repayment-2-02-billion",
+      "compare": {
+        "beforeLabel": "A year earlier",
+        "before": 1.99,
+        "beforeText": "$1.99bn",
+        "nowLabel": "Now",
+        "now": 1.35,
+        "nowText": "$1.35bn"
+      }
+    },
     {
       "topic": "Education · Stipends",
       "value": "62.75 lakh",
@@ -764,6 +786,12 @@
       "funder": "RHD (World Bank)",
       "deadline": "2027-01-27",
       "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487311"
+    },
+    {
+      "title": "TMED special grants for technical and madrasa institutions, staff and students",
+      "funder": "Technical and Madrasah Education Division",
+      "deadline": "2027-01-31",
+      "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-tmed/2026/11/7e0f0039-20c3-4d0f-90f3-489b98e06d7f.pdf"
     },
     {
       "title": "Japan GGHSP grants for community projects",

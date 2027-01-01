@@ -24,7 +24,7 @@
       {"value": "7.97%", "label": "inflation, down from 8.27% in October", "when": "Nov 2026", "url": "https://bdnews24.com/economy/23dyjiun0w"},
       {"value": "3.5%", "label": "GDP growth forecast for FY27, cut from 4.0% in September", "when": "ADB, Dec 2026", "url": "https://www.adb.org/sites/default/files/2026-12/ado-dec-2026-ppt-slides.pdf"},
       {"value": "33.2%", "label": "of bank loans are non-performing (30.6% in December 2025)", "when": "June 2026", "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099124110052619383"},
-      {"value": "US$894m", "label": "foreign aid disbursed, down 47.4% on a year earlier", "when": "July to Oct 2026", "url": "https://www.thedailystar.net/business/economy/news/foreign-aid-commitments-double-disbursements-fall-47-4337971"}
+      {"value": "US$1.35bn", "label": "foreign aid disbursed, down 32% on a year earlier", "when": "July to Nov 2026", "url": "https://www.tbsnews.net/economy/bangladesh-repays-150-every-100-foreign-loan-disbursements-july-november-1648181"}
     ],
     "views": [
       {"label": "Prices and wages", "title": "Price rises and wage growth, November 2026, % on a year earlier", "kind": "hbar", "labels": ["All prices", "Food", "Non-food", "Wages"], "series": [{"name": "% on a year earlier", "values": [7.97, 6.44, 9.26, 7.71]}], "suffix": "%"},
