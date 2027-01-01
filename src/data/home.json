@@ -408,7 +408,7 @@
     "published": "2027-01-01"
   },
   "pills": {
-    "fundingOpen": 13,
+    "fundingOpen": 21,
     "newReports": 60,
     "keyNumbers": 70
   },
@@ -735,6 +735,18 @@
   ],
   "funding": [
     {
+      "title": "BRAC consultancy: Rain for Life project assessment",
+      "funder": "BRAC",
+      "deadline": "2027-01-04",
+      "url": "https://tender.brac.net/#RFP-3593"
+    },
+    {
+      "title": "BRAC RFQ: content creator, audio-visual campaign",
+      "funder": "BRAC",
+      "deadline": "2027-01-04",
+      "url": "https://tender.brac.net/#RFQ-3707"
+    },
+    {
       "title": "ILO evaluators: migrant worker reintegration project",
       "funder": "ILO",
       "deadline": "2027-01-05",
@@ -747,6 +759,24 @@
       "url": "https://www.britishasiantrust.org/latest-updates/news-events/call-for-proposals-zakat-fund-support-for-bangladesh/"
     },
     {
+      "title": "BRAC consultancy: Career Hub evaluation",
+      "funder": "BRAC",
+      "deadline": "2027-01-05",
+      "url": "https://tender.brac.net/#RFP-3604"
+    },
+    {
+      "title": "BRAC consultancy: women in films and dramas study",
+      "funder": "BRAC",
+      "deadline": "2027-01-05",
+      "url": "https://tender.brac.net/#RFP-3595"
+    },
+    {
+      "title": "BRAC RFQ: TV documentaries on migrant workers",
+      "funder": "BRAC",
+      "deadline": "2027-01-05",
+      "url": "https://tender.brac.net/#RFQ-3719"
+    },
+    {
       "title": "UNICEF RFP: adolescent mental health campaign",
       "funder": "UNICEF Bangladesh",
       "deadline": "2027-01-06",
@@ -757,6 +787,24 @@
       "funder": "UNCDF Bangladesh",
       "deadline": "2027-01-06",
       "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52735"
+    },
+    {
+      "title": "BRAC consultancy: grassroots civil society module",
+      "funder": "BRAC",
+      "deadline": "2027-01-06",
+      "url": "https://tender.brac.net/#RFP-3616"
+    },
+    {
+      "title": "BRAC RFP: Rohingya economic participation modelling",
+      "funder": "BRAC",
+      "deadline": "2027-01-06",
+      "url": "https://tender.brac.net/#RFP-3539"
+    },
+    {
+      "title": "BRAC consultancy: content, engagement and outreach",
+      "funder": "BRAC",
+      "deadline": "2027-01-07",
+      "url": "https://tender.brac.net/#RFP-3630"
     },
     {
       "title": "IKI Small Grants 8th call: nature-based solutions",

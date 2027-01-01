@@ -49,6 +49,7 @@ The routine is also started by GitHub pull-request webhooks (a `<github-trigger-
     - UNGM notices for Bangladesh (UNICEF and other UN agencies): https://www.ungm.org/Public/Notice
     - UN Partner Portal calls for expression of interest, Bangladesh (UNHCR, UNICEF, WFP, UNFPA): https://www.unpartnerportal.org
     - UN Women Bangladesh calls for proposals: https://asiapacific.unwomen.org/en/programme-implementation
+    - BRAC e-Tender portal (owner request, 1 Jan 2027): https://tender.brac.net (Featured Tenders; WebFetch reads the list). List only consultancies, studies, evaluations, training, media, communications and event work for the development sector; skip supplies, construction, vehicles, furniture and IT hardware. Full notices need a supplier login, so state only what the public list shows. Link each as https://tender.brac.net/#RFP-NNNN (a unique link per notice keeps the homepage list correct), use the portal's deadline and remove it once past.
   - Mondays (calls come a few times a year; also check on any run where a news story mentions a new call from one of them):
     - Embassy of Japan, GGHSP: https://www.bd.emb-japan.go.jp/itpr_ja/11_000001_00181.html and What's New https://www.bd.emb-japan.go.jp/itpr_en/ (new manual each December; advised submission date 31 March each year; accepted all year).
     - German Embassy Dhaka, Small-Scale Projects: https://dhaka.diplo.de (yearly call; the 2026 call closed 31 March).
