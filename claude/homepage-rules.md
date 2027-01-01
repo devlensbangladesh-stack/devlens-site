@@ -115,7 +115,7 @@ The site already outputs titles, descriptions, social cards, structured data (Ne
 - Every story published on the site must have a photo. Never leave `"image": null`. If the first search fails, search again with broader terms (the place, the institution's building, the sector) and use a free-licence file photo with a "File photo" credit.
 
 ## Always
-- Keep the Beta label (in `src/layouts/Base.astro`). Do not remove it.
+- The Beta label was removed from the header and footer on 1 January 2027 (owner request). Do not add it back.
 - The site date comes from the build. Push at least once a day so it stays current.
 - After editing, check the built `dist/index.html` shows the new lead.
 
