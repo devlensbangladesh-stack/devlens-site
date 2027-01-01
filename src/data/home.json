@@ -1,16 +1,17 @@
 {
   "lead": {
+    "slug": "bangladesh-2027-outlook-family-card-cash-aid-donors-cut-back-ngos",
+    "label": "Devlens Special · 2027 outlook",
+    "headline": "Bangladesh widens cash aid to poor families as donors cut back",
+    "summary": "Payments to 500,000 more families are due to begin on Saturday as poverty rises, donors cut back and NGOs face a leaner year."
+  },
+  "alsoToday": {
     "slug": "foreign-aid-july-november-fy27-disbursement-1-35-billion-debt-repayment-2-02-billion",
     "label": "Aid financing · Foreign debt",
     "headline": "Bangladesh repays $150 for every $100 of foreign aid it receives",
-    "summary": "Aid paid out fell 32% to $1.35 billion in five months, while debt repayments reached $2.02 billion. New pledges rose 49%."
-  },
-  "alsoToday": {
-    "slug": "devlens-research-summary-ask-human-rights-2026-full-year-rape-killings-boys-jail-deaths",
-    "label": "Research Summary · Human rights",
-    "headline": "Fewer reported rapes, more killings",
-    "summary": "Ain o Salish Kendra’s full-year count: 638 rapes, down 15%, but 52 victims killed, up from 36. Reported rapes of boys almost doubled, and jail deaths rose.",
+    "summary": "Aid paid out fell 32% to $1.35 billion in five months, while debt repayments reached $2.02 billion. New pledges rose 49%.",
     "plus": [
+      "devlens-research-summary-ask-human-rights-2026-full-year-rape-killings-boys-jail-deaths",
       "unhcr-820-dead-missing-sea-2026-rohingya-krabi-thailand-protection-interviews-january",
       "stipend-data-entry-reopens-1-17-january-2027-missed-students-education-assistance-trust",
       "bangladesh-bank-reviews-farm-loans-through-ngos-high-interest-policy-rate-9-percent",
@@ -400,11 +401,11 @@
     ]
   },
   "special": {
-    "slug": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
-    "label": "Special report · 2026 in review",
-    "headline": "Less aid, more need: Bangladesh's development sector in 2026",
-    "summary": "Poverty rose to an estimated 22.5%, aid commitments fell 37% and measles killed 1,468. The money that remained went to fewer, larger channels. The year in data, and what to watch in 2027.",
-    "published": "2026-12-21"
+    "slug": "bangladesh-2027-outlook-family-card-cash-aid-donors-cut-back-ngos",
+    "label": "Special report · 2027 outlook",
+    "headline": "Bangladesh widens cash aid to poor families as donors cut back",
+    "summary": "Payments to 500,000 more families are due to begin on Saturday as poverty rises, donors cut back and NGOs face a leaner year.",
+    "published": "2027-01-01"
   },
   "pills": {
     "fundingOpen": 13,
@@ -801,6 +802,13 @@
     }
   ],
   "pinnedSpecials": [
+    {
+      "slug": "bangladesh-development-sector-2026-year-in-review-aid-poverty-ngos",
+      "label": "Special report · 2026 in review",
+      "headline": "Less aid, more need: Bangladesh's development sector in 2026",
+      "summary": "Poverty rose to an estimated 22.5%, aid commitments fell 37% and measles killed 1,468. The money that remained went to fewer, larger channels. The year in data, and what to watch in 2027.",
+      "published": "2026-12-21"
+    },
     {
       "slug": "bangladesh-ldc-extension-three-more-years-reforms",
       "label": "Special report · LDC graduation",
