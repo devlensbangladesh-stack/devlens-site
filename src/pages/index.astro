@@ -2,6 +2,7 @@
 import { srcsetFor, SIZES } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
 import Christmas from '../components/Christmas.astro';
+import Announcement from '../components/Announcement.astro';
 import NewYear from '../components/NewYear.astro';
 import SignupForm from '../components/SignupForm.astro';
 import YearReviewCards from '../components/YearReviewCards.astro';
@@ -159,6 +160,8 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
       )}
     </section>
   )}
+
+  <Announcement />
 
   {yrTop && (
     <section id="year-in-review" class="yr" aria-labelledby="yr-h">

@@ -1,0 +1,45 @@
+---
+// Homepage announcement (owner request, 1 Jan 2027). Text and dates come from home.json `announcement`;
+// it shows between `start` and `until` (Dhaka dates) and the inline script removes it once the period is over.
+import home from '../data/home.json';
+import { dhakaToday } from '../lib/data.js';
+const x = home.announcement;
+const today = dhakaToday();
+const on = x && today >= x.start && today <= x.until;
+const guard = `(function(){var e=document.querySelector('[data-ann-until]');if(e&&new Date(Date.now()+216e5).toISOString().slice(0,10)>e.dataset.annUntil)e.remove();})();`;
+---
+{on && (
+  <section class="ann" aria-labelledby="ann-h" data-ann-until={x.until}>
+    <div class="wrap ann-in">
+      <div class="ann-main">
+        <p class="ann-label">{x.label}</p>
+        <h2 id="ann-h">{x.title}</h2>
+        <p>{x.text}</p>
+      </div>
+      <div class="ann-ask">
+        <h3>{x.askTitle}</h3>
+        <p>{x.ask}</p>
+        <a class="btn btn-green" href="/submit/">{x.button}</a>
+        <p class="ann-mail">Or email <a href="mailto:submit@devlensbd.org">submit@devlensbd.org</a></p>
+      </div>
+    </div>
+  </section>
+)}
+{on && <script is:inline set:html={guard} />}
+<style>
+  .ann { background: var(--sand); border-bottom: 1px solid var(--line); }
+  .ann-in { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; padding-top: 44px; padding-bottom: 44px; }
+  .ann-label { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--green-dark); }
+  .ann h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; margin: 0 0 14px; }
+  .ann h3 { font-size: 21px; font-weight: 800; margin: 0 0 10px; }
+  .ann p { margin: 0; color: var(--ink-2); }
+  .ann p.ann-label { color: var(--green-dark); margin-bottom: 10px; }
+  .ann-main p { max-width: 62ch; }
+  .ann-ask { border-left: 4px solid var(--green); padding-left: 28px; }
+  .ann-ask .btn { margin: 18px 0 12px; }
+  .ann-mail { font-size: 15px; }
+  @media (max-width: 900px) {
+    .ann-in { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; padding-bottom: 32px; }
+    .ann-ask { padding-left: 20px; }
+  }
+</style>

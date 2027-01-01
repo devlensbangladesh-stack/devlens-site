@@ -134,3 +134,6 @@ The site already outputs titles, descriptions, social cards, structured data (Ne
 ## No repeats of the lead in the campaign spotlight (6 Dec 2026)
 - The page code handles this automatically: on the homepage, if the spotlight `today` item or `strip` points to the lead story, the orange bar links to the campaign section instead, "Today in the campaign" shows the newest other campaign story, and the coverage list leaves the lead out.
 - Better still, the daily run should give `spotlight.today` and `spotlight.strip` a different campaign item from the homepage lead when one exists.
+
+## Announcement (`announcement`, owner request, 1 Jan 2027)
+- A plain notice under the lead carousel (`src/components/Announcement.astro`): Devlens is fully live, thanks to readers, call for submissions. Runs 1 to 10 January 2027 and then removes itself. Scheduled runs leave it alone.
