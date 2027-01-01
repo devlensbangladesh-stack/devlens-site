@@ -2,80 +2,6 @@
   "about": "Queue of Devlens social posts. The daily social run adds, per platform per day, a weekly-rhythm post, the homepage lead story and, when there is one, an important-news post (see claude/devlens-social.md). Make.com reads /social/linkedin.xml and /social/facebook.xml and publishes each new item to the Devlens pages. Never edit or reuse an id once published.",
   "posts": [
     {
-      "id": "2026-12-10-lead-linkedin",
-      "date": "2026-12-10",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/2026/12/10/who-report-unsafe-water-sanitation-22400-deaths-bangladesh-2023/",
-      "card": {
-        "headline": "Unsafe WASH killed 22,400 in Bangladesh",
-        "highlight": "Unsafe WASH",
-        "summary": "WHO ranks Bangladesh eighth for deaths from unsafe water, sanitation and hygiene in 2023, though the toll has fallen 60% since 2000."
-      },
-      "text": "Unsafe water, sanitation and hygiene killed an estimated 22,400 people in Bangladesh in 2023, the eighth-highest toll of any country, according to new WHO estimates.\nThe toll has fallen 60% since 2000, but MICS 2025 data show only 39.3% of people use safely managed drinking water, though 98.6% use a basic source.\nFor WASH programmes, the work is shifting from tube wells and latrines to water quality, safe storage and faecal sludge management.\nhttps://devlensbd.org/2026/12/10/who-report-unsafe-water-sanitation-22400-deaths-bangladesh-2023/\n#Bangladesh #PublicHealth #Development"
-    },
-    {
-      "id": "2026-12-10-lead-facebook",
-      "date": "2026-12-10",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/2026/12/10/who-report-unsafe-water-sanitation-22400-deaths-bangladesh-2023/",
-      "card": {
-        "headline": "Unsafe WASH killed 22,400 in Bangladesh",
-        "highlight": "Unsafe WASH",
-        "summary": "WHO ranks Bangladesh eighth for deaths from unsafe water, sanitation and hygiene in 2023, though the toll has fallen 60% since 2000."
-      },
-      "text": "Unsafe water, sanitation and hygiene killed an estimated 22,400 people in Bangladesh in 2023, WHO says.\nDeaths have fallen 60% since 2000, but only 39.3% of people drink safely managed water.\nhttps://devlensbd.org/2026/12/10/who-report-unsafe-water-sanitation-22400-deaths-bangladesh-2023/\n#PublicHealth"
-    },
-    {
-      "id": "2026-12-11-lead-linkedin",
-      "date": "2026-12-11",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/2026/12/11/bangladesh-ldc-extension-three-more-years-reforms/",
-      "card": {
-        "headline": "LDC exit moved to 2029. What has changed?",
-        "highlight": "LDC exit",
-        "label": "DEVLENS SPECIAL",
-        "summary": "Six weeks on, bad loans are up to 33.8% and only two of a targeted eight to ten trade deals are done."
-      },
-      "text": "Bangladesh was due to leave the least developed country group on 24 November. The UN moved the date to 2029, on condition that it fixes four weaknesses.\nSix weeks on, bad loans have risen to 33.8% of all bank loans, NBR tax revenue is about 6.8% of GDP, and two of a targeted eight to ten trade deals are done.\nFor NGOs and donors, weak revenue and costlier borrowing leave less room in the budget for health, education and social protection, just as donor money falls.\nhttps://devlensbd.org/2026/12/11/bangladesh-ldc-extension-three-more-years-reforms/\n#Bangladesh #Development #NGO"
-    },
-    {
-      "id": "2026-12-11-lead-facebook",
-      "date": "2026-12-11",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/2026/12/11/bangladesh-ldc-extension-three-more-years-reforms/",
-      "card": {
-        "headline": "LDC exit moved to 2029. What has changed?",
-        "highlight": "LDC exit",
-        "label": "DEVLENS SPECIAL",
-        "summary": "Six weeks on, bad loans are up to 33.8% and only two of a targeted eight to ten trade deals are done."
-      },
-      "text": "The UN gave Bangladesh until 2029 to leave the least developed country group, on condition that it fixes its weaknesses.\nSix weeks on, bad loans and revenue look worse, and only two of eight to ten planned trade deals are done.\nhttps://devlensbd.org/2026/12/11/bangladesh-ldc-extension-three-more-years-reforms/\n#Bangladesh"
-    },
-    {
-      "id": "2026-12-11-news-linkedin",
-      "date": "2026-12-11",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/2026/12/11/family-planning-campaign-fertility-rate-2-4-december-13/",
-      "card": {
-        "headline": "Fertility rises to 2.4 as drive begins",
-        "highlight": "Fertility",
-        "summary": "A year-long family planning campaign starts on 13 December, as contraceptive use falls to 58.2%."
-      },
-      "text": "The government will start a year-long family planning campaign on 13 December, after the fertility rate rose to 2.4 children per woman from 2.3.\nMICS 2025 found contraceptive use among married women fell from 62.7% to 58.2%, and fertility ranges from 3.5 children per woman in Bhola to 1.5 in Bagerhat.\nFor NGOs in family planning and adolescent health, the drive is a chance to press for steady contraceptive stocks at union level and for vacant field posts to be filled.\nhttps://devlensbd.org/2026/12/11/family-planning-campaign-fertility-rate-2-4-december-13/\n#Bangladesh #PublicHealth #NGO"
-    },
-    {
-      "id": "2026-12-11-news-facebook",
-      "date": "2026-12-11",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/2026/12/11/family-planning-campaign-fertility-rate-2-4-december-13/",
-      "card": {
-        "headline": "Fertility rises to 2.4 as drive begins",
-        "highlight": "Fertility",
-        "summary": "A year-long family planning campaign starts on 13 December, as contraceptive use falls to 58.2%."
-      },
-      "text": "A year-long family planning campaign starts on 13 December, after the fertility rate rose to 2.4 children per woman.\nContraceptive use among married women has fallen from 62.7% to 58.2%, MICS 2025 found.\nhttps://devlensbd.org/2026/12/11/family-planning-campaign-fertility-rate-2-4-december-13/\n#PublicHealth"
-    },
-    {
       "id": "2026-12-11-linkedin",
       "date": "2026-12-11",
       "platform": "linkedin",
@@ -1716,6 +1642,86 @@
         "summary": "A BBS survey of 22,165 people over 60 finds **79% have an illness** and **56% show signs of depression**. Three in four in their sixties get no allowance."
       },
       "text": "A BBS survey of 22,165 people over 60 finds that 79% have at least one illness and 56% show signs of depression.\n\nThree in four people in their sixties get no state allowance.\n\nRead more: https://devlensbd.org/2026/12/31/devlens-research-summary-bbs-elderly-population-survey-2025-allowance-depression-care/\n\n#Bangladesh"
+    },
+    {
+      "id": "2027-01-01-lead-linkedin",
+      "date": "2027-01-01",
+      "platform": "linkedin",
+      "time": "09:00",
+      "url": "https://devlensbd.org/2027/01/01/foreign-aid-july-november-fy27-disbursement-1-35-billion-debt-repayment-2-02-billion/",
+      "card": {
+        "headline": "$150 repaid for every $100 of aid",
+        "highlight": "$150",
+        "label": "LEAD STORY",
+        "summary": "Aid paid out fell **32% to $1.35 billion** in July to November, while debt repayments reached **$2.02 billion**."
+      },
+      "text": "Bangladesh received $1.35 billion in foreign loans and grants from July to November, 32% less than a year earlier, ERD data show. Debt repayments over the same five months reached $2.02 billion.\n\nThat is about $150 going out for every $100 coming in.\n\nGrants were only $118 million, less than 9% of the aid received. Slow payments also hit partners of government projects in health, water and education.\n\nRead more: https://devlensbd.org/2027/01/01/foreign-aid-july-november-fy27-disbursement-1-35-billion-debt-repayment-2-02-billion/\n\n#Bangladesh #Development #NGO"
+    },
+    {
+      "id": "2027-01-01-lead-facebook",
+      "date": "2027-01-01",
+      "platform": "facebook",
+      "time": "09:00",
+      "url": "https://devlensbd.org/2027/01/01/foreign-aid-july-november-fy27-disbursement-1-35-billion-debt-repayment-2-02-billion/",
+      "card": {
+        "headline": "$150 repaid for every $100 of aid",
+        "highlight": "$150",
+        "label": "LEAD STORY",
+        "summary": "Aid paid out fell **32% to $1.35 billion** in July to November, while debt repayments reached **$2.02 billion**."
+      },
+      "text": "Bangladesh paid $2.02 billion on old foreign loans from July to November, but received only $1.35 billion in aid, ERD data show.\n\nThat is about $150 going out for every $100 coming in. Grants were just $118 million.\n\nRead more: https://devlensbd.org/2027/01/01/foreign-aid-july-november-fy27-disbursement-1-35-billion-debt-repayment-2-02-billion/\n\n#Bangladesh"
+    },
+    {
+      "id": "2027-01-01-linkedin",
+      "date": "2027-01-01",
+      "platform": "linkedin",
+      "time": "15:00",
+      "url": "https://devlensbd.org/jobs/#closing-soon",
+      "card": {
+        "headline": "70 jobs close within 7 days",
+        "highlight": "70",
+        "label": "JOBS"
+      },
+      "text": "💼 70 NGO, INGO and UN jobs in Bangladesh close on or before 8 January.\n\nMSF: Country Representative Advisor, Dhaka. Closes 2 Jan\nUNICEF: Education Officer (Gender), NO-2, Cox's Bazar. Closes 3 Jan\nWFP: Programme Assistant (Vulnerability Analysis and Mapping), Cox's Bazar. Closes 3 Jan\nActionAid Bangladesh: seven Inspirator roles, from humanitarian response to climate justice. Closes 5 Jan\nIRC: Senior MEAL Manager, Cox's Bazar. Closes 7 Jan\n\nAll roles closing soon: https://devlensbd.org/jobs/#closing-soon\n\n#Bangladesh #NGO #Jobs"
+    },
+    {
+      "id": "2027-01-01-facebook",
+      "date": "2027-01-01",
+      "platform": "facebook",
+      "time": "17:00",
+      "url": "https://devlensbd.org/jobs/#closing-soon",
+      "card": {
+        "headline": "70 jobs close within 7 days",
+        "highlight": "70",
+        "label": "JOBS"
+      },
+      "text": "💼 NGO jobs closing this week in Bangladesh:\n\nMSF: Country Representative Advisor, Dhaka. Closes 2 Jan\nUNICEF: Education Officer (Gender), Cox's Bazar. Closes 3 Jan\nActionAid Bangladesh: seven Inspirator roles. Closes 5 Jan\nIRC: Senior MEAL Manager, Cox's Bazar. Closes 7 Jan\n\nSee all: https://devlensbd.org/jobs/#closing-soon\nNever pay to apply for any job.\n\n#NGOJobs #Bangladesh"
+    },
+    {
+      "id": "2027-01-01-funding-linkedin",
+      "date": "2027-01-01",
+      "platform": "linkedin",
+      "time": "18:00",
+      "url": "https://devlensbd.org/funding/",
+      "card": {
+        "headline": "13 open funding calls for Bangladesh",
+        "highlight": "13",
+        "label": "FUNDING"
+      },
+      "text": "💰 13 open funding calls and consultancies for organisations working in Bangladesh, each linked to the funder's own notice.\n\nBritish Asian Trust: Zakat Fund grant of GBP 26,400 for a local NGO registered with the NGO Affairs Bureau, for livelihoods, wellbeing or education. Closes 5 Jan\nIKI Small Grants: EUR 60,000 to 200,000 for local not-for-profits working on nature-based solutions for climate and biodiversity. Closes 8 Jan\nBangladesh Food Safety Authority: applied food safety research grants of up to Tk 15 lakh. Closes 15 Jan\nTechnical and Madrasah Education Division: special grants for technical and madrasa institutions, teachers, staff and students, applied for online. Closes 31 Jan\n\nAll calls and deadlines: https://devlensbd.org/funding/\n\n#Bangladesh #NGO #Funding"
+    },
+    {
+      "id": "2027-01-01-funding-facebook",
+      "date": "2027-01-01",
+      "platform": "facebook",
+      "time": "21:00",
+      "url": "https://devlensbd.org/funding/",
+      "card": {
+        "headline": "13 open funding calls for Bangladesh",
+        "highlight": "13",
+        "label": "FUNDING"
+      },
+      "text": "💰 Funding calls open now in Bangladesh:\n\nBritish Asian Trust: Zakat Fund grant for local NGOs. Closes 5 Jan\nIKI Small Grants: nature-based solutions grants for local not-for-profits. Closes 8 Jan\nBangladesh Food Safety Authority: research grants of up to Tk 15 lakh. Closes 15 Jan\nTMED: special grants for technical and madrasa institutions. Closes 31 Jan\n\nSee all 13 calls: https://devlensbd.org/funding/\n\n#Funding #Bangladesh"
     }
   ]
 }
