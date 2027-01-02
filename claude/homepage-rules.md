@@ -146,6 +146,7 @@ The site already outputs titles, descriptions, social cards, structured data (Ne
 - Why: in the 28 days to 1 January 2027, over half of visits from Bangladesh started on a jobs page, mostly on phones (Cloudflare Web Analytics).
 
 ## Question of the week (owner approved, 2 Jan 2027)
+- **Taken off the homepage at the owner's request, 2 Jan 2027** (removed from `index.astro`, voting closed by setting `until` to 1 January 2027). Scheduled runs do not put it back or publish results. The notes below apply only if the owner asks for it again.
 - `src/components/WeeklyPoll.astro` on the homepage reads `src/data/poll.json`: `id`, `question`, `options` (3 or 4), `until` (the Saturday voting closes) and `results` (the Sunday results come out). It hides after `until`.
 - Votes go to `functions/api/poll.js` and the Cloudflare D1 database `devlens-poll` (binding `POLL_DB`, table `votes`: poll, option, day). Nothing personal is stored. Count with: `SELECT option, COUNT(*) FROM votes WHERE poll = '<id>' GROUP BY option`.
 - Never change `options` or reuse an `id` while a poll is open. Results are hidden during voting.
