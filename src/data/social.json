@@ -2,58 +2,6 @@
   "about": "Queue of Devlens social posts. The daily social run adds, per platform per day, a weekly-rhythm post, the homepage lead story and, when there is one, an important-news post (see claude/devlens-social.md). Make.com reads /social/linkedin.xml and /social/facebook.xml and publishes each new item to the Devlens pages. Never edit or reuse an id once published.",
   "posts": [
     {
-      "id": "2026-12-11-linkedin",
-      "date": "2026-12-11",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/jobs/#closing-soon",
-      "text": "💼 47 NGO, INGO and UN jobs in Bangladesh close within the next 7 days, each checked against the employer's own advert.\n\nSave the Children: Coordinator, MEAL, Cox's Bazar. Closes 13 Dec\nSave the Children: Senior Officer, Education, Dhaka. Closes 13 Dec\nHeifer International: Program Officer, Jashore. Closes 13 Dec\nBRAC: Manager, IT Governance and Cyber Security, Dhaka. Closes 13 Dec\nBRAC: Lead, Narrative Insights Unit, Dhaka. Closes 13 Dec\n\nAll roles closing soon: https://devlensbd.org/jobs/#closing-soon\n\n#Bangladesh #NGO #Jobs"
-    },
-    {
-      "id": "2026-12-11-facebook",
-      "date": "2026-12-11",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/jobs/#closing-soon",
-      "text": "💼 NGO jobs closing this week in Bangladesh:\n\nSave the Children: Coordinator, MEAL, Cox's Bazar. Closes 13 Dec\nSave the Children: Senior Officer, Education, Dhaka. Closes 13 Dec\nHeifer International: Program Officer, Jashore. Closes 13 Dec\nBRAC: Manager, IT Governance and Cyber Security, Dhaka. Closes 13 Dec\n\nSee all: https://devlensbd.org/jobs/#closing-soon\nNever pay to apply for any job.\n\n#NGOJobs #Bangladesh"
-    },
-    {
-      "id": "2026-12-11-funding-linkedin",
-      "date": "2026-12-11",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/funding/",
-      "text": "💰 Open funding calls and consultancies for organisations working in Bangladesh, each linked to the funder's own notice.\n\nActionAid Bangladesh: GRIP small grants for CSOs and CBOs. Closes 12 Dec\nADB: Community Resilience Partnership call for solutions. Closes 15 Dec\nUNDP: firm for the CoRLIA project final evaluation. Closes 17 Dec\nUNDP: firm for the SURGE programme feasibility study. Closes 20 Dec\nLGED: communication consultancy, B-STRONG disaster preparedness. Closes 30 Dec\n\nAll calls by sector and deadline: https://devlensbd.org/funding/\n\n#Bangladesh #NGO #Funding"
-    },
-    {
-      "id": "2026-12-11-funding-facebook",
-      "date": "2026-12-11",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/funding/",
-      "text": "💰 Funding calls open now in Bangladesh:\n\nActionAid Bangladesh: GRIP small grants for CSOs and CBOs. Closes 12 Dec\nADB: Community Resilience Partnership call for solutions. Closes 15 Dec\nUNDP: firm for the CoRLIA project final evaluation. Closes 17 Dec\nUNDP: firm for the SURGE programme feasibility study. Closes 20 Dec\n\nSee all calls: https://devlensbd.org/funding/\n\n#Funding #Bangladesh"
-    },
-    {
-      "id": "2026-12-12-linkedin",
-      "date": "2026-12-12",
-      "platform": "linkedin",
-      "url": "https://devlensbd.org/2026/12/12/mics-2025-district-atlas-44-percent-young-children-anaemic-bhola-65/",
-      "card": {
-        "headline": "44% of young children anaemic",
-        "highlight": "44%",
-        "summary": "MICS 2025 district atlas: Bhola is worst at 65.03%, Habiganj lowest at 28.69%."
-      },
-      "text": "43.9% of Bangladeshi children aged 12 to 59 months are anaemic, according to the MICS 2025 district atlas by BBS and UNICEF. In Bhola the rate is 65.03%.\nBarishal division is worst at 54.13%. Habiganj has the lowest district rate, 28.69%.\nNutrition and maternal health projects can use the district rates to decide where to put iron supplementation, deworming and thalassaemia screening first.\nhttps://devlensbd.org/2026/12/12/mics-2025-district-atlas-44-percent-young-children-anaemic-bhola-65/\n#Bangladesh #PublicHealth #Development"
-    },
-    {
-      "id": "2026-12-12-facebook",
-      "date": "2026-12-12",
-      "platform": "facebook",
-      "url": "https://devlensbd.org/2026/12/12/mics-2025-district-atlas-44-percent-young-children-anaemic-bhola-65/",
-      "card": {
-        "headline": "44% of young children anaemic",
-        "highlight": "44%",
-        "summary": "MICS 2025 district atlas: Bhola is worst at 65.03%, Habiganj lowest at 28.69%."
-      },
-      "text": "Nearly 44% of young children in Bangladesh are anaemic, the MICS 2025 district atlas by BBS and UNICEF shows.\nBhola is worst at 65%, Habiganj lowest at 29%.\nhttps://devlensbd.org/2026/12/12/mics-2025-district-atlas-44-percent-young-children-anaemic-bhola-65/\n#PublicHealth"
-    },
-    {
       "id": "2026-12-12-lead-linkedin",
       "date": "2026-12-12",
       "platform": "linkedin",
@@ -1722,6 +1670,84 @@
         "label": "FUNDING"
       },
       "text": "💰 Funding calls open now in Bangladesh:\n\nBritish Asian Trust: Zakat Fund grant for local NGOs. Closes 5 Jan\nIKI Small Grants: nature-based solutions grants for local not-for-profits. Closes 8 Jan\nBangladesh Food Safety Authority: research grants of up to Tk 15 lakh. Closes 15 Jan\nTMED: special grants for technical and madrasa institutions. Closes 31 Jan\n\nSee all 13 calls: https://devlensbd.org/funding/\n\n#Funding #Bangladesh"
+    },
+    {
+      "id": "2027-01-02-lead-linkedin",
+      "date": "2027-01-02",
+      "platform": "linkedin",
+      "url": "https://devlensbd.org/2027/01/02/family-card-1-61-crore-families-four-years-41-lakh-2026-27-social-services-day/",
+      "card": {
+        "headline": "Family Card to reach 1.61 crore families",
+        "highlight": "Family Card",
+        "label": "LEAD STORY",
+        "summary": "**Tk 2,500 a month** is to go from **41 lakh** families to **1.61 crore** in four years. The next phase starts in **Patuakhali**."
+      },
+      "text": "The government plans to extend Family Card payments of Tk 2,500 a month from 41 lakh families to 1.61 crore over four years, the prime minister's message for National Social Services Day says.\n\nThe next phase, for more than 5 lakh families in 71 upazilas of 47 districts, is due to start today in Patuakhali.\n\nBy Devlens's calculation, a full year at 1.61 crore families would cost about Tk 48,300 crore, against Tk 14,500 crore proposed this year. Microfinance NGOs should watch for the rules on the interest-free loans the message also promises.\n\nRead more: https://devlensbd.org/2027/01/02/family-card-1-61-crore-families-four-years-41-lakh-2026-27-social-services-day/\n\n#Bangladesh #Development #NGO"
+    },
+    {
+      "id": "2027-01-02-lead-facebook",
+      "date": "2027-01-02",
+      "platform": "facebook",
+      "url": "https://devlensbd.org/2027/01/02/family-card-1-61-crore-families-four-years-41-lakh-2026-27-social-services-day/",
+      "card": {
+        "headline": "Family Card to reach 1.61 crore families",
+        "highlight": "Family Card",
+        "label": "LEAD STORY",
+        "summary": "**Tk 2,500 a month** is to go from **41 lakh** families to **1.61 crore** in four years. The next phase starts in **Patuakhali**."
+      },
+      "text": "Family Card payments of Tk 2,500 a month are to reach 1.61 crore families within four years, up from 41 lakh this year, the prime minister's message for National Social Services Day says.\n\nThe next phase, for more than 5 lakh families in 71 upazilas, is due to start today in Patuakhali.\n\nRead more: https://devlensbd.org/2027/01/02/family-card-1-61-crore-families-four-years-41-lakh-2026-27-social-services-day/\n\n#Bangladesh"
+    },
+    {
+      "id": "2027-01-02-linkedin",
+      "date": "2027-01-02",
+      "platform": "linkedin",
+      "url": "https://devlensbd.org/2027/01/02/devlens-analysis-dengue-2026-196496-cases-565-deaths-79-percent-outside-dhaka/",
+      "card": {
+        "headline": "Four in five dengue cases outside Dhaka",
+        "highlight": "Four in five",
+        "label": "ANALYSIS",
+        "summary": "**196,496** patients and **565 deaths** in 2026. **79%** of cases were outside Dhaka, where mosquito control has the least money."
+      },
+      "text": "Of the 196,496 dengue patients recorded in Bangladesh in 2026, 155,324 were outside Dhaka. That is four in five. The disease killed 565 people, 152 more than in 2025, DGHS figures show.\n\nSeptember to November brought 72% of the year's cases, so campaigns timed for the monsoon months miss most of the season.\n\nFor health NGOs and donors, the need is now in the districts, where mosquito control has the least money. Early testing and quick referral could prevent deaths that are now counted in Dhaka.\n\nDevlens Analysis: https://devlensbd.org/2027/01/02/devlens-analysis-dengue-2026-196496-cases-565-deaths-79-percent-outside-dhaka/\n\n#Bangladesh #PublicHealth #Development"
+    },
+    {
+      "id": "2027-01-02-facebook",
+      "date": "2027-01-02",
+      "platform": "facebook",
+      "url": "https://devlensbd.org/2027/01/02/devlens-analysis-dengue-2026-196496-cases-565-deaths-79-percent-outside-dhaka/",
+      "card": {
+        "headline": "Four in five dengue cases outside Dhaka",
+        "highlight": "Four in five",
+        "label": "ANALYSIS",
+        "summary": "**196,496** patients and **565 deaths** in 2026. **79%** of cases were outside Dhaka, where mosquito control has the least money."
+      },
+      "text": "Four in five dengue patients in Bangladesh in 2026 were outside Dhaka: 155,324 of 196,496, DGHS figures show. 565 people died.\n\nMost of the money and staff for mosquito control are still in the big cities.\n\nRead more: https://devlensbd.org/2027/01/02/devlens-analysis-dengue-2026-196496-cases-565-deaths-79-percent-outside-dhaka/\n\n#PublicHealth #Bangladesh"
+    },
+    {
+      "id": "2027-01-02-research-linkedin",
+      "date": "2027-01-02",
+      "platform": "linkedin",
+      "url": "https://devlensbd.org/research-evidence/",
+      "card": {
+        "headline": "120 studies on Bangladesh, in plain words",
+        "highlight": "120 studies",
+        "label": "RESEARCH",
+        "summary": "Reports, evaluations, briefs and studies, each with the author, date, method and a link to the original. **20 added** in the last 7 days."
+      },
+      "text": "Devlens Research & Evidence now covers 120 reports and studies on Bangladesh, including 9 Devlens Research Summaries. 20 were added in the last 7 days.\n\nEach is summarised in plain words with the author, date, method and a link to the original, and can be filtered by sector and type.\n\nRecent additions include the BBS population projection to 2072, the BBS Elderly Population Survey 2025, WHO's SCORE assessment, a UN multi-hazard risk analysis and a BILS study on automation at work.\n\nhttps://devlensbd.org/research-evidence/\n\n#Bangladesh #Development #NGO"
+    },
+    {
+      "id": "2027-01-02-research-facebook",
+      "date": "2027-01-02",
+      "platform": "facebook",
+      "url": "https://devlensbd.org/research-evidence/",
+      "card": {
+        "headline": "120 studies on Bangladesh, in plain words",
+        "highlight": "120 studies",
+        "label": "RESEARCH",
+        "summary": "Reports, evaluations, briefs and studies, each with the author, date, method and a link to the original. **20 added** in the last 7 days."
+      },
+      "text": "120 reports and studies on Bangladesh, summarised in plain words with the author, date, method and a link to the original.\n\n20 were added in the last 7 days, including new BBS reports on older people and population.\n\nhttps://devlensbd.org/research-evidence/\n\n#Bangladesh"
     }
   ]
 }
