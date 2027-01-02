@@ -144,3 +144,13 @@ The site already outputs titles, descriptions, social cards, structured data (Ne
 - `src/components/JobsToday.astro` sits under the lead carousel: jobs closing today, closing tomorrow and added in the last 7 days, then the three soonest to close. It is built from jobs.json, so scheduled runs change nothing here. It hides itself when nothing closes today or tomorrow.
 - On phones the header has a row of quick links (Jobs, News, Funding, Viewpoints) in `src/layouts/Base.astro`. Keep it to four links.
 - Why: in the 28 days to 1 January 2027, over half of visits from Bangladesh started on a jobs page, mostly on phones (Cloudflare Web Analytics).
+
+## Question of the week (owner approved, 2 Jan 2027)
+- `src/components/WeeklyPoll.astro` on the homepage reads `src/data/poll.json`: `id`, `question`, `options` (3 or 4), `until` (the Saturday voting closes) and `results` (the Sunday results come out). It hides after `until`.
+- Votes go to `functions/api/poll.js` and the Cloudflare D1 database `devlens-poll` (binding `POLL_DB`, table `votes`: poll, option, day). Nothing personal is stored. Count with: `SELECT option, COUNT(*) FROM votes WHERE poll = '<id>' GROUP BY option`.
+- Never change `options` or reuse an `id` while a poll is open. Results are hidden during voting.
+- Call it a reader poll, never a survey, and always give the number of votes. Under 30 votes, give the count and no percentages. No questions on parties, religion or personal hardship.
+- Scheduled runs do not write new questions: the owner approves each one.
+
+## Jobs page order (owner approved, 2 Jan 2027)
+- Order: header, new jobs (open, first five on phones), closing in 7 days, internships, location filter, sectors, top employers, email sign-up. Single job pages carry an email sign-up box after the advert button.
