@@ -151,7 +151,8 @@ const nav = [
         <button class="btn btn-dark" type="submit">Search</button>
       </form>
     </div>
-  </header>
+    <nav class="quick" aria-label="Quick links"><a href="/jobs/">Jobs</a><a href="/category/news/">News</a><a href="/funding/">Funding</a><a href="/category/viewpoints/">Viewpoints</a></nav>
+</header>
   {Astro.url.pathname !== '/' && <Christmas part="header" />}
   {Astro.url.pathname !== '/' && <NewYear part="header" />}
   {strip && (

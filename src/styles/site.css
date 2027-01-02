@@ -2057,3 +2057,11 @@ input::placeholder { text-overflow: ellipsis; }
 .prose .poy-person figcaption { margin: 6px 0 0; font-size: 12px; line-height: 1.35; text-align: left; }
 .prose .poy-person p { margin: 0; }
 @media (max-width: 640px) { .prose .poy-person { grid-template-columns: 1fr; gap: 14px; margin-bottom: 36px; } .prose .poy-person figure { max-width: 280px; } }
+
+/* Phone quick links: the most used pages, one tap from anywhere (owner approved, 2 Jan 2027) */
+.quick { display: none; }
+@media (max-width: 720px) {
+  .quick { display: flex; justify-content: space-between; gap: 4px; padding: 0 24px; border-top: 1px solid var(--line); background: var(--paper); }
+  .quick a { padding: 11px 4px; font-size: 15px; font-weight: 700; text-decoration: none; color: var(--ink); }
+  .quick a:first-child { color: var(--green-dark); }
+}

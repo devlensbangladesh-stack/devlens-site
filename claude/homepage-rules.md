@@ -74,6 +74,7 @@ The orange spotlight `16days-2026` runs from 25 November to 10 December 2026 (th
 - Same idea as Christmas Day: greeting strip above the header on every page, festoon lights, and fireworks with falling confetti in the homepage carousel, for 1 January only (`src/components/NewYear.astro`). It removes itself after `until` (Dhaka date). For another year, change `start`, `until` and the year in `bangla`; scheduled runs leave it alone.
 
 ## DevLens Year in Review (`yearReview`, owner request, 23 Dec 2026)
+- **Changed 2 Jan 2027 (owner left the choice open):** the homepage shows only a slim band after Funding (`src/components/YearReviewStrip.astro`): a link to /category/year-in-review/ and one chip per report. It hides after `until`, now 31 January 2027. This replaces the large section and the 15 January date described below. `lead` and `extras` still shape the category page.
 - A homepage section below the lead carousel, built like the 16 Days spotlight. It shows between `start` and `until` (15 January 2027), then hides itself. Do not remove or move it before then.
 - `parts` lists the eight reports in the order of the owner's editorial calendar (owner requests, 24 and 26 Dec 2026): Climate adaptation, Rohingya response, Localisation, LDC transition, Social inclusion, AI in development, Human rights, Aid financing (last). The numbers on the page come from this order, so do not reorder, add or remove parts. Each part has `sector`, `question`, one key figure (`value`, `text`, `source`, optional `url`) and `story` (a Devlens slug, linked as background until the report is out). When a report is published, set its `slug`: it loses the "In preparation" note, and the newest report becomes the homepage feature. /category/year-in-review/ (`YearReviewDesk.astro`) uses the same list. Reports use category `year-in-review` (first) plus `analysis`, which gives the story page its green and gold colours. Not `devlens-special`, so the homepage does not show the same story twice.
 - `lead` ({`slug`, `label`, `button`}) pins one story as the section's large feature, on the homepage and on /category/year-in-review/. Set on 31 Dec 2026 to Devlens People of the Year 2026 (owner request). Without it the newest report is the feature. Scheduled runs do not change it.
@@ -136,4 +137,10 @@ The site already outputs titles, descriptions, social cards, structured data (Ne
 - Better still, the daily run should give `spotlight.today` and `spotlight.strip` a different campaign item from the homepage lead when one exists.
 
 ## Announcement (`announcement`, owner request, 1 Jan 2027)
+- **Taken off the homepage at the owner's request, 2 Jan 2027** (`until` set to 1 January 2027). This replaces the 10 January date below.
 - A plain notice under the lead carousel (`src/components/Announcement.astro`): Devlens is fully live, thanks to readers, call for submissions. Runs 1 to 10 January 2027 and then removes itself. Scheduled runs leave it alone.
+
+## Jobs strip and phone quick links (owner approved, 2 Jan 2027)
+- `src/components/JobsToday.astro` sits under the lead carousel: jobs closing today, closing tomorrow and added in the last 7 days, then the three soonest to close. It is built from jobs.json, so scheduled runs change nothing here. It hides itself when nothing closes today or tomorrow.
+- On phones the header has a row of quick links (Jobs, News, Funding, Viewpoints) in `src/layouts/Base.astro`. Keep it to four links.
+- Why: in the 28 days to 1 January 2027, over half of visits from Bangladesh started on a jobs page, mostly on phones (Cloudflare Web Analytics).

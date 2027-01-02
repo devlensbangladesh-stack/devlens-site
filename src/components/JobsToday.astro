@@ -1,0 +1,59 @@
+---
+// Slim jobs strip under the homepage lead: what closes today and tomorrow, and how many jobs are new this week.
+import { dhakaToday, openJobs, jobHref, daysBetween } from '../lib/data.js';
+const today = dhakaToday();
+const jobs = openJobs(today);
+const left = (j) => (j.deadline ? daysBetween(today, j.deadline) : null);
+const closeToday = jobs.filter((j) => left(j) === 0);
+const closeTomorrow = jobs.filter((j) => left(j) === 1);
+const fresh = jobs.filter((j) => j.added && daysBetween(j.added, today) < 7);
+const rows = [...closeToday, ...closeTomorrow].slice(0, 3);
+---
+{rows.length > 0 && (
+  <section class="jt" aria-labelledby="jt-h">
+    <div class="wrap">
+      <div class="jt-head">
+        <h2 id="jt-h">Jobs closing now</h2>
+        <a href="/jobs/">All {jobs.length} open jobs →</a>
+      </div>
+      <ul class="jt-counts">
+        <li><a href="/jobs/#closing-soon"><b class="hot">{closeToday.length}</b><span>close today</span></a></li>
+        <li><a href="/jobs/#closing-soon"><b class="hot">{closeTomorrow.length}</b><span>close tomorrow</span></a></li>
+        <li><a href="/jobs/#new-jobs"><b>{fresh.length}</b><span>new this week</span></a></li>
+      </ul>
+      <ul class="jt-rows">
+        {rows.map((j) => (
+          <li><a href={jobHref(j)}><em>{left(j) === 0 ? 'Today' : 'Tomorrow'}</em><span><strong>{j.title}</strong><small>{j.org} · {j.city || j.location}</small></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+<style>
+  .jt { background: var(--sand); border-bottom: 1px solid var(--line); padding: 28px 0 30px; }
+  .jt ul { list-style: none; margin: 0; padding: 0; }
+  .jt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px; }
+  .jt-head h2 { font-size: 26px; margin: 0; font-family: var(--serif); }
+  .jt-head a { font-size: 15px; font-weight: 700; color: var(--green-dark); text-decoration: none; white-space: nowrap; }
+  .jt-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .jt-counts a { display: flex; align-items: center; gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; text-decoration: none; height: 100%; }
+  .jt-counts a:hover, .jt-rows a:hover { border-color: var(--green); }
+  .jt-counts b { font-size: 32px; line-height: 1; color: var(--green-dark); }
+  .jt-counts b.hot { color: var(--orange); }
+  .jt-counts span { font-size: 15px; font-weight: 600; line-height: 1.25; }
+  .jt .jt-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .jt-rows a { display: flex; flex-direction: column; gap: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; text-decoration: none; height: 100%; }
+  .jt-rows em { font-style: normal; font-size: 13px; font-weight: 800; color: var(--orange); }
+  .jt-rows span { display: grid; gap: 3px; }
+  .jt-rows strong { font-size: 16px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .jt-rows small { font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 720px) {
+    .jt-head h2 { font-size: 23px; }
+    .jt-counts { gap: 8px; }
+    .jt-counts a { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; }
+    .jt-counts b { font-size: 28px; }
+    .jt-counts span { font-size: 13px; }
+    .jt .jt-rows { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .jt-rows a { padding: 12px 14px; }
+  }
+</style>

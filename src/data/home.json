@@ -1129,7 +1129,7 @@
   },
   "yearReview": {
     "start": "2026-12-23",
-    "until": "2027-01-15",
+    "until": "2027-01-31",
     "label": "DevLens Year in Review",
     "title": "Bangladesh’s development sector in 2026",
     "intro": "Eight reports, one issue at a time: what changed, who paid and what to watch in 2027.",
@@ -1236,7 +1236,7 @@
   },
   "announcement": {
     "start": "2027-01-01",
-    "until": "2027-01-10",
+    "until": "2027-01-01",
     "label": "1 January 2027",
     "title": "Devlens is now fully live",
     "text": "Our trial period is over, and from today Devlens Bangladesh is open in full. Since late October we have published 500 stories on development and humanitarian work in Bangladesh, along with jobs, funding calls, research and data. Thank you to everyone who has been reading, sharing and staying with us from the start.",

@@ -1,0 +1,45 @@
+---
+// Year in Review, kept as one slim band low on the homepage (owner left the choice to us, 2 Jan 2027).
+// Reports and dates come from home.json `yearReview`; it hides itself after `until`.
+import { home, bySlug, postUrl, dhakaToday } from '../lib/data.js';
+const yr = home.yearReview;
+const today = dhakaToday();
+const on = yr && today >= yr.start && today <= yr.until;
+const reports = on ? yr.parts.map((x) => ({ sector: x.sector, post: x.slug ? bySlug(x.slug) : null })).filter((x) => x.post) : [];
+---
+{reports.length > 0 && (
+  <section id="year-in-review" class="yrs" aria-labelledby="yrs-h">
+    <div class="wrap">
+      <div class="yrs-card">
+        <div class="yrs-top">
+          <div>
+            <h2 id="yrs-h"><span>2026</span> Year in Review</h2>
+            <p>{reports.length} reports on what changed for Bangladesh's development sector.</p>
+          </div>
+          <a class="yrs-btn" href="/category/year-in-review/">See all reports</a>
+        </div>
+        <ul>{reports.map((r) => <li><a href={postUrl(r.post)}>{r.sector}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .yrs { padding: 40px 0; }
+  .yrs-card { background: #081812; color: #F6FBF8; border-radius: var(--radius); padding: 28px 32px; }
+  .yrs-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .yrs h2 { font-family: var(--serif); font-size: 28px; margin: 0 0 6px; color: #F6FBF8; }
+  .yrs h2 span { color: #F2C94C; }
+  .yrs p { margin: 0; font-size: 16px; color: #F6FBF8; }
+  .yrs-btn { flex: none; background: #F2C94C; color: #081812; font-size: 15px; font-weight: 800; text-decoration: none; border-radius: 999px; padding: 12px 22px; }
+  .yrs ul { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .yrs li a { display: block; white-space: nowrap; border: 1px solid rgba(246,251,248,.35); border-radius: 999px; padding: 9px 15px; font-size: 14px; font-weight: 700; color: #F6FBF8; text-decoration: none; }
+  .yrs li a:hover { border-color: #F2C94C; }
+  @media (max-width: 720px) {
+    .yrs { padding: 28px 0; }
+    .yrs-card { padding: 22px 20px; }
+    .yrs-top { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .yrs h2 { font-size: 24px; }
+    .yrs ul { flex-wrap: nowrap; overflow-x: auto; margin: 18px -20px 0; padding: 0 20px 4px; scrollbar-width: none; }
+    .yrs ul::-webkit-scrollbar { display: none; }
+  }
+</style>
