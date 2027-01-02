@@ -18,6 +18,16 @@ const archive = fs.existsSync(ARCHIVE) ? JSON.parse(fs.readFileSync(ARCHIVE, 'ut
 // A job is closed once its deadline has passed. Jobs with no deadline close 30 days after `added`.
 const closedOn = (j) => (j.deadline ? (j.deadline < today ? j.deadline : null) : (j.added && daysAgo(j.added) > 30 ? today : null));
 
+// Remember every employer that has (or had) 3 or more open jobs, so its page at /jobs/employer/<slug>/ stays live later.
+const PAGES = 'src/data/employer-pages.json';
+const pages = fs.existsSync(PAGES) ? JSON.parse(fs.readFileSync(PAGES, 'utf8')) : {};
+// Same slug rule as src/lib/data.js.
+const slugify = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const counts = {};
+for (const j of data.jobs) { const n = j.badge || j.org; if (n) counts[n] = (counts[n] || 0) + 1; }
+for (const [n, c] of Object.entries(counts)) if (c >= 3) pages[slugify(n)] ||= n;
+fs.writeFileSync(PAGES, JSON.stringify(Object.fromEntries(Object.entries(pages).sort(([a], [b]) => a.localeCompare(b))), null, 1) + '\n');
+
 const keep = [], moved = [];
 for (const j of data.jobs) {
   const c = closedOn(j);

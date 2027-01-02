@@ -1,12 +1,12 @@
 ---
 // One page per big employer ("BRAC job circular 2026"), built for every organisation with EMPLOYER_PAGE_MIN or more open jobs.
-// When an employer drops below the minimum, its page is simply not built at the next run.
+// When an employer drops below the minimum its page stays, with the jobs left or a "no open jobs" message (employerPages).
 import Base from '../../../layouts/Base.astro';
 import guides from '../../../data/employer-guides.json';
-import { jobsData, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, hasJobPage, employerGroups } from '../../../lib/data.js';
+import { jobsData, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, hasJobPage, employerGroups, employerPages } from '../../../lib/data.js';
 
 export function getStaticPaths() {
-  return employerGroups().map((g) => ({ params: { slug: g.slug }, props: { group: g } }));
+  return employerPages().map((g) => ({ params: { slug: g.slug }, props: { group: g } }));
 }
 const { group } = Astro.props;
 // An employer page is indexed only when we have written our own guide for it (src/data/employer-guides.json). Lists alone stay noindex.
@@ -25,18 +25,19 @@ const crumbs = {
   ],
 };
 ---
-<Base ads={false} noindex={!guide} title={guide ? `${group.name} Job Circular ${year} (${guide.bn.title}): open jobs` : `${group.name} Job Circular ${year}: open jobs in Bangladesh`} description={guide ? guide.description : `${n} open ${group.name} jobs in Bangladesh, with deadlines and links to the official advert. Checked every day by Devlens Bangladesh. Never pay to apply.`}>
+<Base ads={false} noindex={!guide} title={n === 0 ? `${group.name} jobs in Bangladesh: no open jobs now` : guide ? `${group.name} Job Circular ${year} (${guide.bn.title}): open jobs` : `${group.name} Job Circular ${year}: open jobs in Bangladesh`} description={n === 0 ? `${group.name} has no open jobs listed on Devlens right now. See other open NGO, UN and INGO jobs in Bangladesh, checked every day.` : guide ? guide.description : `${n} open ${group.name} jobs in Bangladesh, with deadlines and links to the official advert. Checked every day by Devlens Bangladesh. Never pay to apply.`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <div class="wrap job-page employer-page">
     <p class="crumbs"><a href="/">Home</a> › <a href="/jobs/">Jobs</a> › {group.name}</p>
     <header class="job-head">
       <p class="org">Job circular {year}</p>
       <h1>{group.name} jobs in Bangladesh</h1>
-      <p class="lede">{n} open {n === 1 ? 'role' : 'roles'} at {group.name}, listed from the organisation's own adverts and checked on <span data-today-long>{fmtDate(today)}</span>. Apply on the employer's site. Devlens does not take applications.</p>
+      {n === 0 && <p class="lede">{group.name} has no open jobs listed on Devlens right now. We check for new adverts every day, so look again soon or see <a href="/jobs/">all open NGO, UN and INGO jobs</a>.</p>}
+      {n > 0 && <p class="lede">{n} open {n === 1 ? 'role' : 'roles'} at {group.name}, listed from the organisation's own adverts and checked on <span data-today-long>{fmtDate(today)}</span>. Apply on the employer's site. Devlens does not take applications.</p>}
       {guide && <p class="bn" lang="bn"><strong>{guide.bn.title} {year.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d])}:</strong> {guide.bn.intro}</p>}
     </header>
 
-    <section class="job-similar">
+    {n > 0 && <section class="job-similar">
       <h2>Open {group.name} jobs</h2>
       {group.jobs.map((j) => {
         const l = jobLabel(j.deadline, today);
@@ -49,7 +50,7 @@ const crumbs = {
         );
       })}
       <p><a href="/jobs/">See all open NGO, INGO and UN jobs →</a></p>
-    </section>
+    </section>}
 
     {guide && (
       <section class="job-desc emp-guide">

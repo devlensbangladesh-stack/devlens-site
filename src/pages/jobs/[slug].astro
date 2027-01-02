@@ -1,15 +1,14 @@
 ---
 // One page per open job, built only when we hold the advert's full description.
-// Carries schema.org JobPosting so the role can appear in Google's job search.
 // Closed jobs (past deadline, or kept in jobs-closed.json) keep their address as a "This job has closed" page:
 // no apply button, no JobPosting data, not in site search or the sitemap, with open jobs from the same sector first.
 // Since 27 Dec 2026 the page shows Devlens's own summary and the key facts, and sends readers to the employer for the
 // full advert: AdSense does not allow sites that republish other sites' text. The `description` in jobs.json is kept
 // as our reference copy and is never printed here. No JobPosting data either (Google wants the full text on the page).
-// All job pages stay noindex. The /jobs/ hub stays indexed.
+// Open jobs with our own summary are indexed (isJobIndexed, owner decision 2 Jan 2027). Closed jobs stay noindex.
 import Base from '../../layouts/Base.astro';
 import SignupForm from '../../components/SignupForm.astro';
-import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, jobSource, isInternship } from '../../lib/data.js';
+import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, jobSource, isInternship, isJobIndexed } from '../../lib/data.js';
 
 export function getStaticPaths() {
   const today = dhakaToday();
@@ -47,7 +46,7 @@ let similar = openOthers.filter((x) => x.sector === j.sector).slice(0, closed ? 
 // A closed page always offers somewhere to go: top up with other open jobs if the sector has few.
 if (closed && similar.length < 6) similar = similar.concat(openOthers.filter((x) => !similar.includes(x)).slice(0, 6 - similar.length));
 ---
-<Base ads={false} noindex searchType={closed ? undefined : 'Job'} searchDate={j.added} title={closed ? `Closed: ${j.title}, ${j.badge || j.org}` : `${j.title}, ${j.badge || j.org}`} description={closed ? `This ${j.title} job at ${j.org} has closed. See open NGO, UN and INGO jobs in Bangladesh on Devlens, updated every day.` : `${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Key facts and a link to the employer's advert.`}>
+<Base ads={false} noindex={closed || !isJobIndexed(j, today)} searchType={closed ? undefined : 'Job'} searchDate={j.added} title={closed ? `Closed: ${j.title}, ${j.badge || j.org}` : `${j.title}, ${j.badge || j.org}`} description={closed ? `This ${j.title} job at ${j.org} has closed. See open NGO, UN and INGO jobs in Bangladesh on Devlens, updated every day.` : `${j.title} at ${j.org}, ${j.location}. ${j.contract ? j.contract + '. ' : ''}Deadline ${deadline}. Key facts and a link to the employer's advert.`}>
   {!closed && j.deadline && <meta name="googlebot" slot="head" content={`unavailable_after: ${j.deadline}T23:59:00+06:00`} />}
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <div class="wrap job-page">

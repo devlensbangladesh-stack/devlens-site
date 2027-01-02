@@ -2,6 +2,7 @@ import categoriesData from '../data/categories.json';
 import home from '../data/home.json';
 import jobsData from '../data/jobs.json';
 import closedJobsData from '../data/jobs-closed.json';
+import employerPagesData from '../data/employer-pages.json';
 
 const postModules = import.meta.glob('../data/posts/*.json', { eager: true });
 const pageModules = import.meta.glob('../data/pages/*.json', { eager: true });
@@ -195,6 +196,18 @@ export function employerGroups(today = dhakaToday()) {
     .map((g) => ({ ...g, jobs: g.jobs.sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999')) }))
     .sort((a, b) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name));
 }
+// Every employer that has had its own page keeps it (src/data/employer-pages.json, topped up by
+// scripts/archive-closed-jobs.mjs), so the address never turns into a 404 when its jobs close.
+export function employerPages(today = dhakaToday()) {
+  const active = employerGroups(today);
+  const have = new Set(active.map((g) => g.slug));
+  const kept = Object.entries(employerPagesData).filter(([slug]) => !have.has(slug)).map(([slug, name]) => ({
+    slug, name,
+    jobs: openJobs(today).filter((j) => employerSlug(employerName(j) || '') === slug)
+      .sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999')),
+  }));
+  return [...active, ...kept];
+}
 export const hasJobPage = (j) => typeof j.description === 'string' && j.description.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length >= 60;
 // Where a job title links: our own job page when we have one (full description and safety note), else the advert.
 // Where a job's link goes, shown on each card as "Source: ...". Job boards are named as such;
@@ -211,6 +224,12 @@ export function jobSource(j) {
   const name = j.badge || j.org;
   return { official: true, name, text: `${name} official site` };
 }
+
+// Open job pages are in Google and the sitemap when they carry our own summary (owner decision, 2 Jan 2027).
+// Closed jobs, and jobs with a very short summary, stay noindex.
+export const JOB_SUMMARY_MIN = 20;
+export const isJobIndexed = (j, today = dhakaToday()) => hasJobPage(j) && (!j.deadline || j.deadline >= today)
+  && (j.summary || '').trim().split(/\s+/).length >= JOB_SUMMARY_MIN;
 
 export const jobHref = (j) => (hasJobPage(j) ? jobPath(j) : j.url);
 
