@@ -2,12 +2,15 @@
 // One page per big employer ("BRAC job circular 2026"), built for every organisation with EMPLOYER_PAGE_MIN or more open jobs.
 // When an employer drops below the minimum, its page is simply not built at the next run.
 import Base from '../../../layouts/Base.astro';
+import guides from '../../../data/employer-guides.json';
 import { jobsData, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, hasJobPage, employerGroups } from '../../../lib/data.js';
 
 export function getStaticPaths() {
   return employerGroups().map((g) => ({ params: { slug: g.slug }, props: { group: g } }));
 }
 const { group } = Astro.props;
+// An employer page is indexed only when we have written our own guide for it (src/data/employer-guides.json). Lists alone stay noindex.
+const guide = guides[group.slug];
 const today = dhakaToday();
 const year = today.slice(0, 4);
 const sectorOf = Object.fromEntries(jobsData.sectors.map((s) => [s.id, s]));
@@ -22,7 +25,7 @@ const crumbs = {
   ],
 };
 ---
-<Base ads={false} noindex title={`${group.name} Job Circular ${year}: open jobs in Bangladesh`} description={`${n} open ${group.name} jobs in Bangladesh, with deadlines and links to the official advert. Checked every day by Devlens Bangladesh. Never pay to apply.`}>
+<Base ads={false} noindex={!guide} title={guide ? `${group.name} Job Circular ${year} (${guide.bn.title}): open jobs` : `${group.name} Job Circular ${year}: open jobs in Bangladesh`} description={guide ? guide.description : `${n} open ${group.name} jobs in Bangladesh, with deadlines and links to the official advert. Checked every day by Devlens Bangladesh. Never pay to apply.`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(crumbs)} />
   <div class="wrap job-page employer-page">
     <p class="crumbs"><a href="/">Home</a> › <a href="/jobs/">Jobs</a> › {group.name}</p>
@@ -30,6 +33,7 @@ const crumbs = {
       <p class="org">Job circular {year}</p>
       <h1>{group.name} jobs in Bangladesh</h1>
       <p class="lede">{n} open {n === 1 ? 'role' : 'roles'} at {group.name}, listed from the organisation's own adverts and checked on <span data-today-long>{fmtDate(today)}</span>. Apply on the employer's site. Devlens does not take applications.</p>
+      {guide && <p class="bn" lang="bn"><strong>{guide.bn.title} {year.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d])}:</strong> {guide.bn.intro}</p>}
     </header>
 
     <section class="job-similar">
@@ -47,6 +51,13 @@ const crumbs = {
       <p><a href="/jobs/">See all open NGO, INGO and UN jobs →</a></p>
     </section>
 
+    {guide && (
+      <section class="job-desc emp-guide">
+        <div class="prose" set:html={guide.html} />
+        <p class="checked">Guide checked {fmtDate(guide.checked)}.</p>
+      </section>
+    )}
+
     <aside class="job-safety">
       <strong>🚫 Never pay to apply.</strong> {group.name} and other real employers never ask for a fee or deposit. If anyone does, walk away and <a href="/submit/">tell us</a>.
     </aside>
@@ -59,3 +70,7 @@ const crumbs = {
     )}
   </div>
 </Base>
+<style>
+  .bn { font-size: 17px; line-height: 1.75; border-left: 4px solid var(--green); padding-left: 14px; }
+  .emp-guide .checked { font-size: 14px; color: var(--muted); }
+</style>

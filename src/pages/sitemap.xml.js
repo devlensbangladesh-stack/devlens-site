@@ -1,5 +1,6 @@
-import { isThin, posts, pages, postUrl, categories, TAG_INDEX_MIN } from '../lib/data.js';
+import { isThin, posts, pages, postUrl, categories, TAG_INDEX_MIN, employerGroups } from '../lib/data.js';
 import eventsData from '../data/events.json';
+import guides from '../data/employer-guides.json';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const day = (d) => (d || '').slice(0, 10);
@@ -16,7 +17,8 @@ export function GET({ site }) {
   add('/how-to-use/', '2026-11-28');
   add('/category/news/', newest);
   for (const p of pages) add(`/${p.slug}/`, day(p.modified));
-  // Job and employer pages are noindex (copies of employers' adverts), so they stay out of the sitemap.
+  // Job pages and plain employer lists are noindex, so they stay out. Employer pages with our own guide are in.
+  for (const g of employerGroups()) if (guides[g.slug]) add(`/jobs/employer/${g.slug}/`, newest);
   const cats = new Set([...categories.map((c) => c.slug), ...posts.flatMap((p) => p.categories)]);
   for (const c of cats) {
     if (c === 'news') continue;
