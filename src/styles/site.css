@@ -2065,3 +2065,21 @@ input::placeholder { text-overflow: ellipsis; }
   .quick a { padding: 11px 4px; font-size: 15px; font-weight: 700; text-decoration: none; color: var(--ink); }
   .quick a:first-child { color: var(--green-dark); }
 }
+
+/* Cookie choices (2 Jan 2027). Accept and Reject carry equal weight on purpose. */
+html:not([data-ads="on"]) .ad-unit { display: none; }
+.footer-link { background: none; border: 0; padding: 0; margin-top: 10px; font: inherit; font-size: 15px; color: #c9ced6; cursor: pointer; text-align: left; display: block; }
+.footer-link:hover { color: #fff; }
+.cookie-box { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; max-width: 520px; max-height: calc(100vh - 32px); overflow: auto; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: 0 10px 40px rgba(14, 17, 22, 0.22); }
+.cookie-box[hidden], .cookie-box [hidden] { display: none; }
+.cookie-box h2 { font-size: 19px; margin: 0 0 6px; }
+.cookie-box p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.cookie-box a { color: var(--green-dark); }
+.cookie-opts { border: 0; margin: 0 0 14px; padding: 0; }
+.cookie-opts label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; cursor: pointer; }
+.cookie-opts input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--green-dark); }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cookie-actions .btn { font-family: inherit; min-height: 44px; cursor: pointer; flex: 1 1 130px; }
+.cookie-actions .cookie-more { flex: 1 1 100%; background: none; border: 0; text-decoration: underline; color: var(--ink); }
+@media (max-width: 600px) { .cookie-box { left: 10px; right: 10px; bottom: 10px; padding: 16px 18px; } .cookie-box p { margin-bottom: 12px; } }
+@media print { .cookie-box { display: none; } }

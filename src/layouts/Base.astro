@@ -7,6 +7,7 @@ import homeData from '../data/home.json';
 import SocialLinks from '../components/SocialLinks.astro';
 import Christmas from '../components/Christmas.astro';
 import NewYear from '../components/NewYear.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 // Version tag for /devlens.js so a new deploy is picked up at once despite browser caching.
@@ -81,6 +82,43 @@ const nav = [
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="Devlens Bangladesh" />
+  <script is:inline>
+    // Cookie choices (2 Jan 2027): analytics and ads stay off until the reader allows them. Runs before the AdSense loader.
+    // Google Analytics comes from Cloudflare Zaraz, whose automatic loading is switched off, so this is the only place that starts it.
+    (function () {
+      var KEY = 'devlens-consent', DAYS = 180, c = null, w = window;
+      try { c = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+      if (c && (!c.t || Date.now() - c.t > DAYS * 864e5)) c = null;
+      if (!c && navigator.globalPrivacyControl) c = { a: 0, m: 0, t: Date.now(), gpc: 1 };
+      var ads = w.adsbygoogle = w.adsbygoogle || [];
+      ads.pauseAdRequests = 1;
+      function apply(x) {
+        if (x.a && !w.devlensZaraz && location.hostname === 'devlensbd.org') {
+          w.devlensZaraz = 1;
+          var s = document.createElement('script'); s.src = '/cdn-cgi/zaraz/i.js'; s.referrerPolicy = 'origin'; document.head.appendChild(s);
+        }
+        if (x.m) { document.documentElement.setAttribute('data-ads', 'on'); w.adsbygoogle.pauseAdRequests = 0; }
+      }
+      w.devlensConsent = {
+        get: function () { return c; },
+        set: function (a, m) {
+          var old = c; c = { a: a ? 1 : 0, m: m ? 1 : 0, t: Date.now() };
+          try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+          if (old && ((old.a && !c.a) || (old.m && !c.m))) {
+            // Permission withdrawn: clear the cookies we can reach, then reload so nothing keeps running.
+            document.cookie.split(';').forEach(function (k) {
+              k = k.split('=')[0].trim();
+              if (!/^(_ga|cfz|__gads|__gpi|__eoi|FCCDCF)/.test(k)) return;
+              ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) { document.cookie = k + '=; Max-Age=0; path=/' + d; });
+            });
+            location.reload(); return;
+          }
+          apply(c);
+        },
+      };
+      if (c) apply(c);
+    })();
+  </script>
   {/* AdSense loader only on indexed pages that may carry ads, so Auto ads never run on noindex or no-ad pages. */}
   {ads && !noindex && <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1808699527653627"
      crossorigin="anonymous"></script>}
@@ -195,13 +233,14 @@ const nav = [
       <nav aria-label="Use Devlens"><p class="eyebrow">Use Devlens</p>
         <a href="/how-to-use/">How to use Devlens</a><a href="/search/">Search</a><a href="/submit/">Share your work</a><a href="/for-ngos/">For NGOs</a><a href="/subscribe/">Newsletter</a></nav>
       <nav aria-label="About Devlens"><p class="eyebrow">Devlens</p>
-        <a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/advertise/">Advertise and partner</a><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy policy</a></nav>
+        <a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/advertise/">Advertise and partner</a><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms of use</a><button type="button" class="footer-link" data-cookie-settings>Cookie settings</button></nav>
     </div>
     <div class="wrap"><div class="footer-bottom">
       <p class="copyright">Devlens Bangladesh, {today.slice(0, 4)}</p>
       <address class="footer-address">House 60, Road 3, Block B, Niketon, Gulshan, Dhaka 1212 · <a href="https://www.google.com/maps?q=23.774074,90.412588" rel="noopener" target="_blank">Map</a></address>
     </div></div>
   </footer>
+  <CookieConsent />
   <script src={`/devlens.js?v=${jsVer}`} defer></script>
 </body>
 </html>

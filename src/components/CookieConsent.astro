@@ -1,0 +1,40 @@
+---
+// Cookie notice and settings. The choice itself is stored and applied by the inline script in Base.astro (window.devlensConsent).
+// For ads to readers in the EEA, UK and Switzerland, Google also needs its own certified message, switched on in AdSense > Privacy & messaging.
+---
+<section id="cookie-box" class="cookie-box" role="region" aria-labelledby="cookie-title" tabindex="-1" data-pagefind-ignore hidden>
+  <h2 id="cookie-title">Your cookie choices</h2>
+  <p>We would like to use optional cookies to count visits and show ads that help pay for Devlens. You can read everything either way. <a href="/privacy-policy/#cookies">Privacy policy</a></p>
+  <fieldset class="cookie-opts" hidden>
+    <legend class="sr-only">Optional cookies</legend>
+    <label><input type="checkbox" checked disabled /><span><strong>Necessary</strong><br />Security, your settings and this choice. Always on.</span></label>
+    <label><input type="checkbox" id="cookie-a" /><span><strong>Analytics</strong><br />Google Analytics, to see which pages are read.</span></label>
+    <label><input type="checkbox" id="cookie-m" /><span><strong>Advertising</strong><br />Google AdSense, to show ads.</span></label>
+  </fieldset>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-dark" data-c="reject">Reject optional</button>
+    <button type="button" class="btn btn-dark" data-c="accept">Accept all</button>
+    <button type="button" class="btn cookie-more" data-c="choose">Choose cookies</button>
+    <button type="button" class="btn btn-outline" data-c="save" hidden>Save my choices</button>
+  </div>
+</section>
+<script is:inline>
+  (function () {
+    var box = document.getElementById('cookie-box'), api = window.devlensConsent; if (!box || !api) return;
+    var opts = box.querySelector('.cookie-opts'), a = document.getElementById('cookie-a'), m = document.getElementById('cookie-m'), from = null;
+    function detail(on) { opts.hidden = !on; box.querySelector('[data-c="choose"]').hidden = on; box.querySelector('[data-c="save"]').hidden = !on; }
+    function close() { box.hidden = true; if (from) { from.focus(); from = null; } }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]'); if (!b) return; var k = b.getAttribute('data-c');
+      if (k === 'choose') { detail(true); a.focus(); return; }
+      close();
+      if (k === 'accept') api.set(1, 1); else if (k === 'reject') api.set(0, 0); else api.set(a.checked, m.checked);
+    });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && api.get()) close(); });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cookie-settings]'); if (!b) return;
+      var c = api.get() || {}; a.checked = !!c.a; m.checked = !!c.m; from = b; detail(true); box.hidden = false; box.focus();
+    });
+    if (!api.get()) box.hidden = false;
+  })();
+</script>

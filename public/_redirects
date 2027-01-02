@@ -21,3 +21,8 @@
 /newsletter/ /subscribe/ 301
 /newsletter /subscribe/ 301
 /favicon.ico /favicon-32.png 301
+# Terms page (2 Jan 2027).
+/terms-of-use/ /terms/ 301
+/terms-of-use /terms/ 301
+/terms-and-conditions/ /terms/ 301
+/terms-and-conditions /terms/ 301
