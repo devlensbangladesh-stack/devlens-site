@@ -115,3 +115,8 @@ A job with a `description` gets its own page at `/jobs/<slug>/`. **Since 27 Dece
 - `featured`: optional, `"UN AGENCY"`, `"NATIONAL NGO"` or `"INGO"`. The owner can also pin a job as `"DONOR"`. A paid placement also gets `"sponsored": true`, which shows "Sponsored" on the card (22 Dec 2026). Never set it unless the owner confirms the booking.
 - Pinned top featured job (owner request, 20 Dec 2026): Winrock International "Government Engagement Lead, Bangladesh SETU (USDA Food for Progress)", Dhaka, must stay the FIRST entry in `jobs.json` (top of the homepage Featured jobs) until its deadline, 23 December 2026. Do not move it, remove its `featured` value or put new jobs above it. After the deadline, the archive script moves it to `jobs-closed.json` as usual. (The earlier FCDO pin ended on 14 December 2026.)
 - Copy the field set of an existing job of the same kind; omit optional fields rather than inventing values.
+
+## Employer guides (owner approved, 2 Jan 2027)
+- `src/data/employer-guides.json` holds Devlens's own guide for an employer, keyed by the employer page slug (`checked`, `bn`, `description`, `html`). An employer page is open to Google and in the sitemap only when it has a guide here. Every other employer page stays noindex. Do not remove that rule.
+- First guide: BRAC. A new guide needs original content from the employer's official pages and Devlens's own listings, and the owner's approval.
+- Recheck a guide every three months, or sooner when an advert it links to has closed: update the examples, the figures and `checked`.
