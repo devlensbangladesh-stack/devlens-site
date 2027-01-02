@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "events": [
     {
       "id": "khi-clean-electrification-report-launch-2026",
@@ -1082,7 +1082,8 @@
       "organiser": "Department of Social Services, Ministry of Social Welfare",
       "summary": "The government declared 2 January National Social Services Day in 2012. The Department of Social Services runs the main safety net allowances that many NGOs help people apply for.",
       "url": "https://en.wikipedia.org/wiki/Department_of_Social_Services_(Bangladesh)",
-      "source": "Wikipedia (Department of Social Services)"
+      "source": "Wikipedia (Department of Social Services)",
+      "coverage": "family-card-1-61-crore-families-four-years-41-lakh-2026-27-social-services-day"
     },
     {
       "id": "ekushey-book-fair-2027",

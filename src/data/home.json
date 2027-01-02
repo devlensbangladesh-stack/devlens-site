@@ -1,16 +1,22 @@
 {
   "lead": {
-    "slug": "bangladesh-2027-outlook-family-card-cash-aid-donors-cut-back-ngos",
-    "label": "Devlens Special · 2027 outlook",
-    "headline": "Bangladesh widens cash aid to poor families as donors cut back",
-    "summary": "Payments to 500,000 more families are due to begin on Saturday as poverty rises, donors cut back and NGOs face a leaner year."
+    "slug": "family-card-1-61-crore-families-four-years-41-lakh-2026-27-social-services-day",
+    "label": "Social protection · Cash support",
+    "headline": "Family Card to reach 1.61 crore families in four years, says PM",
+    "summary": "Tk 2,500 a month is to go from 41 lakh families to 1.61 crore in four years, with interest-free loans promised. The next phase is due to start in Patuakhali on Saturday."
   },
   "alsoToday": {
-    "slug": "foreign-aid-july-november-fy27-disbursement-1-35-billion-debt-repayment-2-02-billion",
-    "label": "Aid financing · Foreign debt",
-    "headline": "Bangladesh repays $150 for every $100 of foreign aid it receives",
-    "summary": "Aid paid out fell 32% to $1.35 billion in five months, while debt repayments reached $2.02 billion. New pledges rose 49%.",
+    "slug": "devlens-analysis-dengue-2026-196496-cases-565-deaths-79-percent-outside-dhaka",
+    "label": "Health · Dengue",
+    "headline": "Devlens Analysis: Four in five dengue cases are now outside Dhaka",
+    "summary": "Dengue killed 565 people in 2026. Most patients were in the districts, but the money and staff for mosquito control are still mostly in the big cities.",
     "plus": [
+      "bangladeshi-workers-cambodia-1500-stranded-25-bodies-vietnam-183-detained-welfare-board",
+      "remittances-december-2026-fall-25-percent-2-395-billion-sonali-bank-data-gap",
+      "chattogram-medical-college-dialysis-ppp-sandor-government-takeover-tk-416-session",
+      "special-bcs-5835-doctors-february-151-bed-upazila-hospitals-vacant-posts",
+      "bangladesh-2027-outlook-family-card-cash-aid-donors-cut-back-ngos",
+      "foreign-aid-july-november-fy27-disbursement-1-35-billion-debt-repayment-2-02-billion",
       "devlens-research-summary-ask-human-rights-2026-full-year-rape-killings-boys-jail-deaths",
       "unhcr-820-dead-missing-sea-2026-rohingya-krabi-thailand-protection-interviews-january",
       "stipend-data-entry-reopens-1-17-january-2027-missed-students-education-assistance-trust",
@@ -408,11 +414,27 @@
     "published": "2027-01-01"
   },
   "pills": {
-    "fundingOpen": 21,
+    "fundingOpen": 26,
     "newReports": 60,
     "keyNumbers": 70
   },
   "numbers": [
+    {
+      "topic": "Health · Dengue",
+      "value": "196,496",
+      "label": "Dengue patients recorded in 2026, the second-highest year on record. 565 died.",
+      "source": "DGHS, via bdnews24.com, Dec 2026",
+      "url": "https://bdnews24.com/health/6972l61djb",
+      "story": "devlens-analysis-dengue-2026-196496-cases-565-deaths-79-percent-outside-dhaka",
+      "compare": {
+        "beforeLabel": "2025",
+        "before": 102861,
+        "beforeText": "102,861",
+        "nowLabel": "2026",
+        "now": 196496,
+        "nowText": "196,496"
+      }
+    },
     {
       "topic": "Aid and debt",
       "value": "$1.35 billion",
@@ -747,6 +769,24 @@
       "url": "https://tender.brac.net/#RFQ-3707"
     },
     {
+      "title": "BRAC RFQ: events, Frugal Innovation Challenge",
+      "funder": "BRAC",
+      "deadline": "2027-01-04",
+      "url": "https://tender.brac.net/#RFQ-3701"
+    },
+    {
+      "title": "BRAC RFQ: year recap video, annual meeting",
+      "funder": "BRAC",
+      "deadline": "2027-01-04",
+      "url": "https://tender.brac.net/#RFQ-3711"
+    },
+    {
+      "title": "BRAC RFQ: music video, annual meeting",
+      "funder": "BRAC",
+      "deadline": "2027-01-04",
+      "url": "https://tender.brac.net/#RFQ-3709"
+    },
+    {
       "title": "ILO evaluators: migrant worker reintegration project",
       "funder": "ILO",
       "deadline": "2027-01-05",
@@ -775,6 +815,18 @@
       "funder": "BRAC",
       "deadline": "2027-01-05",
       "url": "https://tender.brac.net/#RFQ-3719"
+    },
+    {
+      "title": "BRAC RFP: procurement guidelines training",
+      "funder": "BRAC",
+      "deadline": "2027-01-05",
+      "url": "https://tender.brac.net/#RFP-3685"
+    },
+    {
+      "title": "BRAC RFQ: photoshoot for Probashi Bondhu Bima",
+      "funder": "BRAC",
+      "deadline": "2027-01-05",
+      "url": "https://tender.brac.net/#RFQ-3713"
     },
     {
       "title": "UNICEF RFP: adolescent mental health campaign",
