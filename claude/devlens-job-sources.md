@@ -51,6 +51,7 @@ Then read the newest listings on https://www.impactpool.org/countries/Bangladesh
 - Islamic Relief Bangladesh: https://islamicrelief.org.bd/stay-informed/jobs/
 - Padakhep: https://career.padakhep.org/jobs
 - Bangladesh Mahila Parishad: https://mahilaparishad.org/ (yearly hiring page, e.g. https://mahilaparishad.org/career-opportunities-2026/; several posts can share one page, so give each its own `ref`; badge `Bangladesh Mahila Parishad`; added on the owner's request, 20 Dec 2026)
+- HEED Bangladesh: https://heed-bangladesh.com/career/ (added on the owner's request, 2 Jan 2027). The page shows no dates and mixes in old adverts going back to 2024, and its links go to Bdjobs, so never list a job from it without confirming the deadline on the advert itself. New posts can be missing from it, so also search the web for "HEED Bangladesh" / "হীড বাংলাদেশ" job notices. Link the Bdjobs advert; badge `HEED Bangladesh`, org "HEED Bangladesh".
 If a link here no longer works, find the current one, use it, update this file and say so in the run log.
 
 ## UN and donor portals (filter location to Bangladesh, Dhaka or Cox's Bazar)
