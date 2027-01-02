@@ -20,7 +20,7 @@ const employers = employerGroups(today);
 const internships = jobs.filter(isInternship).sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'));
 const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 ---
-<Base ads={false} title={`NGO Job Circular ${year}: BRAC, UN and INGO jobs in Bangladesh`} description={`NGO job circular ${year}: ${jobs.length} open NGO, INGO, UN and research jobs in Bangladesh, checked every day against the employer's own advert. Browse by employer, division and sector. No fees.`}>
+<Base ads={false} title={`NGO Job Circular ${year}: BRAC, UN and INGO jobs in Bangladesh`} description={`NGO job circular ${year}: ${jobs.length} open NGO, INGO, UN and research jobs in Bangladesh, checked daily against the employer's own advert. No fees.`}>
   <div class="wrap">
     <section class="jobs-hero">
       <h1>NGO job circular {year}: find your next role in Bangladesh's development sector</h1>
@@ -40,26 +40,7 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
       <p class="checked">Last checked: <span data-today-long>{fmtDate(today)}</span>. Bookmark this page and come back tomorrow for new roles.</p>
     </section>
 
-    {employers.length > 0 && (
-      <section id="by-employer" style="margin-bottom:36px">
-        <h2 style="font-size:22px;font-weight:800">Top employers</h2>
-        <p style="color:#6b6f76;margin:0 0 12px">Organisations with {employers[employers.length - 1].jobs.length} or more open roles have their own page.</p>
-        <p class="chips">{employers.map((g) => <a href={`/jobs/employer/${g.slug}/`} style="border-color:var(--line)">{g.name} job circular <span class="n">{g.jobs.length}</span></a>)}</p>
-        <p style="margin:12px 0 0">Job guide: <a href="/british-high-commission-dhaka-jobs/">how to find and apply for British High Commission Dhaka jobs</a></p>
-      </section>
-    )}
-
-    <section id="top-of-jobs" style="margin-bottom:36px">
-      <h2 style="font-size:22px;font-weight:800">Browse by location</h2>
-      <p style="color:#6b6f76;margin:0 0 12px">Pick a division to see only the jobs there. Jobs that cover several divisions show under each of them.</p>
-      <p class="chips loc-chips" role="group" aria-label="Filter jobs by division">
-        <button type="button" class="loc on" data-loc="all" aria-pressed="true">All divisions <span class="n" data-loc-count="all">{jobs.length}</span></button>
-        {divisionList.map((d) => <button type="button" class="loc" data-loc={d.id} aria-pressed="false" hidden={!d.n}>{d.name} <span class="n" data-loc-count={d.id}>{d.n}</span></button>)}
-      </p>
-      <p class="loc-note" data-loc-note hidden></p>
-    </section>
-
-    <details class="closing jobgroup new-jobs" id="new-jobs">
+    <details class="closing jobgroup new-jobs" id="new-jobs" open>
       <summary><div><h2>🆕 New jobs</h2>
       <p>{fresh.length > 0 ? `${fresh.length} ${fresh.length === 1 ? 'role was' : 'roles were'} added today and yesterday. Newest first.` : 'No new roles in the last two days. Check back tomorrow.'}</p></div><span class="toggle" aria-hidden="true"><span class="show">Show jobs</span><span class="hide">Hide jobs</span></span></summary>
       <div class="grid" id="new-grid">
@@ -67,6 +48,7 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
           <a class="mini" href={jobHref(j)} rel={hasJobPage(j) ? undefined : 'noopener'} data-deadline={j.deadline || ''} style="border-top-color:#10ad6d"><span class="lab" style="color:#10ad6d">{j.added === today ? 'NEW TODAY' : 'ADDED YESTERDAY'}{j.deadline ? ` · closes ${fmtShort(j.deadline)}` : ''}</span><span class="t">{j.title}</span><span class="o">{j.org} · {j.location}</span></a>
         ))}
       </div>
+      {fresh.length > 5 && <button type="button" class="btn new-more" onclick="this.closest('details').classList.add('all');this.remove()">Show all {fresh.length} new jobs</button>}
     </details>
 
     <details class="closing jobgroup" id="closing-soon">
@@ -90,6 +72,16 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
         </div>
       </details>
     )}
+
+    <section id="top-of-jobs" style="margin-bottom:36px">
+      <h2 style="font-size:22px;font-weight:800">Browse by location</h2>
+      <p style="color:#6b6f76;margin:0 0 12px">Pick a division to see only the jobs there. Jobs that cover several divisions show under each of them.</p>
+      <p class="chips loc-chips" role="group" aria-label="Filter jobs by division">
+        <button type="button" class="loc on" data-loc="all" aria-pressed="true">All divisions <span class="n" data-loc-count="all">{jobs.length}</span></button>
+        {divisionList.map((d) => <button type="button" class="loc" data-loc={d.id} aria-pressed="false" hidden={!d.n}>{d.name} <span class="n" data-loc-count={d.id}>{d.n}</span></button>)}
+      </p>
+      <p class="loc-note" data-loc-note hidden></p>
+    </section>
 
     {sectors.map((s) => (
       <details class="sector" id={s.id} data-sector={s.id} style={`--sc:${s.color}`}>
@@ -161,6 +153,15 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
       });
     </script>
 
+    {employers.length > 0 && (
+      <section id="by-employer" style="margin-bottom:36px">
+        <h2 style="font-size:22px;font-weight:800">Top employers</h2>
+        <p style="color:#6b6f76;margin:0 0 12px">Organisations with {employers[employers.length - 1].jobs.length} or more open roles have their own page.</p>
+        <p class="chips">{employers.map((g) => <a href={`/jobs/employer/${g.slug}/`} style="border-color:var(--line)">{g.name} job circular <span class="n">{g.jobs.length}</span></a>)}</p>
+        <p style="margin:12px 0 0">Job guide: <a href="/british-high-commission-dhaka-jobs/">how to find and apply for British High Commission Dhaka jobs</a></p>
+      </section>
+    )}
+
     <section class="alerts" id="job-alerts">
       <h2>📬 Never miss a deadline</h2>
       <p>Get Devlens updates by email, including new development jobs as we add them. Free, and you can unsubscribe any time.</p>
@@ -188,3 +189,17 @@ const dayMonth = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB
     </section>
   </div>
 </Base>
+<style>
+  .new-more { display: none; }
+  @media (max-width: 720px) {
+    .jobs-hero h1 { font-size: 27px; line-height: 1.14; }
+    .jobs-hero .lede { font-size: 16px; line-height: 1.5; }
+    .jobs-hero .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+    .jobs-hero .stats > div:nth-child(n+3), .jobs-hero .checked { display: none; }
+    .jobs-hero .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .jobs-hero .actions .btn { padding: 11px 15px !important; font-size: 14px !important; }
+    .jobs-hero .actions a[href="#new-jobs"] { display: none; }
+    .new-jobs:not(.all) #new-grid > .mini:nth-child(n+6) { display: none; }
+    .new-more { display: block; width: calc(100% - 36px); margin: 0 18px 18px; font-family: inherit; font-size: 15px; background: var(--paper); color: var(--ink); border-color: var(--ink); cursor: pointer; }
+  }
+</style>

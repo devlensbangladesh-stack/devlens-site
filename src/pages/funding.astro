@@ -49,7 +49,7 @@ const leftText = (o) => {
 };
 const urgency = (o) => (o.deadline ? Math.max(4, 100 - Math.min(100, (daysBetween(today, o.deadline) / 30) * 100)) : 0);
 ---
-<Base title="NGO funding opportunities and grants for Bangladesh" description={`${live.length} open grants, calls for proposals, tenders and awards for organisations working in Bangladesh, with funder, size and deadline. Checked against each funder's own notice.`}>
+<Base title="NGO funding opportunities and grants for Bangladesh" description={`${live.length} open grants, calls for proposals and tenders for NGOs working in Bangladesh, with the funder, size and deadline of each.`}>
   <SearchItems items={live.map((o) => ({ url: o.url, title: o.title, type: 'Funding', deadline: o.deadline || '', source: text(o.funder), text: [o.funder, o.typeName, sectorById[o.sector]?.name, o.note, o.size, o.deadlineText].filter(Boolean).join('. ') }))} />
   <div class="wrap fund">
     <section class="fund-hero">

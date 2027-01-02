@@ -1,0 +1,67 @@
+---
+// Question of the week. Results are not shown while voting is open: they are published on the Sunday.
+import poll from '../data/poll.json';
+import { dhakaToday } from '../lib/data.js';
+const on = dhakaToday() <= poll.until;
+---
+{on && (
+<section class="wp" aria-labelledby="wp-h">
+  <div class="wrap">
+    <form class="wp-card" data-poll={poll.id} data-results={poll.results}>
+      <p class="wp-label">Question of the week</p>
+      <h2 id="wp-h">{poll.question}</h2>
+      <fieldset>
+        <legend class="wp-sr">{poll.question}</legend>
+        {poll.options.map((o, i) => <label><input type="radio" name="poll" value={i} required /><span>{o}</span></label>)}
+      </fieldset>
+      <div class="wp-foot">
+        <button class="btn btn-green" type="submit">Vote</button>
+        <p data-poll-msg role="status">Anonymous. Results on {poll.results}. This is a reader poll, not a scientific survey.</p>
+      </div>
+    </form>
+  </div>
+</section>
+)}
+<script>
+  document.querySelectorAll('form[data-poll]').forEach((el) => {
+    const f = el as HTMLFormElement, id = f.dataset.poll!, key = 'poll:' + id;
+    const msg = f.querySelector('[data-poll-msg]')!, btn = f.querySelector('button')!;
+    const done = () => { f.querySelectorAll('input').forEach((i) => (i.disabled = true)); btn.hidden = true; msg.textContent = 'Thanks, your vote is counted. Results on ' + f.dataset.results + '.'; };
+    try { if (localStorage.getItem(key)) done(); } catch {}
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const c = f.querySelector('input:checked') as HTMLInputElement | null; if (!c) return;
+      btn.disabled = true;
+      try {
+        const r = await fetch('/api/poll', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ poll: id, option: Number(c.value) }) });
+        if (r.status === 410) { msg.textContent = 'This poll has closed.'; return; }
+        if (!r.ok) throw new Error();
+        try { localStorage.setItem(key, '1'); } catch {}
+        done();
+      } catch { msg.textContent = 'Your vote did not go through. Please try again.'; btn.disabled = false; }
+    });
+  });
+</script>
+<style>
+  .wp { padding: 44px 0; }
+  .wp-card { border: 1px solid var(--line); border-left: 6px solid var(--green); border-radius: var(--radius); padding: 30px 34px; background: var(--paper); }
+  .wp-label { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: var(--green-dark); }
+  .wp h2 { font-family: var(--serif); font-size: 30px; margin: 0 0 18px; }
+  .wp fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .wp label { display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 16px; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .wp label:hover, .wp label:has(input:checked) { border-color: var(--green); }
+  .wp label:has(input:checked) { background: color-mix(in srgb, var(--green) 9%, var(--paper)); }
+  .wp input { width: 20px; height: 20px; margin: 0; accent-color: var(--green-dark); flex: none; }
+  .wp-foot { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+  .wp-foot .btn { font-family: inherit; font-size: 16px; padding: 12px 30px; cursor: pointer; }
+  .wp-foot p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  @media (max-width: 720px) {
+    .wp { padding: 30px 0; }
+    .wp-card { padding: 22px 18px; }
+    .wp h2 { font-size: 25px; }
+    .wp fieldset { grid-template-columns: 1fr; }
+    .wp-foot { flex-direction: column; align-items: stretch; gap: 12px; }
+    .wp-foot .btn { text-align: center; }
+  }
+</style>

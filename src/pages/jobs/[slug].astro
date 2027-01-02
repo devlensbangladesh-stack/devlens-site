@@ -8,6 +8,7 @@
 // as our reference copy and is never printed here. No JobPosting data either (Google wants the full text on the page).
 // All job pages stay noindex. The /jobs/ hub stays indexed.
 import Base from '../../layouts/Base.astro';
+import SignupForm from '../../components/SignupForm.astro';
 import { jobsData, closedJobs, dhakaToday, jobLabel, fmtDate, fmtShort, jobPath, jobSlug, hasJobPage, jobSource, isInternship } from '../../lib/data.js';
 
 export function getStaticPaths() {
@@ -102,6 +103,12 @@ if (closed && similar.length < 6) similar = similar.concat(openOthers.filter((x)
       {!closed && <p class="job-cta"><a class="btn btn-green" href={j.url} rel="noopener" target="_blank">View advert ↗</a></p>}
     </section>
 
+    <section class="job-mail" data-pagefind-ignore aria-labelledby="jm-h">
+      <h2 id="jm-h">Get development jobs by email</h2>
+      <p>The free Devlens Brief comes every Sunday with new jobs, funding calls and the week's main stories.</p>
+      <SignupForm button="Send me jobs" />
+    </section>
+
     <aside class="job-safety" data-pagefind-ignore>
       <strong>🚫 Never pay to apply.</strong> Real NGOs, INGOs and UN agencies never ask for a fee or deposit. If anyone does, walk away and <a href="/submit/">tell us</a>.
     </aside>
@@ -126,3 +133,8 @@ if (closed && similar.length < 6) similar = similar.concat(openOthers.filter((x)
     })();
   </script>
 </Base>
+<style>
+  .job-mail { border: 1px solid var(--line); border-left: 6px solid var(--green); border-radius: var(--radius); padding: 24px 26px; margin: 28px 0; }
+  .job-mail h2 { font-size: 22px; margin: 0 0 6px; }
+  .job-mail p { margin: 0 0 14px; }
+</style>

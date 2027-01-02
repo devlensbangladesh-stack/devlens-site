@@ -5,6 +5,7 @@ import Christmas from '../components/Christmas.astro';
 import Announcement from '../components/Announcement.astro';
 import NewYear from '../components/NewYear.astro';
 import JobsToday from '../components/JobsToday.astro';
+import WeeklyPoll from '../components/WeeklyPoll.astro';
 import SignupForm from '../components/SignupForm.astro';
 import YearReviewStrip from '../components/YearReviewStrip.astro';
 import { live as fundLive, typeCounts as fundTypes, typeOf as fundTypeOf } from '../lib/funding.js';
@@ -268,6 +269,8 @@ const spotDay = spotOn ? daysBetween(spot.start, today) + 1 : 0;
       </div>
     </section>
   )}
+
+  <WeeklyPoll />
 
   <section class="uses" aria-labelledby="uses-h">
     <div class="wrap">
